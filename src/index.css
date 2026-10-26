@@ -15,18 +15,18 @@
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-display: 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif;
 
-  /* Verdes Naturais da Lavoura & Floresta */
-  --color-agro-forest: #112319;       /* Verde Floresta Noturno (Sidebar / Âncora Nobre) */
-  --color-agro-forest-light: #183324; /* Floresta Destaque / Hover Sidebar */
-  --color-agro-forest-surface: #1E3E2D; /* Superfícies Interativas Sidebar */
-  --color-agro-green: #1D6F42;        /* Verde Safra Principal (Ações Primárias / Botões) */
-  --color-agro-green-hover: #165A34;  /* Verde Safra Interativo Hover */
-  --color-agro-soft: #2E8B57;         /* Verde Folhagem / Acentos Vivos */
+  /* Verdes Naturais da Lavoura & Floresta — linha Agro Pulse (mais viva) */
+  --color-agro-forest: #0B2B22;       /* Verde-floresta com fundo teal (Sidebar / Âncora) */
+  --color-agro-forest-light: #103A2B; /* Floresta Destaque / Hover Sidebar */
+  --color-agro-forest-surface: #15503A; /* Superfícies Interativas Sidebar */
+  --color-agro-green: #16A34A;        /* Verde Safra vibrante (Ações Primárias / Botões) */
+  --color-agro-green-hover: #15803D;  /* Verde Safra Interativo Hover */
+  --color-agro-soft: #10B981;         /* Esmeralda / Acentos Vivos */
   --color-agro-sprout: #34D399;       /* Broto Novo / Badges de Alta Produtividade */
-  --color-agro-sprout-light: #EBF7EE; /* Fundo Suave Verde Broto */
+  --color-agro-sprout-light: #ECFDF5; /* Fundo Suave Verde Broto */
 
   /* Tons de Terra, Safra & Grãos */
-  --color-agro-amber: #D97706;        /* Ouro Colheita / Soja & Milho Maduro */
+  --color-agro-amber: #F59E0B;        /* Âmbar vibrante / Soja & Milho Maduro */
   --color-agro-amber-light: #FEF3C7;  /* Fundo Suave Âmbar Safra */
   --color-agro-clay: #8C5332;         /* Terra Fértil / Argila & Manejo de Solo */
   --color-agro-clay-light: #F7ECE4;   /* Fundo Suave Terra */
@@ -44,11 +44,23 @@
   --color-agro-subtle: #6B7F71;       /* Tinta Terciária / Rótulos e Metadados */
 
   /* Recursos Específicos do Agro */
-  --color-agro-sky: #0284C7;          /* Azul Manancial / Hídrico & Pivot */
+  --color-agro-sky: #0EA5E9;          /* Azul Manancial vibrante / Hídrico & Pivot */
   --color-agro-sky-light: #E0F2FE;    /* Fundo Azul Irrigação */
   --color-agro-alert: #DC2626;        /* Alerta Fitosanitário / Fiscal */
   --color-agro-alert-light: #FEE2E2;  /* Fundo Alerta Suave */
 }
+
+/* Migração precisa dos hex antigos para a linha viva.
+   Usa casamento exato de token (~=) para NÃO pegar variantes
+   (selection:, hover:, /40 etc.) e nem pintar áreas neutras por engano. */
+[class~="bg-[#1D6F42]"] { background-color: #16A34A !important; }
+[class~="bg-[#165A34]"] { background-color: #15803D !important; }
+[class~="text-[#1D6F42]"] { color: #15803D !important; }
+[class~="border-[#165A34]"] { border-color: #15803D !important; }
+[class~="bg-[#112319]"] { background-color: #0B2B22 !important; }
+[class~="text-[#D97706]"] { color: #F59E0B !important; }
+[class~="bg-[#D97706]"] { background-color: #F59E0B !important; }
+[class~="text-[#2E8B57]"] { color: #10B981 !important; }
 
 /* Tipografia Base Humana & Renderização Suave */
 html, body {
@@ -150,4 +162,183 @@ h1, h2, h3, .font-display {
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #9DB0A1;
+}
+
+/* =========================================================================
+   AGRO PULSE — CAMADA VISUAL VIVA (gradientes, aurora e motion)
+   Cores vibrantes concentradas nos momentos de marca (topbar, landing,
+   login); a área de trabalho permanece neutra para não cansar no uso longo.
+   ========================================================================= */
+
+/* Degradês de assinatura */
+.agro-grad-vivid {
+  background-image: linear-gradient(118deg, #059669 0%, #10b981 44%, #06b6d4 100%);
+}
+.agro-grad-deep {
+  background-image: linear-gradient(122deg, #052e22 0%, #065f46 46%, #0e7490 100%);
+}
+.agro-grad-deep-2 {
+  background-image: linear-gradient(120deg, #064e3b 0%, #047857 52%, #0891b2 100%);
+}
+.agro-grad-sun {
+  background-image: linear-gradient(118deg, #f59e0b 0%, #f97316 100%);
+}
+.agro-grad-animated {
+  background-size: 220% 220%;
+  animation: agroGradShift 9s ease infinite;
+}
+.agro-text-grad {
+  background-image: linear-gradient(100deg, #6ee7b7 0%, #5eead4 52%, #7dd3fc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Hero/topbar com aurora: fundo profundo + brilhos coloridos em movimento */
+.agro-aurora {
+  position: relative;
+  isolation: isolate;
+  background-color: #052e22;
+  background-image:
+    radial-gradient(62rem 40rem at 6% -12%, rgba(16, 185, 129, 0.55), transparent 60%),
+    radial-gradient(52rem 38rem at 96% -4%, rgba(6, 182, 212, 0.45), transparent 56%),
+    radial-gradient(42rem 32rem at 50% 124%, rgba(245, 158, 11, 0.30), transparent 62%),
+    linear-gradient(135deg, #052e22 0%, #064e3b 54%, #083a44 100%);
+}
+.agro-aurora::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(18rem 18rem at 18% 32%, rgba(52, 211, 153, 0.35), transparent 70%),
+    radial-gradient(24rem 24rem at 82% 58%, rgba(34, 211, 238, 0.28), transparent 70%);
+  animation: agroDrift 15s ease-in-out infinite alternate;
+}
+.agro-aurora > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Painel do login com brilho suave */
+.agro-panel-glow {
+  position: relative;
+  overflow: hidden;
+  background-image: linear-gradient(155deg, #064e3b 0%, #047857 48%, #0e7490 100%);
+}
+.agro-panel-glow > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Painel fotográfico (login): foto real + overlay de degradê, conteúdo por cima */
+.agro-photo-panel {
+  position: relative;
+  overflow: hidden;
+  background-color: #064e3b;
+}
+.agro-photo-panel .agro-photo-img,
+.agro-photo-panel .agro-photo-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.agro-photo-panel .agro-photo-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.agro-photo-panel .agro-photo-overlay {
+  background-image: linear-gradient(155deg, rgba(6, 44, 33, 0.86) 0%, rgba(4, 92, 70, 0.66) 48%, rgba(8, 90, 104, 0.72) 100%);
+}
+.agro-photo-panel > *:not(.agro-photo-img):not(.agro-photo-overlay) {
+  position: relative;
+  z-index: 1;
+}
+.agro-panel-glow::after {
+  content: '';
+  position: absolute;
+  width: 26rem;
+  height: 26rem;
+  right: -10rem;
+  top: -10rem;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(110, 231, 183, 0.42), transparent 68%);
+  pointer-events: none;
+  animation: agroFloaty 8s ease-in-out infinite;
+}
+.agro-panel-glow::before {
+  content: '';
+  position: absolute;
+  width: 22rem;
+  height: 22rem;
+  left: -9rem;
+  bottom: -9rem;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(34, 211, 238, 0.32), transparent 68%);
+  pointer-events: none;
+  animation: agroFloaty 10s ease-in-out infinite reverse;
+}
+
+/* Carrossel da landing */
+.agro-carousel-track {
+  position: relative;
+}
+.agro-slide-in {
+  animation: agroSlideIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.agro-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.35);
+  transition: all 0.25s ease;
+  cursor: pointer;
+  border: 0;
+  padding: 0;
+}
+.agro-dot.is-active {
+  width: 26px;
+  background: #ffffff;
+}
+
+@keyframes agroGradShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+@keyframes agroDrift {
+  0% { transform: translate3d(-2%, -1%, 0) scale(1); }
+  100% { transform: translate3d(3%, 2%, 0) scale(1.08); }
+}
+@keyframes agroSlideIn {
+  from { opacity: 0; transform: translateX(30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes agroFloaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* Hero fotográfico: movimento lento Ken Burns sobre a imagem da lavoura */
+.agro-kenburns {
+  animation: agroKenBurns 24s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes agroKenBurns {
+  0% { transform: scale(1) translate(0, 0); }
+  100% { transform: scale(1.1) translate(-1.5%, -1.5%); }
+}
+
+/* Respeito a quem prefere menos movimento */
+@media (prefers-reduced-motion: reduce) {
+  .agro-grad-animated,
+  .agro-aurora::before,
+  .agro-panel-glow::before,
+  .agro-panel-glow::after,
+  .agro-slide-in,
+  .agro-kenburns {
+    animation: none !important;
+  }
 }

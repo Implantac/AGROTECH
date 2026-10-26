@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import {
   Tractor,
   ShieldCheck,
@@ -15,6 +15,9 @@ import {
   Smartphone,
   ChevronDown,
   ChevronUp,
+  ChevronLeft,
+  ChevronRight,
+  MoonStar,
   Users,
   Compass,
   Lock,
@@ -42,6 +45,7 @@ import {
   Calculator
 } from 'lucide-react';
 import { AgroTechLogo } from './AgroTechLogo';
+import { HeroBackground } from './HeroBackground';
 
 interface PublicLandingPageProps {
   onGoToLogin: () => void;
@@ -62,6 +66,54 @@ export const PublicLandingPage: React.FC<PublicLandingPageProps> = ({
   // Modal do Tour Executivo de 90 Segundos
   const [isTourModalOpen, setIsTourModalOpen] = useState(false);
   const [tourActiveStep, setTourActiveStep] = useState(0);
+
+  // Carrossel-vitrine do Hero (auto-rotativo, 6s). navTick reinicia o
+  // temporizador sempre que o usuário navega manualmente (dots/setas).
+  const [heroSlide, setHeroSlide] = useState(0);
+  const [navTick, setNavTick] = useState(0);
+  const goToSlide = (i: number) => {
+    const n = heroSlides.length;
+    setHeroSlide(((i % n) + n) % n);
+    setNavTick((t) => t + 1);
+  };
+  const heroSlides = [
+    {
+      icone: Tractor,
+      tag: 'Telemetria CAN Bus J1939',
+      titulo: 'Sua frota trabalhando, conectada e ao vivo',
+      texto: 'RPM, consumo L/h, horímetro e alertas de motor em streaming, com contingência offline no talhão.',
+      metrica: 'OEE da frota 84,9%',
+      gradiente: 'linear-gradient(120deg,#059669 0%,#10b981 50%,#06b6d4 100%)',
+    },
+    {
+      icone: Compass,
+      tag: 'Sentinel-2 · NDVI / NDRE · VRA',
+      titulo: 'Geointeligência por satélite que antecipa o problema',
+      texto: 'Mapas de vigor e prescrições em taxa variável ISO-XML prontas para o monitor da máquina.',
+      metrica: 'Resolução 10 m/pixel',
+      gradiente: 'linear-gradient(120deg,#0e7490 0%,#0891b2 50%,#10b981 100%)',
+    },
+    {
+      icone: TrendingUp,
+      tag: 'Financeiro · Barter · CPR Digital',
+      titulo: 'Margem, break-even e crédito rural em um só cockpit',
+      texto: 'Custeio ABC por talhão, simulação do Plano Safra e comercialização com hedge e barter.',
+      metrica: 'Até 18% menos diesel',
+      gradiente: 'linear-gradient(120deg,#b45309 0%,#f59e0b 52%,#f97316 100%)',
+    },
+    {
+      icone: MoonStar,
+      tag: 'Operação 24/7 · Monitoramento Noturno',
+      titulo: 'A fazenda não para: vigilância ativa mesmo de madrugada',
+      texto: 'Telemetria, pivôs, sensores e alertas acompanham a operação em tempo real durante a noite inteira.',
+      metrica: 'Uptime 99,9%',
+      gradiente: 'linear-gradient(120deg,#0b1220 0%,#134e4a 55%,#0e7490 100%)',
+    },
+  ];
+  useEffect(() => {
+    const id = setInterval(() => setHeroSlide((s) => (s + 1) % heroSlides.length), 6000);
+    return () => clearInterval(id);
+  }, [heroSlides.length, navTick]);
 
   const tourSteps = [
     {
@@ -304,7 +356,7 @@ export const PublicLandingPage: React.FC<PublicLandingPageProps> = ({
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 font-sans selection:bg-[#8FBF88] selection:text-slate-900 antialiased">
       {/* BANNER OFICIAL DE ACESSO AO MANUAL E COCKPIT (v2.6) */}
-      <div className="bg-emerald-950 text-white px-4 py-2 border-b border-emerald-800 text-xs">
+      <div className="agro-grad-deep agro-grad-animated text-white px-4 py-2 border-b border-emerald-700/40 text-xs">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
           <div className="flex items-center gap-2">
             <span className="px-2 py-0.5 rounded bg-emerald-700 text-white text-[10px] font-black tracking-wider uppercase">v2.6</span>
@@ -335,73 +387,92 @@ export const PublicLandingPage: React.FC<PublicLandingPageProps> = ({
         </div>
       </div>
 
-      {/* HEADER INSTITUCIONAL ELEGANTE & LIMPO */}
-      <header className="sticky top-0 z-50 bg-slate-50/90 backdrop-blur-md border-b border-slate-200 px-4 sm:px-6 lg:px-8 py-3.5 transition-all">
-        <div className="max-w-7xl mx-auto flex items-center justify-between">
-          <AgroTechLogo variant="full" theme="light" size="md" showBadge={true} />
+      {/* HEADER INSTITUCIONAL — DEGRADÊ AGRO PULSE */}
+      <header className="sticky top-0 z-50 agro-grad-deep agro-grad-animated text-white px-3 sm:px-6 lg:px-8 py-3.5 transition-all shadow-lg shadow-emerald-950/20">
+        <div className="max-w-7xl mx-auto flex items-center justify-between gap-2">
+          <AgroTechLogo variant="full" theme="dark" size="md" showBadge={true} />
 
-          <nav className="hidden lg:flex items-center gap-6 text-xs font-semibold text-slate-600">
-            <a href="#complexidade" className="hover:text-emerald-800 transition">O Desafio</a>
-            <a href="#plataforma" className="hover:text-emerald-800 transition">A Plataforma</a>
-            <a href="#demonstracao" className="hover:text-emerald-800 transition">Demonstração</a>
-            <a href="#operacoes" className="hover:text-emerald-800 transition">Atividades</a>
-            <a href="#ia" className="hover:text-emerald-800 transition">IA Agrícola</a>
-            <a href="#beneficios" className="hover:text-emerald-800 transition">Benefícios</a>
-            <a href="#planos" className="hover:text-emerald-800 transition">Planos</a>
+          <nav className="hidden lg:flex items-center gap-6 text-xs font-semibold text-emerald-50/85">
+            <a href="#complexidade" className="hover:text-white transition">O Desafio</a>
+            <a href="#plataforma" className="hover:text-white transition">A Plataforma</a>
+            <a href="#demonstracao" className="hover:text-white transition">Demonstração</a>
+            <a href="#operacoes" className="hover:text-white transition">Atividades</a>
+            <a href="#ia" className="hover:text-white transition">IA Agrícola</a>
+            <a href="#beneficios" className="hover:text-white transition">Benefícios</a>
+            <a href="#planos" className="hover:text-white transition">Planos</a>
           </nav>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2 sm:gap-2.5">
             {onOpenManual && (
               <button
                 type="button"
                 onClick={onOpenManual}
-                className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-emerald-900 bg-emerald-100 hover:bg-emerald-200 rounded-xl transition border border-emerald-300 cursor-pointer shadow-2xs"
+                className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-white bg-white/12 hover:bg-white/22 rounded-xl transition border border-white/25 cursor-pointer shadow-2xs backdrop-blur-sm"
                 title="Manual Completo do Usuário & Guia de Implantação Telemática"
               >
-                <BookOpen className="w-3.5 h-3.5 text-emerald-700" />
+                <BookOpen className="w-3.5 h-3.5 text-emerald-200" />
                 <span>Manual &amp; Guias</span>
-                <span className="text-[9px] px-1 py-0.2 rounded bg-emerald-700 text-white font-mono">v2.6</span>
+                <span className="text-[9px] px-1 py-0.2 rounded bg-white/20 text-white font-mono">v2.6</span>
               </button>
             )}
             <button
               onClick={onGoToLogin}
-              className="px-3.5 py-1.5 text-xs font-bold text-slate-900 hover:bg-emerald-50 rounded-xl transition border border-slate-300 flex items-center gap-1.5 cursor-pointer"
+              className="px-3 sm:px-3.5 py-1.5 text-xs font-bold text-white hover:bg-white/15 rounded-xl transition border border-white/30 flex items-center gap-1.5 cursor-pointer"
             >
-              <Lock className="w-3.5 h-3.5 text-emerald-700" />
+              <Lock className="w-3.5 h-3.5 text-emerald-200 hidden sm:block" />
               <span>Entrar</span>
             </button>
             <button
               onClick={handleStartRegister}
-              className="px-4 py-2 text-xs font-black text-white bg-emerald-700 hover:bg-emerald-800 rounded-xl shadow-md transition flex items-center gap-1.5 cursor-pointer"
+              className="agro-grad-sun px-3 sm:px-4 py-2 text-xs font-black text-white hover:brightness-105 rounded-xl shadow-lg shadow-orange-900/30 transition flex items-center gap-1.5 cursor-pointer"
             >
-              <span>Começar agora</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+              <span className="sm:hidden">Começar</span>
+              <span className="hidden sm:inline">Começar agora</span>
+              <ArrowRight className="w-3.5 h-3.5 hidden sm:block" />
             </button>
           </div>
         </div>
       </header>
 
-      {/* HERO SECTION — POSICIONAMENTO OFICIAL (Seção 1, 7 & 15) */}
-      <section className="relative overflow-hidden pt-12 pb-20 lg:pt-20 lg:pb-28 border-b border-slate-200 bg-gradient-to-b from-[#F7F9F5] via-[#EAF4E7]/40 to-[#F7F9F5]">
+      {/* HERO SECTION — FOTOGRAFIA REAL COM CROSSFADE + OVERLAY DEGRADÊ VIVO */}
+      <section className="relative overflow-hidden pt-14 pb-24 lg:pt-24 lg:pb-32 border-b border-emerald-900/40 text-white">
+        {/* 3 cenas reais em crossfade, SINCRONIZADAS com o carrossel de conteúdo
+            (mesmo índice heroSlide): colheitadeira → fileiras verdes → lavoura/pivôs.
+            srcset WebP responsivo, preload da 1ª cena e movimento Ken Burns. */}
+        <HeroBackground active={heroSlide} fadeMs={2000} />
+        {/* Overlay mais translúcido no topo para revelar o dourado do pôr do sol */}
+        <div
+          className="absolute inset-0 z-[1]"
+          style={{
+            backgroundImage:
+              'linear-gradient(135deg, rgba(6,44,33,0.80) 0%, rgba(6,72,55,0.55) 48%, rgba(7,78,92,0.45) 100%)',
+          }}
+        />
+        {/* Escurecimento suave na base para fundir com a próxima seção e manter CTAs legíveis */}
+        <div
+          className="absolute inset-0 z-[1]"
+          style={{ backgroundImage: 'linear-gradient(to top, rgba(4,32,25,0.92) 0%, rgba(4,32,25,0) 42%)' }}
+        />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center max-w-4xl mx-auto space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-300 text-slate-900 text-xs font-bold shadow-sm">
-              <Sparkles className="w-3.5 h-3.5 text-emerald-700" />
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/12 border border-emerald-300/40 text-emerald-50 text-xs font-bold shadow-sm backdrop-blur-sm">
+              <Sparkles className="w-3.5 h-3.5 text-emerald-300" />
               <span>O Sistema Operacional da Empresa Rural</span>
             </div>
 
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-slate-900 leading-tight">
-              A inteligência que conecta toda a sua operação agrícola.
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-tight drop-shadow-sm">
+              A inteligência que conecta toda a sua{' '}
+              <span className="agro-text-grad">operação agrícola</span>.
             </h1>
 
-            <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto">
+            <p className="text-base sm:text-lg text-emerald-50/85 leading-relaxed max-w-2xl mx-auto">
               Gestão agrícola, máquinas, produção, custos, estoque, mercado, financeiro e inteligência em uma única plataforma integrada e sem complexidade.
             </p>
 
             <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
               <button
                 onClick={handleStartRegister}
-                className="w-full sm:w-auto px-8 py-4 bg-emerald-700 hover:bg-emerald-800 text-white font-black rounded-xl text-sm shadow-lg transition flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full sm:w-auto px-8 py-4 bg-white hover:bg-emerald-50 text-emerald-800 font-black rounded-xl text-sm shadow-xl shadow-emerald-950/30 transition flex items-center justify-center gap-2 cursor-pointer"
               >
                 <span>Começar agora</span>
                 <ArrowRight className="w-4 h-4" />
@@ -409,7 +480,7 @@ export const PublicLandingPage: React.FC<PublicLandingPageProps> = ({
 
               <button
                 onClick={onEnterPlatformDirectly}
-                className="w-full sm:w-auto px-8 py-4 bg-white hover:bg-slate-100 text-slate-900 font-bold rounded-xl text-sm border border-slate-300 shadow-sm transition flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full sm:w-auto px-8 py-4 bg-white/12 hover:bg-white/22 text-white font-bold rounded-xl text-sm border border-white/30 shadow-sm backdrop-blur-sm transition flex items-center justify-center gap-2 cursor-pointer"
               >
                 <span>Conhecer a plataforma</span>
               </button>
@@ -417,9 +488,9 @@ export const PublicLandingPage: React.FC<PublicLandingPageProps> = ({
               <button
                 type="button"
                 onClick={() => { setTourActiveStep(0); setIsTourModalOpen(true); }}
-                className="w-full sm:w-auto px-6 py-4 bg-emerald-950 text-white hover:bg-emerald-900 font-bold rounded-xl text-sm shadow-md transition flex items-center justify-center gap-2 cursor-pointer border border-emerald-800"
+                className="w-full sm:w-auto px-6 py-4 bg-black/25 hover:bg-black/40 text-white font-bold rounded-xl text-sm shadow-md transition flex items-center justify-center gap-2 cursor-pointer border border-white/20 backdrop-blur-sm"
               >
-                <Play className="w-4 h-4 fill-emerald-400 text-emerald-400" />
+                <Play className="w-4 h-4 fill-emerald-300 text-emerald-300" />
                 <span>Tour Executivo (90s)</span>
               </button>
 
@@ -427,12 +498,72 @@ export const PublicLandingPage: React.FC<PublicLandingPageProps> = ({
                 <button
                   type="button"
                   onClick={onOpenManual}
-                  className="w-full sm:w-auto px-6 py-4 bg-emerald-50 hover:bg-emerald-100 text-emerald-900 font-bold rounded-xl text-sm border border-emerald-300 shadow-2xs transition flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full sm:w-auto px-6 py-4 bg-white/10 hover:bg-white/20 text-white font-bold rounded-xl text-sm border border-white/25 shadow-2xs backdrop-blur-sm transition flex items-center justify-center gap-2 cursor-pointer"
                 >
-                  <BookOpen className="w-4 h-4 text-emerald-700" />
+                  <BookOpen className="w-4 h-4 text-emerald-200" />
                   <span>Manual do Usuário (v2.6)</span>
                 </button>
               )}
+            </div>
+
+            {/* CARROSSEL-VITRINE DO HERO (auto-rotativo, 5s) */}
+            <div className="pt-14 max-w-5xl mx-auto w-full">
+              <div className="relative rounded-3xl overflow-hidden shadow-2xl shadow-emerald-950/40 border border-white/15">
+                {heroSlides.map((slide, idx) => {
+                  const Icon = slide.icone;
+                  return (
+                    <div
+                      key={idx}
+                      className={`${idx === heroSlide ? 'relative opacity-100' : 'hidden'} agro-slide-in`}
+                      style={{ background: slide.gradiente }}
+                    >
+                      <div className="px-7 sm:px-10 py-8 sm:py-9 flex flex-col sm:flex-row items-start sm:items-center gap-5 sm:gap-7 text-white">
+                        <div className="w-14 h-14 rounded-2xl bg-white/20 border border-white/30 flex items-center justify-center shrink-0 backdrop-blur-sm">
+                          <Icon className="w-7 h-7" />
+                        </div>
+                        <div className="flex-1 min-w-0">
+                          <span className="inline-block text-[10px] font-black tracking-widest uppercase bg-black/25 px-2.5 py-1 rounded-full mb-2">
+                            {slide.tag}
+                          </span>
+                          <h3 className="text-lg sm:text-2xl font-black leading-snug">{slide.titulo}</h3>
+                          <p className="text-xs sm:text-sm text-white/85 mt-1.5 max-w-2xl leading-relaxed">{slide.texto}</p>
+                        </div>
+                        <div className="shrink-0 sm:text-right">
+                          <div className="text-2xl sm:text-3xl font-black tabular-nums whitespace-nowrap">{slide.metrica}</div>
+                          <div className="text-[10px] uppercase tracking-widest text-white/70 mt-1">indicador-chave</div>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+                <button
+                  type="button"
+                  aria-label="Slide anterior"
+                  onClick={() => goToSlide(heroSlide - 1)}
+                  className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/25 hover:bg-black/50 text-white flex items-center justify-center backdrop-blur-sm transition cursor-pointer"
+                >
+                  <ChevronLeft className="w-5 h-5" />
+                </button>
+                <button
+                  type="button"
+                  aria-label="Próximo slide"
+                  onClick={() => goToSlide(heroSlide + 1)}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/25 hover:bg-black/50 text-white flex items-center justify-center backdrop-blur-sm transition cursor-pointer"
+                >
+                  <ChevronRight className="w-5 h-5" />
+                </button>
+              </div>
+              <div className="flex items-center justify-center gap-2 mt-4">
+                {heroSlides.map((_, idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    aria-label={`Ir para o slide ${idx + 1}`}
+                    onClick={() => goToSlide(idx)}
+                    className={`agro-dot ${idx === heroSlide ? 'is-active' : ''}`}
+                  />
+                ))}
+              </div>
             </div>
 
             {/* Showcase Executivo: As 4 Perguntas Críticas da Safra */}

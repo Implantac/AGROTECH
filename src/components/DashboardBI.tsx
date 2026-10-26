@@ -31,6 +31,10 @@ import {
   ChevronUp
 } from 'lucide-react';
 import { TALHOES_INICIAIS, TalhaoData } from '../data/mockAgroData';
+import bannerWebp1600 from '../assets/hero/hero-3-1600.webp';
+import bannerWebp824 from '../assets/hero/hero-3-824.webp';
+import bannerJpg1600 from '../assets/hero/hero-3-1600.jpg';
+import bannerJpg824 from '../assets/hero/hero-3-824.jpg';
 
 interface DashboardBIProps {
   onSelectTalhao: (talhao: TalhaoData) => void;
@@ -66,7 +70,28 @@ export const DashboardBI: React.FC<DashboardBIProps> = ({
   return (
     <div className="space-y-6">
       {/* PAINEL DE ACOLHIMENTO AO PRODUTOR & AÇÕES RÁPIDAS DO DIA A DIA */}
-      <div className="bg-gradient-to-r from-emerald-900 via-emerald-800 to-slate-900 text-white rounded-2xl p-5 shadow-xs border border-emerald-700/60 relative overflow-hidden">
+      <div className="bg-emerald-950 text-white rounded-2xl p-5 shadow-xs border border-emerald-700/60 relative overflow-hidden">
+        {/* Fundo fotográfico (fileiras verdes) com overlay de degradê para legibilidade */}
+        <picture className="absolute inset-0" aria-hidden="true">
+          <source type="image/webp" srcSet={`${bannerWebp824} 824w, ${bannerWebp1600} 1600w`} sizes="100vw" />
+          <img
+            src={bannerJpg1600}
+            srcSet={`${bannerJpg824} 824w, ${bannerJpg1600} 1600w`}
+            sizes="100vw"
+            alt=""
+            loading="eager"
+            fetchPriority="high"
+            className="h-full w-full object-cover"
+          />
+        </picture>
+        <div
+          className="absolute inset-0"
+          aria-hidden="true"
+          style={{
+            backgroundImage:
+              'linear-gradient(100deg, rgba(5,40,31,0.95) 0%, rgba(6,78,59,0.85) 52%, rgba(15,23,42,0.78) 100%)',
+          }}
+        />
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-[11px] font-bold mb-2">

@@ -15,6 +15,10 @@ import {
   Check
 } from 'lucide-react';
 import { AgroTechLogo } from './AgroTechLogo';
+import regWebp1600 from '../assets/hero/hero-3-1600.webp';
+import regWebp824 from '../assets/hero/hero-3-824.webp';
+import regJpg1600 from '../assets/hero/hero-3-1600.jpg';
+import regJpg824 from '../assets/hero/hero-3-824.jpg';
 
 interface RegisterOnboardingProps {
   onRegisterSuccess: (data: {
@@ -138,26 +142,54 @@ export const RegisterOnboardingScreen: React.FC<RegisterOnboardingProps> = ({
   };
 
   return (
-    <div className="min-h-screen bg-slate-100 text-slate-900 font-sans flex flex-col justify-between selection:bg-emerald-600 selection:text-white">
-      {/* Header com Alto Contraste */}
-      <header className="p-4 sm:px-8 bg-white border-b border-slate-300 flex items-center justify-between shadow-xs">
+    <div className="relative min-h-screen bg-slate-900 text-slate-900 font-sans flex flex-col justify-between selection:bg-emerald-600 selection:text-white overflow-hidden">
+      {/* Fundo fotográfico do cadastro (fileiras verdes, manhã/novo começo) */}
+      <div className="absolute inset-0" aria-hidden="true">
+        <picture>
+          <source
+            type="image/webp"
+            srcSet={`${regWebp824} 824w, ${regWebp1600} 1600w`}
+            sizes="100vw"
+          />
+          <img
+            src={regJpg1600}
+            srcSet={`${regJpg824} 824w, ${regJpg1600} 1600w`}
+            sizes="100vw"
+            alt=""
+            loading="eager"
+            fetchPriority="high"
+            className="h-full w-full object-cover"
+          />
+        </picture>
+        <div
+          className="absolute inset-0"
+          style={{
+            backgroundImage:
+              'linear-gradient(135deg, rgba(5,40,31,0.86) 0%, rgba(6,72,55,0.70) 50%, rgba(7,78,92,0.78) 100%)',
+          }}
+        />
+      </div>
+
+      {/* Header com Alto Contraste — DEGRADÊ AGRO PULSE (responsivo, linha única) */}
+      <header className="relative z-10 agro-grad-deep agro-grad-animated px-4 py-3 sm:px-8 border-b border-emerald-700/40 flex items-center justify-between gap-2 shadow-md shadow-emerald-950/20 text-white">
         <button
           type="button"
           onClick={onBackToLanding}
-          className="text-xs font-bold text-slate-700 hover:text-emerald-800 flex items-center gap-2 cursor-pointer px-3 py-1.5 rounded-xl border border-slate-300 hover:bg-slate-100 transition"
+          className="shrink-0 whitespace-nowrap text-xs font-bold text-white flex items-center gap-2 cursor-pointer px-3 py-1.5 rounded-xl border border-white/30 hover:bg-white/15 bg-white/10 backdrop-blur-sm transition"
         >
-          <ArrowLeft className="w-4 h-4 text-emerald-700" />
-          <span>Voltar ao Início</span>
+          <ArrowLeft className="w-4 h-4 text-emerald-200" />
+          <span className="hidden sm:inline">Voltar ao Início</span>
+          <span className="sm:hidden">Voltar</span>
         </button>
 
-        <AgroTechLogo variant="full" theme="light" size="md" showBadge={true} />
+        <AgroTechLogo variant="full" theme="dark" size="sm" showBadge={true} />
 
-        <div className="text-xs text-slate-600 font-medium">
-          Já tem conta?{' '}
+        <div className="shrink-0 text-xs text-emerald-100/90 font-medium whitespace-nowrap">
+          <span className="hidden sm:inline">Já tem conta? </span>
           <button
             type="button"
             onClick={onGoToLogin}
-            className="text-emerald-800 font-bold hover:underline cursor-pointer ml-1"
+            className="text-white font-bold hover:underline cursor-pointer sm:ml-1"
           >
             Fazer login
           </button>
@@ -165,8 +197,8 @@ export const RegisterOnboardingScreen: React.FC<RegisterOnboardingProps> = ({
       </header>
 
       {/* Conteúdo Central */}
-      <main className="flex-1 max-w-2xl w-full mx-auto p-4 sm:p-6 lg:p-8 flex items-center justify-center">
-        <div className="w-full bg-white rounded-3xl border border-slate-300 shadow-xl p-6 sm:p-10 space-y-8">
+      <main className="relative z-10 flex-1 max-w-2xl w-full mx-auto p-4 sm:p-6 lg:p-8 flex items-center justify-center">
+        <div className="w-full bg-white rounded-3xl border border-slate-300 shadow-2xl p-6 sm:p-10 space-y-8">
           
           {/* Barra de Progresso do Onboarding com Alto Contraste */}
           <div className="space-y-3">
@@ -508,8 +540,8 @@ export const RegisterOnboardingScreen: React.FC<RegisterOnboardingProps> = ({
         </div>
       </main>
 
-      {/* Footer */}
-      <footer className="p-4 text-center text-xs text-slate-600 border-t border-slate-300 bg-white">
+      {/* Footer translúcido sobre o fundo fotográfico */}
+      <footer className="relative z-10 p-4 text-center text-xs text-emerald-50/85 border-t border-white/15 bg-emerald-950/40 backdrop-blur-sm">
         AGROTECH Enterprise • Sistema Operacional da Empresa Rural • Suporte 24/7
       </footer>
     </div>

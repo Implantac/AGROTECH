@@ -1381,14 +1381,14 @@ export const App: React.FC = () => {
       {/* 2. ÁREA DE TRABALHO PRINCIPAL */}
       <div className="flex-1 flex flex-col min-w-0 min-h-screen">
         {/* Top Navbar Corporativo (56px) */}
-        <header className="h-14 bg-white border-b border-slate-200/80 px-6 flex items-center justify-between shrink-0 shadow-2xs sticky top-0 z-20 print:hidden">
+        <header className="h-14 agro-grad-deep-2 border-b border-emerald-900/40 px-6 flex items-center justify-between shrink-0 shadow-md shadow-emerald-950/20 sticky top-0 z-20 print:bg-white print:shadow-none print:text-slate-900">
           {/* Breadcrumb Executivo */}
-          <div className="flex items-center gap-2 text-xs shrink-0">
-            <span className="font-bold text-slate-800 shrink-0">
+          <div className="flex items-center gap-2 text-xs shrink min-w-0">
+            <span className="font-bold text-white shrink-0">
               {selectedFarm.split('(')[0].trim()}
             </span>
-            <ChevronRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-            <span className="text-slate-500 font-medium shrink-0">
+            <ChevronRight className="w-3.5 h-3.5 text-emerald-200/70 shrink-0" />
+            <span className="text-emerald-100/85 font-medium shrink min-w-0 truncate">
               {activeTab === 'BI'
                 ? 'Painel Executivo Safra 2026/27'
                 : activeTab === 'SIG'
@@ -1412,7 +1412,7 @@ export const App: React.FC = () => {
           {/* Centro: Barra de Comando Ctrl+K */}
           <button
             onClick={() => setIsQuickAccessOpen(true)}
-            className="hidden md:flex items-center gap-2.5 px-3 py-1.5 bg-[#F8FAF6] hover:bg-[#EFF3EB] text-[#415446] rounded-xl border border-[#E2E8DF] text-xs font-medium shadow-2xs transition-all cursor-pointer w-64 lg:w-80"
+            className="hidden md:flex items-center gap-2.5 px-3 py-1.5 bg-[#F8FAF6] hover:bg-[#EFF3EB] text-[#415446] rounded-xl border border-[#E2E8DF] text-xs font-medium shadow-2xs transition-all cursor-pointer flex-1 basis-44 min-w-[140px] max-w-80"
             title="Pressione Ctrl + K para abrir o Command Palette"
           >
             <Search className="w-3.5 h-3.5 text-[#8DA697] shrink-0" />
@@ -1423,9 +1423,9 @@ export const App: React.FC = () => {
           </button>
 
           {/* Ações Rápidas: Cotações, Dossiê, Alertas, Novo Lançamento */}
-          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-            {/* Cotação B3/CBOT */}
-            <div className="hidden 2xl:flex items-center gap-2 text-xs font-mono bg-[#F8FAF6] px-2.5 py-1 rounded-xl border border-[#E2E8DF] text-[#122117]">
+          <div className="flex items-center gap-2 sm:gap-3 shrink min-w-0 overflow-x-auto no-scrollbar">
+            {/* Cotação B3/CBOT (também ao vivo na barra de ticker; só em telas largas) */}
+            <div className="hidden min-[1850px]:flex items-center gap-2 text-xs font-mono bg-[#F8FAF6] px-2.5 py-1 rounded-xl border border-[#E2E8DF] text-[#122117]">
               <span className="text-[11px] font-sans font-medium text-[#415446]">Soja B3:</span>
               <span className="font-bold text-[#122117]">R$ 130,00</span>
               <span className="text-[#1D6F42] font-bold text-[10px]">▲ +1.2%</span>
@@ -1434,10 +1434,10 @@ export const App: React.FC = () => {
               <span className="font-bold text-[#122117]">R$ 5,42</span>
             </div>
 
-            {/* Monitor Psicrométrico Delta T ASABE S572 */}
+            {/* Monitor Psicrométrico Delta T ASABE S572 (também na barra de ticker) */}
             <button
               onClick={() => setIsDeltaTModalOpen(true)}
-              className="hidden lg:flex items-center gap-1.5 px-2.5 py-1.5 bg-[#EBF7EE] hover:bg-[#DCF2E2] text-[#114B2B] rounded-xl border border-[#B7E4C4] text-xs font-mono font-bold shadow-2xs transition-all cursor-pointer"
+              className="hidden min-[1850px]:flex items-center gap-1.5 px-2.5 py-1.5 bg-[#EBF7EE] hover:bg-[#DCF2E2] text-[#114B2B] rounded-xl border border-[#B7E4C4] text-xs font-mono font-bold shadow-2xs transition-all cursor-pointer"
               title="Monitor Psicrométrico de Delta T ASABE S572: 5.2°C (Janela Ideal para Pulverização)"
             >
               <Droplet className="w-3.5 h-3.5 text-[#1D6F42]" />
@@ -1450,17 +1450,17 @@ export const App: React.FC = () => {
             {/* Status Sincronização PWA Offline Outbox */}
             <button
               onClick={() => setIsOfflineSyncModalOpen(true)}
-              className="hidden md:flex items-center gap-1.5 px-2.5 py-1.5 bg-[#F8FAF6] hover:bg-[#EFF3EB] text-[#415446] rounded-xl border border-[#E2E8DF] text-xs font-medium shadow-2xs transition-all cursor-pointer"
+              className="hidden xl:flex items-center gap-1.5 px-2.5 py-1.5 bg-[#F8FAF6] hover:bg-[#EFF3EB] text-[#415446] rounded-xl border border-[#E2E8DF] text-xs font-medium shadow-2xs transition-all cursor-pointer"
               title="Central de Sincronização Offline-First PWA (Outbox & Fila)"
             >
               <span className="w-2 h-2 rounded-full bg-[#1D6F42] animate-pulse"></span>
               <span className="font-mono text-[11px]">Sync Ativo</span>
             </button>
 
-            {/* Dossiê Bancário Executivo */}
+            {/* Dossiê Bancário Executivo (também na barra de ticker) */}
             <button
               onClick={() => setIsDossieBancarioOpen(true)}
-              className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 bg-[#F8FAF6] hover:bg-[#EFF3EB] text-[#415446] rounded-xl border border-[#E2E8DF] text-xs font-semibold shadow-2xs transition-all cursor-pointer"
+              className="hidden min-[1850px]:flex items-center gap-1.5 px-3 py-1.5 bg-[#F8FAF6] hover:bg-[#EFF3EB] text-[#415446] rounded-xl border border-[#E2E8DF] text-xs font-semibold shadow-2xs transition-all cursor-pointer"
               title="Dossiê Executivo de Crédito Rural (Plano Safra / Bancos)"
             >
               <FileCheck className="w-3.5 h-3.5 text-[#1D6F42]" />

@@ -18,6 +18,10 @@ import {
   BookOpen
 } from 'lucide-react';
 import { AgroTechLogo } from './AgroTechLogo';
+import loginWebp1600 from '../assets/hero/hero-2-1600.webp';
+import loginWebp824 from '../assets/hero/hero-2-824.webp';
+import loginJpg1600 from '../assets/hero/hero-2-1600.jpg';
+import loginJpg824 from '../assets/hero/hero-2-824.jpg';
 
 interface LoginScreenProps {
   onLoginSuccess: (userProfile?: { name: string; role: string; farm: string }) => void;
@@ -178,30 +182,31 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
 
   return (
     <div className="min-h-screen bg-slate-100 text-slate-900 flex flex-col justify-between selection:bg-emerald-600 selection:text-white font-sans">
-      {/* Barra Superior de Navegação */}
-      <header className="p-4 sm:px-8 flex items-center justify-between border-b border-slate-300 bg-white shadow-xs">
+      {/* Barra Superior de Navegação — DEGRADÊ AGRO PULSE (responsiva) */}
+      <header className="agro-grad-deep agro-grad-animated px-4 py-3 sm:px-8 flex items-center justify-between gap-2 border-b border-emerald-700/40 shadow-md shadow-emerald-950/20 text-white">
         <button
           type="button"
           onClick={onBackToLanding}
-          className="flex items-center gap-2 text-xs font-bold text-slate-700 hover:text-emerald-800 transition cursor-pointer px-3.5 py-2 rounded-xl hover:bg-slate-100 border border-slate-300"
+          className="shrink-0 whitespace-nowrap flex items-center gap-2 text-xs font-bold text-white transition cursor-pointer px-3 py-2 rounded-xl hover:bg-white/15 border border-white/30 bg-white/10 backdrop-blur-sm"
         >
-          <ChevronLeft className="w-4 h-4 text-emerald-700" />
-          <span>Voltar ao Portal AGROTECH</span>
+          <ChevronLeft className="w-4 h-4 text-emerald-200" />
+          <span className="hidden sm:inline">Voltar ao Portal AGROTECH</span>
+          <span className="sm:hidden">Voltar</span>
         </button>
 
-        <AgroTechLogo variant="full" theme="light" size="md" showBadge={true} />
+        <AgroTechLogo variant="full" theme="dark" size="sm" showBadge={true} />
 
-        <div className="flex items-center gap-2">
+        <div className="shrink-0 flex items-center gap-2">
           {onOpenManual && (
             <button
               type="button"
               onClick={onOpenManual}
-              className="flex items-center gap-1.5 text-xs font-bold text-emerald-800 hover:text-emerald-950 transition cursor-pointer px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 shadow-2xs"
+              className="hidden sm:flex items-center gap-1.5 text-xs font-bold text-white transition cursor-pointer px-2.5 py-1.5 rounded-xl bg-white/12 hover:bg-white/22 border border-white/25 shadow-2xs backdrop-blur-sm"
               title="Manual do Usuário & Implantação"
             >
-              <BookOpen className="w-3.5 h-3.5 text-emerald-700" />
+              <BookOpen className="w-3.5 h-3.5 text-emerald-200" />
               <span className="hidden sm:inline">Manual do Sistema</span>
-              <span className="text-[9px] px-1 py-0.2 rounded bg-emerald-700 text-white font-mono">v2.6</span>
+              <span className="hidden sm:inline text-[9px] px-1 py-0.2 rounded bg-white/20 text-white font-mono">v2.6</span>
             </button>
           )}
 
@@ -209,9 +214,10 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
             <button
               type="button"
               onClick={onGoToRegister}
-              className="text-xs font-bold text-emerald-800 hover:text-emerald-950 hover:underline cursor-pointer"
+              className="shrink-0 whitespace-nowrap text-xs font-bold text-emerald-100 hover:text-white hover:underline cursor-pointer"
             >
-              Não tem conta? <b>Criar Conta</b>
+              <span className="hidden sm:inline">Não tem conta? </span>
+              <b>Criar conta</b>
             </button>
           )}
         </div>
@@ -221,8 +227,24 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
       <main className="flex-1 max-w-5xl w-full mx-auto p-4 sm:p-6 lg:p-8 flex items-center justify-center">
         <div className="w-full grid grid-cols-1 lg:grid-cols-12 rounded-3xl border border-slate-300 bg-white shadow-xl overflow-hidden">
           
-          {/* Lado Esquerdo: Banner Institucional Profundo (Forest Obsidian) */}
-          <div className="lg:col-span-5 bg-gradient-to-b from-[#0C2417] via-[#123624] to-[#0A1E14] text-white p-7 sm:p-9 flex flex-col justify-between space-y-8">
+          {/* Lado Esquerdo: Banner Institucional — Foto real da colheita com overlay */}
+          <div className="agro-photo-panel lg:col-span-5 text-white p-7 sm:p-9 flex flex-col justify-between space-y-8">
+            <picture className="agro-photo-img">
+              <source
+                type="image/webp"
+                srcSet={`${loginWebp824} 824w, ${loginWebp1600} 1600w`}
+                sizes="(max-width: 1023px) 100vw, 420px"
+              />
+              <img
+                src={loginJpg1600}
+                srcSet={`${loginJpg824} 824w, ${loginJpg1600} 1600w`}
+                sizes="(max-width: 1023px) 100vw, 420px"
+                alt="Colheitadeira trabalhando em lavoura dourada ao pôr do sol"
+                loading="eager"
+                fetchPriority="high"
+              />
+            </picture>
+            <div className="agro-photo-overlay" aria-hidden="true" />
             <div className="space-y-5">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-bold tracking-wide">
                 <Sparkles className="w-3.5 h-3.5 text-emerald-400" />

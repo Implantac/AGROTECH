@@ -106,6 +106,13 @@ const apiMiddlewarePlugin = (): Plugin => ({
 
 export default defineConfig({
   base: './',
+  // O server.cjs entrega o build versionado de app_static/; compilar direto lá
+  // faz o preview ao vivo refletir as mudanças sem ajuste manual.
+  build: {
+    outDir: 'app_static',
+    emptyOutDir: true,
+    sourcemap: false,
+  },
   plugins: [react(), tailwindcss(), apiMiddlewarePlugin()],
   server: {
     host: '0.0.0.0',
