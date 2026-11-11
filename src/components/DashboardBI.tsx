@@ -40,6 +40,7 @@ interface DashboardBIProps {
   onSelectTalhao: (talhao: TalhaoData) => void;
   profileId?: string;
   onNavigate?: (moduleId: string) => void;
+  availableModuleIds?: ReadonlySet<string>;
   onOpenModuleConfig?: () => void;
   onOpenQuickEntry?: () => void;
   onOpenDeltaTModal?: () => void;
@@ -50,6 +51,7 @@ export const DashboardBI: React.FC<DashboardBIProps> = ({
   onSelectTalhao,
   profileId = 'AGRICULTURA_GRAOS',
   onNavigate,
+  availableModuleIds,
   onOpenModuleConfig,
   onOpenQuickEntry,
   onOpenDeltaTModal,
@@ -67,8 +69,38 @@ export const DashboardBI: React.FC<DashboardBIProps> = ({
   const isBioenergia = profileId === 'BIOENERGIA_SUCROALCOOLEIRO';
   const isMisto = profileId === 'AGROPECUARIA_MISTA';
 
+  const prioridades = [
+    { title: 'Fiscal / LCDPR', descricao: 'Consulte o módulo fiscal e o livro caixa.', options: [{ id: 'FISCAL', label: 'Abrir Fiscal / LCDPR' }] },
+    { title: 'Crédito Rural', descricao: 'Acesse opções e simulações de financiamento.', options: [{ id: 'CREDITO', label: 'Abrir Crédito Rural' }] },
+    { title: 'Telemetria / OEE', descricao: 'Acompanhe máquinas e indicadores operacionais.', options: [{ id: 'FROTA', label: 'Abrir Telemetria' }, { id: 'OEE_FROTAS', label: 'Abrir OEE' }] },
+  ].map((item) => ({ ...item, options: item.options.filter((option) => availableModuleIds?.has(option.id)) }))
+   .filter((item) => item.options.length > 0);
+
   return (
     <div className="space-y-6">
+      {onNavigate && prioridades.length > 0 && (
+        <section aria-labelledby="prioridades-piloto" className="rounded-2xl border border-emerald-200 bg-white p-4 sm:p-5 shadow-xs">
+          <div className="mb-4">
+            <h2 id="prioridades-piloto" className="text-base font-bold text-emerald-950">Módulos prioritários</h2>
+            <p className="mt-1 text-sm text-slate-600">Acesso rápido às frentes de validação disponíveis para seu perfil.</p>
+          </div>
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
+            {prioridades.map((item) => (
+              <div key={item.title} className="rounded-xl border border-slate-200 p-4 flex flex-col gap-2">
+                <h3 className="text-sm font-bold text-emerald-950">{item.title}</h3>
+                <p className="text-sm text-slate-600 flex-1">{item.descricao}</p>
+                <div className="flex flex-wrap gap-2 mt-1">
+                  {item.options.map((option) => (
+                    <button key={option.id} type="button" onClick={() => onNavigate(option.id)} className="min-h-[44px] rounded-lg bg-emerald-800 px-3 py-2 text-xs font-bold text-white hover:bg-emerald-900 transition-colors">
+                      {option.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
       {/* PAINEL DE ACOLHIMENTO AO PRODUTOR & AÇÕES RÁPIDAS DO DIA A DIA */}
       <div className="bg-emerald-950 text-white rounded-2xl p-5 shadow-xs border border-emerald-700/60 relative overflow-hidden">
         {/* Fundo fotográfico (fileiras verdes) com overlay de degradê para legibilidade */}

@@ -1809,6 +1809,7 @@ export const App: React.FC = () => {
                       setActiveTab('SIG');
                     }}
                     profileId={subscriptionConfig.profileId}
+                    availableModuleIds={effectiveModuleIds}
                     onNavigate={(moduleId) => handleSelectModule(moduleId)}
                     onOpenModuleConfig={() => setIsModuleConfigOpen(true)}
                     onOpenQuickEntry={() => setIsQuickEntryOpen(true)}
