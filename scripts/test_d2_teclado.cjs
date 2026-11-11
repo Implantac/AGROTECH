@@ -33,6 +33,24 @@ const { TEST_PASSWORD } = require('./seed_test_db.cjs');
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.waitForTimeout(200);
     assert.equal(await page.locator('button[aria-controls="menu-modulos"]').getAttribute('aria-expanded'), 'false');
-    console.log('PASS: indicador de foco, aria-expanded, abertura por Enter, foco no menu, Tab, Escape, retorno de foco e mudança para desktop');
+    // O estado recolhido no desktop não pode esconder o menu completo no mobile.
+    await page.getByTitle('Recolher menu lateral').click();
+    await page.setViewportSize({ width: 390, height: 844 });
+    await menu.click();
+    const sidebar = page.locator('#menu-modulos');
+    assert.equal(await sidebar.getByText('Central Executiva').isVisible(), true);
+    assert.equal(await sidebar.getByTitle('Expandir menu lateral').isVisible(), false);
+    const farm = sidebar.locator('button[aria-controls="menu-propriedades"], button').filter({hasText: 'PostGIS'}).first();
+    assert.equal(await farm.getAttribute('aria-expanded'), 'false');
+    await farm.click();
+    assert.equal(await opened.getAttribute('aria-expanded'), 'true');
+    assert.equal(await farm.getAttribute('aria-expanded'), 'true');
+    assert.equal(await sidebar.getByText('Trocar Propriedade Agrícola:').isVisible(), true);
+    await farm.click();
+    assert.equal(await farm.getAttribute('aria-expanded'), 'false');
+    assert.equal(await opened.getAttribute('aria-expanded'), 'true');
+    await sidebar.getByRole('button', {name: /Painel Executivo/}).click();
+    assert.equal(await menu.getAttribute('aria-expanded'), 'false');
+    console.log('PASS: foco, teclado, propriedade interativa, navegação e menu mobile após recolher no desktop');
   } finally { await browser.close(); }
 })().catch(e => { console.error(e); process.exit(1); });

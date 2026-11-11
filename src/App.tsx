@@ -634,6 +634,7 @@ export const App: React.FC = () => {
 
   // Seleção e sincronização inteligente de módulos
   const handleSelectModule = (id: string) => {
+    setIsMobileNavOpen(false);
     setActiveTab(id);
     const mod = ALL_MODULES.find((m: ModuleItem) => m.id === id);
     if (mod && selectedDomain !== 'TODOS' && selectedDomain !== 'FAVORITOS') {
@@ -789,11 +790,6 @@ export const App: React.FC = () => {
         ref={mobileSidebarRef}
         tabIndex={-1}
         aria-label="Navegação de módulos"
-        onClick={() => {
-          // Qualquer navegação dentro da gaveta fecha o drawer (comportamento
-          // padrão de menu mobile); no desktop isMobileNavOpen é sempre false.
-          if (isMobileNavOpen) setIsMobileNavOpen(false);
-        }}
         className={`${
           isMobileNavOpen
             ? 'flex fixed inset-y-0 left-0 z-50 w-64 shadow-2xl lg:hidden'
@@ -804,7 +800,7 @@ export const App: React.FC = () => {
       >
         {/* Brand Header */}
         <div className="h-14 px-4 flex items-center justify-between border-b border-[#1C3626]">
-          {!isSidebarCollapsed ? (
+          {(!isSidebarCollapsed || isMobileNavOpen) ? (
             <AgroTechLogo variant="full" theme="dark" size="sm" showBadge={true} />
           ) : (
             <div className="mx-auto" title="AGROTECH">
@@ -814,19 +810,21 @@ export const App: React.FC = () => {
 
           <button
             onClick={() => setIsSidebarCollapsed((prev) => !prev)}
-            className="p-1.5 text-[#8DA697] hover:text-white hover:bg-[#183324] rounded-lg transition-colors cursor-pointer"
+            className="hidden lg:block p-1.5 text-[#8DA697] hover:text-white hover:bg-[#183324] rounded-lg transition-colors cursor-pointer"
             title={isSidebarCollapsed ? 'Expandir menu lateral' : 'Recolher menu lateral'}
           >
             {isSidebarCollapsed ? <PanelLeft className="w-4 h-4" /> : <PanelLeftClose className="w-4 h-4" />}
           </button>
         </div>
 
-        {!isSidebarCollapsed ? (
+        {(!isSidebarCollapsed || isMobileNavOpen) ? (
           <>
             {/* Seletor de Propriedade Agrícola */}
             <div className="p-3 border-b border-[#1C3626] relative">
               <button
                 onClick={() => setIsFarmDropdownOpen((prev) => !prev)}
+                aria-expanded={isFarmDropdownOpen}
+                aria-controls={isFarmDropdownOpen ? "menu-propriedades" : undefined}
                 className="w-full p-2.5 rounded-xl bg-[#183123] hover:bg-[#1E3E2D] border border-[#264C37] text-left transition-all cursor-pointer group shadow-2xs"
               >
                 <div className="flex items-center justify-between">
@@ -849,7 +847,7 @@ export const App: React.FC = () => {
               </button>
 
               {isFarmDropdownOpen && (
-                <div className="absolute left-3 right-3 top-full mt-1 bg-[#13281C] border border-[#264C37] rounded-xl shadow-2xl p-1.5 z-50 space-y-1 text-[#E2EBE5]">
+                <div id="menu-propriedades" className="absolute left-3 right-3 top-full mt-1 bg-[#13281C] border border-[#264C37] rounded-xl shadow-2xl p-1.5 z-50 space-y-1 text-[#E2EBE5]">
                   <span className="text-xs uppercase font-bold text-[#8DA697] px-2 py-0.5 block">
                     Trocar Propriedade Agrícola:
                   </span>
@@ -887,7 +885,7 @@ export const App: React.FC = () => {
                       <KeyRound className="w-3.5 h-3.5" /> Governança RBAC
                     </span>
                     <button
-                      onClick={() => setIsSuperadminModalOpen(true)}
+                      onClick={() => { setIsMobileNavOpen(false); setIsSuperadminModalOpen(true); }}
                       className="px-2 py-0.5 rounded text-xs font-bold bg-[#16A34A] text-white hover:bg-[#165A34] transition cursor-pointer shadow-2xs"
                       title="Gerenciar Perfis de Acesso e Matriz de Recursos"
                     >
@@ -1101,7 +1099,7 @@ export const App: React.FC = () => {
                 </span>
                 {isSuperAdminUser && (
                   <button
-                    onClick={() => setIsSuperadminModalOpen(true)}
+                    onClick={() => { setIsMobileNavOpen(false); setIsSuperadminModalOpen(true); }}
                     className="w-full flex items-center justify-between px-2.5 py-3 min-h-[44px] rounded-xl text-xs font-bold text-[#6EE7B7] bg-[#0E2819] border border-[#1E5232] hover:bg-[#153D26] transition-all cursor-pointer"
                   >
                     <div className="flex items-center gap-2 truncate pr-1">
@@ -1115,7 +1113,7 @@ export const App: React.FC = () => {
                 )}
                 {isSuperAdminUser && (
                   <button
-                    onClick={() => setIsModuleConfigOpen(true)}
+                    onClick={() => { setIsMobileNavOpen(false); setIsModuleConfigOpen(true); }}
                     className="w-full flex items-center justify-between px-2.5 py-3 min-h-[44px] rounded-xl text-xs font-medium text-[#8DA697] hover:bg-[#183324] hover:text-white transition-all cursor-pointer"
                   >
                     <div className="flex items-center gap-2 truncate pr-1">
@@ -1128,7 +1126,7 @@ export const App: React.FC = () => {
                   </button>
                 )}
                 <button
-                  onClick={() => setIsBillingModalOpen(true)}
+                  onClick={() => { setIsMobileNavOpen(false); setIsBillingModalOpen(true); }}
                   className="w-full flex items-center justify-between px-2.5 py-3 min-h-[44px] rounded-xl text-xs font-medium text-[#8DA697] hover:bg-[#183324] hover:text-white transition-all cursor-pointer"
                 >
                   <div className="flex items-center gap-2 truncate pr-1">
@@ -1140,7 +1138,7 @@ export const App: React.FC = () => {
                   </span>
                 </button>
                 <button
-                  onClick={() => setIsTenantCredsModalOpen(true)}
+                  onClick={() => { setIsMobileNavOpen(false); setIsTenantCredsModalOpen(true); }}
                   className="w-full flex items-center justify-between px-2.5 py-3 min-h-[44px] rounded-xl text-xs font-medium text-[#8DA697] hover:bg-[#183324] hover:text-white transition-all cursor-pointer"
                 >
                   <div className="flex items-center gap-2 truncate pr-1">
@@ -1172,7 +1170,7 @@ export const App: React.FC = () => {
                   </span>
                 </div>
                 <button
-                  onClick={() => setIsManualModalOpen(true)}
+                  onClick={() => { setIsMobileNavOpen(false); setIsManualModalOpen(true); }}
                   className="w-full flex items-center justify-between px-2.5 py-3 min-h-[44px] rounded-xl text-xs font-semibold text-white bg-[#193625] hover:bg-[#204430] hover:text-[#6EE7B7] border border-[#2B543B] transition-all cursor-pointer group shadow-2xs"
                   title="Abrir o Manual Completo e Ilustrado de Uso do Sistema"
                 >
@@ -1185,7 +1183,7 @@ export const App: React.FC = () => {
                   </span>
                 </button>
                 <button
-                  onClick={() => setIsManualModalOpen(true)}
+                  onClick={() => { setIsMobileNavOpen(false); setIsManualModalOpen(true); }}
                   className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-xl text-xs font-medium text-[#CBD8CE] hover:bg-[#183324] hover:text-white transition-all cursor-pointer"
                   title="Esquemático Elétrico e Pinagem do Conector Deutsch J1939"
                 >
@@ -1198,7 +1196,7 @@ export const App: React.FC = () => {
                   </span>
                 </button>
                 <button
-                  onClick={() => setIsManualModalOpen(true)}
+                  onClick={() => { setIsMobileNavOpen(false); setIsManualModalOpen(true); }}
                   className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-xl text-xs font-medium text-[#CBD8CE] hover:bg-[#183324] hover:text-white transition-all cursor-pointer"
                   title="Instalação Local na Fazenda e Hospedagem nas Nuvens do Brasil"
                 >
@@ -1234,7 +1232,7 @@ export const App: React.FC = () => {
               {/* Status SEFAZ & DB */}
               <button
                 type="button"
-                onClick={() => setIsTenantCredsModalOpen(true)}
+                onClick={() => { setIsMobileNavOpen(false); setIsTenantCredsModalOpen(true); }}
                 className="w-full flex items-center justify-between text-xs text-[#8DA697] hover:text-[#34D399] px-1 font-mono transition-colors cursor-pointer text-left"
                 title="Configurar Certificado Digital A1 e Chaves do Tenant"
               >
@@ -1425,14 +1423,14 @@ export const App: React.FC = () => {
             </button>
             <div className="h-px w-8 bg-[#1C3626] my-1"></div>
             <button
-              onClick={() => setIsQuickAccessOpen(true)}
+              onClick={() => { setIsMobileNavOpen(false); setIsQuickAccessOpen(true); }}
               className="p-2.5 rounded-xl text-[#8DA697] hover:bg-[#183324] hover:text-white transition cursor-pointer"
               title="Busca Rápida (Ctrl+K)"
             >
               <Search className="w-5 h-5" />
             </button>
             <button
-              onClick={() => setIsManualModalOpen(true)}
+              onClick={() => { setIsMobileNavOpen(false); setIsManualModalOpen(true); }}
               className="p-2.5 rounded-xl text-[#8DA697] hover:bg-[#183324] hover:text-[#34D399] transition cursor-pointer"
               title="Manual do Sistema & Implantação (v2.6)"
             >
