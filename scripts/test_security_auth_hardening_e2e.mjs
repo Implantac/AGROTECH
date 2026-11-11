@@ -1,6 +1,13 @@
 import http from 'http';
 import fs from 'fs';
 import path from 'path';
+import { createRequire } from 'module';
+
+// Senha de teste definida no modulo de seed (fonte unica de verdade).
+// Antes era 'admin123' fixo neste arquivo, o que quebrava em checkout limpo
+// depois que o banco real saiu do versionamento.
+const require = createRequire(import.meta.url);
+const { TEST_PASSWORD } = require('./seed_test_db.cjs');
 
 // Caminho base do repositorio, resolvido a partir deste arquivo.
 // (antes o caminho '/home/user/agtech-platform' estava fixo no codigo,
@@ -80,7 +87,7 @@ async function runSecurityAudit() {
   console.log('\n--- 3. Testando login válido e rehash automático com PBKDF2 ---');
   const validLogin = await request('POST', '/api/v1/auth/login', {
     email: 'admin@superagtech.com.br',
-    senha: 'admin123'
+    senha: TEST_PASSWORD
   });
   if (validLogin.status !== 200 || !validLogin.body.sucesso || !validLogin.body.token) {
     console.error('❌ FALHA: Login válido falhou!', validLogin);
@@ -112,7 +119,7 @@ async function runSecurityAudit() {
   // 6. Testar segundo login usando o novo hash PBKDF2
   const reLoginPbkdf2 = await request('POST', '/api/v1/auth/login', {
     email: 'admin@superagtech.com.br',
-    senha: 'admin123'
+    senha: TEST_PASSWORD
   });
   if (reLoginPbkdf2.status !== 200 || !reLoginPbkdf2.body.sucesso) {
     console.error('❌ FALHA: Re-autenticação com hash PBKDF2 falhou!', reLoginPbkdf2);

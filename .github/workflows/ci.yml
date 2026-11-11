@@ -40,17 +40,20 @@ jobs:
       - name: Typecheck (tsc)
         run: npx tsc -b --pretty false
 
+      - name: Build de producao
+        run: npm run build
+
       - name: Testes unitarios do Motor Agro (codigo de producao)
         run: npm run test:core
+
+      - name: Seed do banco de teste
+        run: node scripts/seed_test_db.cjs
 
       - name: Testes E2E (servidor real em HTTP)
         run: npm test
         env:
           JWT_SECRET: ${{ secrets.CI_JWT_SECRET || 'ci_ephemeral_secret_for_github_actions_0123456789' }}
           NODE_ENV: test
-
-      - name: Build de producao
-        run: npm run build
 
       - name: Guardar artefato do build
         uses: actions/upload-artifact@v4
@@ -80,13 +83,33 @@ jobs:
           # de credencial e verificado separadamente abaixo.
           # O proprio arquivo de CI contem os padroes pesquisados, por isso e
           # excluido da varredura.
+          #
+          # EXCECOES DE VERIFICACAO (documentadas e auditaveis):
+          #   - ci.yml            : contem os padroes pesquisados
+          #   - seed_test_db.cjs  : unica senha fixa PERMITIDA no repositorio.
+          #                            E a senha do banco de TESTE, gerada a
+          #                            partir do template em data/, usada
+          #                            apenas por 'npm test'. Nao da acesso a
+          #                            nenhuma instalacao real: a producao usa
+          #                            senhas aleatorias geradas por
+          #                            init_clean_db.cjs. A exclusao e
+          #                            explicita para que qualquer OUTRA senha
+          #                            fixa no codigo continue sendo barrada.
           if grep -rn --exclude-dir=node_modules --exclude-dir=app_static \
                --exclude-dir=.git --exclude="*.md" --exclude="ci.yml" \
+               --exclude="seed_test_db.cjs" \
                -E "use1235use|agro_secure_password_2026|super_agro_jwt_secret_2026_xyz|agro_rabbit_pass_2026|agro_redis_pass_2026" . ; then
             echo "::error::Credencial fixa encontrada em codigo executavel. Execute o checklist de seguranca."
             exit 1
           fi
           echo "OK: nenhuma credencial fixa em codigo executavel."
+
+          # O seed de teste e a unica fonte autorizada de senha fixa.
+          if ! grep -q "TEST_PASSWORD" scripts/seed_test_db.cjs; then
+            echo "::error::scripts/seed_test_db.cjs ausente ou sem TEST_PASSWORD - a suite E2E quebrara em checkout limpo."
+            exit 1
+          fi
+          echo "OK: seed de teste presente e parametrico."
 
       - name: Verificar que a documentacao nao publica credenciais
         run: |

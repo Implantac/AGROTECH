@@ -19,7 +19,7 @@
  * ============================================================================
  */
 
-import { spawn } from 'child_process';
+import { spawn, spawnSync } from 'child_process';
 import crypto from 'crypto';
 import fs from 'fs';
 import path from 'path';
@@ -113,6 +113,21 @@ function runSuite(file) {
   // Snapshot do banco para nao sujar a base do repositorio.
   const dbFile = path.join(BASE_DIR, 'data', 'agtech_db.json');
   const dbBackup = fs.existsSync(dbFile) ? fs.readFileSync(dbFile) : null;
+
+  // Semeia o banco de TESTE a partir do template. Necessario em checkout
+  // limpo (CI, maquina nova): desde a v0.1.0 o banco real nao e versionado,
+  // e sem este seed as suites de login e RBAC falham por falta dos usuarios.
+  console.log('▶ Semeando banco de teste...');
+  const seed = spawnSync(process.execPath, [path.join(BASE_DIR, 'scripts', 'seed_test_db.cjs')], {
+    cwd: BASE_DIR,
+    env: { ...process.env, NODE_ENV: 'test' },
+    stdio: 'inherit',
+  });
+  if (seed.status !== 0) {
+    console.error('✗ Falha ao semear o banco de teste.');
+    cleanup();
+    process.exit(1);
+  }
 
   console.log('▶ Subindo servidor de producao...');
   const server = spawn(process.execPath, [path.join(BASE_DIR, 'server.cjs')], {
