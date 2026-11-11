@@ -534,6 +534,24 @@ export const App: React.FC = () => {
         event.preventDefault();
         setIsMobileNavOpen(false);
         mobileMenuButtonRef.current?.focus();
+      } else if (event.key === 'Tab') {
+        const drawer = mobileSidebarRef.current;
+        if (!drawer) return;
+        const focusable = Array.from(drawer.querySelectorAll<HTMLElement>(
+          'a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])'
+        )).filter((element) => element.getClientRects().length > 0 && getComputedStyle(element).visibility !== 'hidden');
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (!first || !last) {
+          event.preventDefault();
+          drawer.focus();
+        } else if (event.shiftKey && (document.activeElement === first || document.activeElement === drawer || !drawer.contains(document.activeElement))) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && (document.activeElement === last || !drawer.contains(document.activeElement))) {
+          event.preventDefault();
+          first.focus();
+        }
       }
     };
     const onResize = () => {
@@ -550,6 +568,7 @@ export const App: React.FC = () => {
   // Atalho de Teclado Global: Ctrl + K (Busca) e N (Novo Lançamento Rápido)
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
+      if (isMobileNavOpen) return;
       const target = e.target as HTMLElement;
       if (['INPUT', 'SELECT', 'TEXTAREA'].includes(target?.tagName)) return;
 
@@ -563,7 +582,7 @@ export const App: React.FC = () => {
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, []);
+  }, [isMobileNavOpen]);
 
   const handleSelectTalhao = (talhao: TalhaoData) => {
     setSelectedTalhao(talhao);
@@ -790,6 +809,8 @@ export const App: React.FC = () => {
         ref={mobileSidebarRef}
         tabIndex={-1}
         aria-label="Navegação de módulos"
+        role={isMobileNavOpen ? 'dialog' : undefined}
+        aria-modal={isMobileNavOpen ? true : undefined}
         className={`${
           isMobileNavOpen
             ? 'flex fixed inset-y-0 left-0 z-50 w-64 shadow-2xl lg:hidden'
@@ -808,6 +829,14 @@ export const App: React.FC = () => {
             </div>
           )}
 
+          <button
+            type="button"
+            className="lg:hidden p-2.5 rounded-lg text-white hover:bg-white/10"
+            aria-label="Fechar menu de módulos"
+            onClick={() => { setIsMobileNavOpen(false); mobileMenuButtonRef.current?.focus(); }}
+          >
+            <X className="w-5 h-5" aria-hidden="true" />
+          </button>
           <button
             onClick={() => setIsSidebarCollapsed((prev) => !prev)}
             className="hidden lg:block p-1.5 text-[#8DA697] hover:text-white hover:bg-[#183324] rounded-lg transition-colors cursor-pointer"
@@ -1451,7 +1480,7 @@ export const App: React.FC = () => {
       {isMobileNavOpen && (
         <div
           className="fixed inset-0 bg-black/50 z-40 lg:hidden"
-          onClick={() => setIsMobileNavOpen(false)}
+          onClick={() => { setIsMobileNavOpen(false); mobileMenuButtonRef.current?.focus(); }}
           aria-hidden="true"
         />
       )}
