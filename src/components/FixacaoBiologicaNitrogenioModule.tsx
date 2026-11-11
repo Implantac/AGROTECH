@@ -209,7 +209,7 @@ export const FixacaoBiologicaNitrogenioModule: React.FC = () => {
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-bold text-slate-900 truncate">{insp.talhaoNome.split(' - ')[0]}</span>
                       <span
-                        className={`text-[10px] px-2 py-0.5 rounded font-bold ${
+                        className={`text-[12px] px-2 py-0.5 rounded font-bold ${
                           insp.statusNodulacao === 'EXCELENTE'
                             ? 'bg-emerald-100 text-emerald-800 border border-emerald-300'
                             : 'bg-rose-100 text-rose-800 border border-rose-300'
@@ -218,7 +218,7 @@ export const FixacaoBiologicaNitrogenioModule: React.FC = () => {
                         {insp.statusNodulacao}
                       </span>
                     </div>
-                    <div className="text-[11px] text-slate-600 mt-1 truncate">
+                    <div className="text-[12px] text-slate-600 mt-1 truncate">
                       {insp.nodulosPorPlanta} nódulos/pl • {insp.estadioFenologico.split(' ')[0]}
                     </div>
                   </button>
@@ -344,7 +344,7 @@ export const FixacaoBiologicaNitrogenioModule: React.FC = () => {
 
               <div className="p-3 bg-emerald-100/80 border border-emerald-300 rounded-xl flex items-center justify-between shadow-2xs">
                 <div>
-                  <div className="text-[10px] uppercase font-bold text-emerald-900">Economia no Talhão ({areaTalhaoHa} ha)</div>
+                  <div className="text-[12px] uppercase font-bold text-emerald-900">Economia no Talhão ({areaTalhaoHa} ha)</div>
                   <div className="text-xl font-black text-emerald-950">
                     R$ {economiaTotalTalhaoReais.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                   </div>

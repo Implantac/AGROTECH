@@ -154,7 +154,7 @@ export const MandioculturaAmidoModule: React.FC = () => {
             {mandiocaMetrics.producaoTotalTon.toLocaleString('pt-BR', { maximumFractionDigits: 0 })}{' '}
             <span className="text-xs font-normal text-slate-600">toneladas</span>
           </div>
-          <p className="text-[11px] text-slate-500 mt-1">
+          <p className="text-[12px] text-slate-500 mt-1">
             Área total em colheita: {mandiocaMetrics.areaTotalHa} hectares.
           </p>
         </div>
@@ -168,7 +168,7 @@ export const MandioculturaAmidoModule: React.FC = () => {
           <div className="text-2xl font-black mt-2 font-mono text-emerald-700">
             R$ {mandiocaMetrics.faturamentoTotalReais.toLocaleString('pt-BR', { maximumFractionDigits: 0 })}
           </div>
-          <p className="text-[11px] text-slate-500 mt-1">
+          <p className="text-[12px] text-slate-500 mt-1">
             Média de R$ {mandiocaMetrics.faturamentoPorHaReais.toLocaleString('pt-BR', { maximumFractionDigits: 0 })} / ha.
           </p>
         </div>
@@ -182,7 +182,7 @@ export const MandioculturaAmidoModule: React.FC = () => {
           <div className="text-2xl font-black mt-2 font-mono text-sky-700">
             R$ {mandiocaMetrics.margemLiquidaReais.toLocaleString('pt-BR', { maximumFractionDigits: 0 })}
           </div>
-          <p className="text-[11px] text-slate-500 mt-1">
+          <p className="text-[12px] text-slate-500 mt-1">
             R$ {mandiocaMetrics.margemLiquidaPorHaReais.toLocaleString('pt-BR', { maximumFractionDigits: 0 })} / ha líquido.
           </p>
         </div>
@@ -196,7 +196,7 @@ export const MandioculturaAmidoModule: React.FC = () => {
           <div className="text-2xl font-black mt-2 font-mono text-slate-800">
             {mandiocaMetrics.teorAmidoMedioPct.toFixed(1)}%
           </div>
-          <p className="text-[11px] text-slate-500 mt-1">
+          <p className="text-[12px] text-slate-500 mt-1">
             +{(mandiocaMetrics.teorAmidoMedioPct - 30.0).toFixed(1)} pontos acima do padrão base industrial.
           </p>
         </div>
@@ -241,15 +241,15 @@ export const MandioculturaAmidoModule: React.FC = () => {
                         {l.id}
                       </span>
                       <h4 className="text-xs font-bold text-slate-900">{l.talhao}</h4>
-                      <span className="text-[11px] text-slate-600 font-mono">({l.variedade} • {l.idadeMeses} meses)</span>
+                      <span className="text-[12px] text-slate-600 font-mono">({l.variedade} • {l.idadeMeses} meses)</span>
                     </div>
 
-                    <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-800 text-[10px] font-mono border border-emerald-500/30">
+                    <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-800 text-[12px] font-mono border border-emerald-500/30">
                       Amido: {amidoPct}% (Prêmio R$ {deltaAmido * bonificacaoPorPctAmidoReais}/t)
                     </span>
                   </div>
 
-                  <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-900 text-[11px] font-mono text-slate-600">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-900 text-[12px] font-mono text-slate-600">
                     <span>Área: <strong className="text-white">{l.areaHa} ha</strong></span>
                     <span>Produtividade: <strong className="text-amber-700">{l.produtividadeTonHa} t/ha</strong> ({loteTon.toFixed(0)} t)</span>
                     <span>Peso na Água: <strong className="text-sky-700">{l.pesoAmostraAguaG} g</strong></span>

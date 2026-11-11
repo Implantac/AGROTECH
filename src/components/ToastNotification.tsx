@@ -42,13 +42,13 @@ export const ToastNotification: React.FC<ToastNotificationProps> = ({
         >
           <div className="flex items-start gap-2.5">
             {toast.type === 'success' && <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />}
-            {toast.type === 'warning' && <AlertCircle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />}
+            {toast.type === 'warning' && <AlertCircle className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />}
             {toast.type === 'info' && <Info className="w-4 h-4 text-sky-600 shrink-0 mt-0.5" />}
             <div className="text-xs">
               <strong className="block font-bold text-slate-900 mb-0.5">
                 {toast.type === 'success' ? 'Sucesso' : toast.type === 'warning' ? 'Atenção' : 'Notificação'}
               </strong>
-              <p className="text-slate-600 leading-snug text-[11px] font-medium">{toast.message}</p>
+              <p className="text-slate-600 leading-snug text-[12px] font-medium">{toast.message}</p>
             </div>
           </div>
           <button

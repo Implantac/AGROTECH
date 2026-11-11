@@ -117,14 +117,14 @@ export const BataticulturaChipsModule: React.FC = () => {
 
           <div className="flex items-center gap-3">
             <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-center min-w-[130px] shadow-inner">
-              <span className="text-[10px] font-bold text-slate-600 uppercase tracking-wider block">Produção Total</span>
+              <span className="text-[12px] font-bold text-slate-600 uppercase tracking-wider block">Produção Total</span>
               <span className="text-xl font-black text-amber-700">2.100 ton</span>
-              <span className="text-[10px] text-slate-600 block mt-0.5">50 ha @ 42 t/ha</span>
+              <span className="text-[12px] text-slate-600 block mt-0.5">50 ha @ 42 t/ha</span>
             </div>
             <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-center min-w-[145px] shadow-inner">
-              <span className="text-[10px] font-bold text-slate-600 uppercase tracking-wider block">Faturamento</span>
+              <span className="text-[12px] font-bold text-slate-600 uppercase tracking-wider block">Faturamento</span>
               <span className="text-xl font-black text-emerald-700">R$ 4,09M</span>
-              <span className="text-[10px] text-emerald-700/80 block mt-0.5">Contrato Industrial</span>
+              <span className="text-[12px] text-emerald-700/80 block mt-0.5">Contrato Industrial</span>
             </div>
           </div>
         </div>
@@ -138,7 +138,7 @@ export const BataticulturaChipsModule: React.FC = () => {
             <Activity className="w-4 h-4 text-amber-700" />
           </div>
           <div className="text-2xl font-black text-slate-900">1.0845 GE</div>
-          <div className="text-[11px] text-emerald-700 font-medium mt-1 flex items-center gap-1">
+          <div className="text-[12px] text-emerald-700 font-medium mt-1 flex items-center gap-1">
             <CheckCircle2 className="w-3.5 h-3.5" />
             21.6% Matéria Seca (Chips Premium)
           </div>
@@ -150,7 +150,7 @@ export const BataticulturaChipsModule: React.FC = () => {
             <Sparkles className="w-4 h-4 text-sky-700" />
           </div>
           <div className="text-2xl font-black text-sky-700">0.08% Glicose/Frutose</div>
-          <div className="text-[11px] text-slate-600 font-medium mt-1">
+          <div className="text-[12px] text-slate-600 font-medium mt-1">
             Zero Manchas Escuras na Fritura
           </div>
         </div>
@@ -161,7 +161,7 @@ export const BataticulturaChipsModule: React.FC = () => {
             <Award className="w-4 h-4 text-emerald-700" />
           </div>
           <div className="text-2xl font-black text-emerald-700">42.0 t / ha</div>
-          <div className="text-[11px] text-slate-600 font-medium mt-1">
+          <div className="text-[12px] text-slate-600 font-medium mt-1">
             Ciclo de 115 dias sob Pivô
           </div>
         </div>
@@ -172,7 +172,7 @@ export const BataticulturaChipsModule: React.FC = () => {
             <DollarSign className="w-4 h-4 text-teal-700" />
           </div>
           <div className="text-2xl font-black text-teal-700">R$ 1.670.000,00</div>
-          <div className="text-[11px] text-slate-600 font-medium mt-1">
+          <div className="text-[12px] text-slate-600 font-medium mt-1">
             R$ 33.400,00 por hectare
           </div>
         </div>
@@ -260,7 +260,7 @@ export const BataticulturaChipsModule: React.FC = () => {
                     <tr key={l.id} className="hover:bg-slate-50/80 transition-colors">
                       <td className="py-3.5 px-3">
                         <div className="font-bold text-slate-900">{l.identificacao}</div>
-                        <div className="text-[11px] text-slate-600 font-mono">{l.id}</div>
+                        <div className="text-[12px] text-slate-600 font-mono">{l.id}</div>
                       </td>
                       <td className="py-3.5 px-3 text-amber-800 font-semibold">{l.variedade}</td>
                       <td className="py-3.5 px-3 font-mono text-slate-800">{l.areaHa} ha</td>
@@ -269,7 +269,7 @@ export const BataticulturaChipsModule: React.FC = () => {
                       <td className="py-3.5 px-3 font-mono text-slate-800">{l.materiaSecaPct}%</td>
                       <td className="py-3.5 px-3 font-mono text-slate-900">{l.acucaresRedutoresPct}%</td>
                       <td className="py-3.5 px-3">
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-800 border border-emerald-500/30">
+                        <span className="px-2 py-0.5 rounded-full text-[12px] font-bold bg-emerald-500/20 text-emerald-800 border border-emerald-500/30">
                           {l.statusProcessamento}
                         </span>
                       </td>
@@ -297,13 +297,13 @@ export const BataticulturaChipsModule: React.FC = () => {
             <div className="space-y-3 text-xs">
               <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                 <span className="font-bold text-slate-900 block">GE &gt; 1.080 (Alto Rendimento de Chips)</span>
-                <span className="text-slate-600 text-[11px] block mt-0.5">
+                <span className="text-slate-600 text-[12px] block mt-0.5">
                   Menor absorção de óleo vegetal, crocância superior e 1 kg de batata crua rende até 250 g de chips secos.
                 </span>
               </div>
               <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                 <span className="font-bold text-slate-900 block">GE &lt; 1.070 (Inapropriado para Indústria)</span>
-                <span className="text-slate-600 text-[11px] block mt-0.5">
+                <span className="text-slate-600 text-[12px] block mt-0.5">
                   Batatas encharcadas de óleo, textura mole e penalização financeira severa na balança de entrega.
                 </span>
               </div>
@@ -347,21 +347,21 @@ export const BataticulturaChipsModule: React.FC = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Molhamento Foliar Atual</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Molhamento Foliar Atual</span>
                 <span className="text-2xl font-black text-slate-900 font-mono">3.2 Horas</span>
-                <span className="text-[11px] text-emerald-700 block">Condição de Baixo Risco</span>
+                <span className="text-[12px] text-emerald-700 block">Condição de Baixo Risco</span>
               </div>
 
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Temperatura Média Noturna</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Temperatura Média Noturna</span>
                 <span className="text-2xl font-black text-amber-700 font-mono">18.4°C</span>
-                <span className="text-[11px] text-slate-600 block">Faixa de Atenção Térmica</span>
+                <span className="text-[12px] text-slate-600 block">Faixa de Atenção Térmica</span>
               </div>
 
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Recomendação de Manejo</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Recomendação de Manejo</span>
                 <span className="text-2xl font-black text-emerald-700 font-mono">Preventivo</span>
-                <span className="text-[11px] text-slate-600 block">Mancozebe + Fluazinam</span>
+                <span className="text-[12px] text-slate-600 block">Mancozebe + Fluazinam</span>
               </div>
             </div>
           </div>
@@ -450,35 +450,35 @@ export const BataticulturaChipsModule: React.FC = () => {
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Produção Total</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Produção Total</span>
                 <span className="font-mono font-bold text-slate-900 text-base">
                   {metricas.producaoTotalTon.toLocaleString()} ton
                 </span>
-                <span className="text-[10px] text-slate-600 block">{areaCultivoHa} ha</span>
+                <span className="text-[12px] text-slate-600 block">{areaCultivoHa} ha</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Receita Bruta</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Receita Bruta</span>
                 <span className="font-mono font-bold text-amber-700 text-base">
                   R$ {(metricas.receitaBrutaReais / 1000000).toFixed(2)}M
                 </span>
-                <span className="text-[10px] text-amber-700/80 block">Venda Indústria</span>
+                <span className="text-[12px] text-amber-700/80 block">Venda Indústria</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Lucro Líquido</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Lucro Líquido</span>
                 <span className="font-mono font-bold text-emerald-700 text-base">
                   R$ {(metricas.lucroLiquidoReais / 1000000).toFixed(2)}M
                 </span>
-                <span className="text-[10px] text-emerald-700/80 block">{metricas.margemLiquidaPct}% margem</span>
+                <span className="text-[12px] text-emerald-700/80 block">{metricas.margemLiquidaPct}% margem</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Lucro por Ha</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Lucro por Ha</span>
                 <span className="font-mono font-bold text-sky-700 text-base">
                   R$ {(metricas.lucroPorHaReais / 1000).toFixed(1)}k
                 </span>
-                <span className="text-[10px] text-sky-700/80 block">Por Hectare</span>
+                <span className="text-[12px] text-sky-700/80 block">Por Hectare</span>
               </div>
             </div>
 

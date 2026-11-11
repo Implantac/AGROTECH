@@ -345,19 +345,19 @@ export const SuinoculturaMaternidadeModule: React.FC = () => {
             <div className="p-4 bg-slate-50/50 rounded-xl border border-slate-200">
               <span className="text-xs text-slate-600">Ingestão Mínima de Colostro</span>
               <p className="text-lg font-bold text-emerald-700 mt-1">superior a 250g / leitão</p>
-              <span className="text-[11px] text-emerald-500/80">Nas primeiras 6 horas pós-parto</span>
+              <span className="text-[12px] text-emerald-500/80">Nas primeiras 6 horas pós-parto</span>
             </div>
 
             <div className="p-4 bg-slate-50/50 rounded-xl border border-slate-200">
               <span className="text-xs text-slate-600">Início do Creep Feeding</span>
               <p className="text-lg font-bold text-yellow-400 mt-1">7º dia de vida</p>
-              <span className="text-[11px] text-slate-500">Ração altamente palatável em comedouro raso</span>
+              <span className="text-[12px] text-slate-500">Ração altamente palatável em comedouro raso</span>
             </div>
 
             <div className="p-4 bg-slate-50/50 rounded-xl border border-slate-200">
               <span className="text-xs text-slate-600">Peso Meta de Desmame (21d)</span>
               <p className="text-lg font-bold text-slate-900 mt-1">superior a 6.5 kg</p>
-              <span className="text-[11px] text-slate-500">Garante ganho compensatório na creche</span>
+              <span className="text-[12px] text-slate-500">Garante ganho compensatório na creche</span>
             </div>
           </div>
         </div>

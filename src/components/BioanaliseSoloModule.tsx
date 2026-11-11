@@ -131,7 +131,7 @@ export const BioanaliseSoloModule: React.FC = () => {
               Laudo Oficial BioAS
             </button>
             <div className="text-right pl-4 border-l border-slate-200 hidden sm:block">
-              <div className="text-[11px] text-slate-500">Economia em Fertilizantes</div>
+              <div className="text-[12px] text-slate-500">Economia em Fertilizantes</div>
               <div className="text-lg font-bold text-emerald-700">
                 R$ {economiaBiologicaTalhaoReais.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
               </div>
@@ -216,7 +216,7 @@ export const BioanaliseSoloModule: React.FC = () => {
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-bold text-slate-900 truncate">{l.talhao.split(' - ')[0]}</span>
                       <span
-                        className={`text-[10px] px-1.5 py-0.5 rounded font-bold ${
+                        className={`text-[12px] px-1.5 py-0.5 rounded font-bold ${
                           l.classeSaude === 'ALTA'
                             ? 'bg-emerald-100 text-emerald-800'
                             : l.classeSaude === 'MEDIA'
@@ -227,7 +227,7 @@ export const BioanaliseSoloModule: React.FC = () => {
                         {l.classeSaude}
                       </span>
                     </div>
-                    <div className="text-[11px] text-slate-500 mt-1 truncate">{l.areaHa} ha • {l.argilaPct}% argila</div>
+                    <div className="text-[12px] text-slate-500 mt-1 truncate">{l.areaHa} ha • {l.argilaPct}% argila</div>
                   </button>
                 );
               })}
@@ -243,7 +243,7 @@ export const BioanaliseSoloModule: React.FC = () => {
                     Beta-Glicosidase (Ciclo do Carbono e Matéria Orgânica)
                   </span>
                   <span className="font-mono font-bold text-emerald-800">
-                    {laudoAtivo.betaGlicosidase} mg PNP/kg/h <span className="text-slate-400 text-[10px]">(Ref: 180)</span>
+                    {laudoAtivo.betaGlicosidase} mg PNP/kg/h <span className="text-slate-400 text-[12px]">(Ref: 180)</span>
                   </span>
                 </div>
                 <div className="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden">
@@ -258,11 +258,11 @@ export const BioanaliseSoloModule: React.FC = () => {
               <div>
                 <div className="flex justify-between items-center text-xs mb-1.5">
                   <span className="font-semibold text-slate-800 flex items-center gap-2">
-                    <FlaskConical className="w-3.5 h-3.5 text-amber-600" />
+                    <FlaskConical className="w-3.5 h-3.5 text-amber-700" />
                     Arilsulfatase (Ciclo do Enxofre e Palhada)
                   </span>
                   <span className="font-mono font-bold text-amber-800">
-                    {laudoAtivo.arilsulfatase} mg PNP/kg/h <span className="text-slate-400 text-[10px]">(Ref: 70)</span>
+                    {laudoAtivo.arilsulfatase} mg PNP/kg/h <span className="text-slate-400 text-[12px]">(Ref: 70)</span>
                   </span>
                 </div>
                 <div className="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden">
@@ -281,7 +281,7 @@ export const BioanaliseSoloModule: React.FC = () => {
                     Fosfatase Ácida (Solubilização de Fósforo Orgânico)
                   </span>
                   <span className="font-mono font-bold text-sky-800">
-                    {laudoAtivo.fosfataseAcida} mg PNP/kg/h <span className="text-slate-400 text-[10px]">(Ref: 450)</span>
+                    {laudoAtivo.fosfataseAcida} mg PNP/kg/h <span className="text-slate-400 text-[12px]">(Ref: 450)</span>
                   </span>
                 </div>
                 <div className="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden">
@@ -300,9 +300,9 @@ export const BioanaliseSoloModule: React.FC = () => {
                   <ShieldCheck className="w-4 h-4 text-emerald-700" />
                   Resiliência Agronômica ao Estresse Hídrico
                 </span>
-                <span className="text-[11px] font-bold text-slate-800">{laudoAtivo.resilienciaEstresseHidrico}</span>
+                <span className="text-[12px] font-bold text-slate-800">{laudoAtivo.resilienciaEstresseHidrico}</span>
               </div>
-              <p className="text-slate-600 leading-relaxed text-[11px]">
+              <p className="text-slate-600 leading-relaxed text-[12px]">
                 Histórico de manejo: <strong className="text-slate-900">{laudoAtivo.tipoManejo}</strong>. A rotação continuada com braquiária e inoculação biológica promoveu abundante rede de hifas de fungos micorrízicos arbusculares (FMA) e exsudação radicular rica em açúcares, alimentando o microbioma benéfico que recicla fósforo e enxofre em profundidade.
               </p>
             </div>
@@ -377,7 +377,7 @@ export const BioanaliseSoloModule: React.FC = () => {
 
               <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-lg flex items-center justify-between">
                 <div>
-                  <div className="text-[10px] uppercase font-bold text-emerald-800">Economia Total no Talhão ({laudoAtivo.areaHa} ha)</div>
+                  <div className="text-[12px] uppercase font-bold text-emerald-800">Economia Total no Talhão ({laudoAtivo.areaHa} ha)</div>
                   <div className="text-xl font-black text-emerald-900">
                     R$ {economiaBiologicaTalhaoReais.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                   </div>

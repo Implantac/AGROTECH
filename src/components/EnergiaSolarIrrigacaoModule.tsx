@@ -87,7 +87,7 @@ export const EnergiaSolarIrrigacaoModule: React.FC = () => {
         <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4">
           <div className="flex items-center gap-3">
             <span className="p-2.5 bg-amber-50 text-amber-800 border border-amber-200 rounded-xl">
-              <Sun className="w-6 h-6 text-amber-600" />
+              <Sun className="w-6 h-6 text-amber-700" />
             </span>
             <div>
               <div className="flex items-center gap-2">
@@ -113,7 +113,7 @@ export const EnergiaSolarIrrigacaoModule: React.FC = () => {
               Balanço Solar
             </button>
             <div className="text-right pl-4 border-l border-slate-200 hidden sm:block">
-              <div className="text-[11px] text-slate-500">Economia Anual Total</div>
+              <div className="text-[12px] text-slate-500">Economia Anual Total</div>
               <div className="text-lg font-bold text-emerald-700">
                 R$ {economiaAnualTotal.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
               </div>
@@ -176,7 +176,7 @@ export const EnergiaSolarIrrigacaoModule: React.FC = () => {
           <div className="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-2xs">
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2">
-                <Sun className="w-5 h-5 text-amber-600" />
+                <Sun className="w-5 h-5 text-amber-700" />
                 <h2 className="text-base font-bold text-slate-900">
                   Usinas Solares Fotovoltaicas da Fazenda
                 </h2>
@@ -201,7 +201,7 @@ export const EnergiaSolarIrrigacaoModule: React.FC = () => {
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                       <div>
                         <div className="font-semibold text-slate-900 text-sm flex items-center gap-2">
-                          <Zap className="w-4 h-4 text-amber-600" />
+                          <Zap className="w-4 h-4 text-amber-700" />
                           {u.nomeUsina}
                         </div>
                         <div className="text-xs text-slate-500 mt-0.5">
@@ -226,7 +226,7 @@ export const EnergiaSolarIrrigacaoModule: React.FC = () => {
             {/* Technical Inverter & Tracker Info */}
             <div className="bg-slate-50/70 border border-slate-200/80 rounded-xl p-4">
               <h3 className="text-sm font-semibold text-slate-900 mb-3 flex items-center gap-2">
-                <BatteryCharging className="w-4 h-4 text-amber-600" />
+                <BatteryCharging className="w-4 h-4 text-amber-700" />
                 Dados do Sistema: {usinaSelecionada.nomeUsina}
               </h3>
 
@@ -236,7 +236,7 @@ export const EnergiaSolarIrrigacaoModule: React.FC = () => {
                   <div className="text-sm font-bold text-slate-900 mt-1">
                     {usinaSelecionada.inversores}
                   </div>
-                  <div className="text-[10px] text-slate-400 mt-0.5">Rastreamento solar biaxial</div>
+                  <div className="text-[12px] text-slate-400 mt-0.5">Rastreamento solar biaxial</div>
                 </div>
 
                 <div className="p-3 bg-white border border-slate-200 rounded-lg">
@@ -244,7 +244,7 @@ export const EnergiaSolarIrrigacaoModule: React.FC = () => {
                   <div className="text-lg font-bold text-sky-700 mt-1">
                     {usinaSelecionada.consumoMensalKwh.toLocaleString('pt-BR')} kWh/mês
                   </div>
-                  <div className="text-[10px] text-slate-400 mt-0.5">Motores dos pivôs e bombas</div>
+                  <div className="text-[12px] text-slate-400 mt-0.5">Motores dos pivôs e bombas</div>
                 </div>
 
                 <div className="p-3 bg-white border border-slate-200 rounded-lg">
@@ -252,7 +252,7 @@ export const EnergiaSolarIrrigacaoModule: React.FC = () => {
                   <div className="text-lg font-bold text-emerald-700 mt-1">
                     R$ {economiaAnualTotal.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
                   </div>
-                  <div className="text-[10px] text-slate-400 mt-0.5">Sem risco de bandeira tarifária</div>
+                  <div className="text-[12px] text-slate-400 mt-0.5">Sem risco de bandeira tarifária</div>
                 </div>
               </div>
             </div>
@@ -264,7 +264,7 @@ export const EnergiaSolarIrrigacaoModule: React.FC = () => {
           <div className="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-2xs">
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2">
-                <Calculator className="w-5 h-5 text-amber-600" />
+                <Calculator className="w-5 h-5 text-amber-700" />
                 <h2 className="text-base font-bold text-slate-900">
                   Simulador de Tarifa & Payback
                 </h2>
@@ -304,7 +304,7 @@ export const EnergiaSolarIrrigacaoModule: React.FC = () => {
                   onChange={(e) => setHorasSolPlenoHsp(Number(e.target.value))}
                   className="w-full accent-amber-600 bg-slate-200 rounded-lg h-2 cursor-pointer"
                 />
-                <div className="flex justify-between text-[10px] text-slate-400">
+                <div className="flex justify-between text-[12px] text-slate-400">
                   <span>4.5 HSP (Sul/Sudeste)</span>
                   <span>5.4 HSP (Centro-Oeste MT)</span>
                   <span>6.2 HSP (Nordeste/BA)</span>
@@ -332,7 +332,7 @@ export const EnergiaSolarIrrigacaoModule: React.FC = () => {
                 <span className="font-semibold text-slate-900">Retorno do Investimento:</span>
                 <div className="text-right">
                   <div className="text-base font-bold text-emerald-700">{paybackRecalculado} anos</div>
-                  <div className="text-[10px] text-emerald-800">
+                  <div className="text-[12px] text-emerald-800">
                     Garantia dos módulos: 25 anos (22+ anos de energia grátis)
                   </div>
                 </div>

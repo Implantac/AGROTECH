@@ -241,7 +241,7 @@ export const ConfiguracaoCredenciaisTenantModal: React.FC<ConfiguracaoCredenciai
                 <h2 className="text-base font-semibold tracking-tight text-white font-display">
                   Credenciais & Certificados Digitais do Tenant
                 </h2>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#1D6F42]/30 text-[#6EE7B7] border border-[#2D7A4F] font-medium">
+                <span className="text-[12px] font-mono px-2 py-0.5 rounded-full bg-[#1D6F42]/30 text-[#6EE7B7] border border-[#2D7A4F] font-medium">
                   Multi-tenant Isolation
                 </span>
               </div>
@@ -264,7 +264,7 @@ export const ConfiguracaoCredenciaisTenantModal: React.FC<ConfiguracaoCredenciai
             onClick={() => setActiveTab('sefaz')}
             className={`flex items-center gap-2 py-3 px-3.5 border-b-2 text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
               activeTab === 'sefaz'
-                ? 'border-[#1D6F42] text-[#1D6F42] font-semibold'
+                ? 'border-[#1D6F42] text-[#15803D] font-semibold'
                 : 'border-transparent text-[#415446] hover:text-[#122117]'
             }`}
           >
@@ -325,7 +325,7 @@ export const ConfiguracaoCredenciaisTenantModal: React.FC<ConfiguracaoCredenciai
                       <h4 className="text-sm font-semibold text-slate-900">
                         {certInfo?.titular || 'Certificado Digital Não Configurado'}
                       </h4>
-                      <span className={`text-[10px] font-bold px-2 py-0.5 rounded-md ${
+                      <span className={`text-[12px] font-bold px-2 py-0.5 rounded-md ${
                         certInfo?.certificadoA1Configurado ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'
                       }`}>
                         {certInfo?.certificadoA1Configurado ? 'ATIVO & VÁLIDO' : 'HOMOLOGAÇÃO ATIVA'}
@@ -564,7 +564,7 @@ export const ConfiguracaoCredenciaisTenantModal: React.FC<ConfiguracaoCredenciai
                     placeholder="Identificador do cliente fornecido pelo portal developers do seu banco"
                     className="w-full text-xs px-3 py-2 rounded-xl border border-slate-300 bg-white focus:outline-hidden focus:ring-2 focus:ring-[#1D4B38] text-slate-800 font-mono"
                   />
-                  <p className="text-[11px] text-slate-500 mt-1">
+                  <p className="text-[12px] text-slate-500 mt-1">
                     Permite conciliação automática em tempo real de extratos e pagamentos a fornecedores rurais.
                   </p>
                 </div>
@@ -700,7 +700,7 @@ export const ConfiguracaoCredenciaisTenantModal: React.FC<ConfiguracaoCredenciai
 
         {/* Modal Footer */}
         <div className="px-6 py-3.5 bg-white border-t border-slate-200 flex items-center justify-between">
-          <span className="text-[11px] text-slate-500 font-mono">
+          <span className="text-[12px] text-slate-500 font-mono">
             Tenant: tenant-fazenda-santa-helena
           </span>
 

@@ -629,11 +629,11 @@ export const AgroMap: React.FC<AgroMapProps> = ({ onSelectTalhao, selectedTalhao
           {/* Filtro de Nuvens Copernicus Sentinel-2 */}
           <div className="flex items-center gap-1 pl-2 border-l border-slate-200">
             <Cloud className="w-3.5 h-3.5 text-slate-400" />
-            <span className="text-[10px] text-slate-500 font-medium">Nuvens SCL:</span>
+            <span className="text-[12px] text-slate-500 font-medium">Nuvens SCL:</span>
             <select
               value={cloudCoverFilter}
               onChange={(e) => setCloudCoverFilter(e.target.value as any)}
-              className="bg-slate-100 text-[11px] font-bold text-slate-700 rounded-lg px-2 py-1 border border-slate-200 focus:outline-none cursor-pointer"
+              className="bg-slate-100 text-[12px] font-bold text-slate-700 rounded-lg px-2 py-1 border border-slate-200 focus:outline-none cursor-pointer"
             >
               <option value="5">&lt; 5% (Ideal)</option>
               <option value="10">&lt; 10% (Padrão)</option>
@@ -672,14 +672,14 @@ export const AgroMap: React.FC<AgroMapProps> = ({ onSelectTalhao, selectedTalhao
         </p>
         {(activeLayer === 'OPERACIONAL' || activeLayer === 'FROTA') && (
           profileId === 'PECUARIA_CORTE_LEITE' ? (
-            <div className="grid grid-cols-2 gap-1.5 text-[11px]">
+            <div className="grid grid-cols-2 gap-1.5 text-[12px]">
               <span className="flex items-center gap-1.5"><span className="w-3 h-3 bg-emerald-500 rounded-sm"></span> Pastejo Ativo</span>
               <span className="flex items-center gap-1.5"><span className="w-3 h-3 bg-amber-500 rounded-sm"></span> Descanso (Rebrota)</span>
               <span className="flex items-center gap-1.5"><span className="w-3 h-3 bg-purple-500 rounded-sm"></span> Confinamento Cocho</span>
               <span className="flex items-center gap-1.5"><span className="w-3 h-3 bg-sky-500 rounded-sm"></span> Maternidade / IATF</span>
             </div>
           ) : (
-            <div className="grid grid-cols-2 gap-1.5 text-[11px]">
+            <div className="grid grid-cols-2 gap-1.5 text-[12px]">
               <span className="flex items-center gap-1.5"><span className="w-3 h-3 bg-sky-500 rounded-sm"></span> Plantado</span>
               <span className="flex items-center gap-1.5"><span className="w-3 h-3 bg-emerald-500 rounded-sm"></span> Pulverizado</span>
               <span className="flex items-center gap-1.5"><span className="w-3 h-3 bg-amber-500 rounded-sm"></span> Preparo</span>
@@ -688,7 +688,7 @@ export const AgroMap: React.FC<AgroMapProps> = ({ onSelectTalhao, selectedTalhao
           )
         )}
         {activeLayer === 'FITOSSANIDADE' && (
-          <div className="space-y-1 text-[11px]">
+          <div className="space-y-1 text-[12px]">
             <span className="flex items-center gap-1.5"><span className="w-3 h-3 bg-emerald-500 rounded-sm"></span> Sob Controle (0 alvos)</span>
             <span className="flex items-center gap-1.5"><span className="w-3 h-3 bg-amber-500 rounded-sm"></span> Alerta Moderado (1-2 alvos)</span>
             <span className="flex items-center gap-1.5"><span className="w-3 h-3 bg-rose-500 rounded-sm"></span> NDE Crítico (Aplicação Urgente)</span>
@@ -697,7 +697,7 @@ export const AgroMap: React.FC<AgroMapProps> = ({ onSelectTalhao, selectedTalhao
         {activeLayer === 'NDVI' && (
           <div className="space-y-1">
             <div className="h-2 w-full rounded bg-gradient-to-r from-amber-600 via-yellow-400 to-emerald-600"></div>
-            <div className="flex justify-between text-[10px] text-slate-500 font-medium">
+            <div className="flex justify-between text-[12px] text-slate-500 font-medium">
               <span>0.30 Solo/Palha</span>
               <span>0.65 Médio</span>
               <span>0.85 Alta Biomassa</span>
@@ -707,7 +707,7 @@ export const AgroMap: React.FC<AgroMapProps> = ({ onSelectTalhao, selectedTalhao
         {activeLayer === 'NDRE' && (
           <div className="space-y-1">
             <div className="h-2 w-full rounded bg-gradient-to-r from-amber-600 via-emerald-400 to-emerald-800"></div>
-            <div className="flex justify-between text-[10px] text-slate-500 font-medium">
+            <div className="flex justify-between text-[12px] text-slate-500 font-medium">
               <span>0.20 Clorose N</span>
               <span>0.35 Médio</span>
               <span>0.55 Clorofila Ativa</span>
@@ -717,7 +717,7 @@ export const AgroMap: React.FC<AgroMapProps> = ({ onSelectTalhao, selectedTalhao
         {activeLayer === 'NDWI' && (
           <div className="space-y-1">
             <div className="h-2 w-full rounded bg-gradient-to-r from-rose-500 via-amber-400 to-sky-600"></div>
-            <div className="flex justify-between text-[10px] text-slate-500 font-medium">
+            <div className="flex justify-between text-[12px] text-slate-500 font-medium">
               <span>-0.10 Estresse Hídrico</span>
               <span>0.15 Normal</span>
               <span>0.35 Turgidez Plena</span>
@@ -783,7 +783,7 @@ export const AgroMap: React.FC<AgroMapProps> = ({ onSelectTalhao, selectedTalhao
               <FileCode className="w-10 h-10 text-emerald-700 mx-auto mb-2 opacity-90" />
               <p className="text-sm font-bold text-slate-800">Arraste seu arquivo GeoJSON ou KML aqui</p>
               <p className="text-xs text-slate-500 mt-1">ou clique para selecionar do computador</p>
-              <div className="flex items-center justify-center gap-2 mt-3 text-[11px] text-slate-400 font-mono">
+              <div className="flex items-center justify-center gap-2 mt-3 text-[12px] text-slate-400 font-mono">
                 <span>EPSG:4326 (WGS 84)</span>
                 <span>•</span>
                 <span>SIRGAS 2000</span>

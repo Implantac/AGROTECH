@@ -143,14 +143,14 @@ export const CarciniculturaBioflocosModule: React.FC = () => {
 
           <div className="flex items-center gap-3">
             <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-center min-w-[130px] shadow-inner">
-              <span className="text-[10px] font-bold text-slate-600 uppercase tracking-wider block">Volume Útil</span>
+              <span className="text-[12px] font-bold text-slate-600 uppercase tracking-wider block">Volume Útil</span>
               <span className="text-xl font-black text-teal-700">1.200 m³</span>
-              <span className="text-[10px] text-slate-600 block mt-0.5">4 Tanques BFT</span>
+              <span className="text-[12px] text-slate-600 block mt-0.5">4 Tanques BFT</span>
             </div>
             <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-center min-w-[145px] shadow-inner">
-              <span className="text-[10px] font-bold text-slate-600 uppercase tracking-wider block">Despesca Anual</span>
+              <span className="text-[12px] font-bold text-slate-600 uppercase tracking-wider block">Despesca Anual</span>
               <span className="text-xl font-black text-emerald-700">10.986 kg</span>
-              <span className="text-[10px] text-emerald-700/80 block mt-0.5">3.5 Ciclos/Ano</span>
+              <span className="text-[12px] text-emerald-700/80 block mt-0.5">3.5 Ciclos/Ano</span>
             </div>
           </div>
         </div>
@@ -164,7 +164,7 @@ export const CarciniculturaBioflocosModule: React.FC = () => {
             <Activity className="w-4 h-4 text-emerald-700" />
           </div>
           <div className="text-2xl font-black text-slate-900">14.0 : 1</div>
-          <div className="text-[11px] text-emerald-700 font-medium mt-1 flex items-center gap-1">
+          <div className="text-[12px] text-emerald-700 font-medium mt-1 flex items-center gap-1">
             <CheckCircle2 className="w-3.5 h-3.5" />
             Amônia Segura (&lt; 0.3 mg/L)
           </div>
@@ -176,7 +176,7 @@ export const CarciniculturaBioflocosModule: React.FC = () => {
             <Waves className="w-4 h-4 text-sky-700" />
           </div>
           <div className="text-2xl font-black text-sky-700">220 cam / m³</div>
-          <div className="text-[11px] text-slate-600 font-medium mt-1">
+          <div className="text-[12px] text-slate-600 font-medium mt-1">
             Superintensivo em Estufa Plástica
           </div>
         </div>
@@ -187,7 +187,7 @@ export const CarciniculturaBioflocosModule: React.FC = () => {
             <Scale className="w-4 h-4 text-lime-400" />
           </div>
           <div className="text-2xl font-black text-lime-400">1.25 kg/kg</div>
-          <div className="text-[11px] text-slate-600 font-medium mt-1">
+          <div className="text-[12px] text-slate-600 font-medium mt-1">
             Biofloco Suplementa 25% da Dieta
           </div>
         </div>
@@ -198,7 +198,7 @@ export const CarciniculturaBioflocosModule: React.FC = () => {
             <DollarSign className="w-4 h-4 text-emerald-700" />
           </div>
           <div className="text-2xl font-black text-emerald-700">R$ 170.290,75</div>
-          <div className="text-[11px] text-slate-600 font-medium mt-1">
+          <div className="text-[12px] text-slate-600 font-medium mt-1">
             Receita: R$ 373,5k • R$ 9,16/m³
           </div>
         </div>
@@ -287,7 +287,7 @@ export const CarciniculturaBioflocosModule: React.FC = () => {
                     <tr key={t.id} className="hover:bg-slate-50/80 transition-colors">
                       <td className="py-3.5 px-3">
                         <div className="font-bold text-slate-900">{t.identificacao}</div>
-                        <div className="text-[11px] text-slate-600 font-mono">{t.id}</div>
+                        <div className="text-[12px] text-slate-600 font-mono">{t.id}</div>
                       </td>
                       <td className="py-3.5 px-3 font-mono text-slate-900">{t.volumeM3} m³</td>
                       <td className="py-3.5 px-3 font-mono text-slate-900">{t.diasCultivo} dias</td>
@@ -297,7 +297,7 @@ export const CarciniculturaBioflocosModule: React.FC = () => {
                       <td className="py-3.5 px-3 font-mono text-sky-700">{t.nitritoMgL} mg/L</td>
                       <td className="py-3.5 px-3 font-mono text-amber-800">{t.coneImhoffMl} mL/L</td>
                       <td className="py-3.5 px-3">
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-800 border border-emerald-500/30">
+                        <span className="px-2 py-0.5 rounded-full text-[12px] font-bold bg-emerald-500/20 text-emerald-800 border border-emerald-500/30">
                           {t.statusAgua}
                         </span>
                       </td>
@@ -325,21 +325,21 @@ export const CarciniculturaBioflocosModule: React.FC = () => {
             <div className="space-y-3 text-xs">
               <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                 <span className="font-bold text-slate-900 block">Equação de Ebeling & Avnimelech</span>
-                <span className="text-slate-600 text-[11px] block mt-0.5">
+                <span className="text-slate-600 text-[12px] block mt-0.5">
                   ΔC = ΔN × (Relação C:N) → Para manter C:N em 14:1, aplica-se aproximadamente 600g de melaço para cada 1 kg de ração comercial (35% PB) consumida no tanque.
                 </span>
               </div>
 
               <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                 <span className="font-bold text-slate-900 block">Aeração de Fundo com Tubos Aero-Tube</span>
-                <span className="text-slate-600 text-[11px] block mt-0.5">
+                <span className="text-slate-600 text-[12px] block mt-0.5">
                   Microbolhas contínuas que mantêm os bioflocos em suspensão homogênea na coluna d'água sem decantação anaeróbica no fundo cônico.
                 </span>
               </div>
 
               <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                 <span className="font-bold text-slate-900 block">Alcalinidade e Carbonato de Cálcio</span>
-                <span className="text-slate-600 text-[11px] block mt-0.5">
+                <span className="text-slate-600 text-[12px] block mt-0.5">
                   A atividade bacteriana consome bicarbonatos. Mantém-se alcalinidade &gt; 140 mg/L CaCO₃ com cal hidratada ou bicarbonato de sódio.
                 </span>
               </div>
@@ -387,21 +387,21 @@ export const CarciniculturaBioflocosModule: React.FC = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Peso Alvo Despesca</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Peso Alvo Despesca</span>
                 <span className="text-2xl font-black text-slate-900 font-mono">14.5 gramas</span>
-                <span className="text-[11px] text-teal-700 block">Calibre 60/70 (Alta Demanda)</span>
+                <span className="text-[12px] text-teal-700 block">Calibre 60/70 (Alta Demanda)</span>
               </div>
 
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Taxa de Sobrevivência</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Taxa de Sobrevivência</span>
                 <span className="text-2xl font-black text-emerald-700 font-mono">82.0%</span>
-                <span className="text-[11px] text-slate-600 block">Ambiente Fechado Protegido</span>
+                <span className="text-[12px] text-slate-600 block">Ambiente Fechado Protegido</span>
               </div>
 
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Produtividade Efetiva</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Produtividade Efetiva</span>
                 <span className="text-2xl font-black text-sky-700 font-mono">9.16 kg / m³ / ano</span>
-                <span className="text-[11px] text-slate-600 block">15x superior a viveiros de terra</span>
+                <span className="text-[12px] text-slate-600 block">15x superior a viveiros de terra</span>
               </div>
             </div>
           </div>
@@ -490,35 +490,35 @@ export const CarciniculturaBioflocosModule: React.FC = () => {
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Despesca/Ciclo</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Despesca/Ciclo</span>
                 <span className="font-mono font-bold text-slate-900 text-base">
                   {(metricasCarcinicultura.biomassaDespescadaCicloKg / 1000).toFixed(2)} ton
                 </span>
-                <span className="text-[10px] text-slate-600 block">{taxaSobrevivenciaPct}% sobrevivência</span>
+                <span className="text-[12px] text-slate-600 block">{taxaSobrevivenciaPct}% sobrevivência</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Produção Anual</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Produção Anual</span>
                 <span className="font-mono font-bold text-teal-700 text-base">
                   {(metricasCarcinicultura.biomassaDespescadaAnualKg / 1000).toFixed(2)} ton
                 </span>
-                <span className="text-[10px] text-teal-700/80 block">{ciclosAno} ciclos/ano</span>
+                <span className="text-[12px] text-teal-700/80 block">{ciclosAno} ciclos/ano</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Receita Bruta</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Receita Bruta</span>
                 <span className="font-mono font-bold text-slate-900 text-base">
                   R$ {(metricasCarcinicultura.receitaBrutaAnual / 1000).toFixed(0)}k
                 </span>
-                <span className="text-[10px] text-slate-600 block">Camarão Fresco</span>
+                <span className="text-[12px] text-slate-600 block">Camarão Fresco</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Lucro Líquido Anual</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Lucro Líquido Anual</span>
                 <span className="font-mono font-bold text-emerald-700 text-base">
                   R$ {(metricasCarcinicultura.lucroLiquidoAnual / 1000).toFixed(0)}k
                 </span>
-                <span className="text-[10px] text-emerald-700/80 block">Superintensivo</span>
+                <span className="text-[12px] text-emerald-700/80 block">Superintensivo</span>
               </div>
             </div>
 

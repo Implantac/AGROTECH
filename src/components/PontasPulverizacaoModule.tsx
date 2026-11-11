@@ -128,7 +128,7 @@ export const PontasPulverizacaoModule: React.FC = () => {
               Laudo de Calibração
             </button>
             <div className="text-right pl-4 border-l border-slate-200 hidden sm:block">
-              <div className="text-[11px] text-slate-500">Vazão Requerida</div>
+              <div className="text-[12px] text-slate-500">Vazão Requerida</div>
               <div className="text-lg font-bold text-sky-700">{vazaoNominalCalculada} L/min</div>
             </div>
           </div>
@@ -248,7 +248,7 @@ export const PontasPulverizacaoModule: React.FC = () => {
 
               <div className="overflow-x-auto rounded-lg border border-slate-200 mb-3">
                 <table className="w-full text-left text-xs text-slate-700">
-                  <thead className="bg-slate-100 text-[11px] text-slate-600 uppercase">
+                  <thead className="bg-slate-100 text-[12px] text-slate-600 uppercase">
                     <tr>
                       <th className="p-2.5">Bico #</th>
                       <th className="p-2.5">Posição na Barra</th>
@@ -268,7 +268,7 @@ export const PontasPulverizacaoModule: React.FC = () => {
                         </td>
                         <td className="p-2.5 text-right">
                           <span
-                            className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                            className={`px-2 py-0.5 rounded text-[12px] font-bold ${
                               b.status === 'CONFORME'
                                 ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
                                 : 'bg-rose-50 text-rose-800 border border-rose-200'
@@ -367,7 +367,7 @@ export const PontasPulverizacaoModule: React.FC = () => {
                   <div className="text-base font-bold text-emerald-700">
                     Ponta {pontaSelecionada.codigoISO.split(' ')[0]} Apta
                   </div>
-                  <div className="text-[10px] text-slate-500">
+                  <div className="text-[12px] text-slate-500">
                     Altura recomendada: 50 cm sobre o dossel foliar
                   </div>
                 </div>

@@ -147,7 +147,7 @@ export const DossieBancarioCreditoModal: React.FC<DossieBancarioCreditoModalProp
         {/* Seletores Interativos de Banco e Linha de Crédito */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3 p-3 bg-slate-50 border border-slate-200 rounded-xl print:hidden">
           <div>
-            <label className="text-[11px] font-bold text-slate-700 block mb-1">Instituição Financeira Concedente:</label>
+            <label className="text-[12px] font-bold text-slate-700 block mb-1">Instituição Financeira Concedente:</label>
             <select
               value={bancoSelecionado}
               onChange={(e) => setBancoSelecionado(e.target.value)}
@@ -162,7 +162,7 @@ export const DossieBancarioCreditoModal: React.FC<DossieBancarioCreditoModalProp
             </select>
           </div>
           <div>
-            <label className="text-[11px] font-bold text-slate-700 block mb-1">Linha de Financiamento Solicitada:</label>
+            <label className="text-[12px] font-bold text-slate-700 block mb-1">Linha de Financiamento Solicitada:</label>
             <select
               value={linhaCredito}
               onChange={(e) => setLinhaCredito(e.target.value)}
@@ -180,7 +180,7 @@ export const DossieBancarioCreditoModal: React.FC<DossieBancarioCreditoModalProp
         {/* Cabeçalho do Dossiê Bancário */}
         <div className="border border-slate-300 p-4 rounded-xl grid grid-cols-1 sm:grid-cols-3 gap-4 bg-white">
           <div className="sm:col-span-2 space-y-1">
-            <span className="text-[10px] font-bold text-slate-500 uppercase tracking-widest block">
+            <span className="text-[12px] font-bold text-slate-500 uppercase tracking-widest block">
               SISTEMA NACIONAL DE CRÉDITO RURAL (SNCR / BACEN)
             </span>
             <h2 className="font-black text-lg text-slate-900 uppercase">
@@ -198,14 +198,14 @@ export const DossieBancarioCreditoModal: React.FC<DossieBancarioCreditoModalProp
             <div className="inline-block bg-emerald-50 border border-emerald-300 px-3 py-1 rounded text-xs font-mono font-black text-emerald-800">
               RATING DE CRÉDITO: AAA
             </div>
-            <p className="text-[10px] text-slate-500 mt-1">Risco Mínimo • Capacidade Plena de Pagamento</p>
-            <p className="text-[11px] font-mono font-bold text-slate-800">Safra 2026/2027</p>
+            <p className="text-[12px] text-slate-500 mt-1">Risco Mínimo • Capacidade Plena de Pagamento</p>
+            <p className="text-[12px] font-mono font-bold text-slate-800">Safra 2026/2027</p>
           </div>
         </div>
 
         {/* 1. Identificação do Produtor e Propriedade */}
         <div className="border border-slate-300 rounded-xl p-4 text-xs space-y-2 bg-white">
-          <span className="font-bold text-slate-800 uppercase text-[10px] block border-b border-slate-200 pb-1">
+          <span className="font-bold text-slate-800 uppercase text-[12px] block border-b border-slate-200 pb-1">
             1. DADOS CADASTRAIS DO PROPONENTE & PROPRIEDADE RURAL
           </span>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -226,29 +226,29 @@ export const DossieBancarioCreditoModal: React.FC<DossieBancarioCreditoModalProp
 
         {/* 2. Histórico de Produtividade & Capacidade de Pagamento */}
         <div className="border border-slate-300 rounded-xl p-4 text-xs space-y-3 bg-white">
-          <span className="font-bold text-slate-800 uppercase text-[10px] block border-b border-slate-200 pb-1">
+          <span className="font-bold text-slate-800 uppercase text-[12px] block border-b border-slate-200 pb-1">
             2. CAPACIDADE DE PAGAMENTO & HISTÓRICO DE PRODUTIVIDADE (3 ÚLTIMAS SAFRAS)
           </span>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 font-mono text-[11px]">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 font-mono text-[12px]">
             <div className="p-2.5 bg-slate-50 border border-slate-200 rounded-lg text-center">
-              <span className="text-[10px] text-slate-500 block">SAFRA 2023/24 (SOJA)</span>
+              <span className="text-[12px] text-slate-500 block">SAFRA 2023/24 (SOJA)</span>
               <strong className="text-sm text-slate-900">66.5 sc/ha</strong>
-              <span className="text-[10px] text-emerald-700 block font-semibold">+14.2% acima média MT</span>
+              <span className="text-[12px] text-emerald-700 block font-semibold">+14.2% acima média MT</span>
             </div>
             <div className="p-2.5 bg-slate-50 border border-slate-200 rounded-lg text-center">
-              <span className="text-[10px] text-slate-500 block">SAFRA 2024/25 (SOJA)</span>
+              <span className="text-[12px] text-slate-500 block">SAFRA 2024/25 (SOJA)</span>
               <strong className="text-sm text-slate-900">69.2 sc/ha</strong>
-              <span className="text-[10px] text-emerald-700 block font-semibold">+18.5% acima média MT</span>
+              <span className="text-[12px] text-emerald-700 block font-semibold">+18.5% acima média MT</span>
             </div>
             <div className="p-2.5 bg-emerald-50 border border-emerald-300 rounded-lg text-center">
-              <span className="text-[10px] text-emerald-800 block">SAFRA 2025/26 (PREVISTA)</span>
+              <span className="text-[12px] text-emerald-800 block">SAFRA 2025/26 (PREVISTA)</span>
               <strong className="text-base text-emerald-900">68.4 sc/ha</strong>
-              <span className="text-[10px] text-emerald-700 block font-semibold">166.600 sacas totais</span>
+              <span className="text-[12px] text-emerald-700 block font-semibold">166.600 sacas totais</span>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-[11px] pt-1">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-[12px] pt-1">
             <div>
               <p><strong>Faturamento Bruto Esperado:</strong> R$ {valorTotalSafra.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</p>
               <p><strong>Custo Operacional Total (ABC):</strong> R$ 10.412.500,00 (R$ 4.250/ha)</p>
@@ -262,39 +262,39 @@ export const DossieBancarioCreditoModal: React.FC<DossieBancarioCreditoModalProp
 
         {/* 3. Garantias Reais & Patrimônio da Atividade */}
         <div className="border border-slate-300 rounded-xl p-4 text-xs space-y-2 bg-white">
-          <span className="font-bold text-slate-800 uppercase text-[10px] block border-b border-slate-200 pb-1">
+          <span className="font-bold text-slate-800 uppercase text-[12px] block border-b border-slate-200 pb-1">
             3. COMPOSIÇÃO DE GARANTIAS REAIS OFERECIDAS (HIPOTECA / PENHOR)
           </span>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 font-mono text-[11px]">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 font-mono text-[12px]">
             <div className="p-2 bg-slate-50 border border-slate-200 rounded">
-              <span className="text-[9px] text-slate-500 block uppercase">VALOR TERRA NUA (VTN)</span>
+              <span className="text-[12px] text-slate-500 block uppercase">VALOR TERRA NUA (VTN)</span>
               <strong>R$ {patrimonioTerra.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</strong>
-              <span className="text-[9px] text-slate-500 block">Base: R$ 75.000 / ha</span>
+              <span className="text-[12px] text-slate-500 block">Base: R$ 75.000 / ha</span>
             </div>
 
             <div className="p-2 bg-slate-50 border border-slate-200 rounded">
-              <span className="text-[9px] text-slate-500 block uppercase">FROTA & SILOS ARMAZENADORES</span>
+              <span className="text-[12px] text-slate-500 block uppercase">FROTA & SILOS ARMAZENADORES</span>
               <strong>R$ {patrimonioMaquinas.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</strong>
-              <span className="text-[9px] text-slate-500 block">John Deere + Kepler Weber</span>
+              <span className="text-[12px] text-slate-500 block">John Deere + Kepler Weber</span>
             </div>
 
             <div className="p-2 bg-slate-50 border border-slate-200 rounded">
-              <span className="text-[9px] text-slate-500 block uppercase">PATRIMÔNIO TOTAL GARANTIDOR</span>
+              <span className="text-[12px] text-slate-500 block uppercase">PATRIMÔNIO TOTAL GARANTIDOR</span>
               <strong className="text-emerald-800">
                 R$ {(patrimonioTerra + patrimonioMaquinas).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
               </strong>
-              <span className="text-[9px] text-emerald-600 block font-semibold">Índice Garantia: 19.4x o crédito</span>
+              <span className="text-[12px] text-emerald-600 block font-semibold">Índice Garantia: 19.4x o crédito</span>
             </div>
           </div>
         </div>
 
         {/* 4. Conformidade Regulatória, Fiscal e ESG */}
         <div className="border border-slate-300 rounded-xl p-4 text-xs space-y-1.5 bg-slate-50">
-          <span className="font-bold text-slate-800 uppercase text-[10px] block">
+          <span className="font-bold text-slate-800 uppercase text-[12px] block">
             4. CERTIDÕES DE CONFORMIDADE SOCIOAMBIENTAL & REGULATÓRIA
           </span>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[12px]">
             <p className="flex items-center gap-1.5 text-emerald-800 font-semibold">
               <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
               EUDR Europeu: 100% Conforme (Desmatamento Zero pós-2020)
@@ -315,27 +315,27 @@ export const DossieBancarioCreditoModal: React.FC<DossieBancarioCreditoModalProp
         </div>
 
         {/* 5. Recomendação e Assinaturas */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 border-t border-slate-300 pt-4 text-[11px]">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 border-t border-slate-300 pt-4 text-[12px]">
           <div className="flex flex-col items-center justify-center p-3 bg-slate-50 border border-slate-200 rounded-xl text-center">
             <QrCode className="w-14 h-14 text-slate-800 mb-1" />
-            <span className="text-[9px] font-mono text-slate-500">Validação BACEN / SCR</span>
-            <span className="text-[9px] font-mono font-bold text-slate-700 truncate w-full">
+            <span className="text-[12px] font-mono text-slate-500">Validação BACEN / SCR</span>
+            <span className="text-[12px] font-mono font-bold text-slate-700 truncate w-full">
               {hashCertificacao.slice(0, 16)}...
             </span>
           </div>
 
           <div className="sm:col-span-2 space-y-3">
             <div className="border-b border-slate-200 pb-2">
-              <span className="text-[10px] text-slate-500 block uppercase">PARECER DO SISTEMA EXPERTO AGTECH</span>
+              <span className="text-[12px] text-slate-500 block uppercase">PARECER DO SISTEMA EXPERTO AGTECH</span>
               <p className="font-bold text-slate-900">
                 LIMITE DE CRÉDITO RECOMENDADO: R$ {limiteCusteioSugerido.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
               </p>
-              <p className="text-[10px] text-slate-600">
+              <p className="text-[12px] text-slate-600">
                 Operação recomendada com enquadramento integral em taxas equalizadas do Plano Safra.
               </p>
             </div>
 
-            <div className="flex flex-wrap justify-between items-center gap-2 text-[10px] text-slate-500">
+            <div className="flex flex-wrap justify-between items-center gap-2 text-[12px] text-slate-500">
               <span>Super AgTech Engine v9.5 • Certificação Digital ICP-Brasil</span>
               <span className="font-mono">Homologado em {new Date().toLocaleDateString('pt-BR')}</span>
             </div>

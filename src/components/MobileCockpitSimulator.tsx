@@ -215,16 +215,16 @@ ${pendentes} registros transferidos para o PostgreSQL central.`);
         </div>
 
         {/* Barra de Status do Celular */}
-        <div className="w-full px-6 pt-3 pb-1 flex justify-between items-center text-[11px] text-white font-semibold z-40">
+        <div className="w-full px-6 pt-3 pb-1 flex justify-between items-center text-[12px] text-white font-semibold z-40">
           <span>09:41</span>
           <div className="flex items-center gap-2">
             <Signal className="w-3.5 h-3.5 text-white" />
             {isOnline ? (
-              <span className="flex items-center text-emerald-400 gap-1 text-[10px]">
+              <span className="flex items-center text-emerald-400 gap-1 text-[12px]">
                 <Wifi className="w-3.5 h-3.5" /> 4G Sede
               </span>
             ) : (
-              <span className="flex items-center text-amber-400 gap-1 text-[10px]">
+              <span className="flex items-center text-amber-400 gap-1 text-[12px]">
                 <WifiOff className="w-3.5 h-3.5" /> Modo Campo
               </span>
             )}
@@ -250,7 +250,7 @@ ${pendentes} registros transferidos para o PostgreSQL central.`);
                 </div>
                 <div>
                   <h4 className="text-xs font-bold leading-none text-slate-900">Super AgTech Campo</h4>
-                  <span className="text-[10px] text-slate-600">
+                  <span className="text-[12px] text-slate-600">
                     {profileId === 'PECUARIA_CORTE_LEITE'
                       ? 'Op: Carlos Vaqueiro (Pec-08)'
                       : profileId === 'HORTIFRUTI_FLORICULTURA'
@@ -263,7 +263,7 @@ ${pendentes} registros transferidos para o PostgreSQL central.`);
 
             {/* Status Pill */}
             <div
-              className={`px-2 py-1 rounded-full text-[10px] font-bold flex items-center gap-1 ${
+              className={`px-2 py-1 rounded-full text-[12px] font-bold flex items-center gap-1 ${
                 isOnline ? 'bg-emerald-100 text-emerald-900 border border-emerald-300' : 'bg-amber-100 text-amber-900 border border-amber-300'
               }`}
             >
@@ -281,7 +281,7 @@ ${pendentes} registros transferidos para o PostgreSQL central.`);
                   <span className="flex items-center gap-1 text-emerald-400 font-semibold">
                     <Compass className="w-3.5 h-3.5 animate-spin" /> GPS Local Ativo
                   </span>
-                  <span className="text-[10px] text-slate-600">Georreferenciado</span>
+                  <span className="text-[12px] text-slate-600">Georreferenciado</span>
                 </div>
                 <p className="text-xs font-bold text-[#1D4B38]">
                   {profileId === 'PECUARIA_CORTE_LEITE'
@@ -290,7 +290,7 @@ ${pendentes} registros transferidos para o PostgreSQL central.`);
                     ? 'Estufa 02 • Módulo Hidropônico'
                     : 'Talhão Atual: TAL-02 (Represa Leste)'}
                 </p>
-                <p className="text-[10px] text-slate-600">Precisão RTK: ± 2.5 cm no raio operacional</p>
+                <p className="text-[12px] text-slate-600">Precisão RTK: ± 2.5 cm no raio operacional</p>
               </div>
 
               {/* Grid com os 4 Botões da Tela Mobile adaptados ao perfil ativo */}
@@ -302,7 +302,7 @@ ${pendentes} registros transferidos para o PostgreSQL central.`);
                   >
                     <Activity className="w-7 h-7 mb-1 text-amber-100" />
                     <span className="text-xs font-bold leading-tight">Leitura de Cocho</span>
-                    <span className="text-[9px] text-amber-200 mt-0.5">Escores 0 a 4</span>
+                    <span className="text-[12px] text-amber-200 mt-0.5">Escores 0 a 4</span>
                   </button>
 
                   <button
@@ -311,7 +311,7 @@ ${pendentes} registros transferidos para o PostgreSQL central.`);
                   >
                     <Scale className="w-7 h-7 mb-1 text-emerald-100" />
                     <span className="text-xs font-bold leading-tight">Pesagem & RFID</span>
-                    <span className="text-[9px] text-emerald-200 mt-0.5">SISBOV e GMD</span>
+                    <span className="text-[12px] text-emerald-200 mt-0.5">SISBOV e GMD</span>
                   </button>
 
                   <button
@@ -320,7 +320,7 @@ ${pendentes} registros transferidos para o PostgreSQL central.`);
                   >
                     <Fuel className="w-7 h-7 mb-1 text-blue-100" />
                     <span className="text-xs font-bold leading-tight">Abastecimento Frota</span>
-                    <span className="text-[9px] text-blue-200 mt-0.5">Tratores & Comboio</span>
+                    <span className="text-[12px] text-blue-200 mt-0.5">Tratores & Comboio</span>
                   </button>
 
                   <button
@@ -329,7 +329,7 @@ ${pendentes} registros transferidos para o PostgreSQL central.`);
                   >
                     <Database className="w-7 h-7 mb-1 text-cyan-400" />
                     <span className="text-xs font-bold leading-tight">Sincronizar Dados</span>
-                    <span className="text-[9px] text-slate-300 mt-0.5">
+                    <span className="text-[12px] text-slate-300 mt-0.5">
                       {syncQueue.filter((i) => i.status === 'PENDENTE').length} pendentes
                     </span>
                     {syncQueue.filter((i) => i.status === 'PENDENTE').length > 0 && (
@@ -345,7 +345,7 @@ ${pendentes} registros transferidos para o PostgreSQL central.`);
                   >
                     <Sparkles className="w-7 h-7 mb-1 text-emerald-100" />
                     <span className="text-xs font-bold leading-tight">Colheita HF & Brix</span>
-                    <span className="text-[9px] text-emerald-200 mt-0.5">Caixas e Refratômetro</span>
+                    <span className="text-[12px] text-emerald-200 mt-0.5">Caixas e Refratômetro</span>
                   </button>
 
                   <button
@@ -354,7 +354,7 @@ ${pendentes} registros transferidos para o PostgreSQL central.`);
                   >
                     <AlertTriangle className="w-7 h-7 mb-1 text-red-100" />
                     <span className="text-xs font-bold leading-tight">MIP em Estufas</span>
-                    <span className="text-[9px] text-red-200 mt-0.5">Ácaros e Mosca-Branca</span>
+                    <span className="text-[12px] text-red-200 mt-0.5">Ácaros e Mosca-Branca</span>
                   </button>
 
                   <button
@@ -363,7 +363,7 @@ ${pendentes} registros transferidos para o PostgreSQL central.`);
                   >
                     <Fuel className="w-7 h-7 mb-1 text-amber-100" />
                     <span className="text-xs font-bold leading-tight">Abastecimento & Frota</span>
-                    <span className="text-[9px] text-amber-200 mt-0.5">Microtratores e Vans</span>
+                    <span className="text-[12px] text-amber-200 mt-0.5">Microtratores e Vans</span>
                   </button>
 
                   <button
@@ -372,7 +372,7 @@ ${pendentes} registros transferidos para o PostgreSQL central.`);
                   >
                     <Database className="w-7 h-7 mb-1 text-cyan-400" />
                     <span className="text-xs font-bold leading-tight">Sincronizar Dados</span>
-                    <span className="text-[9px] text-slate-300 mt-0.5">
+                    <span className="text-[12px] text-slate-300 mt-0.5">
                       {syncQueue.filter((i) => i.status === 'PENDENTE').length} pendentes
                     </span>
                     {syncQueue.filter((i) => i.status === 'PENDENTE').length > 0 && (
@@ -388,7 +388,7 @@ ${pendentes} registros transferidos para o PostgreSQL central.`);
                   >
                     <Activity className="w-7 h-7 mb-1 text-emerald-100" />
                     <span className="text-xs font-bold leading-tight">Lançar Calda / Aplicação</span>
-                    <span className="text-[9px] text-emerald-200 mt-0.5">Defensivos e Doses</span>
+                    <span className="text-[12px] text-emerald-200 mt-0.5">Defensivos e Doses</span>
                   </button>
 
                   <button
@@ -397,7 +397,7 @@ ${pendentes} registros transferidos para o PostgreSQL central.`);
                   >
                     <AlertTriangle className="w-7 h-7 mb-1 text-red-100" />
                     <span className="text-xs font-bold leading-tight">Monitorar Pragas (GPS)</span>
-                    <span className="text-[9px] text-red-200 mt-0.5">Fotos e NDE</span>
+                    <span className="text-[12px] text-red-200 mt-0.5">Fotos e NDE</span>
                   </button>
 
                   <button
@@ -406,7 +406,7 @@ ${pendentes} registros transferidos para o PostgreSQL central.`);
                   >
                     <Fuel className="w-7 h-7 mb-1 text-amber-100" />
                     <span className="text-xs font-bold leading-tight">Abastecimento & Frota</span>
-                    <span className="text-[9px] text-amber-200 mt-0.5">Horímetro e Litros</span>
+                    <span className="text-[12px] text-amber-200 mt-0.5">Horímetro e Litros</span>
                   </button>
 
                   <button
@@ -415,7 +415,7 @@ ${pendentes} registros transferidos para o PostgreSQL central.`);
                   >
                     <Database className="w-7 h-7 mb-1 text-cyan-400" />
                     <span className="text-xs font-bold leading-tight">Sincronizar Dados</span>
-                    <span className="text-[9px] text-slate-300 mt-0.5">
+                    <span className="text-[12px] text-slate-300 mt-0.5">
                       {syncQueue.filter((i) => i.status === 'PENDENTE').length} pendentes
                     </span>
                     {syncQueue.filter((i) => i.status === 'PENDENTE').length > 0 && (
@@ -427,7 +427,7 @@ ${pendentes} registros transferidos para o PostgreSQL central.`);
 
               {/* Ordens de Serviço do Dia */}
               <div className="pt-2">
-                <h5 className="text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-2">
+                <h5 className="text-[12px] font-bold text-slate-600 uppercase tracking-wider mb-2">
                   Ordens de Serviço do Dia (OS)
                 </h5>
                 <div className="space-y-2">
@@ -440,7 +440,7 @@ ${pendentes} registros transferidos para o PostgreSQL central.`);
                           ? 'OS #3018 - Colheita Seletiva Grape Matinal'
                           : 'OS #1084 - Pulverização Fungicida'}
                       </p>
-                      <p className="text-[10px] text-slate-600">
+                      <p className="text-[12px] text-slate-600">
                         {profileId === 'PECUARIA_CORTE_LEITE'
                           ? 'Vagão Misturador Kuhn • 4 tratos'
                           : profileId === 'HORTIFRUTI_FLORICULTURA'
@@ -448,7 +448,7 @@ ${pendentes} registros transferidos para o PostgreSQL central.`);
                           : 'Talhão 01 • Pulverizador JD 4030'}
                       </p>
                     </div>
-                    <span className="px-2 py-0.5 bg-emerald-950 text-emerald-400 text-[10px] rounded font-bold">
+                    <span className="px-2 py-0.5 bg-emerald-950 text-emerald-400 text-[12px] rounded font-bold">
                       Executando
                     </span>
                   </div>
@@ -465,7 +465,7 @@ ${pendentes} registros transferidos para o PostgreSQL central.`);
               </h4>
 
               <div>
-                <label className="text-[11px] text-slate-600 font-semibold">Lote / Piquete</label>
+                <label className="text-[12px] text-slate-600 font-semibold">Lote / Piquete</label>
                 <select
                   value={loteCocho}
                   onChange={(e) => setLoteCocho(e.target.value)}
@@ -478,7 +478,7 @@ ${pendentes} registros transferidos para o PostgreSQL central.`);
               </div>
 
               <div className="bg-white p-2.5 rounded-lg border border-slate-200 shadow-2xs">
-                <label className="text-[11px] text-slate-900 font-semibold">Escore de Sobras (0 a 4)</label>
+                <label className="text-[12px] text-slate-900 font-semibold">Escore de Sobras (0 a 4)</label>
                 <div className="grid grid-cols-5 gap-1.5 my-2">
                   {[0, 1, 2, 3, 4].map((n) => (
                     <button
@@ -492,7 +492,7 @@ ${pendentes} registros transferidos para o PostgreSQL central.`);
                     </button>
                   ))}
                 </div>
-                <div className="p-2 bg-amber-50 rounded text-[11px] text-amber-900 border border-amber-200 p-2">
+                <div className="p-2 bg-amber-50 rounded text-[12px] text-amber-900 border border-amber-200 p-2">
                   {escoreCocho === 0 && '⚠️ Nota 0: Cocho vazio com lambedura rápida. Aumentar +10% de Matéria Seca (+1.1 kg MS/cab/dia).'}
                   {escoreCocho === 1 && 'Nota 1: Fundo coberto (grãos esparsos). Aumentar +5% de Matéria Seca.'}
                   {escoreCocho === 2 && '✓ Nota 2: Escore Ideal (fita fina de 2 a 5% de sobra). Manter dieta estável.'}
@@ -518,7 +518,7 @@ ${pendentes} registros transferidos para o PostgreSQL central.`);
               </h4>
 
               <div>
-                <label className="text-[11px] text-slate-600 font-semibold">Brinco Eletrônico RFID</label>
+                <label className="text-[12px] text-slate-600 font-semibold">Brinco Eletrônico RFID</label>
                 <input
                   type="text"
                   value={brincoRfid}
@@ -528,7 +528,7 @@ ${pendentes} registros transferidos para o PostgreSQL central.`);
               </div>
 
               <div>
-                <label className="text-[11px] text-slate-600 font-semibold">Peso na Balança (kg)</label>
+                <label className="text-[12px] text-slate-600 font-semibold">Peso na Balança (kg)</label>
                 <input
                   type="number"
                   value={pesoBovinoKg}
@@ -539,11 +539,11 @@ ${pendentes} registros transferidos para o PostgreSQL central.`);
 
               <div className="bg-white p-2.5 rounded-lg border border-slate-200 shadow-2xs flex justify-between items-center">
                 <div>
-                  <span className="text-[10px] text-slate-600 block">Arrobas (@) Líquidas</span>
+                  <span className="text-[12px] text-slate-600 block">Arrobas (@) Líquidas</span>
                   <span className="font-black text-white text-sm">{(pesoBovinoKg / 30).toFixed(2)} @</span>
                 </div>
                 <div>
-                  <span className="text-[10px] text-slate-600 block">Cota Hilton</span>
+                  <span className="text-[12px] text-slate-600 block">Cota Hilton</span>
                   <span className="font-bold text-emerald-400 text-xs">✓ Habilitado (+R$ 8/@)</span>
                 </div>
               </div>
@@ -565,7 +565,7 @@ ${pendentes} registros transferidos para o PostgreSQL central.`);
               </h4>
 
               <div>
-                <label className="text-[11px] text-slate-600 font-semibold">Estufa / Setor</label>
+                <label className="text-[12px] text-slate-600 font-semibold">Estufa / Setor</label>
                 <select
                   value={estufaHF}
                   onChange={(e) => setEstufaHF(e.target.value)}
@@ -580,7 +580,7 @@ ${pendentes} registros transferidos para o PostgreSQL central.`);
 
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="text-[11px] text-slate-600 font-semibold">Caixas Colhidas</label>
+                  <label className="text-[12px] text-slate-600 font-semibold">Caixas Colhidas</label>
                   <input
                     type="number"
                     value={caixasHF}
@@ -589,7 +589,7 @@ ${pendentes} registros transferidos para o PostgreSQL central.`);
                   />
                 </div>
                 <div>
-                  <label className="text-[11px] text-slate-600 font-semibold">Teor Brix (°Bx)</label>
+                  <label className="text-[12px] text-slate-600 font-semibold">Teor Brix (°Bx)</label>
                   <input
                     type="number"
                     step="0.1"
@@ -600,7 +600,7 @@ ${pendentes} registros transferidos para o PostgreSQL central.`);
                 </div>
               </div>
 
-              <div className="bg-white p-2.5 rounded-lg border border-slate-200 shadow-2xs text-[11px] text-emerald-300">
+              <div className="bg-white p-2.5 rounded-lg border border-slate-200 shadow-2xs text-[12px] text-emerald-300">
                 {grauBrixHF >= 9.0 ? '✓ Classificação: Padrão Gourmet / Premium (+30% no preço Ceasa).' : 'Classificação: Padrão Comercial Convencional.'}
               </div>
 
@@ -621,7 +621,7 @@ ${pendentes} registros transferidos para o PostgreSQL central.`);
               </h4>
 
               <div>
-                <label className="text-[11px] text-slate-600 font-semibold">Talhão Selecionado (GPS)</label>
+                <label className="text-[12px] text-slate-600 font-semibold">Talhão Selecionado (GPS)</label>
                 <select
                   value={selectedTalhaoId}
                   onChange={(e) => setSelectedTalhaoId(e.target.value)}
@@ -636,7 +636,7 @@ ${pendentes} registros transferidos para o PostgreSQL central.`);
               </div>
 
               <div>
-                <label className="text-[11px] text-slate-600 font-semibold">Máquina / Pulverizador</label>
+                <label className="text-[12px] text-slate-600 font-semibold">Máquina / Pulverizador</label>
                 <select
                   value={selectedMaquinaId}
                   onChange={(e) => setSelectedMaquinaId(e.target.value)}
@@ -652,11 +652,11 @@ ${pendentes} registros transferidos para o PostgreSQL central.`);
 
               {/* Ordem de Mistura no Tanque da Calda */}
               <div className="bg-white p-2.5 rounded-lg border border-slate-200 shadow-2xs">
-                <p className="font-bold text-[11px] text-slate-200 mb-1.5 flex items-center justify-between">
+                <p className="font-bold text-[12px] text-slate-200 mb-1.5 flex items-center justify-between">
                   <span>Receita de Calda (Ordem de Tanque)</span>
-                  <span className="text-[10px] text-emerald-400">Volume: 80 L/ha</span>
+                  <span className="text-[12px] text-emerald-400">Volume: 80 L/ha</span>
                 </p>
-                <div className="space-y-1.5 text-[10px]">
+                <div className="space-y-1.5 text-[12px]">
                   <div className="flex items-center justify-between bg-slate-50 p-1.5 rounded border border-slate-100">
                     <span className="font-bold text-amber-400">1º Adjuvante: Aureo</span>
                     <span>0.25 L/ha</span>
@@ -675,17 +675,17 @@ ${pendentes} registros transferidos para o PostgreSQL central.`);
               {/* Variáveis Meteorológicas Obrigatórias */}
               <div className="bg-white p-2.5 rounded-lg border border-slate-200 shadow-2xs space-y-2">
                 <div className="flex justify-between items-center">
-                  <span className="font-bold text-[11px] text-slate-900 flex items-center gap-1">
+                  <span className="font-bold text-[12px] text-slate-900 flex items-center gap-1">
                     <Wind className="w-3.5 h-3.5 text-cyan-400" /> Condições Climáticas (Anemômetro)
                   </span>
                   {alertaVentoDeriva && (
-                    <span className="text-[10px] text-red-400 font-bold flex items-center gap-1 animate-pulse">
+                    <span className="text-[12px] text-red-400 font-bold flex items-center gap-1 animate-pulse">
                       <AlertTriangle className="w-3 h-3" /> Risco de Deriva!
                     </span>
                   )}
                 </div>
 
-                <div className="grid grid-cols-3 gap-2 text-center text-[10px]">
+                <div className="grid grid-cols-3 gap-2 text-center text-[12px]">
                   <div className="bg-slate-100 p-1.5 rounded border border-slate-200">
                     <span className="text-slate-600 block">Vento</span>
                     <input
@@ -694,7 +694,7 @@ ${pendentes} registros transferidos para o PostgreSQL central.`);
                       onChange={(e) => handleVentoChange(Number(e.target.value))}
                       className="w-full bg-transparent text-center font-bold text-slate-900 text-xs mt-0.5"
                     />
-                    <span className="text-[9px] text-slate-500">km/h</span>
+                    <span className="text-[12px] text-slate-500">km/h</span>
                   </div>
                   <div className="bg-slate-100 p-1.5 rounded border border-slate-200">
                     <span className="text-slate-600 block">Temp</span>
@@ -704,7 +704,7 @@ ${pendentes} registros transferidos para o PostgreSQL central.`);
                       onChange={(e) => setTemperatura(Number(e.target.value))}
                       className="w-full bg-transparent text-center font-bold text-slate-900 text-xs mt-0.5"
                     />
-                    <span className="text-[9px] text-slate-500">°C</span>
+                    <span className="text-[12px] text-slate-500">°C</span>
                   </div>
                   <div className="bg-slate-100 p-1.5 rounded border border-slate-200">
                     <span className="text-slate-600 block">Umidade</span>
@@ -714,7 +714,7 @@ ${pendentes} registros transferidos para o PostgreSQL central.`);
                       onChange={(e) => setUmidadePct(Number(e.target.value))}
                       className="w-full bg-transparent text-center font-bold text-slate-900 text-xs mt-0.5"
                     />
-                    <span className="text-[9px] text-slate-500">%</span>
+                    <span className="text-[12px] text-slate-500">%</span>
                   </div>
                 </div>
               </div>
@@ -736,7 +736,7 @@ ${pendentes} registros transferidos para o PostgreSQL central.`);
               </h4>
 
               <div>
-                <label className="text-[11px] text-slate-600 font-semibold">Alvo Biológico</label>
+                <label className="text-[12px] text-slate-600 font-semibold">Alvo Biológico</label>
                 <select
                   value={alvoBiologico}
                   onChange={(e) => setAlvoBiologico(e.target.value)}
@@ -751,7 +751,7 @@ ${pendentes} registros transferidos para o PostgreSQL central.`);
               </div>
 
               <div className="bg-white p-2.5 rounded-lg border border-slate-200 shadow-2xs">
-                <label className="text-[11px] text-slate-900 font-semibold">Contagem por Amostragem</label>
+                <label className="text-[12px] text-slate-900 font-semibold">Contagem por Amostragem</label>
                 <div className="flex items-center gap-2 mt-1">
                   <input
                     type="range"
@@ -764,7 +764,7 @@ ${pendentes} registros transferidos para o PostgreSQL central.`);
                   />
                   <span className="font-black text-red-400 text-sm w-10 text-right">{amostragemCount}</span>
                 </div>
-                <div className="flex justify-between text-[9px] text-slate-600 mt-1">
+                <div className="flex justify-between text-[12px] text-slate-600 mt-1">
                   <span>Limite Seguro: 2.0/m</span>
                   <span className="text-red-400 font-bold">NDE Crítico: 4.0/m</span>
                 </div>
@@ -787,7 +787,7 @@ ${pendentes} registros transferidos para o PostgreSQL central.`);
               </h4>
 
               <div>
-                <label className="text-[11px] text-slate-600">Trator / Máquina Agrícola</label>
+                <label className="text-[12px] text-slate-600">Trator / Máquina Agrícola</label>
                 <select className="w-full bg-white border border-slate-300 rounded-lg p-2 text-slate-900 font-medium text-xs mt-1">
                   <option>Trator John Deere 8R 370</option>
                   <option>Pulverizador JD 4030</option>
@@ -797,7 +797,7 @@ ${pendentes} registros transferidos para o PostgreSQL central.`);
               </div>
 
               <div>
-                <label className="text-[11px] text-slate-600">Volume Abastecido (Litros Diesel S10)</label>
+                <label className="text-[12px] text-slate-600">Volume Abastecido (Litros Diesel S10)</label>
                 <input
                   type="number"
                   value={litrosAbastecidos}
@@ -807,7 +807,7 @@ ${pendentes} registros transferidos para o PostgreSQL central.`);
               </div>
 
               <div>
-                <label className="text-[11px] text-slate-600">Tanque / Comboio de Origem</label>
+                <label className="text-[12px] text-slate-600">Tanque / Comboio de Origem</label>
                 <select className="w-full bg-white border border-slate-300 rounded-lg p-2 text-slate-900 font-medium text-xs mt-1">
                   <option>Tanque Principal Sede (30.000 L)</option>
                   <option>Caminhão Comboio Móvel Melosa 01</option>
@@ -835,7 +835,7 @@ ${pendentes} registros transferidos para o PostgreSQL central.`);
                 </h4>
                 <button
                   onClick={handleForcarSincronizacao}
-                  className="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-[10px] font-bold flex items-center gap-1 shadow"
+                  className="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-[12px] font-bold flex items-center gap-1 shadow"
                 >
                   <RotateCw className="w-3 h-3" /> Sincronizar Agora
                 </button>
@@ -850,7 +850,7 @@ ${pendentes} registros transferidos para o PostgreSQL central.`);
                     <div className="flex justify-between items-center mb-1">
                       <span className="font-bold text-slate-900">{item.tipo}</span>
                       <span
-                        className={`px-1.5 py-0.5 rounded text-[9px] font-bold ${
+                        className={`px-1.5 py-0.5 rounded text-[12px] font-bold ${
                           item.status === 'SINCRONIZADO'
                             ? 'bg-emerald-950 text-emerald-400'
                             : 'bg-amber-950 text-amber-400'
@@ -859,8 +859,8 @@ ${pendentes} registros transferidos para o PostgreSQL central.`);
                         {item.status}
                       </span>
                     </div>
-                    <p className="text-[10px] text-slate-900">{item.resumo}</p>
-                    <p className="text-[8px] font-mono text-slate-500 mt-1 truncate">UUIDv7: {item.id}</p>
+                    <p className="text-[12px] text-slate-900">{item.resumo}</p>
+                    <p className="text-[12px] font-mono text-slate-500 mt-1 truncate">UUIDv7: {item.id}</p>
                   </div>
                 ))}
               </div>
@@ -891,7 +891,7 @@ ${pendentes} registros transferidos para o PostgreSQL central.`);
                 {isOnline ? <Wifi className="w-4 h-4 text-emerald-400" /> : <WifiOff className="w-4 h-4 text-amber-400" />}
                 Estado da Conexão de Borda
               </span>
-              <p className="text-[11px] text-slate-600 mt-0.5">
+              <p className="text-[12px] text-slate-600 mt-0.5">
                 {isOnline ? 'Conectado à nuvem (Wi-Fi Sede / 4G)' : 'Modo Campo (100% Offline)'}
               </p>
             </div>
@@ -910,14 +910,14 @@ ${pendentes} registros transferidos para o PostgreSQL central.`);
 
         {/* Garantias Arquiteturais em Ação */}
         <div className="space-y-2.5 text-xs">
-          <h4 className="font-bold text-slate-900 uppercase tracking-wider text-[11px]">
+          <h4 className="font-bold text-slate-900 uppercase tracking-wider text-[12px]">
             Garantias Técnicas Testadas:
           </h4>
           <div className="flex items-start gap-2 bg-slate-50 p-2.5 rounded-lg border border-slate-200">
             <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
             <div>
               <span className="font-semibold text-[#1D4B38]">UUIDv7 Cronológico:</span>
-              <p className="text-[11px] text-slate-600">
+              <p className="text-[12px] text-slate-600">
                 Evita colisões ao sincronizar e mantém ordenação temporal natural em índices PostgreSQL B-Tree.
               </p>
             </div>
@@ -926,7 +926,7 @@ ${pendentes} registros transferidos para o PostgreSQL central.`);
             <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
             <div>
               <span className="font-semibold text-[#1D4B38]">Adaptação Contextual do Cockpit:</span>
-              <p className="text-[11px] text-slate-600">
+              <p className="text-[12px] text-slate-600">
                 A interface e os fluxos de trabalho do dispositivo móvel espelham exatamente os módulos da atividade do produtor.
               </p>
             </div>
@@ -935,7 +935,7 @@ ${pendentes} registros transferidos para o PostgreSQL central.`);
             <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
             <div>
               <span className="font-semibold text-[#1D4B38]">Recepção Assíncrona via RabbitMQ:</span>
-              <p className="text-[11px] text-slate-600">
+              <p className="text-[12px] text-slate-600">
                 O gateway responde HTTP 202 instantaneamente, liberando a memória do aparelho sem retenção de rede.
               </p>
             </div>

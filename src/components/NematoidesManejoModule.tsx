@@ -114,7 +114,7 @@ export const NematoidesManejoModule: React.FC = () => {
               Laudo Nematológico
             </button>
             <div className="text-right pl-4 border-l border-slate-200 hidden sm:block">
-              <div className="text-[11px] text-slate-500">Benefício Líquido</div>
+              <div className="text-[12px] text-slate-500">Benefício Líquido</div>
               <div className="text-lg font-bold text-emerald-700">
                 R$ {beneficioTotalTalhaoReais.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
               </div>
@@ -200,14 +200,14 @@ export const NematoidesManejoModule: React.FC = () => {
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-bold text-slate-900 truncate">{l.talhaoNome.split(' - ')[0]}</span>
                       <span
-                        className={`text-[10px] px-1.5 py-0.5 rounded font-bold ${
+                        className={`text-[12px] px-1.5 py-0.5 rounded font-bold ${
                           isOverLimit ? 'bg-rose-100 text-rose-800' : 'bg-emerald-100 text-emerald-800'
                         }`}
                       >
                         {isOverLimit ? 'Crítico' : 'Baixo'}
                       </span>
                     </div>
-                    <div className="text-[11px] text-slate-500 mt-1 truncate">{l.especiePredominante.split(' ')[0]}</div>
+                    <div className="text-[12px] text-slate-500 mt-1 truncate">{l.especiePredominante.split(' ')[0]}</div>
                   </button>
                 );
               })}
@@ -230,7 +230,7 @@ export const NematoidesManejoModule: React.FC = () => {
                 <span className="text-slate-700">{laudoAtivo.danoVisualRaiz}</span>
               </div>
 
-              <div className="p-3 bg-rose-50/60 border border-rose-200/80 rounded-lg text-slate-600 leading-relaxed text-[11px]">
+              <div className="p-3 bg-rose-50/60 border border-rose-200/80 rounded-lg text-slate-600 leading-relaxed text-[12px]">
                 <strong className="text-rose-900 block mb-1 flex items-center gap-1.5">
                   <AlertTriangle className="w-4 h-4 text-rose-700" />
                   Prescrição de Manejo Integrado:
@@ -332,7 +332,7 @@ export const NematoidesManejoModule: React.FC = () => {
 
               <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-lg flex items-center justify-between">
                 <div>
-                  <div className="text-[10px] uppercase font-bold text-emerald-800">Benefício Total no Talhão ({laudoAtivo.areaHa} ha)</div>
+                  <div className="text-[12px] uppercase font-bold text-emerald-800">Benefício Total no Talhão ({laudoAtivo.areaHa} ha)</div>
                   <div className="text-xl font-black text-emerald-900">
                     R$ {beneficioTotalTalhaoReais.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                   </div>

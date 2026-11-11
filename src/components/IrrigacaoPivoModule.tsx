@@ -100,10 +100,10 @@ export const IrrigacaoPivoModule: React.FC = () => {
             <div>
               <div className="flex items-center gap-2">
                 <h1 className="text-xl font-bold text-[#1D4B38]">Manejo de Irrigação & Pivô Central</h1>
-                <span className="px-2 py-0.5 text-[11px] font-semibold bg-cyan-500/20 text-sky-800 border border-cyan-500/30 rounded-full">
+                <span className="px-2 py-0.5 text-[12px] font-semibold bg-cyan-500/20 text-sky-800 border border-cyan-500/30 rounded-full">
                   Balanço Hídrico Penman-Monteith
                 </span>
-                <span className="px-2 py-0.5 text-[11px] font-semibold bg-emerald-500/20 text-emerald-800 border border-emerald-500/30 rounded-full">
+                <span className="px-2 py-0.5 text-[12px] font-semibold bg-emerald-500/20 text-emerald-800 border border-emerald-500/30 rounded-full">
                   Tarifa Noturna -70%
                 </span>
               </div>
@@ -184,7 +184,7 @@ export const IrrigacaoPivoModule: React.FC = () => {
                   <Compass className="w-5 h-5 text-sky-700" />
                   Telemetria do Pivô Central 01 (TAL-03 • 510 ha)
                 </h2>
-                <span className={`px-2 py-0.5 rounded text-[10px] font-bold flex items-center gap-1 ${
+                <span className={`px-2 py-0.5 rounded text-[12px] font-bold flex items-center gap-1 ${
                   iotOnline
                     ? 'bg-emerald-950 text-emerald-700 border border-emerald-800'
                     : 'bg-slate-100 text-slate-700 border border-slate-200'
@@ -197,7 +197,7 @@ export const IrrigacaoPivoModule: React.FC = () => {
                 Bomba rio Teles Pires • Pressão: <b className="text-sky-700 font-mono">{pressaoBar} bar</b> • Vazão: <b className="text-emerald-700 font-mono">{vazaoM3h} m³/h</b>
               </p>
             </div>
-            <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-cyan-500/10 text-sky-800 border border-cyan-500/30 font-mono">
+            <span className="px-2.5 py-1 rounded-full text-[12px] font-bold bg-cyan-500/10 text-sky-800 border border-cyan-500/30 font-mono">
               Ângulo: {anguloAtual}°
             </span>
           </div>
@@ -219,10 +219,10 @@ export const IrrigacaoPivoModule: React.FC = () => {
               </div>
 
               {/* Marcadores Cardeais */}
-              <span className="absolute top-2 text-[10px] font-bold text-slate-500">Norte (0°)</span>
-              <span className="absolute bottom-2 text-[10px] font-bold text-slate-500">Sul (180°)</span>
-              <span className="absolute right-2 text-[10px] font-bold text-slate-500">Leste (90°)</span>
-              <span className="absolute left-2 text-[10px] font-bold text-slate-500">Oeste (270°)</span>
+              <span className="absolute top-2 text-[12px] font-bold text-slate-500">Norte (0°)</span>
+              <span className="absolute bottom-2 text-[12px] font-bold text-slate-500">Sul (180°)</span>
+              <span className="absolute right-2 text-[12px] font-bold text-slate-500">Leste (90°)</span>
+              <span className="absolute left-2 text-[12px] font-bold text-slate-500">Oeste (270°)</span>
             </div>
 
             <div className="space-y-3 text-xs w-full max-w-xs">
@@ -272,7 +272,7 @@ export const IrrigacaoPivoModule: React.FC = () => {
               className="w-full accent-cyan-500 cursor-pointer"
             />
 
-            <div className="flex justify-between text-[11px] text-slate-500">
+            <div className="flex justify-between text-[12px] text-slate-500">
               <span>20% (Lâmina Máxima: 20.0 mm)</span>
               <span>65% (Lâmina Recomendada: {laminaAplicadaMm} mm)</span>
               <span>100% (Lâmina Leve: 4.0 mm)</span>
@@ -301,7 +301,7 @@ export const IrrigacaoPivoModule: React.FC = () => {
                 <div className="w-full bg-slate-200 rounded-full h-2">
                   <div className="bg-cyan-500 h-2 rounded-full" style={{ width: '62%' }}></div>
                 </div>
-                <span className="text-[10px] text-slate-500 mt-1 block">Zona de absorção de raízes secundárias</span>
+                <span className="text-[12px] text-slate-500 mt-1 block">Zona de absorção de raízes secundárias</span>
               </div>
 
               {/* Sonda 40cm */}
@@ -313,7 +313,7 @@ export const IrrigacaoPivoModule: React.FC = () => {
                 <div className="w-full bg-slate-200 rounded-full h-2">
                   <div className="bg-emerald-500 h-2 rounded-full" style={{ width: '70%' }}></div>
                 </div>
-                <span className="text-[10px] text-slate-500 mt-1 block">Pico de densidade de raiz pivotante</span>
+                <span className="text-[12px] text-slate-500 mt-1 block">Pico de densidade de raiz pivotante</span>
               </div>
 
               {/* Sonda 60cm */}
@@ -325,7 +325,7 @@ export const IrrigacaoPivoModule: React.FC = () => {
                 <div className="w-full bg-slate-200 rounded-full h-2">
                   <div className="bg-indigo-500 h-2 rounded-full" style={{ width: '80%' }}></div>
                 </div>
-                <span className="text-[10px] text-slate-500 mt-1 block">Reserva hídrica do subsolo</span>
+                <span className="text-[12px] text-slate-500 mt-1 block">Reserva hídrica do subsolo</span>
               </div>
             </div>
           </div>

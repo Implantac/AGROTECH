@@ -69,7 +69,7 @@ export const UserRoleBar: React.FC<UserRoleBarProps> = ({ onRoleChange, profileI
     <div className="bg-[#0A2016] border-b border-[#184530] px-4 lg:px-8 py-1.5 flex flex-wrap items-center justify-between gap-3 text-xs text-white">
       {/* Perfil & Seletor de Papel RBAC */}
       <div className="flex items-center gap-2">
-        <span className="text-emerald-300 font-bold flex items-center gap-1.5 text-[11px] uppercase tracking-wider">
+        <span className="text-emerald-300 font-bold flex items-center gap-1.5 text-[12px] uppercase tracking-wider">
           <User className="w-3.5 h-3.5 text-emerald-400" />
           <span>Perfil Operacional:</span>
         </span>
@@ -124,7 +124,7 @@ export const UserRoleBar: React.FC<UserRoleBarProps> = ({ onRoleChange, profileI
           </button>
         </div>
 
-        <span className="hidden md:inline text-slate-300 font-medium text-[11px]">({userName})</span>
+        <span className="hidden md:inline text-slate-300 font-medium text-[12px]">({userName})</span>
       </div>
 
       {/* Ações Técnicas & Status de Conexão */}
@@ -148,7 +148,7 @@ export const UserRoleBar: React.FC<UserRoleBarProps> = ({ onRoleChange, profileI
         </button>
 
         {/* Status do Backend & Banco de Dados */}
-        <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#113323] border border-[#1E5239] text-emerald-300 text-[11px] font-bold">
+        <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#113323] border border-[#1E5239] text-emerald-300 text-[12px] font-bold">
           <Database className="w-3 h-3 text-emerald-400" />
           <span>PostGIS • ACID DB</span>
         </div>

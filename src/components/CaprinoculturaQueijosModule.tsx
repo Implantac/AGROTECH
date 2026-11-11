@@ -122,14 +122,14 @@ export const CaprinoculturaQueijosModule: React.FC = () => {
 
           <div className="flex items-center gap-3">
             <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-center min-w-[130px] shadow-inner">
-              <span className="text-[10px] font-bold text-slate-600 uppercase tracking-wider block">Queijo Chèvre</span>
+              <span className="text-[12px] font-bold text-slate-600 uppercase tracking-wider block">Queijo Chèvre</span>
               <span className="text-xl font-black text-amber-700">14.336 kg</span>
-              <span className="text-[10px] text-slate-600 block mt-0.5">120 Matrizes</span>
+              <span className="text-[12px] text-slate-600 block mt-0.5">120 Matrizes</span>
             </div>
             <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-center min-w-[145px] shadow-inner">
-              <span className="text-[10px] font-bold text-slate-600 uppercase tracking-wider block">Faturamento</span>
+              <span className="text-[12px] font-bold text-slate-600 uppercase tracking-wider block">Faturamento</span>
               <span className="text-xl font-black text-emerald-700">R$ 1,36M</span>
-              <span className="text-[10px] text-emerald-700/80 block mt-0.5">57.4% Margem</span>
+              <span className="text-[12px] text-emerald-700/80 block mt-0.5">57.4% Margem</span>
             </div>
           </div>
         </div>
@@ -143,7 +143,7 @@ export const CaprinoculturaQueijosModule: React.FC = () => {
             <Activity className="w-4 h-4 text-amber-700" />
           </div>
           <div className="text-2xl font-black text-slate-900">3.20 L / cabra / dia</div>
-          <div className="text-[11px] text-emerald-700 font-medium mt-1 flex items-center gap-1">
+          <div className="text-[12px] text-emerald-700 font-medium mt-1 flex items-center gap-1">
             <CheckCircle2 className="w-3.5 h-3.5" />
             280 dias de persistência
           </div>
@@ -155,7 +155,7 @@ export const CaprinoculturaQueijosModule: React.FC = () => {
             <Milk className="w-4 h-4 text-sky-700" />
           </div>
           <div className="text-2xl font-black text-sky-700">7.5 L / kg Chèvre</div>
-          <div className="text-[11px] text-slate-600 font-medium mt-1">
+          <div className="text-[12px] text-slate-600 font-medium mt-1">
             Massa Lática com Drenagem Lenta
           </div>
         </div>
@@ -166,7 +166,7 @@ export const CaprinoculturaQueijosModule: React.FC = () => {
             <Award className="w-4 h-4 text-emerald-700" />
           </div>
           <div className="text-2xl font-black text-emerald-700">R$ 95,00 / kg</div>
-          <div className="text-[11px] text-slate-600 font-medium mt-1">
+          <div className="text-[12px] text-slate-600 font-medium mt-1">
             Mercado Gastronômico e Empórios
           </div>
         </div>
@@ -177,7 +177,7 @@ export const CaprinoculturaQueijosModule: React.FC = () => {
             <DollarSign className="w-4 h-4 text-teal-700" />
           </div>
           <div className="text-2xl font-black text-teal-700">R$ 781.920,00</div>
-          <div className="text-[11px] text-slate-600 font-medium mt-1">
+          <div className="text-[12px] text-slate-600 font-medium mt-1">
             R$ 6.516,00 por matriz ao ano
           </div>
         </div>
@@ -265,7 +265,7 @@ export const CaprinoculturaQueijosModule: React.FC = () => {
                     <tr key={l.id} className="hover:bg-slate-50/80 transition-colors">
                       <td className="py-3.5 px-3">
                         <div className="font-bold text-slate-900">{l.identificacao}</div>
-                        <div className="text-[11px] text-slate-600 font-mono">{l.id}</div>
+                        <div className="text-[12px] text-slate-600 font-mono">{l.id}</div>
                       </td>
                       <td className="py-3.5 px-3 text-amber-800 font-semibold">{l.raca}</td>
                       <td className="py-3.5 px-3 font-mono text-slate-800">{l.matrizesLactacao} cab</td>
@@ -274,7 +274,7 @@ export const CaprinoculturaQueijosModule: React.FC = () => {
                       <td className="py-3.5 px-3 font-mono text-slate-900">{l.ccsMilCelulasMl} mil</td>
                       <td className="py-3.5 px-3 text-amber-800 font-semibold">{l.destinoLeite}</td>
                       <td className="py-3.5 px-3">
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-800 border border-emerald-500/30">
+                        <span className="px-2 py-0.5 rounded-full text-[12px] font-bold bg-emerald-500/20 text-emerald-800 border border-emerald-500/30">
                           {l.status}
                         </span>
                       </td>
@@ -302,13 +302,13 @@ export const CaprinoculturaQueijosModule: React.FC = () => {
             <div className="space-y-3 text-xs">
               <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                 <span className="font-bold text-slate-900 block">Chèvre Tradicional em Tronco</span>
-                <span className="text-slate-600 text-[11px] block mt-0.5">
+                <span className="text-slate-600 text-[12px] block mt-0.5">
                   Coagulação predominantemente lática (24 horas), textura aveludada e cobertura com carvão vegetal alimentício ou cinzas nobres.
                 </span>
               </div>
               <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                 <span className="font-bold text-slate-900 block">Crottin de Chavignol Maturado</span>
-                <span className="text-slate-600 text-[11px] block mt-0.5">
+                <span className="text-slate-600 text-[12px] block mt-0.5">
                   Maturado por 3 a 6 semanas sob umidade de 85% e temperatura de 11°C, desenvolvendo mofo branco Geotrichum candidum.
                 </span>
               </div>
@@ -352,21 +352,21 @@ export const CaprinoculturaQueijosModule: React.FC = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Calibração Específica</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Calibração Específica</span>
                 <span className="text-2xl font-black text-slate-900 font-mono">Fluoro-Óptica</span>
-                <span className="text-[11px] text-emerald-700 block">Distingue glóbulos de leucócitos</span>
+                <span className="text-[12px] text-emerald-700 block">Distingue glóbulos de leucócitos</span>
               </div>
 
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Controle de CAE</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Controle de CAE</span>
                 <span className="text-2xl font-black text-emerald-700 font-mono">100% Negativo</span>
-                <span className="text-[11px] text-slate-600 block">Artrite Encefalite Caprina (Livre)</span>
+                <span className="text-[12px] text-slate-600 block">Artrite Encefalite Caprina (Livre)</span>
               </div>
 
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Linha de Ordenha</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Linha de Ordenha</span>
                 <span className="text-2xl font-black text-amber-700 font-mono">Circuito Fechado</span>
-                <span className="text-[11px] text-slate-600 block">Inox 316L sanitário</span>
+                <span className="text-[12px] text-slate-600 block">Inox 316L sanitário</span>
               </div>
             </div>
           </div>
@@ -455,35 +455,35 @@ export const CaprinoculturaQueijosModule: React.FC = () => {
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Leite Coletado</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Leite Coletado</span>
                 <span className="font-mono font-bold text-slate-900 text-base">
                   {(metricas.volumeTotalLeiteAnoLitros / 1000).toFixed(0)}k L
                 </span>
-                <span className="text-[10px] text-slate-600 block">{matrizesTotais} matrizes</span>
+                <span className="text-[12px] text-slate-600 block">{matrizesTotais} matrizes</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Queijo Produzido</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Queijo Produzido</span>
                 <span className="font-mono font-bold text-amber-700 text-base">
                   {metricas.queijoProduzidoKg.toLocaleString()} kg
                 </span>
-                <span className="text-[10px] text-amber-700/80 block">7.5 L/kg rendimento</span>
+                <span className="text-[12px] text-amber-700/80 block">7.5 L/kg rendimento</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Receita Bruta</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Receita Bruta</span>
                 <span className="font-mono font-bold text-slate-900 text-base">
                   R$ {(metricas.receitaBrutaReais / 1000000).toFixed(2)}M
                 </span>
-                <span className="text-[10px] text-slate-600 block">Venda Boutique</span>
+                <span className="text-[12px] text-slate-600 block">Venda Boutique</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Lucro Líquido</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Lucro Líquido</span>
                 <span className="font-mono font-bold text-emerald-700 text-base">
                   R$ {(metricas.lucroLiquidoReais / 1000).toFixed(0)}k
                 </span>
-                <span className="text-[10px] text-emerald-700/80 block">{metricas.margemLiquidaPct}% margem</span>
+                <span className="text-[12px] text-emerald-700/80 block">{metricas.margemLiquidaPct}% margem</span>
               </div>
             </div>
 

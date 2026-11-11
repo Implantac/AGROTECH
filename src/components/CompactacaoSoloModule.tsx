@@ -123,7 +123,7 @@ export const CompactacaoSoloModule: React.FC = () => {
               Exportar Prescrição VRA (ISO-XML)
             </button>
             <div className="text-right pl-4 border-l border-slate-200 hidden sm:block">
-              <div className="text-[11px] text-slate-500">Economia no Talhão</div>
+              <div className="text-[12px] text-slate-500">Economia no Talhão</div>
               <div className="text-lg font-bold text-amber-700">
                 R$ {economiaFinanceiraReais.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
               </div>
@@ -214,7 +214,7 @@ export const CompactacaoSoloModule: React.FC = () => {
                         <span className="w-2 h-2 rounded-full bg-emerald-500" />
                       )}
                     </div>
-                    <div className="text-[11px] text-slate-500 mt-1 truncate">{pt.talhao}</div>
+                    <div className="text-[12px] text-slate-500 mt-1 truncate">{pt.talhao}</div>
                   </button>
                 );
               })}
@@ -242,7 +242,7 @@ export const CompactacaoSoloModule: React.FC = () => {
                       <span className="font-semibold text-slate-800 flex items-center gap-2">
                         <span className="font-mono text-slate-500">{camada.faixaCm}</span>
                         {isCritico && (
-                          <span className="px-1.5 py-0.2 bg-rose-50 text-rose-800 border border-rose-200 rounded text-[10px] font-bold">
+                          <span className="px-1.5 py-0.2 bg-rose-50 text-rose-800 border border-rose-200 rounded text-[12px] font-bold">
                             Pé de Grade
                           </span>
                         )}
@@ -393,7 +393,7 @@ export const CompactacaoSoloModule: React.FC = () => {
 
               <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-lg flex items-center justify-between">
                 <div>
-                  <div className="text-[10px] uppercase font-bold text-emerald-800">Economia Financeira Líquida</div>
+                  <div className="text-[12px] uppercase font-bold text-emerald-800">Economia Financeira Líquida</div>
                   <div className="text-lg font-black text-emerald-900">
                     R$ {economiaFinanceiraReais.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                   </div>

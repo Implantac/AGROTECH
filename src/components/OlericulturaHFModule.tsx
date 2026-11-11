@@ -172,7 +172,7 @@ export const OlericulturaHFModule: React.FC = () => {
             {hfMetrics.producaoTotalTon.toLocaleString('pt-BR', { maximumFractionDigits: 0 })}{' '}
             <span className="text-xs font-normal text-slate-600">ton</span>
           </div>
-          <p className="text-[11px] text-slate-500 mt-1">
+          <p className="text-[12px] text-slate-500 mt-1">
             {Math.round(hfMetrics.caixasTotaisGeral).toLocaleString('pt-BR')} caixas de 20 kg colhidas.
           </p>
         </div>
@@ -186,7 +186,7 @@ export const OlericulturaHFModule: React.FC = () => {
           <div className="text-2xl font-black mt-2 font-mono text-amber-700">
             R$ {hfMetrics.faturamentoBrutoReais.toLocaleString('pt-BR', { maximumFractionDigits: 0 })}
           </div>
-          <p className="text-[11px] text-slate-500 mt-1">
+          <p className="text-[12px] text-slate-500 mt-1">
             Média de R$ {hfMetrics.faturamentoPorHaReais.toLocaleString('pt-BR', { maximumFractionDigits: 0 })} / ha.
           </p>
         </div>
@@ -200,7 +200,7 @@ export const OlericulturaHFModule: React.FC = () => {
           <div className="text-2xl font-black mt-2 font-mono text-emerald-700">
             R$ {hfMetrics.margemLiquidaReais.toLocaleString('pt-BR', { maximumFractionDigits: 0 })}
           </div>
-          <p className="text-[11px] text-slate-500 mt-1">
+          <p className="text-[12px] text-slate-500 mt-1">
             Retorno líquido: R$ {hfMetrics.margemLiquidaPorHaReais.toLocaleString('pt-BR', { maximumFractionDigits: 0 })} / ha.
           </p>
         </div>
@@ -215,7 +215,7 @@ export const OlericulturaHFModule: React.FC = () => {
             {Math.round(hfMetrics.totalCaixasCat1).toLocaleString('pt-BR')}{' '}
             <span className="text-xs font-normal text-slate-600">cx</span>
           </div>
-          <p className="text-[11px] text-slate-500 mt-1">
+          <p className="text-[12px] text-slate-500 mt-1">
             Preço de ponta: R$ {precoCaixaCat1Reais.toFixed(2)} por caixa.
           </p>
         </div>
@@ -260,11 +260,11 @@ export const OlericulturaHFModule: React.FC = () => {
                         {l.id}
                       </span>
                       <h4 className="text-xs font-bold text-slate-900">{l.cultura}</h4>
-                      <span className="text-[11px] text-slate-600 font-mono">({l.variedade})</span>
+                      <span className="text-[12px] text-slate-600 font-mono">({l.variedade})</span>
                     </div>
 
                     <span
-                      className={`px-2 py-0.5 rounded text-[10px] font-mono border ${
+                      className={`px-2 py-0.5 rounded text-[12px] font-mono border ${
                         l.riscoRequeima === 'BAIXO'
                           ? 'bg-emerald-500/20 text-emerald-800 border-emerald-500/30'
                           : l.riscoRequeima === 'MODERADO'
@@ -276,7 +276,7 @@ export const OlericulturaHFModule: React.FC = () => {
                     </span>
                   </div>
 
-                  <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-900 text-[11px] font-mono text-slate-600">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-900 text-[12px] font-mono text-slate-600">
                     <span>Área: <strong className="text-white">{l.areaHa} ha</strong></span>
                     <span>Produtividade: <strong className="text-red-400">{l.produtividadeTonHa} ton/ha</strong> ({loteTon.toFixed(0)} t)</span>
                     <span>Cat 1: <strong className="text-emerald-700">{l.pctCat1}%</strong></span>

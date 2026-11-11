@@ -348,19 +348,19 @@ export const MonitoramentoFilaTerminaisModule: React.FC = () => {
             <div className="p-4 bg-slate-50/50 rounded-xl border border-slate-200">
               <span className="text-xs text-slate-600">Tempo de Ciclo Meta</span>
               <p className="text-lg font-bold text-slate-900 mt-1">12 a 15 min</p>
-              <span className="text-[11px] text-slate-500">Por conjunto bitrem/rodotrem</span>
+              <span className="text-[12px] text-slate-500">Por conjunto bitrem/rodotrem</span>
             </div>
 
             <div className="p-4 bg-slate-50/50 rounded-xl border border-slate-200">
               <span className="text-xs text-slate-600">Amostragem Rápida</span>
               <p className="text-lg font-bold text-emerald-700 mt-1">90 segundos</p>
-              <span className="text-[11px] text-emerald-500/80">Calador automático multi-ponto</span>
+              <span className="text-[12px] text-emerald-500/80">Calador automático multi-ponto</span>
             </div>
 
             <div className="p-4 bg-slate-50/50 rounded-xl border border-slate-200">
               <span className="text-xs text-slate-600">Vazão dos Redleres</span>
               <p className="text-lg font-bold text-sky-400 mt-1">1.200 t/hora</p>
-              <span className="text-[11px] text-slate-500">Alimentação direta dos silos pulmão</span>
+              <span className="text-[12px] text-slate-500">Alimentação direta dos silos pulmão</span>
             </div>
           </div>
         </div>

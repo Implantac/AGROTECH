@@ -346,19 +346,19 @@ export const ArmazenagemTermometriaOrvalhoModule: React.FC = () => {
             <div className="p-4 bg-slate-50/50 rounded-xl border border-slate-200">
               <span className="text-xs text-slate-600">Sensores por Cabo</span>
               <p className="text-lg font-bold text-slate-900 mt-1">12 sensores / pêndulo</p>
-              <span className="text-[11px] text-slate-600">Mapeamento 3D da massa</span>
+              <span className="text-[12px] text-slate-600">Mapeamento 3D da massa</span>
             </div>
 
             <div className="p-4 bg-slate-50/50 rounded-xl border border-slate-200">
               <span className="text-xs text-slate-600">Alarme de Proliferação</span>
               <p className="text-lg font-bold text-rose-700 mt-1">Acima de 32°C</p>
-              <span className="text-[11px] text-rose-700">Expurgo com fosfina recomendado</span>
+              <span className="text-[12px] text-rose-700">Expurgo com fosfina recomendado</span>
             </div>
 
             <div className="p-4 bg-slate-50/50 rounded-xl border border-slate-200">
               <span className="text-xs text-slate-600">Conformidade CONAB</span>
               <p className="text-lg font-bold text-emerald-700 mt-1">Padrão Tipo 1</p>
-              <span className="text-[11px] text-slate-600">Zero avariados por queima</span>
+              <span className="text-[12px] text-slate-600">Zero avariados por queima</span>
             </div>
           </div>
         </div>

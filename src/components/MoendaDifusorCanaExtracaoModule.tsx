@@ -329,19 +329,19 @@ export const MoendaDifusorCanaExtracaoModule: React.FC = () => {
             <div className="p-4 bg-slate-50/50 rounded-xl border border-slate-200">
               <span className="text-xs text-slate-600">Umidade do Bagaço</span>
               <p className="text-lg font-bold text-emerald-700 mt-1">48.5% UR</p>
-              <span className="text-[11px] text-slate-600">Poder calorífico superior (PCS) elevado</span>
+              <span className="text-[12px] text-slate-600">Poder calorífico superior (PCS) elevado</span>
             </div>
 
             <div className="p-4 bg-slate-50/50 rounded-xl border border-slate-200">
               <span className="text-xs text-slate-600">Pressão de Vapor</span>
               <p className="text-lg font-bold text-yellow-400 mt-1">67 bar / 520°C</p>
-              <span className="text-[11px] text-slate-600">Ciclo térmico de alta eficiência</span>
+              <span className="text-[12px] text-slate-600">Ciclo térmico de alta eficiência</span>
             </div>
 
             <div className="p-4 bg-slate-50/50 rounded-xl border border-slate-200">
               <span className="text-xs text-slate-600">Exportação CCEE</span>
               <p className="text-lg font-bold text-slate-900 mt-1">+85 kWh/t exportados</p>
-              <span className="text-[11px] text-slate-600">Receita complementar de bioeletricidade</span>
+              <span className="text-[12px] text-slate-600">Receita complementar de bioeletricidade</span>
             </div>
           </div>
         </div>

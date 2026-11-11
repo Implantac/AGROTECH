@@ -165,7 +165,7 @@ export const AviculturaClimatizadaModule: React.FC = () => {
             {aviculturaMetrics.iepMedioPonderado.toFixed(1)}{' '}
             <span className="text-xs font-normal text-slate-600">pontos</span>
           </div>
-          <p className="text-[11px] text-slate-500 mt-1">
+          <p className="text-[12px] text-slate-500 mt-1">
             Meta exportação: &gt; 400 pts (Mortalidade: {aviculturaMetrics.mortalidadeMediaPct.toFixed(1)}%).
           </p>
         </div>
@@ -180,7 +180,7 @@ export const AviculturaClimatizadaModule: React.FC = () => {
             {(aviculturaMetrics.totalBiomassaKg / 1000).toFixed(1)}{' '}
             <span className="text-xs font-normal text-slate-600">toneladas</span>
           </div>
-          <p className="text-[11px] text-slate-500 mt-1">
+          <p className="text-[12px] text-slate-500 mt-1">
             {aviculturaMetrics.totalAvesVivas.toLocaleString('pt-BR')} aves em {galpoes.length} galpões climatizados.
           </p>
         </div>
@@ -194,7 +194,7 @@ export const AviculturaClimatizadaModule: React.FC = () => {
           <div className="text-2xl font-black mt-2 font-mono text-amber-700">
             R$ {aviculturaMetrics.faturamentoTotalReais.toLocaleString('pt-BR', { maximumFractionDigits: 0 })}
           </div>
-          <p className="text-[11px] text-slate-500 mt-1">
+          <p className="text-[12px] text-slate-500 mt-1">
             Cotação: R$ {precoKgVivoFrangoReais.toFixed(2)}/kg vivo integrado.
           </p>
         </div>
@@ -209,7 +209,7 @@ export const AviculturaClimatizadaModule: React.FC = () => {
             R$ {aviculturaMetrics.margemLoteReais.toLocaleString('pt-BR', { maximumFractionDigits: 0 })}{' '}
             <span className="text-xs font-normal text-emerald-700">/ ciclo</span>
           </div>
-          <p className="text-[11px] text-slate-500 mt-1">
+          <p className="text-[12px] text-slate-500 mt-1">
             Custo elétrico climatização: R$ {aviculturaMetrics.custoEnergiaTotalReais.toLocaleString('pt-BR')}.
           </p>
         </div>
@@ -251,14 +251,14 @@ export const AviculturaClimatizadaModule: React.FC = () => {
                         {g.id}
                       </span>
                       <h4 className="text-xs font-bold text-slate-900">{g.nome}</h4>
-                      <span className="text-[11px] text-slate-600 font-mono">({g.linhagem})</span>
+                      <span className="text-[12px] text-slate-600 font-mono">({g.linhagem})</span>
                     </div>
-                    <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-800 text-[10px] font-mono border border-emerald-500/30">
+                    <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-800 text-[12px] font-mono border border-emerald-500/30">
                       IEP: {iep.toFixed(1)} pts • CA: {g.conversaoAlimentar}
                     </span>
                   </div>
 
-                  <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-900 text-[11px] font-mono text-slate-600">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-900 text-[12px] font-mono text-slate-600">
                     <span>Alojadas: <strong className="text-white">{g.avesAlojadas.toLocaleString('pt-BR')}</strong> ({g.idadeDias} dias)</span>
                     <span>Peso Médio: <strong className="text-sky-700">{g.pesoMedioKg.toFixed(2)} kg</strong></span>
                     <span>Ambiência: <strong className="text-amber-700">{g.temperaturaAtual}°C</strong> ({g.umidadeRelativaPct}% UR • {g.velocidadeArMs} m/s)</span>

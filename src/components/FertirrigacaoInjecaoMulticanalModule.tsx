@@ -345,19 +345,19 @@ export const FertirrigacaoInjecaoMulticanalModule: React.FC = () => {
             <div className="p-4 bg-slate-50/50 rounded-xl border border-slate-200">
               <span className="text-xs text-slate-600">Tanque A</span>
               <p className="text-lg font-bold text-sky-700 mt-1">Cálcio & Ferro Quelatado</p>
-              <span className="text-[11px] text-slate-600">Zero presença de enxofre ou fósforo</span>
+              <span className="text-[12px] text-slate-600">Zero presença de enxofre ou fósforo</span>
             </div>
 
             <div className="p-4 bg-slate-50/50 rounded-xl border border-slate-200">
               <span className="text-xs text-slate-600">Tanque B</span>
               <p className="text-lg font-bold text-emerald-700 mt-1">Sulfatos & Fosfatos</p>
-              <span className="text-[11px] text-slate-600">Dissolução completa e límpida</span>
+              <span className="text-[12px] text-slate-600">Dissolução completa e límpida</span>
             </div>
 
             <div className="p-4 bg-slate-50/50 rounded-xl border border-slate-200">
               <span className="text-xs text-slate-600">Mistura na Linha Principal</span>
               <p className="text-lg font-bold text-yellow-400 mt-1">Diluição 1:200 Dinâmica</p>
-              <span className="text-[11px] text-slate-600">Sem contato concentrado dos sais</span>
+              <span className="text-[12px] text-slate-600">Sem contato concentrado dos sais</span>
             </div>
           </div>
         </div>

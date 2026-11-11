@@ -354,19 +354,19 @@ export const AviculturaPosturaOvosModule: React.FC = () => {
             <div className="p-4 bg-slate-50/50 rounded-xl border border-slate-200">
               <span className="text-xs text-slate-600">Coloração de Gema</span>
               <p className="text-lg font-bold text-amber-700 mt-1">Leque DSM 13 a 14</p>
-              <span className="text-[11px] text-slate-500">Laranja intenso natural</span>
+              <span className="text-[12px] text-slate-500">Laranja intenso natural</span>
             </div>
 
             <div className="p-4 bg-slate-50/50 rounded-xl border border-slate-200">
               <span className="text-xs text-slate-600">Enriquecimento Ômega-3</span>
               <p className="text-lg font-bold text-emerald-700 mt-1">+180 mg DHA/ovo</p>
-              <span className="text-[11px] text-emerald-500/80">Adição de farelo de linhaça</span>
+              <span className="text-[12px] text-emerald-500/80">Adição de farelo de linhaça</span>
             </div>
 
             <div className="p-4 bg-slate-50/50 rounded-xl border border-slate-200">
               <span className="text-xs text-slate-600">Certificação Cage-Free</span>
               <p className="text-lg font-bold text-slate-900 mt-1">HFAC / Certified Humane</p>
-              <span className="text-[11px] text-slate-500">Prêmio de R$ 1,80 a R$ 2,50 por dúzia</span>
+              <span className="text-[12px] text-slate-500">Prêmio de R$ 1,80 a R$ 2,50 por dúzia</span>
             </div>
           </div>
         </div>

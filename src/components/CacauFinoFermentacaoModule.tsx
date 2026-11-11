@@ -371,17 +371,17 @@ export const CacauFinoFermentacaoModule: React.FC = () => {
             <div className="p-4 bg-slate-50/50 rounded-xl border border-slate-200">
               <span className="text-xs text-slate-600">Espessura da Camada</span>
               <p className="text-lg font-bold text-slate-900 mt-1">4 a 5 cm</p>
-              <span className="text-[11px] text-slate-500">Rodo de madeira a cada 2h</span>
+              <span className="text-[12px] text-slate-500">Rodo de madeira a cada 2h</span>
             </div>
             <div className="p-4 bg-slate-50/50 rounded-xl border border-slate-200">
               <span className="text-xs text-slate-600">Umidade Final Segura</span>
               <p className="text-lg font-bold text-emerald-700 mt-1">7.0% ± 0.5%</p>
-              <span className="text-[11px] text-emerald-500/80">Sem risco de mofo em sacaria de juta</span>
+              <span className="text-[12px] text-emerald-500/80">Sem risco de mofo em sacaria de juta</span>
             </div>
             <div className="p-4 bg-slate-50/50 rounded-xl border border-slate-200">
               <span className="text-xs text-slate-600">Armazenamento</span>
               <p className="text-lg font-bold text-amber-700 mt-1">Sacos de Juta 60kg</p>
-              <span className="text-[11px] text-slate-500">Estrados a 20cm do piso</span>
+              <span className="text-[12px] text-slate-500">Estrados a 20cm do piso</span>
             </div>
           </div>
         </div>

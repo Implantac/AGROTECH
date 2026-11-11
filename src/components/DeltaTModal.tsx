@@ -58,7 +58,7 @@ export const DeltaTModal: React.FC<DeltaTModalProps> = ({
               <span className="text-2xl font-black font-mono text-emerald-800">
                 {deltaTC} °C
               </span>
-              <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">
+              <span className="px-2 py-0.5 rounded text-[12px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">
                 {isOptimal ? 'JANELA SEGURA' : 'ALERTA TÉCNICO'}
               </span>
             </div>
@@ -66,7 +66,7 @@ export const DeltaTModal: React.FC<DeltaTModalProps> = ({
 
           {/* Barra de Faixas de Delta T */}
           <div className="space-y-1">
-            <div className="flex justify-between text-[10px] text-slate-500 font-mono">
+            <div className="flex justify-between text-[12px] text-slate-500 font-mono">
               <span>0°C (Inversão)</span>
               <span className="text-emerald-700 font-bold">2°C a 8°C (Janela Ideal)</span>
               <span>12°C (Evaporação)</span>
@@ -85,28 +85,28 @@ export const DeltaTModal: React.FC<DeltaTModalProps> = ({
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs font-mono">
           <div className="p-2.5 bg-slate-50 border border-slate-200 rounded-xl">
-            <span className="text-[10px] text-slate-500 block">TEMP. SECO</span>
+            <span className="text-[12px] text-slate-500 block">TEMP. SECO</span>
             <span className="font-bold text-slate-900 text-sm">{tempArC}°C</span>
           </div>
           <div className="p-2.5 bg-slate-50 border border-slate-200 rounded-xl">
-            <span className="text-[10px] text-slate-500 block">TEMP. ÚMIDO</span>
+            <span className="text-[12px] text-slate-500 block">TEMP. ÚMIDO</span>
             <span className="font-bold text-sky-700 text-sm">{tempBulboUmidoC}°C</span>
           </div>
           <div className="p-2.5 bg-slate-50 border border-slate-200 rounded-xl">
-            <span className="text-[10px] text-slate-500 block">UMIDADE REL.</span>
+            <span className="text-[12px] text-slate-500 block">UMIDADE REL.</span>
             <span className="font-bold text-emerald-700 text-sm">{umidadeRelativaPct}%</span>
           </div>
           <div className="p-2.5 bg-slate-50 border border-slate-200 rounded-xl">
-            <span className="text-[10px] text-slate-500 block">VELOC. VENTO</span>
+            <span className="text-[12px] text-slate-500 block">VELOC. VENTO</span>
             <span className="font-bold text-amber-700 text-sm">{ventoKmH} km/h</span>
           </div>
         </div>
 
-        <div className="text-[11px] text-slate-600 pt-2 border-t border-slate-200 space-y-1">
+        <div className="text-[12px] text-slate-600 pt-2 border-t border-slate-200 space-y-1">
           <p className="font-bold text-slate-800">
             Regra Agronômica Internacional ASABE S572:
           </p>
-          <ul className="list-disc list-inside space-y-0.5 text-slate-600 text-[10px]">
+          <ul className="list-disc list-inside space-y-0.5 text-slate-600 text-[12px]">
             <li><strong>Abaixo de 2°C:</strong> As gotas não assentam; risco severo de deriva por inversão térmica.</li>
             <li><strong>Entre 2°C e 8°C:</strong> Janela de ouro. Deposição máxima da calda no alvo foliar.</li>
             <li><strong>Acima de 8°C:</strong> A gota evapora antes de tocar na folha; ineficiência química severa.</li>

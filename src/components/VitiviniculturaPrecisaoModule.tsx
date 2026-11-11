@@ -158,7 +158,7 @@ export const VitiviniculturaPrecisaoModule: React.FC = () => {
             {vitiMetrics.indiceMaturacaoGeral.toFixed(1)}{' '}
             <span className="text-xs font-normal text-slate-600">Brix/Acidez</span>
           </div>
-          <p className="text-[11px] text-slate-500 mt-1">
+          <p className="text-[12px] text-slate-500 mt-1">
             Acidez média: {vitiMetrics.acidezMedia.toFixed(2)} g/L ácido tartárico.
           </p>
         </div>
@@ -173,7 +173,7 @@ export const VitiviniculturaPrecisaoModule: React.FC = () => {
             {vitiMetrics.garrafasVinho750ml.toLocaleString('pt-BR')}{' '}
             <span className="text-xs font-normal text-slate-600">garrafas (750ml)</span>
           </div>
-          <p className="text-[11px] text-slate-500 mt-1">
+          <p className="text-[12px] text-slate-500 mt-1">
             Produção de {(vitiMetrics.producaoTotalKg / 1000).toFixed(1)} ton de uva em {vitiMetrics.areaTotalHa} ha.
           </p>
         </div>
@@ -187,7 +187,7 @@ export const VitiviniculturaPrecisaoModule: React.FC = () => {
           <div className="text-2xl font-black mt-2 font-mono text-amber-700">
             R$ {vitiMetrics.faturamentoBrutoReais.toLocaleString('pt-BR', { maximumFractionDigits: 0 })}
           </div>
-          <p className="text-[11px] text-slate-500 mt-1">
+          <p className="text-[12px] text-slate-500 mt-1">
             Cotação: R$ {precoUvaKgReais.toFixed(2)}/kg de uva vinífera.
           </p>
         </div>
@@ -202,7 +202,7 @@ export const VitiviniculturaPrecisaoModule: React.FC = () => {
             R$ {vitiMetrics.margemLiquidaReais.toLocaleString('pt-BR', { maximumFractionDigits: 0 })}{' '}
             <span className="text-xs font-normal text-slate-600">/ safra</span>
           </div>
-          <p className="text-[11px] text-slate-500 mt-1">
+          <p className="text-[12px] text-slate-500 mt-1">
             Retorno de R$ {vitiMetrics.margemPorHaReais.toFixed(0)}/ha no vinhedo.
           </p>
         </div>
@@ -244,10 +244,10 @@ export const VitiviniculturaPrecisaoModule: React.FC = () => {
                         {p.id}
                       </span>
                       <h4 className="text-xs font-bold text-slate-900">{p.cultivar}</h4>
-                      <span className="text-[11px] text-slate-600 font-mono">({p.anoPlantio})</span>
+                      <span className="text-[12px] text-slate-600 font-mono">({p.anoPlantio})</span>
                     </div>
                     <span
-                      className={`px-2 py-0.5 rounded text-[10px] font-mono border ${
+                      className={`px-2 py-0.5 rounded text-[12px] font-mono border ${
                         p.statusMaturacao === 'PONTO_OTIMO_COLHEITA'
                           ? 'bg-emerald-500/20 text-emerald-800 border-emerald-500/30'
                           : 'bg-amber-500/20 text-amber-800 border-amber-500/30'
@@ -257,7 +257,7 @@ export const VitiviniculturaPrecisaoModule: React.FC = () => {
                     </span>
                   </div>
 
-                  <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-900 text-[11px] font-mono text-slate-600">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-900 text-[12px] font-mono text-slate-600">
                     <span>Área: <strong className="text-white">{p.areaHa} ha</strong></span>
                     <span>°Brix: <strong className="text-purple-700">{p.grauBrix}°</strong></span>
                     <span>Acidez: <strong className="text-pink-400">{p.acidezGL} g/L</strong> (pH {p.phMosto})</span>

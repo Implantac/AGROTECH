@@ -149,14 +149,14 @@ export const CuniculturaIndustrialModule: React.FC = () => {
 
           <div className="flex items-center gap-3">
             <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-center min-w-[130px] shadow-inner">
-              <span className="text-[10px] font-bold text-slate-600 uppercase tracking-wider block">Matrizes Ativas</span>
+              <span className="text-[12px] font-bold text-slate-600 uppercase tracking-wider block">Matrizes Ativas</span>
               <span className="text-xl font-black text-amber-700">400 cab</span>
-              <span className="text-[10px] text-slate-600 block mt-0.5">Nova Zelândia & Calif.</span>
+              <span className="text-[12px] text-slate-600 block mt-0.5">Nova Zelândia & Calif.</span>
             </div>
             <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-center min-w-[145px] shadow-inner">
-              <span className="text-[10px] font-bold text-slate-600 uppercase tracking-wider block">Abate Anual</span>
+              <span className="text-[12px] font-bold text-slate-600 uppercase tracking-wider block">Abate Anual</span>
               <span className="text-xl font-black text-emerald-700">19.552 cab</span>
-              <span className="text-[10px] text-emerald-700/80 block mt-0.5">29,4 ton carcaça</span>
+              <span className="text-[12px] text-emerald-700/80 block mt-0.5">29,4 ton carcaça</span>
             </div>
           </div>
         </div>
@@ -170,7 +170,7 @@ export const CuniculturaIndustrialModule: React.FC = () => {
             <Activity className="w-4 h-4 text-emerald-700" />
           </div>
           <div className="text-2xl font-black text-slate-900">52 coelhos / ano</div>
-          <div className="text-[11px] text-emerald-700 font-medium mt-1 flex items-center gap-1">
+          <div className="text-[12px] text-emerald-700 font-medium mt-1 flex items-center gap-1">
             <CheckCircle2 className="w-3.5 h-3.5" />
             6.5 partos • 8.0 desmamados
           </div>
@@ -182,7 +182,7 @@ export const CuniculturaIndustrialModule: React.FC = () => {
             <Scale className="w-4 h-4 text-amber-700" />
           </div>
           <div className="text-2xl font-black text-amber-700">58.0%</div>
-          <div className="text-[11px] text-slate-600 font-medium mt-1">
+          <div className="text-[12px] text-slate-600 font-medium mt-1">
             1,51 kg carcaça limpa por animal
           </div>
         </div>
@@ -193,7 +193,7 @@ export const CuniculturaIndustrialModule: React.FC = () => {
             <Box className="w-4 h-4 text-sky-700" />
           </div>
           <div className="text-2xl font-black text-sky-700">2.85 kg/kg</div>
-          <div className="text-[11px] text-slate-600 font-medium mt-1">
+          <div className="text-[12px] text-slate-600 font-medium mt-1">
             Ração Peletizada com Alfafa
           </div>
         </div>
@@ -204,7 +204,7 @@ export const CuniculturaIndustrialModule: React.FC = () => {
             <DollarSign className="w-4 h-4 text-emerald-700" />
           </div>
           <div className="text-2xl font-black text-emerald-700">R$ 817.351,20</div>
-          <div className="text-[11px] text-slate-600 font-medium mt-1">
+          <div className="text-[12px] text-slate-600 font-medium mt-1">
             Margem Líquida de 58.6%
           </div>
         </div>
@@ -291,11 +291,11 @@ export const CuniculturaIndustrialModule: React.FC = () => {
                     <tr key={l.id} className="hover:bg-slate-50/80 transition-colors">
                       <td className="py-3.5 px-3">
                         <div className="font-bold text-slate-900">{l.identificacao}</div>
-                        <div className="text-[11px] text-slate-600 font-mono">{l.id}</div>
+                        <div className="text-[12px] text-slate-600 font-mono">{l.id}</div>
                       </td>
                       <td className="py-3.5 px-3 text-slate-900">{l.raca}</td>
                       <td className="py-3.5 px-3">
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-800 border border-amber-500/30">
+                        <span className="px-2 py-0.5 rounded-full text-[12px] font-bold bg-amber-500/20 text-amber-800 border border-amber-500/30">
                           {l.estagio}
                         </span>
                       </td>
@@ -305,7 +305,7 @@ export const CuniculturaIndustrialModule: React.FC = () => {
                       <td className="py-3.5 px-3 font-mono text-emerald-700">{l.pesoMedioKg} kg</td>
                       <td className="py-3.5 px-3 font-mono text-sky-700">{l.temperaturaGalpaoC}°C</td>
                       <td className="py-3.5 px-3">
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-800 border border-emerald-500/30">
+                        <span className="px-2 py-0.5 rounded-full text-[12px] font-bold bg-emerald-500/20 text-emerald-800 border border-emerald-500/30">
                           {l.taxaOcupacaoGaiolaPct}% Ocupado
                         </span>
                       </td>
@@ -333,25 +333,25 @@ export const CuniculturaIndustrialModule: React.FC = () => {
             <div className="space-y-3 text-xs">
               <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                 <span className="font-bold text-slate-900 block">Dia 0: Inseminação Artificial (IA)</span>
-                <span className="text-slate-600 text-[11px] block mt-0.5">
+                <span className="text-slate-600 text-[12px] block mt-0.5">
                   Inseminação simultânea das matrizes 11 dias pós-parto anterior (ritmo semi-intensivo).
                 </span>
               </div>
               <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                 <span className="font-bold text-slate-900 block">Dia 12 a 14: Palpação Abdominal</span>
-                <span className="text-slate-600 text-[11px] block mt-0.5">
+                <span className="text-slate-600 text-[12px] block mt-0.5">
                   Diagnóstico precoce de gestação com acurácia superior a 95%.
                 </span>
               </div>
               <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                 <span className="font-bold text-slate-900 block">Dia 28: Instalação do Ninho com Maravalha</span>
-                <span className="text-slate-600 text-[11px] block mt-0.5">
+                <span className="text-slate-600 text-[12px] block mt-0.5">
                   A coelha arranca os próprios pelos para forrar o ninho antes do parto no dia 31.
                 </span>
               </div>
               <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                 <span className="font-bold text-slate-900 block">Dia 32 a 35: Desmame dos Láparos</span>
-                <span className="text-slate-600 text-[11px] block mt-0.5">
+                <span className="text-slate-600 text-[12px] block mt-0.5">
                   Transferência dos láparos para galpão de engorda com peso de 850 a 950g.
                 </span>
               </div>
@@ -403,21 +403,21 @@ export const CuniculturaIndustrialModule: React.FC = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Proteína Bruta</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Proteína Bruta</span>
                 <span className="text-2xl font-black text-slate-900 font-mono">22.0%</span>
-                <span className="text-[11px] text-amber-700 block">Superior a frango e bovino</span>
+                <span className="text-[12px] text-amber-700 block">Superior a frango e bovino</span>
               </div>
 
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Gordura Total</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Gordura Total</span>
                 <span className="text-2xl font-black text-emerald-700 font-mono">3.8%</span>
-                <span className="text-[11px] text-slate-600 block">Altamente magra e digestível</span>
+                <span className="text-[12px] text-slate-600 block">Altamente magra e digestível</span>
               </div>
 
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Colesterol</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Colesterol</span>
                 <span className="text-2xl font-black text-sky-700 font-mono">50 mg / 100g</span>
-                <span className="text-[11px] text-slate-600 block">Recomendada para dietas cardíacas</span>
+                <span className="text-[12px] text-slate-600 block">Recomendada para dietas cardíacas</span>
               </div>
             </div>
           </div>
@@ -506,35 +506,35 @@ export const CuniculturaIndustrialModule: React.FC = () => {
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Abates Anuais</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Abates Anuais</span>
                 <span className="font-mono font-bold text-slate-900 text-base">
                   {metricas.coelhosAbatidosAno.toLocaleString()} cab
                 </span>
-                <span className="text-[10px] text-slate-600 block">{taxaSobrevivenciaEngordaPct}% engorda</span>
+                <span className="text-[12px] text-slate-600 block">{taxaSobrevivenciaEngordaPct}% engorda</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Carne Limpa</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Carne Limpa</span>
                 <span className="font-mono font-bold text-amber-700 text-base">
                   {(metricas.carneCarcacaKgAno / 1000).toFixed(1)} ton
                 </span>
-                <span className="text-[10px] text-amber-700/80 block">{rendimentoCarcacaPct}% rendimento</span>
+                <span className="text-[12px] text-amber-700/80 block">{rendimentoCarcacaPct}% rendimento</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Receita Bruta</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Receita Bruta</span>
                 <span className="font-mono font-bold text-slate-900 text-base">
                   R$ {(metricas.receitaBrutaTotalReais / 1000).toFixed(0)}k
                 </span>
-                <span className="text-[10px] text-slate-600 block">Carne + Peles</span>
+                <span className="text-[12px] text-slate-600 block">Carne + Peles</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Lucro Líquido</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Lucro Líquido</span>
                 <span className="font-mono font-bold text-emerald-700 text-base">
                   R$ {(metricas.lucroLiquidoAnoReais / 1000).toFixed(0)}k
                 </span>
-                <span className="text-[10px] text-emerald-700/80 block">{metricas.margemLiquidaPct}% margem</span>
+                <span className="text-[12px] text-emerald-700/80 block">{metricas.margemLiquidaPct}% margem</span>
               </div>
             </div>
 

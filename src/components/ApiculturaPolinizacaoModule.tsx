@@ -174,7 +174,7 @@ export const ApiculturaPolinizacaoModule: React.FC = () => {
             +{metrics.incrementoScHa.toFixed(2)}{' '}
             <span className="text-xs font-normal text-slate-600">sc/ha (+{ganhoPolinizacaoPct}%)</span>
           </div>
-          <p className="text-[11px] text-slate-500 mt-1">
+          <p className="text-[12px] text-slate-500 mt-1">
             Passa de {produtividadeBaseScHa.toFixed(1)} para {metrics.produtividadeComAbelhasScHa.toFixed(1)} sc/ha na área de voo.
           </p>
         </div>
@@ -188,7 +188,7 @@ export const ApiculturaPolinizacaoModule: React.FC = () => {
           <div className="text-2xl font-black mt-2 font-mono text-amber-700">
             R$ {metrics.ganhoAgroTotalReais.toLocaleString('pt-BR', { maximumFractionDigits: 0 })}
           </div>
-          <p className="text-[11px] text-slate-500 mt-1">
+          <p className="text-[12px] text-slate-500 mt-1">
             +R$ {metrics.ganhoAgroPorHaReais.toFixed(2)}/ha em {metrics.areaTotalPolinizadaHa} ha atendidos.
           </p>
         </div>
@@ -203,7 +203,7 @@ export const ApiculturaPolinizacaoModule: React.FC = () => {
             {metrics.producaoMelTotalKg.toLocaleString('pt-BR')}{' '}
             <span className="text-xs font-normal text-slate-600">kg (R$ {metrics.receitaMelReais.toLocaleString('pt-BR', { maximumFractionDigits: 0 })})</span>
           </div>
-          <p className="text-[11px] text-slate-500 mt-1">
+          <p className="text-[12px] text-slate-500 mt-1">
             Média de {(metrics.producaoMelTotalKg / metrics.totalColmeias).toFixed(1)} kg/colmeia/ano em {metrics.totalColmeias} caixas.
           </p>
         </div>
@@ -218,7 +218,7 @@ export const ApiculturaPolinizacaoModule: React.FC = () => {
             R$ {metrics.beneficioTotalReais.toLocaleString('pt-BR', { maximumFractionDigits: 0 })}{' '}
             <span className="text-xs font-normal text-emerald-700">/ ano</span>
           </div>
-          <p className="text-[11px] text-slate-500 mt-1">
+          <p className="text-[12px] text-slate-500 mt-1">
             Lavoura + Apicultura consorciada em simbiose biológica.
           </p>
         </div>
@@ -255,14 +255,14 @@ export const ApiculturaPolinizacaoModule: React.FC = () => {
                       {a.id}
                     </span>
                     <h4 className="text-xs font-bold text-slate-900">{a.nome}</h4>
-                    <span className="text-[11px] text-slate-600">• {a.talhaoAlvo}</span>
+                    <span className="text-[12px] text-slate-600">• {a.talhaoAlvo}</span>
                   </div>
-                  <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-800 text-[10px] font-mono border border-emerald-500/30">
+                  <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-800 text-[12px] font-mono border border-emerald-500/30">
                     {a.statusSanitario}
                   </span>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-900 text-[11px] font-mono text-slate-600">
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-900 text-[12px] font-mono text-slate-600">
                   <span>Colmeias: <strong className="text-white">{a.colmeiasAtivas} un</strong></span>
                   <span>Raio de Voo: <strong className="text-amber-700">{a.raioVooKm} km</strong></span>
                   <span>Área Atendida: <strong className="text-sky-700">{a.areaCoberturaHa} ha</strong></span>
@@ -312,12 +312,12 @@ export const ApiculturaPolinizacaoModule: React.FC = () => {
                 className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-white font-mono"
               />
               {!metrics.isJanelaSegura ? (
-                <p className="text-[11px] text-rose-700 mt-1 flex items-center gap-1">
+                <p className="text-[12px] text-rose-700 mt-1 flex items-center gap-1">
                   <ShieldAlert className="w-3.5 h-3.5 shrink-0" />
                   Alerta: Horário de forrageamento ativo. Risco de intoxicação de colmeias!
                 </p>
               ) : (
-                <p className="text-[11px] text-emerald-700 mt-1 flex items-center gap-1">
+                <p className="text-[12px] text-emerald-700 mt-1 flex items-center gap-1">
                   <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
                   Janela segura para pulverização (abelhas protegidas nas caixas).
                 </p>

@@ -208,14 +208,14 @@ export const ReceituarioAgronomicoModule: React.FC = () => {
                   <div>
                     <div className="flex items-center gap-2">
                       <span className="font-mono text-xs font-bold text-emerald-700">{rec.numeroReceita}</span>
-                      <span className="text-[10px] font-mono text-slate-600">({rec.numeroArt})</span>
+                      <span className="text-[12px] font-mono text-slate-600">({rec.numeroArt})</span>
                     </div>
                     <h3 className="text-base font-bold text-slate-900 mt-1">{rec.produtoComercial}</h3>
                     <p className="text-xs text-slate-600 font-medium">Alvo: <span className="text-slate-900">{rec.alvoBiologico}</span></p>
                   </div>
 
                   <span
-                    className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
+                    className={`px-2.5 py-0.5 rounded-full text-[12px] font-bold ${
                       rec.status === 'APLICADO'
                         ? 'bg-blue-950 text-blue-700 border border-blue-800'
                         : 'bg-emerald-950 text-emerald-700 border border-emerald-800'
@@ -228,21 +228,21 @@ export const ReceituarioAgronomicoModule: React.FC = () => {
                 {/* Informações Agronômicas da Bula */}
                 <div className="grid grid-cols-2 gap-2 text-xs">
                   <div className="bg-slate-50 p-2.5 rounded-xl border border-slate-200">
-                    <span className="text-[10px] text-slate-600 block font-semibold">Talhão Destino</span>
+                    <span className="text-[12px] text-slate-600 block font-semibold">Talhão Destino</span>
                     <span className="font-bold text-slate-900">
                       {talhao?.codigo || 'TAL-04'} - {talhao?.nome || 'Talhão Pivô 01'}
                     </span>
                   </div>
                   <div className="bg-slate-50 p-2.5 rounded-xl border border-slate-200">
-                    <span className="text-[10px] text-slate-600 block font-semibold">Dose Prescrita</span>
+                    <span className="text-[12px] text-slate-600 block font-semibold">Dose Prescrita</span>
                     <span className="font-bold text-emerald-700">{rec.doseRecomendada}</span>
                   </div>
                   <div className="bg-slate-50 p-2.5 rounded-xl border border-slate-200">
-                    <span className="text-[10px] text-slate-600 block font-semibold">Carência / Intervalo</span>
+                    <span className="text-[12px] text-slate-600 block font-semibold">Carência / Intervalo</span>
                     <span className="font-bold text-amber-700">{rec.intervaloSegurancaDias} dias p/ colheita</span>
                   </div>
                   <div className="bg-slate-50 p-2.5 rounded-xl border border-slate-200">
-                    <span className="text-[10px] text-slate-600 block font-semibold">Reentrada na Lavoura</span>
+                    <span className="text-[12px] text-slate-600 block font-semibold">Reentrada na Lavoura</span>
                     <span className="font-bold text-slate-900">{rec.periodoReentradaHoras} horas</span>
                   </div>
                 </div>
@@ -250,7 +250,7 @@ export const ReceituarioAgronomicoModule: React.FC = () => {
                 {/* Logística Reversa inpEV */}
                 <div className="bg-slate-50 p-3 rounded-xl border border-slate-200 text-xs text-slate-600 flex items-start gap-2.5">
                   <RotateCcw className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
-                  <p className="text-[11px] leading-relaxed">
+                  <p className="text-[12px] leading-relaxed">
                     <b className="text-slate-900">Logística Reversa (inpEV):</b> {rec.instrucoesInpev}
                   </p>
                 </div>
@@ -258,9 +258,9 @@ export const ReceituarioAgronomicoModule: React.FC = () => {
                 {/* Rodapé com Assinatura Técnica do Agrônomo */}
                 <div className="flex justify-between items-center text-xs pt-2 border-t border-slate-200">
                   <div>
-                    <span className="text-[10px] text-slate-500 block">Responsável Técnico</span>
+                    <span className="text-[12px] text-slate-500 block">Responsável Técnico</span>
                     <span className="font-semibold text-slate-900">{rec.agronomoResponsavel}</span>
-                    <span className="text-[10px] text-slate-500 ml-1">({rec.creaNumero})</span>
+                    <span className="text-[12px] text-slate-500 ml-1">({rec.creaNumero})</span>
                   </div>
                   <button
                     onClick={() => setSelectedReceitaParaImprimir(rec)}
@@ -375,29 +375,29 @@ export const ReceituarioAgronomicoModule: React.FC = () => {
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <div className="bg-slate-50 p-4 rounded-xl border border-slate-200">
-                    <span className="text-[10px] text-slate-600 uppercase font-semibold">Volume Total de Calda</span>
+                    <span className="text-[12px] text-slate-600 uppercase font-semibold">Volume Total de Calda</span>
                     <p className="text-2xl font-bold font-mono text-blue-700 mt-1">
                       {volumeTotalCaldaLitros.toLocaleString('pt-BR')} <span className="text-xs font-normal text-slate-600">Litros</span>
                     </p>
-                    <span className="text-[11px] text-slate-600 mt-1 block">Para os {calcAreaHa} ha planejados</span>
+                    <span className="text-[12px] text-slate-600 mt-1 block">Para os {calcAreaHa} ha planejados</span>
                   </div>
 
                   <div className="bg-slate-50 p-4 rounded-xl border border-slate-200">
-                    <span className="text-[10px] text-slate-600 uppercase font-semibold">Total de Tanques</span>
+                    <span className="text-[12px] text-slate-600 uppercase font-semibold">Total de Tanques</span>
                     <p className="text-2xl font-bold font-mono text-amber-700 mt-1">
                       {totalTanquesExatos.toFixed(2)} <span className="text-xs font-normal text-slate-600">cargas</span>
                     </p>
-                    <span className="text-[11px] text-slate-600 mt-1 block">
+                    <span className="text-[12px] text-slate-600 mt-1 block">
                       {tanquesCompletos} cheios + 1 com {caldaRestanteLitros} L
                     </span>
                   </div>
 
                   <div className="bg-slate-50 p-4 rounded-xl border border-slate-200">
-                    <span className="text-[10px] text-slate-600 uppercase font-semibold">Vazão Requerida / Bico</span>
+                    <span className="text-[12px] text-slate-600 uppercase font-semibold">Vazão Requerida / Bico</span>
                     <p className="text-2xl font-bold font-mono text-emerald-700 mt-1">
                       {vazaoBicoLmin} <span className="text-xs font-normal text-slate-600">L/min</span>
                     </p>
-                    <span className="text-[11px] text-emerald-700/80 mt-1 block">Ponta recomendada: TTJ60-11003</span>
+                    <span className="text-[12px] text-emerald-700/80 mt-1 block">Ponta recomendada: TTJ60-11003</span>
                   </div>
                 </div>
 
@@ -409,15 +409,15 @@ export const ReceituarioAgronomicoModule: React.FC = () => {
 
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
                     <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
-                      <span className="text-slate-600 block text-[11px]">Defensivo Comercial</span>
+                      <span className="text-slate-600 block text-[12px]">Defensivo Comercial</span>
                       <b className="text-emerald-700 text-base">{produtoPorTanqueCheioLitros.toFixed(2)} L</b>
                     </div>
                     <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
-                      <span className="text-slate-600 block text-[11px]">Adjuvante Óleo Mineral</span>
+                      <span className="text-slate-600 block text-[12px]">Adjuvante Óleo Mineral</span>
                       <b className="text-amber-700 text-base">{adjuvantePorTanqueCheioLitros.toFixed(2)} L</b>
                     </div>
                     <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
-                      <span className="text-slate-600 block text-[11px]">Água Limpa (pH 5.5 - 6.5)</span>
+                      <span className="text-slate-600 block text-[12px]">Água Limpa (pH 5.5 - 6.5)</span>
                       <b className="text-blue-700 text-base">{(calcCapacidadeTanqueL - produtoPorTanqueCheioLitros - adjuvantePorTanqueCheioLitros).toFixed(1)} L</b>
                     </div>
                   </div>
@@ -540,13 +540,13 @@ export const ReceituarioAgronomicoModule: React.FC = () => {
           <div className="bg-white text-slate-900 rounded-2xl max-w-2xl w-full p-8 shadow-2xl relative overflow-y-auto max-h-[90vh]">
             <div className="flex justify-between items-start border-b-2 border-slate-900 pb-4 mb-4">
               <div>
-                <span className="text-[10px] font-bold tracking-widest text-slate-600 uppercase">Conselho Regional de Engenharia e Agronomia (CREA-MT)</span>
+                <span className="text-[12px] font-bold tracking-widest text-slate-600 uppercase">Conselho Regional de Engenharia e Agronomia (CREA-MT)</span>
                 <h2 className="text-xl font-black text-slate-950 tracking-tight">RECEITUÁRIO AGRONÔMICO OFICIAL</h2>
                 <p className="text-xs font-mono font-bold text-emerald-800 mt-0.5">LEI FEDERAL Nº 7.802/1989 & DECRETO Nº 4.074/2002</p>
               </div>
               <div className="text-right">
                 <span className="text-xs font-mono font-bold text-slate-900 block">Nº {selectedReceitaParaImprimir.numeroReceita}</span>
-                <span className="text-[11px] font-mono text-emerald-800 block">ART: {selectedReceitaParaImprimir.numeroArt}</span>
+                <span className="text-[12px] font-mono text-emerald-800 block">ART: {selectedReceitaParaImprimir.numeroArt}</span>
               </div>
             </div>
 
@@ -554,63 +554,63 @@ export const ReceituarioAgronomicoModule: React.FC = () => {
             <div className="space-y-4 text-xs font-sans">
               <div className="p-3 bg-slate-100 rounded-lg border border-slate-300 grid grid-cols-2 gap-3">
                 <div>
-                  <span className="text-[10px] font-bold text-slate-600 uppercase block">Propriedade / Fazenda</span>
+                  <span className="text-[12px] font-bold text-slate-600 uppercase block">Propriedade / Fazenda</span>
                   <p className="font-semibold text-slate-900">Fazenda Santa Helena do Araguaia</p>
-                  <span className="text-[10px] text-slate-500">Município: Sorriso/MT • Inscrição Estadual: 13.918.234-1</span>
+                  <span className="text-[12px] text-slate-500">Município: Sorriso/MT • Inscrição Estadual: 13.918.234-1</span>
                 </div>
                 <div>
-                  <span className="text-[10px] font-bold text-slate-600 uppercase block">Talhão Alvo</span>
+                  <span className="text-[12px] font-bold text-slate-600 uppercase block">Talhão Alvo</span>
                   <p className="font-semibold text-slate-900">Talhão 04 (380 ha) - Soja Comercial</p>
                 </div>
               </div>
 
               <div className="p-3 bg-slate-50 rounded-lg border border-slate-200 grid grid-cols-2 gap-3">
                 <div>
-                  <span className="text-[10px] font-bold text-slate-600 uppercase block">Produto Comercial Prescrito</span>
+                  <span className="text-[12px] font-bold text-slate-600 uppercase block">Produto Comercial Prescrito</span>
                   <p className="text-sm font-bold text-slate-900">{selectedReceitaParaImprimir.produtoComercial}</p>
-                  <p className="text-[11px] text-slate-600 mt-0.5">Princípio Ativo: {selectedReceitaParaImprimir.principioAtivo}</p>
+                  <p className="text-[12px] text-slate-600 mt-0.5">Princípio Ativo: {selectedReceitaParaImprimir.principioAtivo}</p>
                 </div>
                 <div>
-                  <span className="text-[10px] font-bold text-slate-600 uppercase block">Alvo Biológico</span>
+                  <span className="text-[12px] font-bold text-slate-600 uppercase block">Alvo Biológico</span>
                   <p className="text-xs font-bold text-red-900">{selectedReceitaParaImprimir.alvoBiologico}</p>
                 </div>
               </div>
 
               <div className="grid grid-cols-3 gap-3 p-3 bg-slate-50 rounded-lg border border-slate-200">
                 <div>
-                  <span className="text-[10px] text-slate-600 block font-semibold">Dose Prescrita</span>
+                  <span className="text-[12px] text-slate-600 block font-semibold">Dose Prescrita</span>
                   <p className="font-bold text-slate-900 text-sm">{selectedReceitaParaImprimir.doseRecomendada}</p>
                 </div>
                 <div>
-                  <span className="text-[10px] text-slate-600 block font-semibold">Intervalo de Segurança</span>
+                  <span className="text-[12px] text-slate-600 block font-semibold">Intervalo de Segurança</span>
                   <p className="font-bold text-amber-800 text-sm">{selectedReceitaParaImprimir.intervaloSegurancaDias} dias</p>
                 </div>
                 <div>
-                  <span className="text-[10px] text-slate-600 block font-semibold">Período de Reentrada</span>
+                  <span className="text-[12px] text-slate-600 block font-semibold">Período de Reentrada</span>
                   <p className="font-bold text-slate-900 text-sm">{selectedReceitaParaImprimir.periodoReentradaHoras} horas</p>
                 </div>
               </div>
 
-              <div className="p-3 bg-slate-100 rounded-lg border border-slate-300 text-[11px]">
-                <span className="text-[10px] font-bold text-slate-700 uppercase block">Obrigações Legais & Logística Reversa (inpEV)</span>
+              <div className="p-3 bg-slate-100 rounded-lg border border-slate-300 text-[12px]">
+                <span className="text-[12px] font-bold text-slate-700 uppercase block">Obrigações Legais & Logística Reversa (inpEV)</span>
                 <p className="text-slate-800 mt-1">{selectedReceitaParaImprimir.instrucoesInpev}</p>
               </div>
 
-              <div className="p-3 bg-amber-50 rounded-lg border border-amber-200 text-[11px] text-amber-950">
-                <span className="font-bold block uppercase text-[10px]">Equipamentos de Proteção Individual (EPI Obrigatório - NR-31.8)</span>
+              <div className="p-3 bg-amber-50 rounded-lg border border-amber-200 text-[12px] text-amber-950">
+                <span className="font-bold block uppercase text-[12px]">Equipamentos de Proteção Individual (EPI Obrigatório - NR-31.8)</span>
                 <p>Uso obrigatório de calça e camisa hidrorrepelente, touca árabe, respirador com filtro de carvão ativado P2, óculos panorâmico e luvas nitrílicas durante a manipulação da calda e aplicação.</p>
               </div>
 
               <div className="pt-4 border-t border-slate-300 flex items-center justify-between">
                 <div>
-                  <span className="text-[9px] text-slate-500 font-mono block">Assinatura Eletrônica Qualificada ICP-Brasil:</span>
-                  <span className="text-[10px] font-mono text-slate-700 font-semibold block">SHA256: 8a4c9b10f021e902b489a203f9c2d1</span>
+                  <span className="text-[12px] text-slate-500 font-mono block">Assinatura Eletrônica Qualificada ICP-Brasil:</span>
+                  <span className="text-[12px] font-mono text-slate-700 font-semibold block">SHA256: 8a4c9b10f021e902b489a203f9c2d1</span>
                   <span className="text-xs text-slate-900 font-bold mt-1 block">
                     {selectedReceitaParaImprimir.agronomoResponsavel} - {selectedReceitaParaImprimir.creaNumero}
                   </span>
                 </div>
                 <div className="text-center pl-4 shrink-0">
-                  <div className="w-16 h-16 bg-slate-200 border border-slate-400 rounded flex items-center justify-center font-mono text-[8px] text-slate-600">
+                  <div className="w-16 h-16 bg-slate-200 border border-slate-400 rounded flex items-center justify-center font-mono text-[12px] text-slate-600">
                     [QR CODE CREA]
                   </div>
                 </div>

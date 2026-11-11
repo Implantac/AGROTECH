@@ -222,7 +222,7 @@ export const RomaneioColheitaModule: React.FC = () => {
           <p className="text-2xl font-black text-[#1D4B38]">
             {totalCargas} <span className="text-xs font-normal text-slate-600">caminhões</span>
           </p>
-          <span className="text-[11px] text-emerald-700 mt-1 block font-medium">Balança Rodoviária 80t Ativa</span>
+          <span className="text-[12px] text-emerald-700 mt-1 block font-medium">Balança Rodoviária 80t Ativa</span>
         </div>
 
         <div className="bg-white border border-slate-200 p-4 rounded-xl shadow">
@@ -233,7 +233,7 @@ export const RomaneioColheitaModule: React.FC = () => {
           <p className="text-2xl font-black text-emerald-700 font-mono">
             {totalSacasRomaneadas.toLocaleString('pt-BR', { minimumFractionDigits: 1 })} <span className="text-xs font-normal text-slate-600">sc</span>
           </p>
-          <span className="text-[11px] text-slate-600 mt-1 block">{(totalSacasRomaneadas * 60 / 1000).toFixed(1)} toneladas líquidas</span>
+          <span className="text-[12px] text-slate-600 mt-1 block">{(totalSacasRomaneadas * 60 / 1000).toFixed(1)} toneladas líquidas</span>
         </div>
 
         <div className="bg-white border border-slate-200 p-4 rounded-xl shadow">
@@ -244,7 +244,7 @@ export const RomaneioColheitaModule: React.FC = () => {
           <p className="text-2xl font-black text-blue-700 font-mono">
             14.3%
           </p>
-          <span className="text-[11px] text-slate-600 mt-1 block">Dentro da margem de segurança</span>
+          <span className="text-[12px] text-slate-600 mt-1 block">Dentro da margem de segurança</span>
         </div>
       </div>
 
@@ -316,7 +316,7 @@ export const RomaneioColheitaModule: React.FC = () => {
 
                 {/* Qualidade do Grão */}
                 <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 min-w-[240px] space-y-2 text-xs">
-                  <span className="text-[10px] text-slate-600 uppercase tracking-wider block font-semibold">Análise de Amostra CONAB</span>
+                  <span className="text-[12px] text-slate-600 uppercase tracking-wider block font-semibold">Análise de Amostra CONAB</span>
                   <div className="flex justify-between items-center">
                     <span className="text-slate-600">Umidade (Motomco 919):</span>
                     <b className={leitorUmidadeMotomco > 14 ? 'text-amber-700' : 'text-emerald-700'}>{leitorUmidadeMotomco}%</b>
@@ -374,21 +374,21 @@ export const RomaneioColheitaModule: React.FC = () => {
 
               <div className="space-y-3">
                 <div className="p-3 bg-slate-50 rounded-xl border border-slate-200">
-                  <span className="text-slate-600 block text-[11px]">Tolerância de Umidade</span>
+                  <span className="text-slate-600 block text-[12px]">Tolerância de Umidade</span>
                   <b className="text-[#1D4B38] text-sm">Até 14.0%</b>
-                  <p className="text-[10px] text-slate-500 mt-0.5">Acima de 14%, desconto de 1.25% para cada 1% excedente (secagem).</p>
+                  <p className="text-[12px] text-slate-500 mt-0.5">Acima de 14%, desconto de 1.25% para cada 1% excedente (secagem).</p>
                 </div>
 
                 <div className="p-3 bg-slate-50 rounded-xl border border-slate-200">
-                  <span className="text-slate-600 block text-[11px]">Tolerância de Impureza</span>
+                  <span className="text-slate-600 block text-[12px]">Tolerância de Impureza</span>
                   <b className="text-[#1D4B38] text-sm">Até 1.0%</b>
-                  <p className="text-[10px] text-slate-500 mt-0.5">Desconto direto de 1:1 sobre o peso líquido para impurezas de colheita.</p>
+                  <p className="text-[12px] text-slate-500 mt-0.5">Desconto direto de 1:1 sobre o peso líquido para impurezas de colheita.</p>
                 </div>
 
                 <div className="p-3 bg-slate-50 rounded-xl border border-slate-200">
-                  <span className="text-slate-600 block text-[11px]">Grãos Ardidos e Avariados</span>
+                  <span className="text-slate-600 block text-[12px]">Grãos Ardidos e Avariados</span>
                   <b className="text-[#1D4B38] text-sm">Máximo 8.0%</b>
-                  <p className="text-[10px] text-slate-500 mt-0.5">Desconto comercial tabelado ou recusa de recebimento no porto.</p>
+                  <p className="text-[12px] text-slate-500 mt-0.5">Desconto comercial tabelado ou recusa de recebimento no porto.</p>
                 </div>
               </div>
             </div>
@@ -408,7 +408,7 @@ export const RomaneioColheitaModule: React.FC = () => {
 
           <div className="overflow-x-auto">
             <table className="w-full text-xs text-left text-slate-900">
-              <thead className="bg-slate-50 text-slate-600 uppercase text-[10px] tracking-wider">
+              <thead className="bg-slate-50 text-slate-600 uppercase text-[12px] tracking-wider">
                 <tr>
                   <th className="px-4 py-3">Romaneio / Data</th>
                   <th className="px-4 py-3">Veículo / Motorista</th>
@@ -429,15 +429,15 @@ export const RomaneioColheitaModule: React.FC = () => {
                     <tr key={rom.id} className="hover:bg-slate-50">
                       <td className="px-4 py-3">
                         <span className="font-mono font-bold text-[#1D4B38] block">{rom.numeroRomaneio}</span>
-                        <span className="text-[10px] text-slate-600">{rom.dataHora}</span>
+                        <span className="text-[12px] text-slate-600">{rom.dataHora}</span>
                       </td>
                       <td className="px-4 py-3">
                         <span className="font-bold text-slate-900 block">{rom.placaCaminhao}</span>
-                        <span className="text-[10px] text-slate-600">{rom.motoristaNome}</span>
+                        <span className="text-[12px] text-slate-600">{rom.motoristaNome}</span>
                       </td>
                       <td className="px-4 py-3">
                         <span className="font-semibold text-emerald-700">{talhao?.codigo || 'TAL-04'}</span>
-                        <span className="text-[10px] text-slate-600 block">{talhao?.nome || 'Talhão 04'}</span>
+                        <span className="text-[12px] text-slate-600 block">{talhao?.nome || 'Talhão 04'}</span>
                       </td>
                       <td className="px-4 py-3 text-right font-mono text-slate-900">
                         {rom.pesoLiquidoKg.toLocaleString('pt-BR')} kg
@@ -459,7 +459,7 @@ export const RomaneioColheitaModule: React.FC = () => {
                       </td>
                       <td className="px-4 py-3 text-center">
                         <span
-                          className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
+                          className={`px-2.5 py-0.5 rounded-full text-[12px] font-bold ${
                             rom.status === 'DESCARREGADO_ARMAZEM'
                               ? 'bg-emerald-950 text-emerald-700'
                               : 'bg-blue-950 text-blue-700'
@@ -471,7 +471,7 @@ export const RomaneioColheitaModule: React.FC = () => {
                       <td className="px-4 py-3 text-center">
                         <button
                           onClick={() => setRomaneioParaImprimir(rom)}
-                          className="px-2.5 py-1 bg-slate-50 hover:bg-slate-700 text-slate-900 rounded text-[10px] font-bold border border-emerald-300 flex items-center gap-1 mx-auto"
+                          className="px-2.5 py-1 bg-slate-50 hover:bg-slate-700 text-slate-900 rounded text-[12px] font-bold border border-emerald-300 flex items-center gap-1 mx-auto"
                         >
                           <Printer className="w-3 h-3 text-slate-600" /> Imprimir
                         </button>
@@ -580,7 +580,7 @@ export const RomaneioColheitaModule: React.FC = () => {
                   <span>Peso Líquido Inicial:</span>
                   <span className="font-mono">{pesoLiquidoInicial.toLocaleString('pt-BR')} kg</span>
                 </div>
-                <div className="flex justify-between text-amber-700 text-[11px]">
+                <div className="flex justify-between text-amber-700 text-[12px]">
                   <span>Desconto de Umidade + Impureza:</span>
                   <span className="font-mono">-{descontoUmidadeKg + descontoImpurezaKg} kg</span>
                 </div>
@@ -617,27 +617,27 @@ export const RomaneioColheitaModule: React.FC = () => {
           <div className="bg-white text-slate-900 rounded-2xl max-w-xl w-full p-8 shadow-2xl relative overflow-y-auto max-h-[90vh]">
             <div className="flex justify-between items-start border-b-2 border-slate-900 pb-4 mb-4">
               <div>
-                <span className="text-[10px] font-bold tracking-widest text-slate-600 uppercase">Fazenda Santa Helena do Araguaia</span>
+                <span className="text-[12px] font-bold tracking-widest text-slate-600 uppercase">Fazenda Santa Helena do Araguaia</span>
                 <h2 className="text-xl font-black text-slate-950 tracking-tight">TICKET DE PESAGEM & ROMANEIO</h2>
                 <p className="text-xs font-mono font-bold text-blue-800 mt-0.5">PADRÃO CONAB • CLASSIFICAÇÃO DE GRÃOS</p>
               </div>
               <div className="text-right">
                 <span className="text-xs font-mono font-bold text-slate-900 block">Nº {romaneioParaImprimir.numeroRomaneio}</span>
-                <span className="text-[10px] text-slate-500">{romaneioParaImprimir.dataHora}</span>
+                <span className="text-[12px] text-slate-500">{romaneioParaImprimir.dataHora}</span>
               </div>
             </div>
 
             <div className="space-y-4 text-xs font-sans">
               <div className="p-3 bg-slate-100 rounded-lg border border-slate-300 grid grid-cols-2 gap-3">
                 <div>
-                  <span className="text-[10px] font-bold text-slate-600 uppercase block">Veículo / Placa</span>
+                  <span className="text-[12px] font-bold text-slate-600 uppercase block">Veículo / Placa</span>
                   <p className="font-bold text-slate-900">{romaneioParaImprimir.placaCaminhao}</p>
-                  <span className="text-[10px] text-slate-600">Condutor: {romaneioParaImprimir.motoristaNome}</span>
+                  <span className="text-[12px] text-slate-600">Condutor: {romaneioParaImprimir.motoristaNome}</span>
                 </div>
                 <div>
-                  <span className="text-[10px] font-bold text-slate-600 uppercase block">Origem & Cultura</span>
+                  <span className="text-[12px] font-bold text-slate-600 uppercase block">Origem & Cultura</span>
                   <p className="font-semibold text-slate-900">Talhão 04 (380 ha)</p>
-                  <span className="text-[10px] text-slate-600">Soja em Grãos Comercial</span>
+                  <span className="text-[12px] text-slate-600">Soja em Grãos Comercial</span>
                 </div>
               </div>
 
@@ -697,22 +697,22 @@ export const RomaneioColheitaModule: React.FC = () => {
               </div>
 
               <div className="p-3 bg-slate-50 rounded-lg border border-slate-200">
-                <span className="text-[10px] font-bold text-slate-600 block uppercase">Destino da Carga</span>
+                <span className="text-[12px] font-bold text-slate-600 block uppercase">Destino da Carga</span>
                 <p className="font-medium text-slate-900">{romaneioParaImprimir.armazemDestino}</p>
               </div>
 
               <div className="pt-6 border-t border-slate-300 grid grid-cols-2 gap-6 text-center">
                 <div>
-                  <div className="border-b border-slate-400 pb-1 mb-1 font-mono text-[10px] text-slate-700">
+                  <div className="border-b border-slate-400 pb-1 mb-1 font-mono text-[12px] text-slate-700">
                     Marcos Vinicius Ribeiro (Balancista)
                   </div>
-                  <span className="text-[9px] text-slate-500 uppercase block">Operador da Balança</span>
+                  <span className="text-[12px] text-slate-500 uppercase block">Operador da Balança</span>
                 </div>
                 <div>
-                  <div className="border-b border-slate-400 pb-1 mb-1 font-mono text-[10px] text-slate-700">
+                  <div className="border-b border-slate-400 pb-1 mb-1 font-mono text-[12px] text-slate-700">
                     {romaneioParaImprimir.motoristaNome}
                   </div>
-                  <span className="text-[9px] text-slate-500 uppercase block">Motorista Transportador</span>
+                  <span className="text-[12px] text-slate-500 uppercase block">Motorista Transportador</span>
                 </div>
               </div>
             </div>

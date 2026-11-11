@@ -258,10 +258,10 @@ export const NR31SegurancaTrabalhoModule: React.FC = () => {
             <div>
               <div className="flex items-center gap-2">
                 <h1 className="text-xl font-bold text-[#1D4B38]">NR-31, eSocial & Saúde Ocupacional Rural</h1>
-                <span className="px-2 py-0.5 text-[11px] font-semibold bg-amber-500/20 text-amber-800 border border-amber-500/30 rounded-full">
+                <span className="px-2 py-0.5 text-[12px] font-semibold bg-amber-500/20 text-amber-800 border border-amber-500/30 rounded-full">
                   Norma NR-31 MTE
                 </span>
-                <span className="px-2 py-0.5 text-[11px] font-semibold bg-blue-500/20 text-blue-300 border border-blue-500/30 rounded-full">
+                <span className="px-2 py-0.5 text-[12px] font-semibold bg-blue-500/20 text-blue-300 border border-blue-500/30 rounded-full">
                   eSocial S-2220 / S-2240
                 </span>
               </div>
@@ -429,20 +429,20 @@ export const NR31SegurancaTrabalhoModule: React.FC = () => {
             <tbody className="divide-y divide-slate-100">
               {colaboradoresFiltrados.map((colab) => {
                 let badge = (
-                  <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-700 border border-emerald-500/30 flex items-center gap-1 w-fit">
+                  <span className="px-2.5 py-1 rounded-full text-[12px] font-bold bg-emerald-500/10 text-emerald-700 border border-emerald-500/30 flex items-center gap-1 w-fit">
                     <CheckCircle2 className="w-3 h-3" /> Apto para Operação
                   </span>
                 );
 
                 if (colab.statusAptidao === 'BLOQUEADO') {
                   badge = (
-                    <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40 flex items-center gap-1 w-fit animate-pulse">
+                    <span className="px-2.5 py-1 rounded-full text-[12px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40 flex items-center gap-1 w-fit animate-pulse">
                       <Lock className="w-3 h-3 text-rose-700" /> Bloqueio de Segurança
                     </span>
                   );
                 } else if (colab.statusAptidao === 'ALERTA_RENOVACAO') {
                   badge = (
-                    <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-800 border border-amber-500/40 flex items-center gap-1 w-fit">
+                    <span className="px-2.5 py-1 rounded-full text-[12px] font-bold bg-amber-500/20 text-amber-800 border border-amber-500/40 flex items-center gap-1 w-fit">
                       <AlertTriangle className="w-3 h-3 text-amber-700" /> Renovar em &lt; 30d
                     </span>
                   );
@@ -452,38 +452,38 @@ export const NR31SegurancaTrabalhoModule: React.FC = () => {
                   <tr key={colab.id} className="hover:bg-slate-50/80 transition-colors">
                     <td className="px-4 py-3.5">
                       <div className="font-bold text-slate-900">{colab.nome}</div>
-                      <div className="text-[11px] text-slate-500 font-mono">{colab.cpf}</div>
+                      <div className="text-[12px] text-slate-500 font-mono">{colab.cpf}</div>
                     </td>
 
                     <td className="px-4 py-3.5">
                       <div className="text-slate-900 font-medium">{colab.cargo}</div>
-                      <div className="text-[10px] text-emerald-700 uppercase font-semibold">{colab.setor}</div>
+                      <div className="text-[12px] text-emerald-700 uppercase font-semibold">{colab.setor}</div>
                     </td>
 
                     <td className="px-4 py-3.5">
                       <div className={`font-mono font-semibold ${colab.asoValido ? 'text-slate-900' : 'text-rose-700'}`}>
                         Venc: {colab.validadeASO}
                       </div>
-                      <div className="text-[10px] text-slate-500">
+                      <div className="text-[12px] text-slate-500">
                         {colab.asoValido ? 'ASO Periódico Válido' : '⚠️ ASO VENCIDO (Exige Exame)'}
                       </div>
                     </td>
 
                     <td className="px-4 py-3.5 space-y-1">
                       {colab.treinamentos.map((t, idx) => (
-                        <div key={idx} className="text-[11px] text-slate-900 flex items-center gap-1">
+                        <div key={idx} className="text-[12px] text-slate-900 flex items-center gap-1">
                           <span className={`w-1.5 h-1.5 rounded-full ${t.valido ? 'bg-emerald-400' : 'bg-rose-400'}`}></span>
                           <span>{t.norma}</span>
-                          <span className="text-[10px] text-slate-500 font-mono">({t.validade})</span>
+                          <span className="text-[12px] text-slate-500 font-mono">({t.validade})</span>
                         </div>
                       ))}
                     </td>
 
                     <td className="px-4 py-3.5 space-y-1">
                       {colab.episEntregues.map((epi, idx) => (
-                        <div key={idx} className="text-[11px] text-slate-900">
+                        <div key={idx} className="text-[12px] text-slate-900">
                           <span>{epi.item}</span>
-                          <span className="text-[10px] text-indigo-400 font-mono ml-1 font-bold">[{epi.caNumero}]</span>
+                          <span className="text-[12px] text-indigo-400 font-mono ml-1 font-bold">[{epi.caNumero}]</span>
                         </div>
                       ))}
                     </td>
@@ -575,7 +575,7 @@ export const NR31SegurancaTrabalhoModule: React.FC = () => {
                 />
                 <span>{item.label}</span>
               </div>
-              <span className={`text-[10px] font-bold px-2 py-0.5 rounded ${itensAuditados[item.id] ? 'bg-emerald-200 text-emerald-900' : 'bg-rose-200 text-rose-900'}`}>
+              <span className={`text-[12px] font-bold px-2 py-0.5 rounded ${itensAuditados[item.id] ? 'bg-emerald-200 text-emerald-900' : 'bg-rose-200 text-rose-900'}`}>
                 {itensAuditados[item.id] ? 'CONFORME' : 'NÃO CONFORME'}
               </span>
             </label>
@@ -588,14 +588,14 @@ export const NR31SegurancaTrabalhoModule: React.FC = () => {
         <div className="bg-slate-50 border border-slate-200 rounded-xl p-5 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3">
             <div>
-              <span className="text-[10px] uppercase font-bold text-slate-600 block">Classificação de Risco MTP</span>
+              <span className="text-[12px] uppercase font-bold text-slate-600 block">Classificação de Risco MTP</span>
               <span className="text-base font-black text-emerald-900 flex items-center gap-1.5 mt-0.5">
                 <CheckCircle2 className="w-4 h-4 text-emerald-700" />
                 {resultadoAuditoriaNr31.statusGeral}
               </span>
             </div>
             <div className="text-right">
-              <span className="text-[10px] uppercase font-bold text-slate-600 block">Conformidade Global</span>
+              <span className="text-[12px] uppercase font-bold text-slate-600 block">Conformidade Global</span>
               <span className="text-xl font-black text-emerald-700 font-mono">
                 {resultadoAuditoriaNr31.percentualConformidade}%
               </span>
@@ -670,16 +670,16 @@ export const NR31SegurancaTrabalhoModule: React.FC = () => {
               <CheckCircle2 className="w-4 h-4 text-emerald-700" />
               Status: {resultadoS2240.statusValidacao}
             </span>
-            <span className="text-[10px] font-mono text-slate-600 font-bold">
+            <span className="text-[12px] font-mono text-slate-600 font-bold">
               Hash Assinatura: {resultadoS2240.hashAssinaturaXml.substring(0, 24)}...
             </span>
           </div>
 
           <div>
-            <span className="text-[10px] text-slate-600 uppercase font-bold block mb-1">
+            <span className="text-[12px] text-slate-600 uppercase font-bold block mb-1">
               XML Gerado Conforme Schema Oficial eSocial S-1.2:
             </span>
-            <pre className="p-3 bg-white border border-slate-200 rounded-lg font-mono text-[10px] text-slate-800 overflow-x-auto whitespace-pre leading-relaxed">
+            <pre className="p-3 bg-white border border-slate-200 rounded-lg font-mono text-[12px] text-slate-800 overflow-x-auto whitespace-pre leading-relaxed">
               {resultadoS2240.xmlEvento}
             </pre>
           </div>
@@ -768,7 +768,7 @@ export const NR31SegurancaTrabalhoModule: React.FC = () => {
                 </div>
               </div>
 
-              <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 text-[11px] text-slate-600">
+              <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 text-[12px] text-slate-600">
                 O colaborador será incluído com vigência de ASO de 12 meses e treinamento de integração NR-31.12 cadastrado para envio automático ao eSocial Rural.
               </div>
 

@@ -139,14 +139,14 @@ export const RaniculturaSustentavelModule: React.FC = () => {
 
           <div className="flex items-center gap-3">
             <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-center min-w-[130px] shadow-inner">
-              <span className="text-[10px] font-bold text-slate-600 uppercase tracking-wider block">Plantel Estático</span>
+              <span className="text-[12px] font-bold text-slate-600 uppercase tracking-wider block">Plantel Estático</span>
               <span className="text-xl font-black text-emerald-700">48.000 rãs</span>
-              <span className="text-[10px] text-slate-600 block mt-0.5">800 m² Anfigranja</span>
+              <span className="text-[12px] text-slate-600 block mt-0.5">800 m² Anfigranja</span>
             </div>
             <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-center min-w-[145px] shadow-inner">
-              <span className="text-[10px] font-bold text-slate-600 uppercase tracking-wider block">Lucro Líquido Anual</span>
+              <span className="text-[12px] font-bold text-slate-600 uppercase tracking-wider block">Lucro Líquido Anual</span>
               <span className="text-xl font-black text-sky-700">R$ 1,89M</span>
-              <span className="text-[10px] text-emerald-700/80 block mt-0.5">R$ 2.367 / m²</span>
+              <span className="text-[12px] text-emerald-700/80 block mt-0.5">R$ 2.367 / m²</span>
             </div>
           </div>
         </div>
@@ -160,7 +160,7 @@ export const RaniculturaSustentavelModule: React.FC = () => {
             <Award className="w-4 h-4 text-emerald-700" />
           </div>
           <div className="text-2xl font-black text-slate-900">16.169 kg / ano</div>
-          <div className="text-[11px] text-emerald-700 font-medium mt-1 flex items-center gap-1">
+          <div className="text-[12px] text-emerald-700 font-medium mt-1 flex items-center gap-1">
             <CheckCircle2 className="w-3.5 h-3.5" />
             58% Rendimento • Proteína Hipoalergênica
           </div>
@@ -172,7 +172,7 @@ export const RaniculturaSustentavelModule: React.FC = () => {
             <Layers className="w-4 h-4 text-sky-700" />
           </div>
           <div className="text-2xl font-black text-sky-700">126.720 peles</div>
-          <div className="text-[11px] text-slate-600 font-medium mt-1">
+          <div className="text-[12px] text-slate-600 font-medium mt-1">
             R$ 8,50/unidade • Couro Exótico e Medicina
           </div>
         </div>
@@ -183,7 +183,7 @@ export const RaniculturaSustentavelModule: React.FC = () => {
             <Scale className="w-4 h-4 text-lime-400" />
           </div>
           <div className="text-2xl font-black text-lime-400">1.30 kg/kg</div>
-          <div className="text-[11px] text-slate-600 font-medium mt-1">
+          <div className="text-[12px] text-slate-600 font-medium mt-1">
             Ração Extrusada 42% PB + Atrativo Móvel
           </div>
         </div>
@@ -194,7 +194,7 @@ export const RaniculturaSustentavelModule: React.FC = () => {
             <Calendar className="w-4 h-4 text-amber-700" />
           </div>
           <div className="text-2xl font-black text-amber-700">100-110 dias</div>
-          <div className="text-[11px] text-slate-600 font-medium mt-1">
+          <div className="text-[12px] text-slate-600 font-medium mt-1">
             Peso de Abate: 220 g (Rãs Juvenis Nobres)
           </div>
         </div>
@@ -282,7 +282,7 @@ export const RaniculturaSustentavelModule: React.FC = () => {
                     <tr key={b.id} className="hover:bg-slate-50/80 transition-colors">
                       <td className="py-3.5 px-3">
                         <div className="font-bold text-slate-900">{b.identificacao}</div>
-                        <div className="text-[11px] text-slate-600 font-mono">{b.id}</div>
+                        <div className="text-[12px] text-slate-600 font-mono">{b.id}</div>
                       </td>
                       <td className="py-3.5 px-3 font-bold text-emerald-800">{b.setor}</td>
                       <td className="py-3.5 px-3 font-mono text-slate-900">{b.populacaoAtual.toLocaleString()} un</td>
@@ -291,7 +291,7 @@ export const RaniculturaSustentavelModule: React.FC = () => {
                       <td className="py-3.5 px-3 font-mono font-bold text-sky-700">{b.conversaoAlimentar.toFixed(2)}</td>
                       <td className="py-3.5 px-3 font-mono text-amber-800">{b.temperaturaAguaC}°C</td>
                       <td className="py-3.5 px-3">
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-800 border border-emerald-500/30">
+                        <span className="px-2 py-0.5 rounded-full text-[12px] font-bold bg-emerald-500/20 text-emerald-800 border border-emerald-500/30">
                           {b.statusAgua}
                         </span>
                       </td>
@@ -319,21 +319,21 @@ export const RaniculturaSustentavelModule: React.FC = () => {
             <div className="space-y-3 text-xs">
               <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                 <span className="font-bold text-slate-900 block">Cochos Vibratórios Eletromecânicos</span>
-                <span className="text-slate-600 text-[11px] block mt-0.5">
+                <span className="text-slate-600 text-[12px] block mt-0.5">
                   Microvibração regulada de 60 Hz que mantém os pellets de ração flutuante em constante tremor sem triturar a partícula.
                 </span>
               </div>
 
               <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                 <span className="font-bold text-slate-900 block">Atrativo Vivo (Larvas / Tenébrios)</span>
-                <span className="text-slate-600 text-[11px] block mt-0.5">
+                <span className="text-slate-600 text-[12px] block mt-0.5">
                   Adição de 5% de larvas vivas sobre a ração extrusada, estimulando a voracidade e garantindo consumo de 100% da ração.
                 </span>
               </div>
 
               <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                 <span className="font-bold text-slate-900 block">Ração Extrusada 42% Proteína Bruta</span>
-                <span className="text-slate-600 text-[11px] block mt-0.5">
+                <span className="text-slate-600 text-[12px] block mt-0.5">
                   Farinha de peixe e subprodutos avícolas de alta digestibilidade que resultam em ganho diário acelerado de 1,8 a 2,2 g/dia.
                 </span>
               </div>
@@ -383,7 +383,7 @@ export const RaniculturaSustentavelModule: React.FC = () => {
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
                 <span className="text-xs font-bold text-emerald-700 block">Pernas de Rã Congeladas (IQF)</span>
                 <div className="text-xl font-black text-white">58% Rendimento</div>
-                <p className="text-[11px] text-slate-600">
+                <p className="text-[12px] text-slate-600">
                   Carne branca nobre, rica em aminoácidos essenciais e colesterol quase nulo. Cotação: R$ 75,00 a R$ 85,00/kg.
                 </p>
               </div>
@@ -391,7 +391,7 @@ export const RaniculturaSustentavelModule: React.FC = () => {
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
                 <span className="text-xs font-bold text-sky-700 block">Pele Curtida para Artefatos & Moda</span>
                 <div className="text-xl font-black text-white">100% de Aproveitamento</div>
-                <p className="text-[11px] text-slate-600">
+                <p className="text-[12px] text-slate-600">
                   Couro fino, resistente e de desenho único. Cotação: R$ 8,00 a R$ 12,00 por pele processada.
                 </p>
               </div>
@@ -399,7 +399,7 @@ export const RaniculturaSustentavelModule: React.FC = () => {
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
                 <span className="text-xs font-bold text-amber-700 block">Dorso & Fígado (Patês / Farinha)</span>
                 <div className="text-xl font-black text-white">Subproduto Rico</div>
-                <p className="text-[11px] text-slate-600">
+                <p className="text-[12px] text-slate-600">
                   Processamento para caldos gourmets, patês de rã franceses e insumo de alta proteína para pet food premium.
                 </p>
               </div>
@@ -506,35 +506,35 @@ export const RaniculturaSustentavelModule: React.FC = () => {
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Rãs Abatidas</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Rãs Abatidas</span>
                 <span className="font-mono font-bold text-slate-900 text-base">
                   {(metricasRanario.rasAbatidasAno / 1000).toFixed(1)}k rãs
                 </span>
-                <span className="text-[10px] text-slate-600 block">{taxaSobrevivenciaPct}% sobrevivência</span>
+                <span className="text-[12px] text-slate-600 block">{taxaSobrevivenciaPct}% sobrevivência</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Carne Limpa</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Carne Limpa</span>
                 <span className="font-mono font-bold text-emerald-700 text-base">
                   {(metricasRanario.carneLimpaKg / 1000).toFixed(1)} ton
                 </span>
-                <span className="text-[10px] text-emerald-700/80 block">{rendimentoCarcacaPct}% rendimento</span>
+                <span className="text-[12px] text-emerald-700/80 block">{rendimentoCarcacaPct}% rendimento</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Receita Bruta</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Receita Bruta</span>
                 <span className="font-mono font-bold text-slate-900 text-base">
                   R$ {(metricasRanario.receitaTotal / 1000000).toFixed(2)}M
                 </span>
-                <span className="text-[10px] text-slate-600 block">Carne + Peles</span>
+                <span className="text-[12px] text-slate-600 block">Carne + Peles</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Lucro Líquido</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Lucro Líquido</span>
                 <span className="font-mono font-bold text-emerald-700 text-base">
                   R$ {(metricasRanario.lucroLiquidoRanario / 1000000).toFixed(2)}M
                 </span>
-                <span className="text-[10px] text-emerald-700/80 block">Super Intensivo</span>
+                <span className="text-[12px] text-emerald-700/80 block">Super Intensivo</span>
               </div>
             </div>
 

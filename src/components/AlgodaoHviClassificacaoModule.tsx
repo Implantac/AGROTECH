@@ -351,19 +351,19 @@ export const AlgodaoHviClassificacaoModule: React.FC = () => {
             <div className="p-4 bg-slate-50/50 rounded-xl border border-slate-200">
               <span className="text-xs text-slate-600">Conformidade ABR</span>
               <p className="text-lg font-bold text-emerald-700 mt-1">100% Auditado</p>
-              <span className="text-[11px] text-slate-600">Critérios de saúde, segurança e CLT</span>
+              <span className="text-[12px] text-slate-600">Critérios de saúde, segurança e CLT</span>
             </div>
 
             <div className="p-4 bg-slate-50/50 rounded-xl border border-slate-200">
               <span className="text-xs text-slate-600">Benchmark BCI Global</span>
               <p className="text-lg font-bold text-sky-400 mt-1">Better Cotton Licenciado</p>
-              <span className="text-[11px] text-slate-600">Reconhecido pelas maiores marcas</span>
+              <span className="text-[12px] text-slate-600">Reconhecido pelas maiores marcas</span>
             </div>
 
             <div className="p-4 bg-slate-50/50 rounded-xl border border-slate-200">
               <span className="text-xs text-slate-600">Rastreabilidade em Nuvem</span>
               <p className="text-lg font-bold text-yellow-400 mt-1">QR Code por Fardo</p>
-              <span className="text-[11px] text-slate-600">Histórico de talhão e colheita</span>
+              <span className="text-[12px] text-slate-600">Histórico de talhão e colheita</span>
             </div>
           </div>
         </div>

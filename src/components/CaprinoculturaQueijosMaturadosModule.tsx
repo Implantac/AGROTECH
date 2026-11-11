@@ -339,19 +339,19 @@ export const CaprinoculturaQueijosMaturadosModule: React.FC = () => {
             <div className="p-4 bg-slate-50/50 rounded-xl border border-slate-200">
               <span className="text-xs text-slate-600">Temperatura da Câmara</span>
               <p className="text-lg font-bold text-amber-700 mt-1">11°C a 13°C</p>
-              <span className="text-[11px] text-slate-600">Proteólise lenta e controlada</span>
+              <span className="text-[12px] text-slate-600">Proteólise lenta e controlada</span>
             </div>
 
             <div className="p-4 bg-slate-50/50 rounded-xl border border-slate-200">
               <span className="text-xs text-slate-600">Umidade Relativa</span>
               <p className="text-lg font-bold text-orange-400 mt-1">85% a 90% UR</p>
-              <span className="text-[11px] text-slate-600">Sem ressecamento da crosta</span>
+              <span className="text-[12px] text-slate-600">Sem ressecamento da crosta</span>
             </div>
 
             <div className="p-4 bg-slate-50/50 rounded-xl border border-slate-200">
               <span className="text-xs text-slate-600">Prêmio Queijo Brasil</span>
               <p className="text-lg font-bold text-yellow-400 mt-1">Medalha de Ouro</p>
-              <span className="text-[11px] text-slate-600">Chèvre Nival com Cinza</span>
+              <span className="text-[12px] text-slate-600">Chèvre Nival com Cinza</span>
             </div>
           </div>
         </div>

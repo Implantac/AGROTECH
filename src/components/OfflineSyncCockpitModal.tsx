@@ -333,31 +333,31 @@ export const OfflineSyncCockpitModal: React.FC<OfflineSyncCockpitModalProps> = (
     switch (status) {
       case 'PENDING':
         return (
-          <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-50 text-[#A67C1E] border border-[#D9B65D] flex items-center gap-1 font-mono">
+          <span className="px-2 py-0.5 rounded text-[12px] font-bold bg-amber-50 text-[#92400E] border border-[#D9B65D] flex items-center gap-1 font-mono">
             <Clock className="w-3 h-3" /> PENDING
           </span>
         );
       case 'SYNCING':
         return (
-          <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-sky-50 text-sky-700 border border-sky-300 flex items-center gap-1 font-mono">
+          <span className="px-2 py-0.5 rounded text-[12px] font-bold bg-sky-50 text-sky-700 border border-sky-300 flex items-center gap-1 font-mono">
             <RefreshCw className="w-3 h-3 animate-spin" /> SYNCING
           </span>
         );
       case 'SYNCED':
         return (
-          <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-50 text-[#1D4B38] border border-[#5F8F52]/40 flex items-center gap-1 font-mono">
+          <span className="px-2 py-0.5 rounded text-[12px] font-bold bg-emerald-50 text-[#1D4B38] border border-[#5F8F52]/40 flex items-center gap-1 font-mono">
             <CheckCircle2 className="w-3 h-3 text-[#285943]" /> SYNCED
           </span>
         );
       case 'FAILED':
         return (
-          <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-50 text-rose-700 border border-rose-300 flex items-center gap-1 font-mono">
+          <span className="px-2 py-0.5 rounded text-[12px] font-bold bg-rose-50 text-rose-700 border border-rose-300 flex items-center gap-1 font-mono">
             <AlertCircle className="w-3 h-3" /> FAILED
           </span>
         );
       case 'CONFLICT':
         return (
-          <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-300 flex items-center gap-1 font-mono">
+          <span className="px-2 py-0.5 rounded text-[12px] font-bold bg-amber-50 text-amber-800 border border-amber-300 flex items-center gap-1 font-mono">
             <AlertTriangle className="w-3 h-3" /> CONFLICT
           </span>
         );
@@ -378,7 +378,7 @@ export const OfflineSyncCockpitModal: React.FC<OfflineSyncCockpitModalProps> = (
                 <h3 className="text-base font-bold text-[#1D4B38] tracking-tight">
                   Central Offline-First & Outbox Pattern
                 </h3>
-                <span className="px-2 py-0.5 rounded text-[10px] bg-emerald-50 text-[#1D4B38] font-bold border border-[#5F8F52]/30 font-mono">
+                <span className="px-2 py-0.5 rounded text-[12px] bg-emerald-50 text-[#1D4B38] font-bold border border-[#5F8F52]/30 font-mono">
                   Tenant: Fazenda Santa Helena
                 </span>
               </div>
@@ -397,10 +397,10 @@ export const OfflineSyncCockpitModal: React.FC<OfflineSyncCockpitModalProps> = (
 
         {/* Diagrama de Pipeline Outbox (Princípio 12) */}
         <div className="p-3 bg-amber-50 border border-slate-200 rounded-xl">
-          <span className="text-[10px] font-bold uppercase tracking-wider text-[#1D4B38] block mb-2">
+          <span className="text-[12px] font-bold uppercase tracking-wider text-[#1D4B38] block mb-2">
             Fluxo Transacional com Tolerância a Desconexões:
           </span>
-          <div className="flex flex-wrap items-center justify-between gap-1 text-[11px] font-mono">
+          <div className="flex flex-wrap items-center justify-between gap-1 text-[12px] font-mono">
             <span className="px-2.5 py-1 rounded bg-white border border-slate-200 text-[#1D4B38] font-bold shadow-xs">1. Local DB (IndexedDB)</span>
             <ArrowRight className="w-3.5 h-3.5 text-emerald-700" />
             <span className="px-2.5 py-1 rounded bg-emerald-50 border border-emerald-300 text-[#1D4B38] font-bold">2. Outbox Queue</span>
@@ -436,7 +436,7 @@ export const OfflineSyncCockpitModal: React.FC<OfflineSyncCockpitModalProps> = (
                   }`}
                 ></span>
               </div>
-              <p className="text-[11px] text-slate-600 mt-0.5">
+              <p className="text-[12px] text-slate-600 mt-0.5">
                 {isSimulatedOffline
                   ? 'Apontamentos sendo salvos localmente na Outbox com garantia transacional ACID.'
                   : 'Sincronizador ativo com reconciliação bidirecional e detecção de conflitos.'}
@@ -488,7 +488,7 @@ export const OfflineSyncCockpitModal: React.FC<OfflineSyncCockpitModalProps> = (
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
               <div>
-                <label className="block text-[11px] font-bold text-slate-600 mb-1">Tipo de Operação</label>
+                <label className="block text-[12px] font-bold text-slate-600 mb-1">Tipo de Operação</label>
                 <select
                   value={novoTipo}
                   onChange={(e: any) => setNovoTipo(e.target.value)}
@@ -502,7 +502,7 @@ export const OfflineSyncCockpitModal: React.FC<OfflineSyncCockpitModalProps> = (
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-slate-600 mb-1">Talhão de Aplicação</label>
+                <label className="block text-[12px] font-bold text-slate-600 mb-1">Talhão de Aplicação</label>
                 <select
                   value={novoTalhao}
                   onChange={(e) => setNovoTalhao(e.target.value)}
@@ -517,7 +517,7 @@ export const OfflineSyncCockpitModal: React.FC<OfflineSyncCockpitModalProps> = (
             </div>
 
             <div>
-              <label className="block text-[11px] font-bold text-slate-600 mb-1">Detalhes e Apontamento Técnico</label>
+              <label className="block text-[12px] font-bold text-slate-600 mb-1">Detalhes e Apontamento Técnico</label>
               <input
                 type="text"
                 placeholder="Ex: Trator JD 8R • 350 L Diesel S10 • Horímetro 3.510h"
@@ -551,8 +551,8 @@ export const OfflineSyncCockpitModal: React.FC<OfflineSyncCockpitModalProps> = (
             <span className="font-bold text-[#1D4B38]">
               Fila de Apontamentos Outbox ({itensFila.length})
             </span>
-            <div className="flex items-center gap-2 text-[11px] text-slate-600">
-              <span>Pendentes: <b className="text-[#A67C1E]">{itensPendentes.length}</b></span>
+            <div className="flex items-center gap-2 text-[12px] text-slate-600">
+              <span>Pendentes: <b className="text-[#92400E]">{itensPendentes.length}</b></span>
               <span>•</span>
               <span>Sincronizados: <b className="text-[#285943]">{itensSincronizados.length}</b></span>
               {itensConflito.length > 0 && (
@@ -573,26 +573,26 @@ export const OfflineSyncCockpitModal: React.FC<OfflineSyncCockpitModalProps> = (
                 <div className="space-y-1 min-w-0">
                   <div className="flex items-center gap-2">
                     <span className="font-bold text-[#1D4B38] truncate">{item.titulo}</span>
-                    <span className="text-[10px] text-[#285943] bg-white px-2 py-0.5 rounded border border-slate-200 font-semibold shrink-0">
+                    <span className="text-[12px] text-[#285943] bg-white px-2 py-0.5 rounded border border-slate-200 font-semibold shrink-0">
                       {item.talhao}
                     </span>
                   </div>
-                  <p className="text-[11px] text-slate-600 line-clamp-1">{item.payloadResumo}</p>
+                  <p className="text-[12px] text-slate-600 line-clamp-1">{item.payloadResumo}</p>
                   
                   {item.erroContextual && (
-                    <div className="text-[10px] text-rose-700 bg-rose-50 px-2 py-1 rounded border border-rose-200 font-mono mt-1">
+                    <div className="text-[12px] text-rose-700 bg-rose-50 px-2 py-1 rounded border border-rose-200 font-mono mt-1">
                       ⚠️ {item.erroContextual}
                     </div>
                   )}
 
                   {item.conflitoDetalhes && (
-                    <div className="text-[10px] text-amber-800 bg-amber-50 p-2 rounded border border-amber-200 mt-1 space-y-1">
+                    <div className="text-[12px] text-amber-800 bg-amber-50 p-2 rounded border border-amber-200 mt-1 space-y-1">
                       <div className="font-bold">⚠️ Conflito Detectado: {item.conflitoDetalhes.motivo}</div>
                       <div>Versão Campo: {item.conflitoDetalhes.versaoLocal} | Versão Sede: {item.conflitoDetalhes.versaoServidor}</div>
                     </div>
                   )}
 
-                  <span className="text-[10px] text-[#8C988F] block font-mono">
+                  <span className="text-[12px] text-[#8C988F] block font-mono">
                     ID: {item.id} • Por: {item.createdBy} • Tentativas: {item.tentativas}
                   </span>
                 </div>
@@ -603,7 +603,7 @@ export const OfflineSyncCockpitModal: React.FC<OfflineSyncCockpitModalProps> = (
                   {item.status === 'FAILED' && (
                     <button
                       onClick={() => handleTentarNovamenteItem(item.id)}
-                      className="px-2.5 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-800 text-[10px] font-bold cursor-pointer transition"
+                      className="px-2.5 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-800 text-[12px] font-bold cursor-pointer transition"
                     >
                       Reenviar
                     </button>
@@ -613,13 +613,13 @@ export const OfflineSyncCockpitModal: React.FC<OfflineSyncCockpitModalProps> = (
                     <div className="flex items-center gap-1">
                       <button
                         onClick={() => handleResolverConflito(item.id, true)}
-                        className="px-2.5 py-1 rounded-lg bg-[#285943] hover:bg-[#1D4B38] text-white text-[10px] font-bold cursor-pointer"
+                        className="px-2.5 py-1 rounded-lg bg-[#285943] hover:bg-[#1D4B38] text-white text-[12px] font-bold cursor-pointer"
                       >
                         Manter Campo
                       </button>
                       <button
                         onClick={() => handleResolverConflito(item.id, false)}
-                        className="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-900 text-[10px] font-semibold cursor-pointer"
+                        className="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-900 text-[12px] font-semibold cursor-pointer"
                       >
                         Aceitar Sede
                       </button>

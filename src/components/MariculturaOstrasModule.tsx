@@ -113,14 +113,14 @@ export const MariculturaOstrasModule: React.FC = () => {
 
           <div className="flex items-center gap-3">
             <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-center min-w-[130px] shadow-inner">
-              <span className="text-[10px] font-bold text-slate-600 uppercase tracking-wider block">Produção Anual</span>
+              <span className="text-[12px] font-bold text-slate-600 uppercase tracking-wider block">Produção Anual</span>
               <span className="text-xl font-black text-sky-700">180.000 dz</span>
-              <span className="text-[10px] text-slate-600 block mt-0.5">2,16M Ostras</span>
+              <span className="text-[12px] text-slate-600 block mt-0.5">2,16M Ostras</span>
             </div>
             <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-center min-w-[145px] shadow-inner">
-              <span className="text-[10px] font-bold text-slate-600 uppercase tracking-wider block">Faturamento</span>
+              <span className="text-[12px] font-bold text-slate-600 uppercase tracking-wider block">Faturamento</span>
               <span className="text-xl font-black text-emerald-700">R$ 4,77M</span>
-              <span className="text-[10px] text-emerald-700/80 block mt-0.5">61.2% Margem</span>
+              <span className="text-[12px] text-emerald-700/80 block mt-0.5">61.2% Margem</span>
             </div>
           </div>
         </div>
@@ -134,7 +134,7 @@ export const MariculturaOstrasModule: React.FC = () => {
             <Activity className="w-4 h-4 text-sky-700" />
           </div>
           <div className="text-2xl font-black text-slate-900">15.000 dz / ha</div>
-          <div className="text-[11px] text-emerald-700 font-medium mt-1 flex items-center gap-1">
+          <div className="text-[12px] text-emerald-700 font-medium mt-1 flex items-center gap-1">
             <CheckCircle2 className="w-3.5 h-3.5" />
             12 ha Concessão Federal SPU
           </div>
@@ -146,7 +146,7 @@ export const MariculturaOstrasModule: React.FC = () => {
             <ShieldCheck className="w-4 h-4 text-emerald-700" />
           </div>
           <div className="text-2xl font-black text-emerald-700">100% Segura</div>
-          <div className="text-[11px] text-slate-600 font-medium mt-1">
+          <div className="text-[12px] text-slate-600 font-medium mt-1">
             Zero E. coli & Vibrio marinho
           </div>
         </div>
@@ -157,7 +157,7 @@ export const MariculturaOstrasModule: React.FC = () => {
             <Waves className="w-4 h-4 text-blue-700" />
           </div>
           <div className="text-2xl font-black text-blue-700">Monitoramento 24/7</div>
-          <div className="text-[11px] text-slate-600 font-medium mt-1">
+          <div className="text-[12px] text-slate-600 font-medium mt-1">
             Sensores Ópticos de Clorofila
           </div>
         </div>
@@ -168,7 +168,7 @@ export const MariculturaOstrasModule: React.FC = () => {
             <DollarSign className="w-4 h-4 text-emerald-700" />
           </div>
           <div className="text-2xl font-black text-emerald-700">R$ 2.920.000,00</div>
-          <div className="text-[11px] text-slate-600 font-medium mt-1">
+          <div className="text-[12px] text-slate-600 font-medium mt-1">
             Preço Médio R$ 26,50/dúzia
           </div>
         </div>
@@ -255,7 +255,7 @@ export const MariculturaOstrasModule: React.FC = () => {
                     <tr key={l.id} className="hover:bg-slate-50/80 transition-colors">
                       <td className="py-3.5 px-3">
                         <div className="font-bold text-slate-900">{l.identificacao}</div>
-                        <div className="text-[11px] text-slate-600 font-mono">{l.id}</div>
+                        <div className="text-[12px] text-slate-600 font-mono">{l.id}</div>
                       </td>
                       <td className="py-3.5 px-3 text-sky-800 font-semibold">{l.especie}</td>
                       <td className="py-3.5 px-3 font-mono font-bold text-slate-900">{l.duziasOstrasAno.toLocaleString()} dz</td>
@@ -263,7 +263,7 @@ export const MariculturaOstrasModule: React.FC = () => {
                       <td className="py-3.5 px-3 font-mono text-amber-700">{l.temperaturaAguaC}°C</td>
                       <td className="py-3.5 px-3 font-mono text-emerald-700">{l.oxigenioDissolvidoMgL} mg/L</td>
                       <td className="py-3.5 px-3">
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-800 border border-emerald-500/30">
+                        <span className="px-2 py-0.5 rounded-full text-[12px] font-bold bg-emerald-500/20 text-emerald-800 border border-emerald-500/30">
                           {l.statusFicotoxinas}
                         </span>
                       </td>
@@ -291,13 +291,13 @@ export const MariculturaOstrasModule: React.FC = () => {
             <div className="space-y-3 text-xs">
               <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                 <span className="font-bold text-slate-900 block">Salinidade da Água (30 a 35 ppt)</span>
-                <span className="text-slate-600 text-[11px] block mt-0.5">
+                <span className="text-slate-600 text-[12px] block mt-0.5">
                   Estabilidade osmótica que garante textura firme e sabor iodado característico da ostra in natura.
                 </span>
               </div>
               <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                 <span className="font-bold text-slate-900 block">Prevenção a Florações Algais Nocivas (FAN)</span>
-                <span className="text-slate-600 text-[11px] block mt-0.5">
+                <span className="text-slate-600 text-[12px] block mt-0.5">
                   Espectrofotômetro submerso detecta dinoflagelados tóxicos produtores de toxina diarreica (DSP) antes de atingir as lanternas.
                 </span>
               </div>
@@ -341,21 +341,21 @@ export const MariculturaOstrasModule: React.FC = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Eficiência Microbiológica</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Eficiência Microbiológica</span>
                 <span className="text-2xl font-black text-slate-900 font-mono">&gt; 99.99%</span>
-                <span className="text-[11px] text-emerald-700 block">Eliminação de coliformes</span>
+                <span className="text-[12px] text-emerald-700 block">Eliminação de coliformes</span>
               </div>
 
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Inspeção Oficial</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Inspeção Oficial</span>
                 <span className="text-2xl font-black text-sky-700 font-mono">SIF / SIE</span>
-                <span className="text-[11px] text-slate-600 block">Selo de Inspeção Federal</span>
+                <span className="text-[12px] text-slate-600 block">Selo de Inspeção Federal</span>
               </div>
 
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Mercado Premium</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Mercado Premium</span>
                 <span className="text-2xl font-black text-amber-700 font-mono">Consumo Cru</span>
-                <span className="text-[11px] text-slate-600 block">Alta gastronomia e hotéis</span>
+                <span className="text-[12px] text-slate-600 block">Alta gastronomia e hotéis</span>
               </div>
             </div>
           </div>
@@ -444,35 +444,35 @@ export const MariculturaOstrasModule: React.FC = () => {
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Produtividade</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Produtividade</span>
                 <span className="font-mono font-bold text-slate-900 text-base">
                   {metricas.duziasPorHa.toLocaleString()} dz
                 </span>
-                <span className="text-[10px] text-slate-600 block">por hectare marinho</span>
+                <span className="text-[12px] text-slate-600 block">por hectare marinho</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Ostras Totais</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Ostras Totais</span>
                 <span className="font-mono font-bold text-sky-700 text-base">
                   {((duziasOstrasAno * 12) / 1000000).toFixed(2)}M un
                 </span>
-                <span className="text-[10px] text-sky-700/80 block">100% Depuradas</span>
+                <span className="text-[12px] text-sky-700/80 block">100% Depuradas</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Receita Bruta</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Receita Bruta</span>
                 <span className="font-mono font-bold text-slate-900 text-base">
                   R$ {(metricas.receitaBrutaReais / 1000000).toFixed(2)}M
                 </span>
-                <span className="text-[10px] text-slate-600 block">Mercado Gastronômico</span>
+                <span className="text-[12px] text-slate-600 block">Mercado Gastronômico</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Lucro Líquido</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Lucro Líquido</span>
                 <span className="font-mono font-bold text-emerald-700 text-base">
                   R$ {(metricas.lucroLiquidoReais / 1000000).toFixed(2)}M
                 </span>
-                <span className="text-[10px] text-emerald-700/80 block">{metricas.margemLiquidaPct}% margem</span>
+                <span className="text-[12px] text-emerald-700/80 block">{metricas.margemLiquidaPct}% margem</span>
               </div>
             </div>
 

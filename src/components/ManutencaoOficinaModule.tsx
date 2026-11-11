@@ -201,7 +201,7 @@ export const ManutencaoOficinaModule: React.FC = () => {
           <p className="text-2xl font-black text-amber-700">
             {osEmAberto} <span className="text-xs font-normal text-slate-600">em manutenção</span>
           </p>
-          <span className="text-[11px] text-slate-600 mt-1 block">Equipe de mecânicos alocada</span>
+          <span className="text-[12px] text-slate-600 mt-1 block">Equipe de mecânicos alocada</span>
         </div>
 
         <div className="bg-white border border-slate-200 p-4 rounded-xl shadow">
@@ -210,7 +210,7 @@ export const ManutencaoOficinaModule: React.FC = () => {
             <Gauge className="w-4 h-4 text-emerald-700" />
           </div>
           <p className="text-2xl font-black text-emerald-700">94.8%</p>
-          <span className="text-[11px] text-emerald-700 mt-1 block font-medium">Meta: &gt; 92.0% da frota ativa</span>
+          <span className="text-[12px] text-emerald-700 mt-1 block font-medium">Meta: &gt; 92.0% da frota ativa</span>
         </div>
 
         <div className="bg-white border border-slate-200 p-4 rounded-xl shadow">
@@ -221,7 +221,7 @@ export const ManutencaoOficinaModule: React.FC = () => {
           <p className="text-2xl font-black text-sky-700">
             R$ {totalCustoOS.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
           </p>
-          <span className="text-[11px] text-slate-600 mt-1 block">Peças, lubrificantes e terceiros</span>
+          <span className="text-[12px] text-slate-600 mt-1 block">Peças, lubrificantes e terceiros</span>
         </div>
 
         <div className="bg-white border border-slate-200 p-4 rounded-xl shadow">
@@ -230,7 +230,7 @@ export const ManutencaoOficinaModule: React.FC = () => {
             <Activity className="w-4 h-4 text-indigo-400" />
           </div>
           <p className="text-2xl font-black text-slate-900">164 <span className="text-xs font-normal text-slate-600">horas</span></p>
-          <span className="text-[11px] text-indigo-300 mt-1 block font-medium">Tempo médio entre quebras</span>
+          <span className="text-[12px] text-indigo-300 mt-1 block font-medium">Tempo médio entre quebras</span>
         </div>
       </div>
 
@@ -332,7 +332,7 @@ export const ManutencaoOficinaModule: React.FC = () => {
                       <div>
                         <div className="flex items-center gap-2">
                           <span className="font-mono text-xs font-bold text-amber-700">{os.numeroOs}</span>
-                          <span className="text-[10px] px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200 font-semibold">
+                          <span className="text-[12px] px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200 font-semibold">
                             {os.tipoManutencao === 'PREVENTIVA_HORIMETRO' ? 'Preventiva Horímetro' : 'Corretiva'}
                           </span>
                         </div>
@@ -345,7 +345,7 @@ export const ManutencaoOficinaModule: React.FC = () => {
                       </div>
 
                       <span
-                        className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
+                        className={`px-2.5 py-0.5 rounded-full text-[12px] font-bold ${
                           os.status === 'CONCLUIDA'
                             ? 'bg-emerald-950 text-emerald-700 border border-emerald-800'
                             : os.status === 'EM_ANDAMENTO'
@@ -363,10 +363,10 @@ export const ManutencaoOficinaModule: React.FC = () => {
 
                     {/* Peças Substituídas */}
                     <div className="text-xs space-y-1">
-                      <span className="text-[10px] uppercase font-semibold text-slate-500">Peças e Lubrificantes:</span>
+                      <span className="text-[12px] uppercase font-semibold text-slate-500">Peças e Lubrificantes:</span>
                       <div className="flex flex-wrap gap-1.5">
                         {os.pecasSubstituidas.map((p, idx) => (
-                          <span key={idx} className="px-2 py-0.5 bg-slate-100 text-slate-700 border border-slate-200 rounded text-[11px] font-mono">
+                          <span key={idx} className="px-2 py-0.5 bg-slate-100 text-slate-700 border border-slate-200 rounded text-[12px] font-mono">
                             {p}
                           </span>
                         ))}
@@ -376,7 +376,7 @@ export const ManutencaoOficinaModule: React.FC = () => {
 
                   <div className="pt-3 border-t border-slate-200 flex items-center justify-between text-xs">
                     <div>
-                      <span className="text-slate-500 text-[10px] block font-medium">Mecânico Responsável</span>
+                      <span className="text-slate-500 text-[12px] block font-medium">Mecânico Responsável</span>
                       <span className="text-slate-900 font-semibold">{os.mecanicoResponsavel}</span>
                     </div>
 
@@ -438,7 +438,7 @@ export const ManutencaoOficinaModule: React.FC = () => {
                       <div className="flex items-center gap-2">
                         <Tractor className="w-4 h-4 text-amber-700" />
                         <h4 className="font-bold text-slate-900 text-sm">{maq.nome}</h4>
-                        <span className="text-[10px] px-2 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-700 font-mono">
+                        <span className="text-[12px] px-2 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-700 font-mono">
                           {maq.tipo}
                         </span>
                       </div>
@@ -469,7 +469,7 @@ export const ManutencaoOficinaModule: React.FC = () => {
                         style={{ width: `${Math.min(100, Math.max(5, pctCiclo))}%` }}
                       ></div>
                     </div>
-                    <div className="flex justify-between text-[10px] text-slate-500 font-mono">
+                    <div className="flex justify-between text-[12px] text-slate-500 font-mono">
                       <span>Última Revisão ({proximaRevisao - 250}h)</span>
                       <span>Progresso do Ciclo: {pctCiclo.toFixed(0)}%</span>
                       <span>Revisão Programada ({proximaRevisao}h)</span>
@@ -508,10 +508,10 @@ export const ManutencaoOficinaModule: React.FC = () => {
                     <div className="flex justify-between items-start">
                       <div>
                         <h4 className="font-bold text-slate-900 text-sm">{maquina ? maquina.nome : 'Máquina'}</h4>
-                        <span className="text-[10px] text-sky-700 font-mono block">{an.componente}</span>
+                        <span className="text-[12px] text-sky-700 font-mono block">{an.componente}</span>
                       </div>
                       <span
-                        className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                        className={`px-2 py-0.5 rounded text-[12px] font-bold ${
                           an.status === 'CRITICO_PARADA'
                             ? 'bg-red-950 text-red-400 border border-red-800'
                             : an.status === 'ALERTA_MODERADO'
@@ -525,37 +525,37 @@ export const ManutencaoOficinaModule: React.FC = () => {
 
                     <div className="grid grid-cols-2 gap-2 text-xs pt-3">
                       <div className="bg-slate-50 p-2 rounded-lg border border-slate-200">
-                        <span className="text-[10px] text-slate-500 block">Ferro (Fe)</span>
+                        <span className="text-[12px] text-slate-500 block">Ferro (Fe)</span>
                         <span className={`font-mono font-bold ${an.ferroPpm > 100 ? 'text-red-400' : 'text-slate-900'}`}>
                           {an.ferroPpm} ppm
                         </span>
                       </div>
                       <div className="bg-slate-50 p-2 rounded-lg border border-slate-200">
-                        <span className="text-[10px] text-slate-500 block">Cobre (Cu)</span>
+                        <span className="text-[12px] text-slate-500 block">Cobre (Cu)</span>
                         <span className={`font-mono font-bold ${an.cobrePpm > 40 ? 'text-red-400' : 'text-slate-900'}`}>
                           {an.cobrePpm} ppm
                         </span>
                       </div>
                       <div className="bg-slate-50 p-2 rounded-lg border border-slate-200">
-                        <span className="text-[10px] text-slate-500 block">Sílica (Poeira)</span>
+                        <span className="text-[12px] text-slate-500 block">Sílica (Poeira)</span>
                         <span className={`font-mono font-bold ${an.silicaPpm > 25 ? 'text-red-400' : 'text-slate-900'}`}>
                           {an.silicaPpm} ppm
                         </span>
                       </div>
                       <div className="bg-slate-50 p-2 rounded-lg border border-slate-200">
-                        <span className="text-[10px] text-slate-500 block">Diluição Diesel</span>
+                        <span className="text-[12px] text-slate-500 block">Diluição Diesel</span>
                         <span className={`font-mono font-bold ${an.diluicaoDieselPct > 3 ? 'text-red-400' : 'text-slate-900'}`}>
                           {an.diluicaoDieselPct}%
                         </span>
                       </div>
                     </div>
 
-                    <p className="text-[11px] text-slate-700 mt-3 bg-slate-50 p-2.5 rounded-lg border border-slate-200 leading-relaxed">
+                    <p className="text-[12px] text-slate-700 mt-3 bg-slate-50 p-2.5 rounded-lg border border-slate-200 leading-relaxed">
                       <b>Diagnóstico:</b> {an.diagnostico}
                     </p>
                   </div>
 
-                  <div className="text-[10px] text-slate-500 font-mono pt-2 border-t border-slate-200 flex justify-between">
+                  <div className="text-[12px] text-slate-500 font-mono pt-2 border-t border-slate-200 flex justify-between">
                     <span>Coleta: {an.dataColeta}</span>
                     <span>Horímetro: {an.horimetroColeta}h</span>
                   </div>
@@ -583,19 +583,19 @@ export const ManutencaoOficinaModule: React.FC = () => {
             <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
               <span className="text-xs text-slate-600">Taxa de Manutenção Preventiva vs Corretiva</span>
               <p className="text-2xl font-bold text-emerald-700">82% / 18%</p>
-              <p className="text-[11px] text-slate-500">Padrão classe mundial: &gt; 80% preventiva para evitar quebras em safra.</p>
+              <p className="text-[12px] text-slate-500">Padrão classe mundial: &gt; 80% preventiva para evitar quebras em safra.</p>
             </div>
 
             <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
               <span className="text-xs text-slate-600">MTTR (Tempo Médio de Reparo)</span>
               <p className="text-2xl font-bold text-amber-700">3.8 Horas</p>
-              <p className="text-[11px] text-slate-500">Agilidade no reabastecimento de peças originais e retorno à lavoura.</p>
+              <p className="text-[12px] text-slate-500">Agilidade no reabastecimento de peças originais e retorno à lavoura.</p>
             </div>
 
             <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
               <span className="text-xs text-slate-600">Custo de Manutenção / Hora Frota</span>
               <p className="text-2xl font-bold text-sky-700">R$ 48,20 / h</p>
-              <p className="text-[11px] text-slate-500">Dentro do orçamento operacional aprovado de R$ 52,00/h.</p>
+              <p className="text-[12px] text-slate-500">Dentro do orçamento operacional aprovado de R$ 52,00/h.</p>
             </div>
           </div>
         </div>
@@ -713,7 +713,7 @@ export const ManutencaoOficinaModule: React.FC = () => {
                 <span className="px-3 py-1 bg-emerald-800 text-white font-mono font-bold text-xs rounded">
                   STATUS: {osParaImprimir.status}
                 </span>
-                <span className="text-[10px] text-slate-500 block mt-1">Data: 01/10/2026</span>
+                <span className="text-[12px] text-slate-500 block mt-1">Data: 01/10/2026</span>
               </div>
             </div>
 
@@ -770,13 +770,13 @@ export const ManutencaoOficinaModule: React.FC = () => {
               <div>
                 <div className="border-t border-slate-400 pt-1">
                   <b>{osParaImprimir.mecanicoResponsavel}</b>
-                  <span className="block text-[10px]">Mecânico Chefe Executor</span>
+                  <span className="block text-[12px]">Mecânico Chefe Executor</span>
                 </div>
               </div>
               <div>
                 <div className="border-t border-slate-400 pt-1">
                   <b>Eng. Agrônomo / Gestor de Frotas</b>
-                  <span className="block text-[10px]">Aprovação Operacional</span>
+                  <span className="block text-[12px]">Aprovação Operacional</span>
                 </div>
               </div>
             </div>

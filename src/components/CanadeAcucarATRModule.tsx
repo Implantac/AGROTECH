@@ -154,7 +154,7 @@ export const CanadeAcucarATRModule: React.FC = () => {
             {canaMetrics.atrMedioKgTon.toFixed(1)}{' '}
             <span className="text-xs font-normal text-slate-600">kg ATR/t cana</span>
           </div>
-          <p className="text-[11px] text-slate-500 mt-1">
+          <p className="text-[12px] text-slate-500 mt-1">
             Pol média: 14.6% • Açúcares Redutores: 0.84%.
           </p>
         </div>
@@ -169,7 +169,7 @@ export const CanadeAcucarATRModule: React.FC = () => {
             {canaMetrics.tchMedio.toFixed(1)}{' '}
             <span className="text-xs font-normal text-slate-600">TCH (t/ha)</span>
           </div>
-          <p className="text-[11px] text-slate-500 mt-1">
+          <p className="text-[12px] text-slate-500 mt-1">
             Total: {canaMetrics.toneladasCanaTotais.toLocaleString('pt-BR', { maximumFractionDigits: 0 })} t cana colhidas.
           </p>
         </div>
@@ -183,7 +183,7 @@ export const CanadeAcucarATRModule: React.FC = () => {
           <div className="text-2xl font-black mt-2 font-mono text-amber-700">
             R$ {canaMetrics.economiaTotalVinhacaFazenda.toLocaleString('pt-BR', { maximumFractionDigits: 0 })}
           </div>
-          <p className="text-[11px] text-slate-500 mt-1">
+          <p className="text-[12px] text-slate-500 mt-1">
             R$ {canaMetrics.economiaAduboMineralPorHa.toFixed(2)}/ha economizados em KCl mineral.
           </p>
         </div>
@@ -198,7 +198,7 @@ export const CanadeAcucarATRModule: React.FC = () => {
             R$ {canaMetrics.receitaPorHaReais.toLocaleString('pt-BR', { maximumFractionDigits: 0 })}{' '}
             <span className="text-xs font-normal text-emerald-700">/ ha</span>
           </div>
-          <p className="text-[11px] text-slate-500 mt-1">
+          <p className="text-[12px] text-slate-500 mt-1">
             Total: R$ {canaMetrics.receitaBrutaTotalReais.toLocaleString('pt-BR', { maximumFractionDigits: 0 })} ({canaMetrics.areaTotalHa} ha).
           </p>
         </div>
@@ -239,7 +239,7 @@ export const CanadeAcucarATRModule: React.FC = () => {
                       <h4 className="text-xs font-bold text-slate-900">{t.nome}</h4>
                     </div>
                     <span
-                      className={`text-[10px] font-mono px-2 py-0.5 rounded border self-start sm:self-auto ${
+                      className={`text-[12px] font-mono px-2 py-0.5 rounded border self-start sm:self-auto ${
                         t.statusMaturacao === 'MATURA_COLHER'
                           ? 'bg-emerald-500/20 text-emerald-800 border-emerald-500/30'
                           : 'bg-amber-500/20 text-amber-800 border-amber-500/30'
@@ -249,21 +249,21 @@ export const CanadeAcucarATRModule: React.FC = () => {
                     </span>
                   </div>
 
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-slate-900 text-[11px] font-mono">
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-slate-900 text-[12px] font-mono">
                     <div className="p-2 rounded bg-white border border-slate-200">
-                      <span className="text-slate-500 block text-[10px]">ATR Calculado</span>
+                      <span className="text-slate-500 block text-[12px]">ATR Calculado</span>
                       <span className="text-emerald-700 font-bold">{atrTalhao} kg/t</span>
                     </div>
                     <div className="p-2 rounded bg-white border border-slate-200">
-                      <span className="text-slate-500 block text-[10px]">TCH Estimado</span>
+                      <span className="text-slate-500 block text-[12px]">TCH Estimado</span>
                       <span className="text-sky-700 font-bold">{t.tchEstimadoTonHa} t/ha</span>
                     </div>
                     <div className="p-2 rounded bg-white border border-slate-200">
-                      <span className="text-slate-500 block text-[10px]">Área & Corte</span>
+                      <span className="text-slate-500 block text-[12px]">Área & Corte</span>
                       <span className="text-white font-bold">{t.areaHa} ha • {t.estagioCorte}</span>
                     </div>
                     <div className="p-2 rounded bg-white border border-slate-200">
-                      <span className="text-slate-500 block text-[10px]">Variedade</span>
+                      <span className="text-slate-500 block text-[12px]">Variedade</span>
                       <span className="text-amber-800 font-bold truncate">{t.variedade.split(' ')[0]}</span>
                     </div>
                   </div>

@@ -262,7 +262,7 @@ export const ZoneamentoRiscoZarcModule: React.FC = () => {
 
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm text-slate-900">
-              <thead className="text-[10px] uppercase bg-slate-50 text-slate-600 font-semibold border-b border-slate-200">
+              <thead className="text-[12px] uppercase bg-slate-50 text-slate-600 font-semibold border-b border-slate-200">
                 <tr>
                   <th className="px-4 py-3">Município / UF</th>
                   <th className="px-4 py-3">Cultura &amp; Ciclo</th>
@@ -353,19 +353,19 @@ export const ZoneamentoRiscoZarcModule: React.FC = () => {
             <div className="p-4 bg-emerald-50/50 rounded-2xl border border-emerald-200">
               <span className="text-xs font-semibold text-slate-600">Risco Baixo (≤ 20%)</span>
               <p className="text-lg font-black text-emerald-800 mt-1">Subvenção 40%</p>
-              <span className="text-[11px] text-emerald-700 font-medium">Menor custo de prêmio e franquia reduzida</span>
+              <span className="text-[12px] text-emerald-700 font-medium">Menor custo de prêmio e franquia reduzida</span>
             </div>
 
             <div className="p-4 bg-amber-50/50 rounded-2xl border border-amber-200">
               <span className="text-xs font-semibold text-slate-600">Risco Médio (21% a 30%)</span>
               <p className="text-lg font-black text-amber-800 mt-1">Subvenção 25%</p>
-              <span className="text-[11px] text-amber-700 font-medium">Exige histórico positivo de produtividade</span>
+              <span className="text-[12px] text-amber-700 font-medium">Exige histórico positivo de produtividade</span>
             </div>
 
             <div className="p-4 bg-rose-50/50 rounded-2xl border border-rose-200">
               <span className="text-xs font-semibold text-slate-600">Risco Elevado (31% a 40%)</span>
               <p className="text-lg font-black text-rose-800 mt-1">Sem Subvenção PSR</p>
-              <span className="text-[11px] text-rose-700 font-medium">Contratação apenas em seguradoras privadas</span>
+              <span className="text-[12px] text-rose-700 font-medium">Contratação apenas em seguradoras privadas</span>
             </div>
           </div>
         </div>

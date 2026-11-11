@@ -119,14 +119,14 @@ export const NozPecanPomaresModule: React.FC = () => {
 
           <div className="flex items-center gap-3">
             <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-center min-w-[130px] shadow-inner">
-              <span className="text-[10px] font-bold text-slate-600 uppercase tracking-wider block">Noz em Casca</span>
+              <span className="text-[12px] font-bold text-slate-600 uppercase tracking-wider block">Noz em Casca</span>
               <span className="text-xl font-black text-amber-700">88.000 kg</span>
-              <span className="text-[10px] text-slate-600 block mt-0.5">40 ha Pomar</span>
+              <span className="text-[12px] text-slate-600 block mt-0.5">40 ha Pomar</span>
             </div>
             <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-center min-w-[145px] shadow-inner">
-              <span className="text-[10px] font-bold text-slate-600 uppercase tracking-wider block">Faturamento</span>
+              <span className="text-[12px] font-bold text-slate-600 uppercase tracking-wider block">Faturamento</span>
               <span className="text-xl font-black text-emerald-700">R$ 2,75M</span>
-              <span className="text-[10px] text-emerald-700/80 block mt-0.5">65.2% Margem</span>
+              <span className="text-[12px] text-emerald-700/80 block mt-0.5">65.2% Margem</span>
             </div>
           </div>
         </div>
@@ -140,7 +140,7 @@ export const NozPecanPomaresModule: React.FC = () => {
             <Activity className="w-4 h-4 text-amber-700" />
           </div>
           <div className="text-2xl font-black text-slate-900">54.0% Carne</div>
-          <div className="text-[11px] text-emerald-700 font-medium mt-1 flex items-center gap-1">
+          <div className="text-[12px] text-emerald-700 font-medium mt-1 flex items-center gap-1">
             <CheckCircle2 className="w-3.5 h-3.5" />
             Padrão Exportação Fancy
           </div>
@@ -152,7 +152,7 @@ export const NozPecanPomaresModule: React.FC = () => {
             <Award className="w-4 h-4 text-sky-700" />
           </div>
           <div className="text-2xl font-black text-sky-700">82.0% Integridade</div>
-          <div className="text-[11px] text-slate-600 font-medium mt-1">
+          <div className="text-[12px] text-slate-600 font-medium mt-1">
             Zero Quebra Excessiva em Farelos
           </div>
         </div>
@@ -163,7 +163,7 @@ export const NozPecanPomaresModule: React.FC = () => {
             <Leaf className="w-4 h-4 text-emerald-700" />
           </div>
           <div className="text-2xl font-black text-emerald-700">&gt; 65 mg/kg Foliar</div>
-          <div className="text-[11px] text-slate-600 font-medium mt-1">
+          <div className="text-[12px] text-slate-600 font-medium mt-1">
             Combate a "Orelha-de-Rato"
           </div>
         </div>
@@ -174,7 +174,7 @@ export const NozPecanPomaresModule: React.FC = () => {
             <DollarSign className="w-4 h-4 text-teal-700" />
           </div>
           <div className="text-2xl font-black text-teal-700">R$ 1.796.160,00</div>
-          <div className="text-[11px] text-slate-600 font-medium mt-1">
+          <div className="text-[12px] text-slate-600 font-medium mt-1">
             R$ 44.904,00 por hectare
           </div>
         </div>
@@ -262,7 +262,7 @@ export const NozPecanPomaresModule: React.FC = () => {
                     <tr key={p.id} className="hover:bg-slate-50/80 transition-colors">
                       <td className="py-3.5 px-3">
                         <div className="font-bold text-slate-900">{p.identificacao}</div>
-                        <div className="text-[11px] text-slate-600 font-mono">{p.id}</div>
+                        <div className="text-[12px] text-slate-600 font-mono">{p.id}</div>
                       </td>
                       <td className="py-3.5 px-3 text-amber-800 font-semibold">{p.cultivar}</td>
                       <td className="py-3.5 px-3 font-mono text-slate-800">{p.idadePomarAnos} anos</td>
@@ -271,7 +271,7 @@ export const NozPecanPomaresModule: React.FC = () => {
                       <td className="py-3.5 px-3 font-mono text-sky-700 font-bold">{p.rendimentoAmendoaPct}%</td>
                       <td className="py-3.5 px-3 font-mono text-amber-800">{p.metadesInteirasPct}%</td>
                       <td className="py-3.5 px-3">
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-800 border border-emerald-500/30">
+                        <span className="px-2 py-0.5 rounded-full text-[12px] font-bold bg-emerald-500/20 text-emerald-800 border border-emerald-500/30">
                           {p.statusManejo}
                         </span>
                       </td>
@@ -299,13 +299,13 @@ export const NozPecanPomaresModule: React.FC = () => {
             <div className="space-y-3 text-xs">
               <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                 <span className="font-bold text-slate-900 block">Secagem Imediata em Silos de Fluxo Cruzado</span>
-                <span className="text-slate-600 text-[11px] block mt-0.5">
+                <span className="text-slate-600 text-[12px] block mt-0.5">
                   A noz recém-colhida possui 12% a 15% de umidade e deve ser reduzida para 4.0% a 4.5% em menos de 48 horas sob ar morno (32°C).
                 </span>
               </div>
               <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                 <span className="font-bold text-slate-900 block">Quebra Pneumática de Baixo Impacto</span>
-                <span className="text-slate-600 text-[11px] block mt-0.5">
+                <span className="text-slate-600 text-[12px] block mt-0.5">
                   Preserva as amêndoas em metades simétricas (Halves), que alcançam preço 70% superior a pedaços ou farinhas de noz.
                 </span>
               </div>
@@ -349,21 +349,21 @@ export const NozPecanPomaresModule: React.FC = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Teor Foliar de Zinco</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Teor Foliar de Zinco</span>
                 <span className="text-2xl font-black text-slate-900 font-mono">72 mg/kg</span>
-                <span className="text-[11px] text-emerald-700 block">Faixa Ideal (superior a 65 mg/kg)</span>
+                <span className="text-[12px] text-emerald-700 block">Faixa Ideal (superior a 65 mg/kg)</span>
               </div>
 
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Monitoramento de Sarna</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Monitoramento de Sarna</span>
                 <span className="text-2xl font-black text-emerald-700 font-mono">Zero Lesões Ativas</span>
-                <span className="text-[11px] text-slate-600 block">Fungicidas protetores na brotação</span>
+                <span className="text-[12px] text-slate-600 block">Fungicidas protetores na brotação</span>
               </div>
 
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Colheita Shaker</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Colheita Shaker</span>
                 <span className="text-2xl font-black text-amber-700 font-mono">98% Eficiência</span>
-                <span className="text-[11px] text-slate-600 block">Vibração de 3 segundos por árvore</span>
+                <span className="text-[12px] text-slate-600 block">Vibração de 3 segundos por árvore</span>
               </div>
             </div>
           </div>
@@ -452,35 +452,35 @@ export const NozPecanPomaresModule: React.FC = () => {
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Noz em Casca</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Noz em Casca</span>
                 <span className="font-mono font-bold text-slate-900 text-base">
                   {(metricas.producaoTotalNisKg / 1000).toFixed(0)} ton
                 </span>
-                <span className="text-[10px] text-slate-600 block">{areaPomarHa} ha colhidos</span>
+                <span className="text-[12px] text-slate-600 block">{areaPomarHa} ha colhidos</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Amêndoas Limpas</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Amêndoas Limpas</span>
                 <span className="font-mono font-bold text-amber-700 text-base">
                   {(metricas.amendoasLimpasKg / 1000).toFixed(1)} ton
                 </span>
-                <span className="text-[10px] text-amber-700/80 block">54% rendimento</span>
+                <span className="text-[12px] text-amber-700/80 block">54% rendimento</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Receita Bruta</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Receita Bruta</span>
                 <span className="font-mono font-bold text-slate-900 text-base">
                   R$ {(metricas.receitaBrutaReais / 1000000).toFixed(2)}M
                 </span>
-                <span className="text-[10px] text-slate-600 block">Venda Boutique / Granel</span>
+                <span className="text-[12px] text-slate-600 block">Venda Boutique / Granel</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Lucro Líquido</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Lucro Líquido</span>
                 <span className="font-mono font-bold text-emerald-700 text-base">
                   R$ {(metricas.lucroLiquidoReais / 1000000).toFixed(2)}M
                 </span>
-                <span className="text-[10px] text-emerald-700/80 block">{metricas.margemLiquidaPct}% margem</span>
+                <span className="text-[12px] text-emerald-700/80 block">{metricas.margemLiquidaPct}% margem</span>
               </div>
             </div>
 

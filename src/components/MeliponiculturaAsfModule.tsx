@@ -119,14 +119,14 @@ export const MeliponiculturaAsfModule: React.FC = () => {
 
           <div className="flex items-center gap-3">
             <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-center min-w-[130px] shadow-inner">
-              <span className="text-[10px] font-bold text-slate-600 uppercase tracking-wider block">Mel Nobre ASF</span>
+              <span className="text-[12px] font-bold text-slate-600 uppercase tracking-wider block">Mel Nobre ASF</span>
               <span className="text-xl font-black text-amber-700">250 L</span>
-              <span className="text-[10px] text-slate-600 block mt-0.5">100 Colmeias</span>
+              <span className="text-[12px] text-slate-600 block mt-0.5">100 Colmeias</span>
             </div>
             <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-center min-w-[145px] shadow-inner">
-              <span className="text-[10px] font-bold text-slate-600 uppercase tracking-wider block">Faturamento</span>
+              <span className="text-[12px] font-bold text-slate-600 uppercase tracking-wider block">Faturamento</span>
               <span className="text-xl font-black text-emerald-700">R$ 75.000</span>
-              <span className="text-[10px] text-emerald-700/80 block mt-0.5">62.7% Margem</span>
+              <span className="text-[12px] text-emerald-700/80 block mt-0.5">62.7% Margem</span>
             </div>
           </div>
         </div>
@@ -140,7 +140,7 @@ export const MeliponiculturaAsfModule: React.FC = () => {
             <Flower2 className="w-4 h-4 text-emerald-700" />
           </div>
           <div className="text-2xl font-black text-emerald-700">+ 28.5% Frutos</div>
-          <div className="text-[11px] text-slate-600 font-medium mt-1 flex items-center gap-1">
+          <div className="text-[12px] text-slate-600 font-medium mt-1 flex items-center gap-1">
             <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700" />
             Polinização por Vibração (Buzz)
           </div>
@@ -152,7 +152,7 @@ export const MeliponiculturaAsfModule: React.FC = () => {
             <ShieldCheck className="w-4 h-4 text-sky-700" />
           </div>
           <div className="text-2xl font-black text-sky-700">- 62.0% Perdas</div>
-          <div className="text-[11px] text-slate-600 font-medium mt-1">
+          <div className="text-[12px] text-slate-600 font-medium mt-1">
             Morangos e Tomates Classe Extra
           </div>
         </div>
@@ -163,7 +163,7 @@ export const MeliponiculturaAsfModule: React.FC = () => {
             <Award className="w-4 h-4 text-amber-700" />
           </div>
           <div className="text-2xl font-black text-amber-700">R$ 180,00 / L</div>
-          <div className="text-[11px] text-slate-600 font-medium mt-1">
+          <div className="text-[12px] text-slate-600 font-medium mt-1">
             Alta Concentração de Flavonoides
           </div>
         </div>
@@ -174,7 +174,7 @@ export const MeliponiculturaAsfModule: React.FC = () => {
             <DollarSign className="w-4 h-4 text-teal-700" />
           </div>
           <div className="text-2xl font-black text-teal-700">R$ 47.000,00</div>
-          <div className="text-[11px] text-slate-600 font-medium mt-1">
+          <div className="text-[12px] text-slate-600 font-medium mt-1">
             Mel + Aluguel de Polinização
           </div>
         </div>
@@ -261,7 +261,7 @@ export const MeliponiculturaAsfModule: React.FC = () => {
                     <tr key={c.id} className="hover:bg-slate-50/80 transition-colors">
                       <td className="py-3.5 px-3">
                         <div className="font-bold text-slate-900">{c.especie}</div>
-                        <div className="text-[11px] text-slate-600 font-mono">{c.id}</div>
+                        <div className="text-[12px] text-slate-600 font-mono">{c.id}</div>
                       </td>
                       <td className="py-3.5 px-3 font-mono text-amber-800 font-bold">{c.caixasAtivas} caixas</td>
                       <td className="py-3.5 px-3 font-mono text-slate-800">{c.areaAtendidaHa} ha</td>
@@ -269,7 +269,7 @@ export const MeliponiculturaAsfModule: React.FC = () => {
                       <td className="py-3.5 px-3 font-mono text-emerald-700 font-bold">{c.producaoMelLitrosAno} L/ano</td>
                       <td className="py-3.5 px-3 font-mono text-teal-300 font-bold">+{c.ganhoVingamentoPct}%</td>
                       <td className="py-3.5 px-3">
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-800 border border-emerald-500/30">
+                        <span className="px-2 py-0.5 rounded-full text-[12px] font-bold bg-emerald-500/20 text-emerald-800 border border-emerald-500/30">
                           {c.statusSanitario}
                         </span>
                       </td>
@@ -297,13 +297,13 @@ export const MeliponiculturaAsfModule: React.FC = () => {
             <div className="space-y-3 text-xs">
               <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                 <span className="font-bold text-slate-900 block">Solanáceas (Tomate, Berinjela, Pimentão)</span>
-                <span className="text-slate-600 text-[11px] block mt-0.5">
+                <span className="text-slate-600 text-[12px] block mt-0.5">
                   Anteras poricidas exigem vibração acústica; abelhas nativas aumentam em 25% o peso médio dos frutos e o teor de sólidos solúveis (°Brix).
                 </span>
               </div>
               <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                 <span className="font-bold text-slate-900 block">Morangos em Estufa Hidropônica</span>
-                <span className="text-slate-600 text-[11px] block mt-0.5">
+                <span className="text-slate-600 text-[12px] block mt-0.5">
                   A fecundação completa de todos os pistilos elimina frutos tortos ou ocos, convertendo 95% da colheita em padrão Exportação Classe 1.
                 </span>
               </div>
@@ -347,21 +347,21 @@ export const MeliponiculturaAsfModule: React.FC = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Desumidificação a Frio</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Desumidificação a Frio</span>
                 <span className="text-2xl font-black text-slate-900 font-mono">&lt; 18.0% UR</span>
-                <span className="text-[11px] text-emerald-700 block">Impede fermentação espontânea</span>
+                <span className="text-[12px] text-emerald-700 block">Impede fermentação espontânea</span>
               </div>
 
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Geoprópolis Ativa</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Geoprópolis Ativa</span>
                 <span className="text-2xl font-black text-amber-700 font-mono">Própolis + Barro</span>
-                <span className="text-[11px] text-slate-600 block">Propriedades antivirais nobres</span>
+                <span className="text-[12px] text-slate-600 block">Propriedades antivirais nobres</span>
               </div>
 
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Mercado Gourmet</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Mercado Gourmet</span>
                 <span className="text-2xl font-black text-sky-700 font-mono">Chefs Michelin</span>
-                <span className="text-[11px] text-slate-600 block">Cotação até R$ 250/L em frascos</span>
+                <span className="text-[12px] text-slate-600 block">Cotação até R$ 250/L em frascos</span>
               </div>
             </div>
           </div>
@@ -450,35 +450,35 @@ export const MeliponiculturaAsfModule: React.FC = () => {
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Mel Total</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Mel Total</span>
                 <span className="font-mono font-bold text-amber-700 text-base">
                   {metricas.volumeMelTotalLitros.toFixed(0)} L
                 </span>
-                <span className="text-[10px] text-amber-700/80 block">Extremamente Puro</span>
+                <span className="text-[12px] text-amber-700/80 block">Extremamente Puro</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Receita Polinização</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Receita Polinização</span>
                 <span className="font-mono font-bold text-sky-700 text-base">
                   R$ {(metricas.receitaPolinizacaoReais / 1000).toFixed(0)}k
                 </span>
-                <span className="text-[10px] text-sky-700/80 block">{areaPolinizadaHa} ha atendidos</span>
+                <span className="text-[12px] text-sky-700/80 block">{areaPolinizadaHa} ha atendidos</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Receita Total</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Receita Total</span>
                 <span className="font-mono font-bold text-slate-900 text-base">
                   R$ {(metricas.receitaBrutaTotalReais / 1000).toFixed(0)}k
                 </span>
-                <span className="text-[10px] text-slate-600 block">Mel + Serviços</span>
+                <span className="text-[12px] text-slate-600 block">Mel + Serviços</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Lucro Líquido</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Lucro Líquido</span>
                 <span className="font-mono font-bold text-emerald-700 text-base">
                   R$ {(metricas.lucroLiquidoReais / 1000).toFixed(0)}k
                 </span>
-                <span className="text-[10px] text-emerald-700/80 block">{metricas.margemLiquidaPct}% margem</span>
+                <span className="text-[12px] text-emerald-700/80 block">{metricas.margemLiquidaPct}% margem</span>
               </div>
             </div>
 

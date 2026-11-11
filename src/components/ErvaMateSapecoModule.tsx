@@ -120,14 +120,14 @@ export const ErvaMateSapecoModule: React.FC = () => {
 
           <div className="flex items-center gap-3">
             <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-center min-w-[130px] shadow-inner">
-              <span className="text-[10px] font-bold text-slate-600 uppercase tracking-wider block">Erva Cancheada</span>
+              <span className="text-[12px] font-bold text-slate-600 uppercase tracking-wider block">Erva Cancheada</span>
               <span className="text-xl font-black text-emerald-700">230.400 kg</span>
-              <span className="text-[10px] text-slate-600 block mt-0.5">40 ha Ervais</span>
+              <span className="text-[12px] text-slate-600 block mt-0.5">40 ha Ervais</span>
             </div>
             <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-center min-w-[145px] shadow-inner">
-              <span className="text-[10px] font-bold text-slate-600 uppercase tracking-wider block">Faturamento</span>
+              <span className="text-[12px] font-bold text-slate-600 uppercase tracking-wider block">Faturamento</span>
               <span className="text-xl font-black text-amber-700">R$ 1.566.720</span>
-              <span className="text-[10px] text-amber-700/80 block mt-0.5">63.8% Margem</span>
+              <span className="text-[12px] text-amber-700/80 block mt-0.5">63.8% Margem</span>
             </div>
           </div>
         </div>
@@ -141,7 +141,7 @@ export const ErvaMateSapecoModule: React.FC = () => {
             <Activity className="w-4 h-4 text-emerald-700" />
           </div>
           <div className="text-2xl font-black text-slate-900">12.0 t / ha</div>
-          <div className="text-[11px] text-emerald-700 font-medium mt-1 flex items-center gap-1">
+          <div className="text-[12px] text-emerald-700 font-medium mt-1 flex items-center gap-1">
             <CheckCircle2 className="w-3.5 h-3.5" />
             Poda Bianual Equilibrada
           </div>
@@ -153,7 +153,7 @@ export const ErvaMateSapecoModule: React.FC = () => {
             <Flame className="w-4 h-4 text-orange-400" />
           </div>
           <div className="text-2xl font-black text-orange-400">450°C a 500°C</div>
-          <div className="text-[11px] text-slate-600 font-medium mt-1">
+          <div className="text-[12px] text-slate-600 font-medium mt-1">
             Passagem Rápida (5 a 10 seg)
           </div>
         </div>
@@ -164,7 +164,7 @@ export const ErvaMateSapecoModule: React.FC = () => {
             <Wind className="w-4 h-4 text-sky-700" />
           </div>
           <div className="text-2xl font-black text-sky-700">&lt; 5.5%</div>
-          <div className="text-[11px] text-slate-600 font-medium mt-1">
+          <div className="text-[12px] text-slate-600 font-medium mt-1">
             Imune a Mofos e Fermentação
           </div>
         </div>
@@ -175,7 +175,7 @@ export const ErvaMateSapecoModule: React.FC = () => {
             <DollarSign className="w-4 h-4 text-emerald-700" />
           </div>
           <div className="text-2xl font-black text-emerald-700">R$ 998.720,00</div>
-          <div className="text-[11px] text-slate-600 font-medium mt-1">
+          <div className="text-[12px] text-slate-600 font-medium mt-1">
             R$ 24.968,00 por hectare/ano
           </div>
         </div>
@@ -262,7 +262,7 @@ export const ErvaMateSapecoModule: React.FC = () => {
                     <tr key={l.id} className="hover:bg-slate-50/80 transition-colors">
                       <td className="py-3.5 px-3">
                         <div className="font-bold text-slate-900">{l.identificacao}</div>
-                        <div className="text-[11px] text-slate-600 font-mono">{l.id}</div>
+                        <div className="text-[12px] text-slate-600 font-mono">{l.id}</div>
                       </td>
                       <td className="py-3.5 px-3 text-emerald-800 font-semibold">{l.sistema}</td>
                       <td className="py-3.5 px-3 font-mono text-slate-800">{l.massaVerdeKg.toLocaleString()} kg</td>
@@ -270,7 +270,7 @@ export const ErvaMateSapecoModule: React.FC = () => {
                       <td className="py-3.5 px-3 font-mono text-orange-400 font-bold">{l.temperaturaSapecoC}°C</td>
                       <td className="py-3.5 px-3 font-mono font-bold text-emerald-700">{l.ervaCancheadaKg.toLocaleString()} kg</td>
                       <td className="py-3.5 px-3">
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-800 border border-emerald-500/30">
+                        <span className="px-2 py-0.5 rounded-full text-[12px] font-bold bg-emerald-500/20 text-emerald-800 border border-emerald-500/30">
                           {l.status}
                         </span>
                       </td>
@@ -298,13 +298,13 @@ export const ErvaMateSapecoModule: React.FC = () => {
             <div className="space-y-3 text-xs">
               <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                 <span className="font-bold text-slate-900 block">Inativação de Enzimas Oxidadoras</span>
-                <span className="text-slate-600 text-[11px] block mt-0.5">
+                <span className="text-slate-600 text-[12px] block mt-0.5">
                   Desnatura a enzima polifenoloxidase instantaneamente, preservando a clorofila verde brilhante e impedindo o escurecimento oxidativo.
                 </span>
               </div>
               <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                 <span className="font-bold text-slate-900 block">Ruptura de Células Foliares</span>
-                <span className="text-slate-600 text-[11px] block mt-0.5">
+                <span className="text-slate-600 text-[12px] block mt-0.5">
                   Provoca estalos microscópicos na cutícula foliar, permitindo secagem uniforme no secador de esteiras.
                 </span>
               </div>
@@ -348,21 +348,21 @@ export const ErvaMateSapecoModule: React.FC = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Estilo Chimarrão</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Estilo Chimarrão</span>
                 <span className="text-2xl font-black text-slate-900 font-mono">Verde Viva (PN-1)</span>
-                <span className="text-[11px] text-emerald-700 block">Moagem fina com folhas novas</span>
+                <span className="text-[12px] text-emerald-700 block">Moagem fina com folhas novas</span>
               </div>
 
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Estilo Tereré</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Estilo Tereré</span>
                 <span className="text-2xl font-black text-sky-700 font-mono">Foliácea Pura</span>
-                <span className="text-[11px] text-slate-600 block">Granulometria grossa sem pó</span>
+                <span className="text-[12px] text-slate-600 block">Granulometria grossa sem pó</span>
               </div>
 
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Mercado Global</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Mercado Global</span>
                 <span className="text-2xl font-black text-amber-700 font-mono">Energy Drinks & Chás</span>
-                <span className="text-[11px] text-slate-600 block">Alemanha, EUA e Oriente Médio</span>
+                <span className="text-[12px] text-slate-600 block">Alemanha, EUA e Oriente Médio</span>
               </div>
             </div>
           </div>
@@ -451,35 +451,35 @@ export const ErvaMateSapecoModule: React.FC = () => {
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Massa Verde</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Massa Verde</span>
                 <span className="font-mono font-bold text-slate-900 text-base">
                   {(metricas.massaVerdeTotalKg / 1000).toFixed(0)} ton
                 </span>
-                <span className="text-[10px] text-slate-600 block">{areaHa} ha colhidos</span>
+                <span className="text-[12px] text-slate-600 block">{areaHa} ha colhidos</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Cancheada Seca</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Cancheada Seca</span>
                 <span className="font-mono font-bold text-emerald-700 text-base">
                   {(metricas.ervaCancheadaKg / 1000).toFixed(0)} ton
                 </span>
-                <span className="text-[10px] text-emerald-700/80 block">48% rendimento</span>
+                <span className="text-[12px] text-emerald-700/80 block">48% rendimento</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Receita Bruta</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Receita Bruta</span>
                 <span className="font-mono font-bold text-slate-900 text-base">
                   R$ {(metricas.receitaBrutaReais / 1000).toFixed(0)}k
                 </span>
-                <span className="text-[10px] text-slate-600 block">Venda Indústria</span>
+                <span className="text-[12px] text-slate-600 block">Venda Indústria</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Lucro Líquido</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Lucro Líquido</span>
                 <span className="font-mono font-bold text-emerald-700 text-base">
                   R$ {(metricas.lucroLiquidoReais / 1000).toFixed(0)}k
                 </span>
-                <span className="text-[10px] text-emerald-700/80 block">{metricas.margemLiquidaPct}% margem</span>
+                <span className="text-[12px] text-emerald-700/80 block">{metricas.margemLiquidaPct}% margem</span>
               </div>
             </div>
 

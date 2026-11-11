@@ -202,7 +202,7 @@ export const HedgeCambialNDFModule: React.FC = () => {
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                       <div>
                         <div className="font-bold text-slate-900 text-sm flex items-center gap-2">
-                          <Coins className="w-4 h-4 text-amber-600" />
+                          <Coins className="w-4 h-4 text-amber-700" />
                           <span>{c.contraparteBanco}</span>
                           <span className="text-xs text-slate-500 font-normal">({c.numeroContrato})</span>
                         </div>
@@ -212,11 +212,11 @@ export const HedgeCambialNDFModule: React.FC = () => {
                       </div>
                       <div className="flex items-center gap-4">
                         <div className="text-right">
-                          <div className="text-[11px] text-slate-500 font-medium">Volume</div>
+                          <div className="text-[12px] text-slate-500 font-medium">Volume</div>
                           <div className="text-sm font-bold text-slate-900">US$ {c.volumeUSD.toLocaleString('en-US')}</div>
                         </div>
                         <div className="text-right pl-3 border-l border-slate-200">
-                          <div className="text-[11px] text-slate-500 font-medium">Taxa Trava</div>
+                          <div className="text-[12px] text-slate-500 font-medium">Taxa Trava</div>
                           <div className="text-sm font-black text-amber-800">R$ {c.taxaNdfContratada.toFixed(2)}</div>
                         </div>
                       </div>
@@ -247,7 +247,7 @@ export const HedgeCambialNDFModule: React.FC = () => {
                     <span className="text-lg font-black text-emerald-800">{sacasPorTonMapComHedge} sc/t</span>
                     <span className="text-slate-400 line-through text-xs">({sacasPorTonMapSemHedge} sc/t sem trava)</span>
                   </div>
-                  <div className="text-[10px] text-slate-500 mt-0.5">Economia de {(sacasPorTonMapSemHedge - sacasPorTonMapComHedge).toFixed(1)} sacas por tonelada</div>
+                  <div className="text-[12px] text-slate-500 mt-0.5">Economia de {(sacasPorTonMapSemHedge - sacasPorTonMapComHedge).toFixed(1)} sacas por tonelada</div>
                 </div>
 
                 <div className="p-3 bg-white border border-slate-200 rounded-xl shadow-2xs">
@@ -260,7 +260,7 @@ export const HedgeCambialNDFModule: React.FC = () => {
                       ({((precoKclUSD * ptaxSpotAtual) / precoSacaSoja).toFixed(1)} sc/t)
                     </span>
                   </div>
-                  <div className="text-[10px] text-slate-500 mt-0.5">Proteção contratual contra repasse cambial</div>
+                  <div className="text-[12px] text-slate-500 mt-0.5">Proteção contratual contra repasse cambial</div>
                 </div>
               </div>
             </div>
@@ -302,7 +302,7 @@ export const HedgeCambialNDFModule: React.FC = () => {
                   onChange={(e) => setPtaxSpotAtual(Number(e.target.value))}
                   className="w-full accent-amber-600 bg-slate-200 rounded-lg h-2 cursor-pointer"
                 />
-                <div className="flex justify-between text-[10px] text-slate-500 font-medium">
+                <div className="flex justify-between text-[12px] text-slate-500 font-medium">
                   <span>R$ 4,80</span>
                   <span>R$ 5,68 (Atual)</span>
                   <span>R$ 6,50</span>
@@ -356,7 +356,7 @@ export const HedgeCambialNDFModule: React.FC = () => {
                   <div className="text-base font-black text-emerald-800">
                     R$ {economiaPeloHedgeRs.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
                   </div>
-                  <div className="text-[11px] text-emerald-700 font-semibold">
+                  <div className="text-[12px] text-emerald-700 font-semibold">
                     {exposicaoAbertaUSD > 0
                       ? `US$ ${exposicaoAbertaUSD.toLocaleString('en-US')} ainda a descoberto`
                       : 'Carteira 100% imunizada'}

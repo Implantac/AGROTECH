@@ -146,7 +146,7 @@ export const HeveiculturaBorrachaModule: React.FC = () => {
             {heveaMetrics.produtividadeMediaDrcKgHa.toLocaleString('pt-BR', { maximumFractionDigits: 0 })}{' '}
             <span className="text-xs font-normal text-slate-600">kg DRC/ha/ano</span>
           </div>
-          <p className="text-[11px] text-slate-500 mt-1">
+          <p className="text-[12px] text-slate-500 mt-1">
             Borracha seca purificada em {heveaMetrics.areaTotalHa} hectares em produção.
           </p>
         </div>
@@ -161,7 +161,7 @@ export const HeveiculturaBorrachaModule: React.FC = () => {
             {(heveaMetrics.producaoTotalBorrachaSecaKg / 1000).toFixed(1)}{' '}
             <span className="text-xs font-normal text-slate-600">ton DRC</span>
           </div>
-          <p className="text-[11px] text-slate-500 mt-1">
+          <p className="text-[12px] text-slate-500 mt-1">
             Coágulo de campo total: {(heveaMetrics.producaoTotalCoaguloKg / 1000).toFixed(1)} ton.
           </p>
         </div>
@@ -175,7 +175,7 @@ export const HeveiculturaBorrachaModule: React.FC = () => {
           <div className="text-2xl font-black mt-2 font-mono text-amber-700">
             R$ {heveaMetrics.faturamentoBrutoReais.toLocaleString('pt-BR', { maximumFractionDigits: 0 })}
           </div>
-          <p className="text-[11px] text-slate-500 mt-1">
+          <p className="text-[12px] text-slate-500 mt-1">
             Cotação GEB-10: R$ {precoBorrachaSecaReaisKg.toFixed(2)}/kg DRC.
           </p>
         </div>
@@ -190,7 +190,7 @@ export const HeveiculturaBorrachaModule: React.FC = () => {
             R$ {heveaMetrics.margemOperacionalReais.toLocaleString('pt-BR', { maximumFractionDigits: 0 })}{' '}
             <span className="text-xs font-normal text-emerald-700">/ ano</span>
           </div>
-          <p className="text-[11px] text-slate-500 mt-1">
+          <p className="text-[12px] text-slate-500 mt-1">
             Retorno líquido: R$ {(heveaMetrics.margemOperacionalReais / heveaMetrics.areaTotalHa).toFixed(0)}/ha.
           </p>
         </div>
@@ -231,9 +231,9 @@ export const HeveiculturaBorrachaModule: React.FC = () => {
                         {l.id}
                       </span>
                       <h4 className="text-xs font-bold text-slate-900">{l.clone}</h4>
-                      <span className="text-[11px] text-slate-600 font-mono">(Plantio {l.anoPlantio})</span>
+                      <span className="text-[12px] text-slate-600 font-mono">(Plantio {l.anoPlantio})</span>
                     </div>
-                    <span className="px-2 py-0.5 rounded bg-cyan-500/20 text-sky-800 text-[10px] font-mono border border-cyan-500/30">
+                    <span className="px-2 py-0.5 rounded bg-cyan-500/20 text-sky-800 text-[12px] font-mono border border-cyan-500/30">
                       DRC {l.drcPct.toFixed(1)}%
                     </span>
                   </div>
@@ -242,7 +242,7 @@ export const HeveiculturaBorrachaModule: React.FC = () => {
                     <span className="text-slate-500">Sistema:</span> {l.sistemaSangria}
                   </p>
 
-                  <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-900 text-[11px] font-mono text-slate-600">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-900 text-[12px] font-mono text-slate-600">
                     <span>Área: <strong className="text-white">{l.areaHa} ha</strong> ({l.arvoresPorHa} árv/ha)</span>
                     <span>Produtividade: <strong className="text-emerald-700">{drcKgHa.toFixed(0)} kg DRC/ha</strong></span>
                     <span>Faturamento: <strong className="text-amber-700">R$ {faturamentoLote.toLocaleString('pt-BR', { maximumFractionDigits: 0 })}</strong></span>

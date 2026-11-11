@@ -592,7 +592,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
           <p className="text-lg font-bold text-rose-700 font-mono">
             R$ {despesaCotista.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
           </p>
-          <p className="text-[11px] text-slate-400">Total fazenda: R$ {totalDespesas.toLocaleString('pt-BR')}</p>
+          <p className="text-[12px] text-slate-400">Total fazenda: R$ {totalDespesas.toLocaleString('pt-BR')}</p>
         </div>
 
         <div className="bg-white border border-slate-200/80 p-4 rounded-xl shadow-2xs">
@@ -603,7 +603,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
           <p className="text-lg font-bold text-emerald-700 font-mono">
             R$ {receitaCotista.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
           </p>
-          <p className="text-[11px] text-slate-400">Total fazenda: R$ {totalReceitas.toLocaleString('pt-BR')}</p>
+          <p className="text-[12px] text-slate-400">Total fazenda: R$ {totalReceitas.toLocaleString('pt-BR')}</p>
         </div>
 
         <div className="bg-white border border-slate-200/80 p-4 rounded-xl shadow-2xs">
@@ -614,7 +614,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
           <p className="text-lg font-bold text-slate-900 font-mono">
             R$ {saldoCotista.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
           </p>
-          <p className="text-[11px] text-slate-400">Base para IRPF Livro Caixa</p>
+          <p className="text-[12px] text-slate-400">Base para IRPF Livro Caixa</p>
         </div>
       </div>
 
@@ -703,7 +703,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
                     className="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-slate-900 font-mono font-bold focus:outline-none focus:ring-1 focus:ring-emerald-500"
                   />
                 </div>
-                <span className="text-[10px] text-slate-400 mt-0.5 block">Ex: R$ 5,5 Milhões / safra</span>
+                <span className="text-[12px] text-slate-400 mt-0.5 block">Ex: R$ 5,5 Milhões / safra</span>
               </div>
 
               <div>
@@ -720,7 +720,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
                   />
                   <span className="font-mono font-bold text-slate-900 text-xs w-10 text-right">{despesasPctAudit}%</span>
                 </div>
-                <span className="text-[10px] text-slate-400 mt-0.5 block">Fertilizantes, defensivos, diesel e sementes</span>
+                <span className="text-[12px] text-slate-400 mt-0.5 block">Fertilizantes, defensivos, diesel e sementes</span>
               </div>
 
               <div>
@@ -735,7 +735,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
                     className="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-slate-900 font-mono font-bold focus:outline-none focus:ring-1 focus:ring-emerald-500"
                   />
                 </div>
-                <span className="text-[10px] text-slate-400 mt-0.5 block">100% dedutível no LCDPR (Art. 59 RIR)</span>
+                <span className="text-[12px] text-slate-400 mt-0.5 block">100% dedutível no LCDPR (Art. 59 RIR)</span>
               </div>
 
               <div>
@@ -748,7 +748,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
                   <option value="COMERCIALIZACAO">Comercialização (1.5% PF / 2.05% PJ)</option>
                   <option value="FOLHA">Folha de Salários (0.2% PF / 0.25% PJ na nota)</option>
                 </select>
-                <span className="text-[10px] text-slate-400 mt-0.5 block">Lei 13.606/2018</span>
+                <span className="text-[12px] text-slate-400 mt-0.5 block">Lei 13.606/2018</span>
               </div>
 
               <div>
@@ -762,7 +762,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
                   <option value={2028}>2028 - Transição Gradual</option>
                   <option value={2033}>2033 - Regime Pleno Concluído</option>
                 </select>
-                <span className="text-[10px] text-slate-400 mt-0.5 block">EC 132/2023 & LC 214/2025</span>
+                <span className="text-[12px] text-slate-400 mt-0.5 block">EC 132/2023 & LC 214/2025</span>
               </div>
             </div>
           </div>
@@ -776,7 +776,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
                 </span>
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="px-2 py-0.5 bg-amber-400 text-slate-950 rounded text-[11px] font-black uppercase tracking-wider">
+                    <span className="px-2 py-0.5 bg-amber-400 text-slate-950 rounded text-[12px] font-black uppercase tracking-wider">
                       🏆 Regime Vencedor em Economia Fiscal
                     </span>
                     <span className="text-xs text-emerald-200">
@@ -794,20 +794,20 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
 
               <div className="flex items-center gap-6 bg-emerald-950/40 border border-emerald-700/50 p-4 rounded-xl shrink-0">
                 <div>
-                  <span className="text-[11px] text-emerald-300 block">Carga Tributária Efetiva:</span>
+                  <span className="text-[12px] text-emerald-300 block">Carga Tributária Efetiva:</span>
                   <div className="text-2xl font-black font-mono text-emerald-300">
                     {auditoriaMultiRegimes.melhorRegime.aliquotaEfetivaGlobalPct}%
                   </div>
-                  <span className="text-[10px] text-emerald-400 font-mono">
+                  <span className="text-[12px] text-emerald-400 font-mono">
                     R$ {auditoriaMultiRegimes.melhorRegime.cargaTributariaTotal.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
                   </span>
                 </div>
                 <div className="border-l border-emerald-700/60 pl-6">
-                  <span className="text-[11px] text-amber-300 block font-semibold">Economia Anual vs Pior Regime:</span>
+                  <span className="text-[12px] text-amber-300 block font-semibold">Economia Anual vs Pior Regime:</span>
                   <div className="text-2xl font-black font-mono text-amber-300">
                     R$ {auditoriaMultiRegimes.economiaAnualEstimadaVsPior.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
                   </div>
-                  <span className="text-[10px] text-emerald-300">Mais sobra líquida no caixa</span>
+                  <span className="text-[12px] text-emerald-300">Mais sobra líquida no caixa</span>
                 </div>
               </div>
             </div>
@@ -867,16 +867,16 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
                       <div className="flex items-start justify-between gap-2 pb-3 border-b border-slate-100">
                         <div>
                           <div className="flex items-center gap-1.5 mb-1">
-                            <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-700 border border-slate-200">
+                            <span className="px-2 py-0.5 rounded text-[12px] font-bold bg-slate-100 text-slate-700 border border-slate-200">
                               {reg.categoria}
                             </span>
                             {isMelhor && (
-                              <span className="px-2 py-0.5 rounded text-[10px] font-black bg-emerald-100 text-emerald-800 border border-emerald-300">
+                              <span className="px-2 py-0.5 rounded text-[12px] font-black bg-emerald-100 text-emerald-800 border border-emerald-300">
                                 🏆 Mais Econômico
                               </span>
                             )}
                             {isInelegivel && (
-                              <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-100 text-rose-800 border border-rose-200">
+                              <span className="px-2 py-0.5 rounded text-[12px] font-bold bg-rose-100 text-rose-800 border border-rose-200">
                                 Inelegível
                               </span>
                             )}
@@ -886,7 +886,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
                           </h4>
                         </div>
                         <div className="text-right shrink-0">
-                          <span className="text-[10px] text-slate-400 block">Atratividade</span>
+                          <span className="text-[12px] text-slate-400 block">Atratividade</span>
                           <span className="text-xs font-mono font-bold text-emerald-700">
                             {reg.scoreAtratividade}/100
                           </span>
@@ -930,13 +930,13 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
                       {/* Resumo Consolidado de Carga */}
                       <div className="py-3 bg-slate-50/80 -mx-5 px-5 my-2 border-y border-slate-100 flex items-center justify-between">
                         <div>
-                          <span className="text-[10px] text-slate-500 block uppercase font-bold tracking-wider">Carga Tributária Total</span>
+                          <span className="text-[12px] text-slate-500 block uppercase font-bold tracking-wider">Carga Tributária Total</span>
                           <div className="text-base font-black font-mono text-slate-900">
                             {isInelegivel ? 'Ultrapassa Limite' : `R$ ${reg.cargaTributariaTotal.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`}
                           </div>
                         </div>
                         <div className="text-right">
-                          <span className="text-[10px] text-slate-500 block uppercase font-bold tracking-wider">Alíquota Efetiva</span>
+                          <span className="text-[12px] text-slate-500 block uppercase font-bold tracking-wider">Alíquota Efetiva</span>
                           <div className={`text-base font-black font-mono ${isMelhor ? 'text-emerald-700' : 'text-slate-800'}`}>
                             {isInelegivel ? 'N/A' : `${reg.aliquotaEfetivaGlobalPct}%`}
                           </div>
@@ -944,11 +944,11 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
                       </div>
 
                       {/* Destaques e Fundamentação */}
-                      <div className="space-y-1.5 pt-1 text-[11px]">
+                      <div className="space-y-1.5 pt-1 text-[12px]">
                         <p className="text-slate-600 line-clamp-2">
                           <strong className="text-slate-800">Estratégia:</strong> {reg.observacaoEstrategica}
                         </p>
-                        <p className="text-slate-400 text-[10px] font-mono truncate">
+                        <p className="text-slate-400 text-[12px] font-mono truncate">
                           Base: {reg.fundamentoLegal}
                         </p>
                       </div>
@@ -1215,7 +1215,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
                   <Calculator className="w-4 h-4 text-emerald-700" />
                   Quadro Tributário Consolidado: Regra Vigente (Normal) vs Reforma Tributária (IBS & CBS)
                 </span>
-                <span className="text-[11px] font-mono text-slate-500 bg-slate-100 px-2 py-0.5 rounded">
+                <span className="text-[12px] font-mono text-slate-500 bg-slate-100 px-2 py-0.5 rounded">
                   Ano-base: {anoReferenciaReforma} • Convivência Constitucional
                 </span>
               </div>
@@ -1228,12 +1228,12 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
                       <ShieldCheck className="w-3.5 h-3.5 text-emerald-700" />
                       1. Regra Vigente (Normal)
                     </span>
-                    <span className="text-[10px] bg-slate-200 px-1.5 py-0.5 rounded text-slate-700 font-normal">
+                    <span className="text-[12px] bg-slate-200 px-1.5 py-0.5 rounded text-slate-700 font-normal">
                       Legislação Atual
                     </span>
                   </div>
 
-                  <div className="space-y-1 text-[11px]">
+                  <div className="space-y-1 text-[12px]">
                     <div className="flex justify-between">
                       <span className="text-slate-600">ICMS Saída Interna (CST 51):</span>
                       <span className="font-mono font-bold text-slate-900">R$ 0,00 (Diferimento Art. 358 RICMS/MT)</span>
@@ -1264,12 +1264,12 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
                       <FileCode className="w-3.5 h-3.5 text-sky-700" />
                       2. Nova Regra Reforma (IBS & CBS)
                     </span>
-                    <span className="text-[10px] bg-sky-100 text-sky-800 px-1.5 py-0.5 rounded font-mono font-bold">
+                    <span className="text-[12px] bg-sky-100 text-sky-800 px-1.5 py-0.5 rounded font-mono font-bold">
                       CST {tributacaoConsolidada.regraIbsCbs.classificacao.cstIbsCbs} • cClassTrib {cClassTribNfe}
                     </span>
                   </div>
 
-                  <div className="space-y-1 text-[11px]">
+                  <div className="space-y-1 text-[12px]">
                     <div className="flex justify-between">
                       <span className="text-slate-600">Débito IBS + CBS na Saída:</span>
                       <span className="font-mono font-bold text-emerald-800">
@@ -1315,7 +1315,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
               <div>
                 <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
                   Demonstrativo de Lançamentos Fiscais da Safra
-                  <span className="px-2 py-0.5 rounded-full text-[10px] bg-slate-100 text-slate-700 font-mono">
+                  <span className="px-2 py-0.5 rounded-full text-[12px] bg-slate-100 text-slate-700 font-mono">
                     {lancamentos.length} Registros
                   </span>
                 </h3>
@@ -1339,7 +1339,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
 
             <div className="overflow-x-auto">
               <table className="w-full text-xs text-left text-slate-900">
-                <thead className="bg-slate-50 text-slate-600 uppercase text-[10px] tracking-wider border-b border-slate-200">
+                <thead className="bg-slate-50 text-slate-600 uppercase text-[12px] tracking-wider border-b border-slate-200">
                   <tr>
                     <th className="px-4 py-3">Data</th>
                     <th className="px-4 py-3">Documento</th>
@@ -1361,7 +1361,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
                         <td className="px-4 py-3 font-medium text-slate-900">{lanc.documento}</td>
                         <td className="px-4 py-3 text-slate-600">{lanc.historico}</td>
                         <td className="px-4 py-3">
-                          <span className={`px-2 py-0.5 rounded text-[10px] font-medium ${
+                          <span className={`px-2 py-0.5 rounded text-[12px] font-medium ${
                             isReceita ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-slate-100 text-slate-700'
                           }`}>
                             {lanc.categoria}
@@ -1412,7 +1412,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
                 </button>
               </div>
 
-              <pre className="p-4 bg-slate-50 border border-slate-200 rounded-xl text-[11px] font-mono text-slate-800 overflow-x-auto max-h-64 leading-relaxed">
+              <pre className="p-4 bg-slate-50 border border-slate-200 rounded-xl text-[12px] font-mono text-slate-800 overflow-x-auto max-h-64 leading-relaxed">
                 {generatedTxt}
               </pre>
             </div>
@@ -1436,10 +1436,10 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
               </div>
 
               <div className="flex items-center gap-2">
-                <span className="px-2.5 py-1 text-[11px] font-bold bg-emerald-50 text-emerald-800 rounded-full border border-emerald-200">
+                <span className="px-2.5 py-1 text-[12px] font-bold bg-emerald-50 text-emerald-800 rounded-full border border-emerald-200">
                   Open Financial Exchange (OFX)
                 </span>
-                <span className="px-2.5 py-1 text-[11px] font-bold bg-blue-50 text-blue-800 rounded-full border border-blue-200">
+                <span className="px-2.5 py-1 text-[12px] font-bold bg-blue-50 text-blue-800 rounded-full border border-blue-200">
                   Automação Registro Q100
                 </span>
               </div>
@@ -1449,13 +1449,13 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
             <div className="space-y-2">
               <div className="flex justify-between items-center text-xs font-bold text-slate-700">
                 <span>Conteúdo do Arquivo .OFX (Extrato Bancário do Produtor):</span>
-                <span className="text-[11px] text-slate-500 font-mono">Compatível com BB (001), Sicredi (748), Sicoob (756)</span>
+                <span className="text-[12px] text-slate-500 font-mono">Compatível com BB (001), Sicredi (748), Sicoob (756)</span>
               </div>
               <textarea
                 value={rawOfxTexto}
                 onChange={(e) => setRawOfxTexto(e.target.value)}
                 rows={8}
-                className="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 font-mono text-[11px] text-slate-800 focus:bg-white focus:outline-none focus:ring-1 focus:ring-emerald-500 leading-relaxed"
+                className="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 font-mono text-[12px] text-slate-800 focus:bg-white focus:outline-none focus:ring-1 focus:ring-emerald-500 leading-relaxed"
                 placeholder="Cole aqui o conteúdo do seu arquivo .ofx..."
               />
             </div>
@@ -1482,35 +1482,35 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
                 {/* Cards de Resumo */}
                 <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
                   <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
-                    <span className="text-[10px] text-slate-600 font-bold uppercase block">Instituição Bancária</span>
+                    <span className="text-[12px] text-slate-600 font-bold uppercase block">Instituição Bancária</span>
                     <span className="text-xs font-black text-slate-900 block mt-1">
                       {resultadoOfxImportado.cabecalho.bancoNome}
                     </span>
-                    <span className="text-[10px] text-slate-600 font-mono">Conta: {resultadoOfxImportado.cabecalho.contaCorrente}</span>
+                    <span className="text-[12px] text-slate-600 font-mono">Conta: {resultadoOfxImportado.cabecalho.contaCorrente}</span>
                   </div>
 
                   <div className="bg-emerald-50/60 p-3.5 rounded-xl border border-emerald-200">
-                    <span className="text-[10px] text-emerald-800 font-bold uppercase block">Receitas da Safra (+)</span>
+                    <span className="text-[12px] text-emerald-800 font-bold uppercase block">Receitas da Safra (+)</span>
                     <span className="text-sm font-black text-emerald-800 font-mono block mt-1">
                       R$ {resultadoOfxImportado.resumoFinanceiro.totalReceitasBrl.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
                     </span>
-                    <span className="text-[10px] text-emerald-700">Entradas creditadas</span>
+                    <span className="text-[12px] text-emerald-700">Entradas creditadas</span>
                   </div>
 
                   <div className="bg-rose-50/60 p-3.5 rounded-xl border border-rose-200">
-                    <span className="text-[10px] text-rose-800 font-bold uppercase block">Despesas Operacionais (-)</span>
+                    <span className="text-[12px] text-rose-800 font-bold uppercase block">Despesas Operacionais (-)</span>
                     <span className="text-sm font-black text-rose-800 font-mono block mt-1">
                       R$ {resultadoOfxImportado.resumoFinanceiro.totalDespesasBrl.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
                     </span>
-                    <span className="text-[10px] text-rose-700">Insumos e serviços rurais</span>
+                    <span className="text-[12px] text-rose-700">Insumos e serviços rurais</span>
                   </div>
 
                   <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
-                    <span className="text-[10px] text-slate-600 font-bold uppercase block">Saldo Líquido</span>
+                    <span className="text-[12px] text-slate-600 font-bold uppercase block">Saldo Líquido</span>
                     <span className={`text-sm font-black font-mono block mt-1 ${resultadoOfxImportado.resumoFinanceiro.saldoLiquidoBrl >= 0 ? 'text-emerald-700' : 'text-rose-700'}`}>
                       R$ {resultadoOfxImportado.resumoFinanceiro.saldoLiquidoBrl.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
                     </span>
-                    <span className="text-[10px] text-slate-600">{resultadoOfxImportado.cabecalho.totalTransacoes} transações</span>
+                    <span className="text-[12px] text-slate-600">{resultadoOfxImportado.cabecalho.totalTransacoes} transações</span>
                   </div>
                 </div>
 
@@ -1532,7 +1532,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
                   </div>
 
                   <table className="w-full text-left text-xs">
-                    <thead className="bg-slate-100/75 text-[11px] font-bold text-slate-700 uppercase border-b border-slate-200">
+                    <thead className="bg-slate-100/75 text-[12px] font-bold text-slate-700 uppercase border-b border-slate-200">
                       <tr>
                         <th className="p-3">Data</th>
                         <th className="p-3">Histórico Bancário</th>
@@ -1550,7 +1550,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
                             R$ {t.valorBrl.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
                           </td>
                           <td className="p-3">
-                            <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-800">
+                            <span className="px-2 py-0.5 rounded text-[12px] font-bold bg-slate-100 text-slate-800">
                               {t.classificacaoAutomatica.categoria}
                             </span>
                           </td>
@@ -1572,7 +1572,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
                         <span className="text-xs font-bold text-emerald-950 block">
                           {lancamentosOfxLcdpr.length} Lançamentos Gerados e Integrados com Sucesso!
                         </span>
-                        <span className="text-[11px] text-emerald-800">
+                        <span className="text-[12px] text-emerald-800">
                           Registros formatados no padrão Q100 do SPED para a Fazenda Santa Helena.
                         </span>
                       </div>
@@ -1615,7 +1615,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
                 <div className="flex justify-between items-center">
                   <span className="text-slate-600">Status do Certificado:</span>
-                  <span className="px-2 py-0.5 rounded text-[11px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 flex items-center gap-1">
+                  <span className="px-2 py-0.5 rounded text-[12px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 flex items-center gap-1">
                     <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700" /> VÁLIDO E ATIVO
                   </span>
                 </div>
@@ -1783,26 +1783,26 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
               <div className="flex justify-between border-b border-slate-300 pb-3">
                 <div>
                   <h4 className="font-bold text-sm text-slate-900">FAZENDA SANTA HELENA AGROPECUARIA</h4>
-                  <p className="text-[11px] text-slate-600">Rodovia MT-242 KM 38 - Zona Rural - Sorriso / MT</p>
-                  <p className="text-[11px] text-slate-600">CNPJ: 18.491.029/0001-88 | IE: 134.819.201</p>
+                  <p className="text-[12px] text-slate-600">Rodovia MT-242 KM 38 - Zona Rural - Sorriso / MT</p>
+                  <p className="text-[12px] text-slate-600">CNPJ: 18.491.029/0001-88 | IE: 134.819.201</p>
                 </div>
                 <div className="text-right border-l border-slate-300 pl-4">
-                  <span className="text-[11px] font-bold block uppercase tracking-wider text-slate-500">DANFE NF-e</span>
+                  <span className="text-[12px] font-bold block uppercase tracking-wider text-slate-500">DANFE NF-e</span>
                   <div className="text-base font-bold font-mono">Nº 000.004.128</div>
-                  <div className="text-[11px] font-mono">Série: 1</div>
-                  <div className="text-[10px] text-slate-500">{ambienteFiscal === 'PRODUCAO' ? 'AUTORIZADA PRODUÇÃO' : 'HOMOLOGAÇÃO TESTE'}</div>
+                  <div className="text-[12px] font-mono">Série: 1</div>
+                  <div className="text-[12px] text-slate-500">{ambienteFiscal === 'PRODUCAO' ? 'AUTORIZADA PRODUÇÃO' : 'HOMOLOGAÇÃO TESTE'}</div>
                 </div>
               </div>
 
               {/* Destinatário */}
-              <div className="border border-slate-200 p-2.5 rounded-lg bg-slate-50 text-[11px]">
+              <div className="border border-slate-200 p-2.5 rounded-lg bg-slate-50 text-[12px]">
                 <strong className="block text-slate-700 mb-0.5">DESTINATÁRIO / REMETENTE:</strong>
                 <p className="font-semibold text-slate-900">CARGILL AGRICOLA S.A. - CNPJ: 02.578.129/0001-74 - IE: 130.982.401</p>
                 <p className="text-slate-600">Av. Perimetral Sudoeste, 1280 - Distrito Industrial - Sorriso/MT - CEP: 78890-000</p>
               </div>
 
               {/* Itens */}
-              <table className="w-full text-[11px] text-left border border-slate-200">
+              <table className="w-full text-[12px] text-left border border-slate-200">
                 <thead className="bg-slate-100 text-slate-700">
                   <tr>
                     <th className="p-1.5 border-r border-slate-200">Cód</th>
@@ -1830,54 +1830,54 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
               </table>
 
               {/* Totais Tributários Normais */}
-              <div className="border border-slate-300 p-3 rounded-lg grid grid-cols-4 gap-2 text-center text-[11px]">
+              <div className="border border-slate-300 p-3 rounded-lg grid grid-cols-4 gap-2 text-center text-[12px]">
                 <div className="border-r border-slate-200 pr-2">
-                  <span className="block text-[10px] text-slate-500 uppercase">Base ICMS</span>
+                  <span className="block text-[12px] text-slate-500 uppercase">Base ICMS</span>
                   <strong>R$ 0,00 (Diferido CST 51)</strong>
                 </div>
                 <div className="border-r border-slate-200 pr-2">
-                  <span className="block text-[10px] text-slate-500 uppercase">PIS / COFINS</span>
+                  <span className="block text-[12px] text-slate-500 uppercase">PIS / COFINS</span>
                   <strong>R$ 0,00 (Suspenso Lei 10.925)</strong>
                 </div>
                 <div className="border-r border-slate-200 pr-2">
-                  <span className="block text-[10px] text-slate-500 uppercase">Retenção Funrural ({optanteFolha ? '0.2%' : '1.5%'})</span>
+                  <span className="block text-[12px] text-slate-500 uppercase">Retenção Funrural ({optanteFolha ? '0.2%' : '1.5%'})</span>
                   <strong className="text-rose-700">- R$ {valorFunrural.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</strong>
                 </div>
                 <div>
-                  <span className="block text-[10px] text-slate-500 uppercase">Valor Total da Nota</span>
+                  <span className="block text-[12px] text-slate-500 uppercase">Valor Total da Nota</span>
                   <strong className="text-emerald-700 font-bold">R$ {valorBrutoNfe.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</strong>
                 </div>
               </div>
 
               {/* Quadro Destacado: IBS & CBS (Reforma Tributária NT 2024.002) */}
-              <div className="border border-sky-300 bg-sky-50/40 p-3 rounded-lg space-y-2 text-[11px]">
+              <div className="border border-sky-300 bg-sky-50/40 p-3 rounded-lg space-y-2 text-[12px]">
                 <div className="flex items-center justify-between font-bold text-sky-950 border-b border-sky-200 pb-1">
                   <span>Demonstrativo da Reforma Tributária (IBS & CBS - LC 214/2025)</span>
-                  <span className="text-[10px] bg-sky-100 text-sky-800 px-2 py-0.5 rounded font-mono font-bold">
+                  <span className="text-[12px] bg-sky-100 text-sky-800 px-2 py-0.5 rounded font-mono font-bold">
                     Ano: {anoReferenciaReforma} • NT 2024.002
                   </span>
                 </div>
                 <div className="grid grid-cols-4 gap-2 text-center">
                   <div className="border-r border-sky-200 pr-1">
-                    <span className="block text-[10px] text-slate-600">Base IBS/CBS:</span>
+                    <span className="block text-[12px] text-slate-600">Base IBS/CBS:</span>
                     <strong className="font-mono text-slate-900">R$ {valorBrutoNfe.toFixed(2)}</strong>
                   </div>
                   <div className="border-r border-sky-200 pr-1">
-                    <span className="block text-[10px] text-slate-600">CBS Devida (0,36%):</span>
+                    <span className="block text-[12px] text-slate-600">CBS Devida (0,36%):</span>
                     <strong className="font-mono text-slate-900">R$ {tributacaoConsolidada.regraIbsCbs.vCBS.toFixed(2)}</strong>
                   </div>
                   <div className="border-r border-sky-200 pr-1">
-                    <span className="block text-[10px] text-slate-600">IBS Devido (0,04%):</span>
+                    <span className="block text-[12px] text-slate-600">IBS Devido (0,04%):</span>
                     <strong className="font-mono text-slate-900">R$ {tributacaoConsolidada.regraIbsCbs.vIBS.toFixed(2)}</strong>
                   </div>
                   <div>
-                    <span className="block text-[10px] text-slate-600">Crédito Presumido Comprador:</span>
+                    <span className="block text-[12px] text-slate-600">Crédito Presumido Comprador:</span>
                     <strong className="font-mono text-emerald-800">
                       R$ {(tributacaoConsolidada.regraIbsCbs.gCredPresProdRural?.vCredPres || (valorBrutoNfe * 0.085)).toFixed(2)} (8,5%)
                     </strong>
                   </div>
                 </div>
-                <p className="text-[10px] text-slate-500 italic mt-1">
+                <p className="text-[12px] text-slate-500 italic mt-1">
                   Produtor Rural Pessoa Física Não Optante: isenção de débito na saída conforme Art. 140 da LC 214/2025, com geração de crédito presumido ao comprador para garantia da neutralidade tributária da cadeia produtiva.
                 </p>
               </div>
@@ -1913,7 +1913,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
                   <FileCode className="w-5 h-5 text-emerald-700" />
                   XML Assinado da NF-e (Schema v4.00 com Assinatura Digital ICP-Brasil)
                 </h3>
-                <span className="text-[11px] text-slate-500">
+                <span className="text-[12px] text-slate-500">
                   Ambiente: {ambienteFiscal === 'PRODUCAO' ? '1 (Produção SEFAZ)' : '2 (Homologação SVRS)'}
                 </span>
               </div>
@@ -1926,7 +1926,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
               </button>
             </div>
 
-            <pre className="p-4 bg-slate-50 border border-slate-200 rounded-xl text-[11px] font-mono text-slate-800 overflow-x-auto max-h-80 leading-relaxed">
+            <pre className="p-4 bg-slate-50 border border-slate-200 rounded-xl text-[12px] font-mono text-slate-800 overflow-x-auto max-h-80 leading-relaxed">
               {xmlSefazSample}
             </pre>
 
@@ -1981,7 +1981,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
             </div>
 
             <div className="space-y-2 text-xs">
-              <h4 className="font-bold text-slate-900 uppercase tracking-wide text-[11px] text-emerald-800">
+              <h4 className="font-bold text-slate-900 uppercase tracking-wide text-[12px] text-emerald-800">
                 ✓ Principais Vantagens Tributárias:
               </h4>
               <ul className="space-y-1 list-disc list-inside text-slate-600">
@@ -1992,7 +1992,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
             </div>
 
             <div className="space-y-2 text-xs">
-              <h4 className="font-bold text-slate-900 uppercase tracking-wide text-[11px] text-rose-800">
+              <h4 className="font-bold text-slate-900 uppercase tracking-wide text-[12px] text-rose-800">
                 ⚠ Pontos de Atenção e Riscos:
               </h4>
               <ul className="space-y-1 list-disc list-inside text-slate-600">

@@ -194,7 +194,7 @@ export const FertirrigacaoPivoModule: React.FC = () => {
             {fertiMetrics.taxaInjecaoBombaLH.toFixed(1)}{' '}
             <span className="text-xs font-normal text-slate-600">L/h</span>
           </div>
-          <p className="text-[11px] text-slate-500 mt-1">
+          <p className="text-[12px] text-slate-500 mt-1">
             Volume total: {fertiMetrics.volumeTotalSolucaoLitros.toFixed(0)} L em {pivoAtivo.tempoRotacaoHoras}h.
           </p>
         </div>
@@ -219,7 +219,7 @@ export const FertirrigacaoPivoModule: React.FC = () => {
             </span>
             <span className="text-xs font-normal text-slate-600">dS/m</span>
           </div>
-          <p className="text-[11px] text-slate-500 mt-1">
+          <p className="text-[12px] text-slate-500 mt-1">
             Meta segura: &lt; 1.80 dS/m (sem risco de queima).
           </p>
         </div>
@@ -234,7 +234,7 @@ export const FertirrigacaoPivoModule: React.FC = () => {
             +{fertiMetrics.amassamentoEvitadoSacas.toFixed(0)}{' '}
             <span className="text-xs font-normal text-slate-600">sacas (+2.2 sc/ha)</span>
           </div>
-          <p className="text-[11px] text-slate-500 mt-1">
+          <p className="text-[12px] text-slate-500 mt-1">
             Economia: +R$ {fertiMetrics.economiaAmassamentoReais.toLocaleString('pt-BR', { maximumFractionDigits: 0 })} sem trator.
           </p>
         </div>
@@ -248,7 +248,7 @@ export const FertirrigacaoPivoModule: React.FC = () => {
           <div className="text-2xl font-black mt-2 font-mono text-slate-800">
             R$ {fertiMetrics.custoTotalReais.toLocaleString('pt-BR', { maximumFractionDigits: 0 })}
           </div>
-          <p className="text-[11px] text-slate-500 mt-1">
+          <p className="text-[12px] text-slate-500 mt-1">
             R$ {fertiMetrics.custoPorHa.toFixed(2)}/ha ({doseAlvoKgHa} kg/ha).
           </p>
         </div>
@@ -288,11 +288,11 @@ export const FertirrigacaoPivoModule: React.FC = () => {
                 >
                   <div className="flex items-center justify-between mb-2">
                     <h4 className="text-xs font-bold text-slate-900">{p.nome}</h4>
-                    <span className="px-2 py-0.5 rounded bg-sky-50 border border-sky-200 text-sky-800 text-[10px] font-mono">
+                    <span className="px-2 py-0.5 rounded bg-sky-50 border border-sky-200 text-sky-800 text-[12px] font-mono">
                       {p.cultura}
                     </span>
                   </div>
-                  <div className="grid grid-cols-2 gap-2 text-[11px] font-mono text-slate-600">
+                  <div className="grid grid-cols-2 gap-2 text-[12px] font-mono text-slate-600">
                     <div>Área: <span className="text-white">{p.areaHa} ha</span></div>
                     <div>Vazão: <span className="text-white">{p.vazaoAguaM3H} m³/h</span></div>
                     <div>Giro: <span className="text-white">{p.tempoRotacaoHoras}h (100%)</span></div>

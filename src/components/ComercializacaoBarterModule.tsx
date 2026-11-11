@@ -257,7 +257,7 @@ export const ComercializacaoBarterModule: React.FC = () => {
           <p className="text-2xl font-black text-[#1D4B38]">
             {producaoEstimadaTotal.toLocaleString('pt-BR')} <span className="text-xs font-normal text-slate-600">sc</span>
           </p>
-          <span className="text-[11px] text-slate-500 mt-1 block">Meta: 68 sc/ha em {totalAreaHa.toLocaleString('pt-BR')} ha</span>
+          <span className="text-[12px] text-slate-500 mt-1 block">Meta: 68 sc/ha em {totalAreaHa.toLocaleString('pt-BR')} ha</span>
         </div>
 
         <div className="bg-white border border-slate-200 p-4 rounded-xl shadow">
@@ -268,7 +268,7 @@ export const ComercializacaoBarterModule: React.FC = () => {
           <p className="text-2xl font-black text-amber-700">
             {sacasContratadas.toLocaleString('pt-BR')} <span className="text-xs font-normal text-slate-600">sc</span>
           </p>
-          <span className="text-[11px] text-slate-500 mt-1 block">Valor Travado: R$ {valorTotalContratos.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</span>
+          <span className="text-[12px] text-slate-500 mt-1 block">Valor Travado: R$ {valorTotalContratos.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</span>
         </div>
 
         <div className="bg-white border border-slate-200 p-4 rounded-xl shadow">
@@ -279,7 +279,7 @@ export const ComercializacaoBarterModule: React.FC = () => {
           <p className="text-2xl font-black text-blue-700">
             {sacasEntreguesTotal.toLocaleString('pt-BR')} <span className="text-xs font-normal text-slate-600">sc</span>
           </p>
-          <span className="text-[11px] text-emerald-700 mt-1 block font-semibold">
+          <span className="text-[12px] text-emerald-700 mt-1 block font-semibold">
             {sacasContratadas > 0 ? ((sacasEntreguesTotal / sacasContratadas) * 100).toFixed(1) : 0}% amortizado em armazém
           </span>
         </div>
@@ -292,7 +292,7 @@ export const ComercializacaoBarterModule: React.FC = () => {
           <p className="text-2xl font-black text-emerald-700">
             {sacasDisponiveisSpot.toLocaleString('pt-BR')} <span className="text-xs font-normal text-slate-600">sc</span>
           </p>
-          <span className="text-[11px] text-slate-500 mt-1 block">Sacas livres para captura de altas</span>
+          <span className="text-[12px] text-slate-500 mt-1 block">Sacas livres para captura de altas</span>
         </div>
       </div>
 
@@ -305,23 +305,23 @@ export const ComercializacaoBarterModule: React.FC = () => {
           <div>
             <h4 className="text-xs font-bold text-slate-900 flex items-center gap-2">
               Proteção de Margem Agro (Hedge Ratio Saudável)
-              <span className="px-2 py-0.5 rounded-full text-[10px] bg-emerald-100 text-emerald-900 border border-emerald-200 font-mono font-bold">CONFORME</span>
+              <span className="px-2 py-0.5 rounded-full text-[12px] bg-emerald-100 text-emerald-900 border border-emerald-200 font-mono font-bold">CONFORME</span>
             </h4>
-            <p className="text-[11px] text-slate-600">
+            <p className="text-[12px] text-slate-600">
               Taxa de travamento recomendada para custeio: entre 40% e 65%. Posição atual em <strong>{percentualTravado}%</strong> da safra prevista.
             </p>
           </div>
         </div>
         <div className="flex items-center gap-4 text-xs font-mono shrink-0">
           <div className="text-right">
-            <span className="text-slate-500 block text-[10px]">PREÇO MÉDIO TRAVADO</span>
+            <span className="text-slate-500 block text-[12px]">PREÇO MÉDIO TRAVADO</span>
             <span className="text-emerald-800 font-bold">
               R$ {sacasContratadas > 0 ? (valorTotalContratos / sacasContratadas).toFixed(2) : '0.00'} / sc
             </span>
           </div>
           <div className="h-8 w-px bg-slate-200"></div>
           <div className="text-right">
-            <span className="text-slate-500 block text-[10px]">SALDO PENDENTE ENTREGA</span>
+            <span className="text-slate-500 block text-[12px]">SALDO PENDENTE ENTREGA</span>
             <span className="text-amber-800 font-bold">
               {(sacasContratadas - sacasEntreguesTotal).toLocaleString('pt-BR')} sc
             </span>
@@ -346,7 +346,7 @@ export const ComercializacaoBarterModule: React.FC = () => {
 
         <div className="overflow-x-auto">
           <table className="w-full text-xs text-left text-slate-900">
-            <thead className="bg-slate-50/80 text-slate-600 uppercase text-[10px] tracking-wider font-semibold border-b border-slate-200">
+            <thead className="bg-slate-50/80 text-slate-600 uppercase text-[12px] tracking-wider font-semibold border-b border-slate-200">
               <tr>
                 <th className="px-4 py-3">Contrato / CPR B3</th>
                 <th className="px-4 py-3">Trading &amp; Armazém</th>
@@ -367,20 +367,20 @@ export const ComercializacaoBarterModule: React.FC = () => {
                   <tr key={ct.id} className="hover:bg-slate-50/80 transition-colors">
                     <td className="px-4 py-3">
                       <span className="font-mono font-bold text-slate-900 block">{ct.numeroContrato}</span>
-                      <span className="text-[10px] font-mono text-emerald-800 flex items-center gap-1 font-medium">
+                      <span className="text-[12px] font-mono text-emerald-800 flex items-center gap-1 font-medium">
                         <Landmark className="w-3 h-3 text-slate-400" /> {ct.cprVinculadaNumero}
                       </span>
                     </td>
                     <td className="px-4 py-3">
                       <span className="font-semibold text-slate-900 block">{ct.compradorTrader}</span>
-                      <span className="text-[10px] text-slate-500 flex items-center gap-1">
+                      <span className="text-[12px] text-slate-500 flex items-center gap-1">
                         <Truck className="w-3 h-3 text-slate-400" /> {ct.localEntregaArmazem}
                       </span>
                     </td>
                     <td className="px-4 py-3 max-w-xs">
                       <div className="flex items-center gap-1.5 mb-0.5">
                         <span
-                          className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                          className={`px-2 py-0.5 rounded text-[12px] font-bold ${
                             ct.tipoOperacao === 'BARTER_INSUMOS'
                               ? 'bg-amber-100 text-amber-900 border border-amber-300'
                               : 'bg-sky-100 text-sky-900 border border-sky-300'
@@ -389,7 +389,7 @@ export const ComercializacaoBarterModule: React.FC = () => {
                           {ct.tipoOperacao === 'BARTER_INSUMOS' ? 'Barter Insumos' : 'Venda Futura Fixa'}
                         </span>
                       </div>
-                      <span className="text-[10px] text-slate-600 line-clamp-1" title={ct.pacoteInsumos}>
+                      <span className="text-[12px] text-slate-600 line-clamp-1" title={ct.pacoteInsumos}>
                         {ct.pacoteInsumos || ct.cultura}
                       </span>
                     </td>
@@ -404,7 +404,7 @@ export const ComercializacaoBarterModule: React.FC = () => {
                     </td>
                     <td className="px-4 py-3">
                       <div className="w-36 space-y-1">
-                        <div className="flex justify-between text-[10px] text-slate-600">
+                        <div className="flex justify-between text-[12px] text-slate-600">
                           <span className="font-bold text-slate-900">{ct.sacasEntregues.toLocaleString('pt-BR')} sc</span>
                           <span className="font-mono text-emerald-800 font-bold">{progressoPct.toFixed(0)}%</span>
                         </div>
@@ -420,7 +420,7 @@ export const ComercializacaoBarterModule: React.FC = () => {
                     </td>
                     <td className="px-4 py-3 text-center">
                       <span
-                        className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
+                        className={`px-2.5 py-0.5 rounded-full text-[12px] font-bold ${
                           ct.statusEntrega === 'LIQUIDADO'
                             ? 'bg-emerald-100 text-emerald-900 border border-emerald-300'
                             : ct.statusEntrega === 'ENTREGA_PARCIAL'
@@ -440,7 +440,7 @@ export const ComercializacaoBarterModule: React.FC = () => {
                         <button
                           onClick={() => setModalCprImpressao(ct)}
                           title="Visualizar CPR Oficial e Termo de Barter"
-                          className="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-lg text-[11px] font-bold flex items-center gap-1 transition-all border border-slate-200 cursor-pointer shadow-2xs"
+                          className="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-lg text-[12px] font-bold flex items-center gap-1 transition-all border border-slate-200 cursor-pointer shadow-2xs"
                         >
                           <FileText className="w-3.5 h-3.5 text-emerald-700" /> CPR
                         </button>
@@ -452,7 +452,7 @@ export const ComercializacaoBarterModule: React.FC = () => {
                           }}
                           disabled={ct.statusEntrega === 'LIQUIDADO'}
                           title="Amortizar entrega de sacas via Romaneio"
-                          className={`px-2.5 py-1 rounded-lg text-[11px] font-bold flex items-center gap-1 transition-all cursor-pointer ${
+                          className={`px-2.5 py-1 rounded-lg text-[12px] font-bold flex items-center gap-1 transition-all cursor-pointer ${
                             ct.statusEntrega === 'LIQUIDADO'
                               ? 'bg-slate-100 text-slate-400 border border-slate-200 cursor-not-allowed'
                               : 'bg-emerald-700 hover:bg-emerald-800 text-white shadow-2xs'
@@ -560,7 +560,7 @@ export const ComercializacaoBarterModule: React.FC = () => {
                   <span className="font-bold text-emerald-800 flex items-center gap-1.5">
                     <Sparkles className="w-3.5 h-3.5 text-emerald-700" /> Razão de Troca (Barter Exchange Ratio)
                   </span>
-                  <span className="text-[11px] text-slate-500 font-medium">Cálculo Instantâneo</span>
+                  <span className="text-[12px] text-slate-500 font-medium">Cálculo Instantâneo</span>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -596,7 +596,7 @@ export const ComercializacaoBarterModule: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="text-[11px] text-slate-600 flex justify-between pt-1 border-t border-slate-200">
+                <div className="text-[12px] text-slate-600 flex justify-between pt-1 border-t border-slate-200">
                   <span>Compromisso por hectare: <strong className="text-slate-900 font-mono">{sacasPorHaCalculadas} sc/ha</strong></span>
                   <span>Impacto na produtividade: <strong className="text-slate-900 font-mono">{((sacasPorHaCalculadas / 68) * 100).toFixed(1)}% do teto</strong></span>
                 </div>
@@ -713,7 +713,7 @@ export const ComercializacaoBarterModule: React.FC = () => {
 
             {/* Cabeçalho do Instrumento Particular */}
             <div className="text-center space-y-1 border-b border-slate-300 pb-4">
-              <span className="text-[11px] font-bold text-slate-500 uppercase tracking-widest">
+              <span className="text-[12px] font-bold text-slate-500 uppercase tracking-widest">
                 REPÚBLICA FEDERATIVA DO BRASIL • SISTEMA FINANCEIRO NACIONAL
               </span>
               <h2 className="text-lg font-black text-slate-900 uppercase">
@@ -730,7 +730,7 @@ export const ComercializacaoBarterModule: React.FC = () => {
             {/* Partes Contratantes */}
             <div className="grid grid-cols-2 gap-4 text-xs">
               <div className="p-3.5 bg-slate-50 border border-slate-200 rounded-xl space-y-1">
-                <span className="font-bold text-slate-700 block uppercase text-[10px]">1. EMITENTE / DEVEDOR:</span>
+                <span className="font-bold text-slate-700 block uppercase text-[12px]">1. EMITENTE / DEVEDOR:</span>
                 <p className="font-bold text-slate-900">FAZENDA SANTA HELENA - AGROPECUÁRIA LTDA</p>
                 <p className="text-slate-600">CNPJ: 18.491.029/0001-88 • Inscrição Estadual: 13.489.102-9</p>
                 <p className="text-slate-600">Rodovia MT-242, Km 38 - Zona Rural - Sorriso / MT</p>
@@ -738,7 +738,7 @@ export const ComercializacaoBarterModule: React.FC = () => {
               </div>
 
               <div className="p-3.5 bg-slate-50 border border-slate-200 rounded-xl space-y-1">
-                <span className="font-bold text-slate-700 block uppercase text-[10px]">2. CREDOR / BENEFICIÁRIO:</span>
+                <span className="font-bold text-slate-700 block uppercase text-[12px]">2. CREDOR / BENEFICIÁRIO:</span>
                 <p className="font-bold text-slate-900">{modalCprImpressao.compradorTrader}</p>
                 <p className="text-slate-600">Filial Comercializadora e Financiadora de Insumos Agrícolas</p>
                 <p className="text-slate-600">Local de Recebimento: {modalCprImpressao.localEntregaArmazem}</p>
@@ -748,7 +748,7 @@ export const ComercializacaoBarterModule: React.FC = () => {
 
             {/* Objeto e Quantidade */}
             <div className="border border-slate-300 rounded-xl p-4 text-xs space-y-2">
-              <span className="font-bold text-slate-800 uppercase text-[10px] block">
+              <span className="font-bold text-slate-800 uppercase text-[12px] block">
                 3. PRODUTO, ESPECIFICAÇÃO DE QUALIDADE E CONDIÇÕES DE LIQUIDAÇÃO FÍSICA:
               </span>
               <p className="text-slate-700 leading-relaxed">
@@ -757,7 +757,7 @@ export const ComercializacaoBarterModule: React.FC = () => {
               </p>
               <div className="flex items-center justify-between p-3 bg-slate-100 rounded-lg font-mono">
                 <div>
-                  <span className="text-[10px] text-slate-500 block uppercase">QUANTIDADE TOTAL</span>
+                  <span className="text-[12px] text-slate-500 block uppercase">QUANTIDADE TOTAL</span>
                   <span className="text-base font-black text-slate-900">
                     {modalCprImpressao.quantidadeSacas60kg.toLocaleString('pt-BR')} SACAS DE 60 KG
                   </span>
@@ -766,7 +766,7 @@ export const ComercializacaoBarterModule: React.FC = () => {
                   </span>
                 </div>
                 <div className="text-right">
-                  <span className="text-[10px] text-slate-500 block uppercase">VALOR DA OPERAÇÃO / PREÇO FIXADO</span>
+                  <span className="text-[12px] text-slate-500 block uppercase">VALOR DA OPERAÇÃO / PREÇO FIXADO</span>
                   <span className="text-base font-black text-emerald-800">
                     R$ {modalCprImpressao.valorTotalContrato.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
                   </span>
@@ -776,7 +776,7 @@ export const ComercializacaoBarterModule: React.FC = () => {
                 </div>
               </div>
 
-              <div className="text-[11px] text-slate-600 space-y-1 pt-1">
+              <div className="text-[12px] text-slate-600 space-y-1 pt-1">
                 <p>
                   <strong>Padrão de Qualidade CONAB:</strong> Umidade máxima de 14,0%; Impureza máxima de 1,0%; Avariados máximos de 8,0%; Quebrados máximos de 8,0%.
                 </p>
@@ -788,13 +788,13 @@ export const ComercializacaoBarterModule: React.FC = () => {
 
             {/* Garantia Real / Penhor da Safra Futura */}
             <div className="p-3.5 bg-slate-50 border border-slate-200 rounded-xl text-xs space-y-1.5">
-              <span className="font-bold text-slate-800 uppercase text-[10px] block">
+              <span className="font-bold text-slate-800 uppercase text-[12px] block">
                 4. GARANTIA REAL DE PENHOR AGRÍCOLA DA SAFRA FUTURA:
               </span>
               <p className="text-slate-700 leading-relaxed">
                 Em garantia do fiel cumprimento das obrigações assumidas nesta CPR, o EMITENTE constitui em favor do CREDOR penhor agrícola de primeiro grau sobre a safra futura cultivada no:
               </p>
-              <div className="p-2.5 bg-white border border-slate-200 rounded-lg font-mono text-[11px]">
+              <div className="p-2.5 bg-white border border-slate-200 rounded-lg font-mono text-[12px]">
                 <p><strong>Gleba / Talhão:</strong> {modalCprImpressao.talhaoPenhor || 'Talhão 01 - Sede (Gleba Norte)'} ({modalCprImpressao.areaVinculadaHa || 450} hectares)</p>
                 <p><strong>Registro Imobiliário:</strong> {modalCprImpressao.matriculaCRI || 'Matrícula 41.829 - Livro 2 - CRI 1º Ofício de Sorriso/MT'}</p>
                 <p><strong>Coordenadas Centrais WGS84:</strong> Lat: -12°32'44.2"S | Long: -55°43'12.8"W</p>
@@ -802,26 +802,26 @@ export const ComercializacaoBarterModule: React.FC = () => {
             </div>
 
             {/* Registro Centralizado e Assinatura Digital */}
-            <div className="grid grid-cols-3 gap-4 border-t border-slate-300 pt-4 text-[11px]">
+            <div className="grid grid-cols-3 gap-4 border-t border-slate-300 pt-4 text-[12px]">
               <div className="flex flex-col items-center justify-center p-3 bg-slate-50 border border-slate-200 rounded-xl text-center">
                 <QrCode className="w-16 h-16 text-slate-800 mb-1" />
-                <span className="text-[9px] font-mono text-slate-500">Validação B3 Registradora</span>
-                <span className="text-[9px] font-mono font-bold text-slate-700 truncate w-full">
+                <span className="text-[12px] font-mono text-slate-500">Validação B3 Registradora</span>
+                <span className="text-[12px] font-mono font-bold text-slate-700 truncate w-full">
                   {modalCprImpressao.hashAutenticidade?.slice(0, 16)}...
                 </span>
               </div>
 
               <div className="col-span-2 space-y-3">
                 <div className="border-b border-slate-300 pb-2">
-                  <span className="text-[10px] text-slate-500 block uppercase">ASSINATURA ELETRÔNICA QUALIFICADA (ICP-BRASIL)</span>
+                  <span className="text-[12px] text-slate-500 block uppercase">ASSINATURA ELETRÔNICA QUALIFICADA (ICP-BRASIL)</span>
                   <p className="font-bold text-slate-900">CARLOS ALBERTO SCHNEIDER - EMITENTE</p>
-                  <p className="text-[10px] text-slate-600 font-mono">Assinado digitalmente em conformidade com MP nº 2.200-2/2001 e Lei 14.063/2020</p>
+                  <p className="text-[12px] text-slate-600 font-mono">Assinado digitalmente em conformidade com MP nº 2.200-2/2001 e Lei 14.063/2020</p>
                 </div>
 
                 <div>
-                  <span className="text-[10px] text-slate-500 block uppercase">ASSINATURA DO CREDOR ENDOSSATÁRIO</span>
+                  <span className="text-[12px] text-slate-500 block uppercase">ASSINATURA DO CREDOR ENDOSSATÁRIO</span>
                   <p className="font-bold text-slate-900">{modalCprImpressao.compradorTrader.toUpperCase()}</p>
-                  <p className="text-[10px] text-slate-600 font-mono">Diretoria de Originação e Gestão de Risco Agrícola</p>
+                  <p className="text-[12px] text-slate-600 font-mono">Diretoria de Originação e Gestão de Risco Agrícola</p>
                 </div>
               </div>
             </div>
@@ -897,7 +897,7 @@ export const ComercializacaoBarterModule: React.FC = () => {
                   className="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-emerald-800 font-bold font-mono text-sm focus:bg-white focus:border-emerald-600 focus:outline-none"
                   required
                 />
-                <span className="text-[10px] text-slate-500 mt-1 block">
+                <span className="text-[12px] text-slate-500 mt-1 block">
                   Equivalente a {(amortizarSacas * 60).toLocaleString('pt-BR')} kg líquidos
                 </span>
               </div>

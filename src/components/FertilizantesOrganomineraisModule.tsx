@@ -341,25 +341,25 @@ export const FertilizantesOrganomineraisModule: React.FC = () => {
             <div className="p-4 bg-slate-50/50 rounded-xl border border-slate-200">
               <span className="text-xs text-slate-600">1. Compostagem Ativa</span>
               <p className="text-sm font-bold text-slate-900 mt-1">Aeração forçada</p>
-              <span className="text-[11px] text-lime-400">Sanitização biológica</span>
+              <span className="text-[12px] text-lime-400">Sanitização biológica</span>
             </div>
 
             <div className="p-4 bg-slate-50/50 rounded-xl border border-slate-200">
               <span className="text-xs text-slate-600">2. Adição de Minerais</span>
               <p className="text-sm font-bold text-slate-900 mt-1">MAP, KCl e Ureia</p>
-              <span className="text-[11px] text-lime-400">Homogeneização mecânica</span>
+              <span className="text-[12px] text-lime-400">Homogeneização mecânica</span>
             </div>
 
             <div className="p-4 bg-slate-50/50 rounded-xl border border-slate-200">
               <span className="text-xs text-slate-600">3. Peletização / Granulação</span>
               <p className="text-sm font-bold text-slate-900 mt-1">Matriz Rotativa</p>
-              <span className="text-[11px] text-lime-400">Grânulos de 2 a 4 mm</span>
+              <span className="text-[12px] text-lime-400">Grânulos de 2 a 4 mm</span>
             </div>
 
             <div className="p-4 bg-slate-50/50 rounded-xl border border-slate-200">
               <span className="text-xs text-slate-600">4. Secagem & Ensaque</span>
               <p className="text-sm font-bold text-slate-900 mt-1">Resfriador Contracorrente</p>
-              <span className="text-[11px] text-lime-400">Big Bags de 1.000 kg</span>
+              <span className="text-[12px] text-lime-400">Big Bags de 1.000 kg</span>
             </div>
           </div>
         </div>

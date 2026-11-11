@@ -207,7 +207,7 @@ export const DistribuicaoAduboModule: React.FC = () => {
               {metrics.cvPct <= 12 ? 'Excelente' : metrics.cvPct <= 18 ? 'Aceitável' : 'Crítico'}
             </span>
           </div>
-          <p className="text-[11px] text-slate-500 mt-1">
+          <p className="text-[12px] text-slate-500 mt-1">
             Meta agronômica: CV &lt; 12.0% para adubos formulados.
           </p>
         </div>
@@ -222,7 +222,7 @@ export const DistribuicaoAduboModule: React.FC = () => {
             {metrics.vazaoRequeridaKgMin.toFixed(1)}{' '}
             <span className="text-xs font-normal text-slate-600">kg/min</span>
           </div>
-          <p className="text-[11px] text-slate-500 mt-1">
+          <p className="text-[12px] text-slate-500 mt-1">
             {doseAlvoKgHa} kg/ha a {velocidadeOperacaoKmH} km/h em {larguraFaixaMetros}m.
           </p>
         </div>
@@ -238,7 +238,7 @@ export const DistribuicaoAduboModule: React.FC = () => {
               ? `${metrics.perdaProdutividadeScHa.toFixed(1)} sc/ha`
               : '0.0 sc/ha'}
           </div>
-          <p className="text-[11px] text-slate-500 mt-1">
+          <p className="text-[12px] text-slate-500 mt-1">
             {metrics.perdaProdutividadeScHa > 0
               ? `Impacto: R$ ${metrics.prejuizoPorHa.toFixed(2)}/ha em manchas cloróticas`
               : 'Sem perdas por desuniformidade'}
@@ -255,7 +255,7 @@ export const DistribuicaoAduboModule: React.FC = () => {
             {metrics.aduboTotalToneladas.toFixed(1)}{' '}
             <span className="text-xs font-normal text-slate-600">t ({areaTalhaoHa} ha)</span>
           </div>
-          <p className="text-[11px] text-slate-500 mt-1">
+          <p className="text-[12px] text-slate-500 mt-1">
             {metrics.prejuizoTotalTalhao > 0
               ? `Risco total: -R$ ${metrics.prejuizoTotalTalhao.toLocaleString('pt-BR', { maximumFractionDigits: 0 })}`
               : 'Operação 100% blindada contra estresse nutricional'}
@@ -304,7 +304,7 @@ export const DistribuicaoAduboModule: React.FC = () => {
                     className="flex-1 flex flex-col items-center gap-1 group relative h-full justify-end"
                   >
                     {/* Tooltip Hover */}
-                    <div className="absolute -top-12 opacity-0 group-hover:opacity-100 transition-opacity bg-slate-800 text-[10px] text-white px-2 py-1 rounded shadow-lg pointer-events-none whitespace-nowrap z-20 border border-slate-700">
+                    <div className="absolute -top-12 opacity-0 group-hover:opacity-100 transition-opacity bg-slate-800 text-[12px] text-white px-2 py-1 rounded shadow-lg pointer-events-none whitespace-nowrap z-20 border border-slate-700">
                       Ponto {b.posicaoMetros}m: {b.massaColetadaG}g
                     </div>
 
@@ -316,7 +316,7 @@ export const DistribuicaoAduboModule: React.FC = () => {
                           : 'bg-amber-500/70 group-hover:bg-amber-400'
                       }`}
                     />
-                    <span className="text-[9px] font-mono text-slate-500 truncate w-full text-center">
+                    <span className="text-[12px] font-mono text-slate-500 truncate w-full text-center">
                       {b.posicaoMetros}m
                     </span>
                   </div>

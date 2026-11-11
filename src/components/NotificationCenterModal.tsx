@@ -262,7 +262,7 @@ export const NotificationCenterModal: React.FC<NotificationCenterModalProps> = (
               <div className="flex items-center gap-2">
                 <h3 className="text-base font-bold text-slate-900 tracking-tight">Central de Alertas & Notificações</h3>
                 {unreadCount > 0 && (
-                  <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-900 border border-amber-300 animate-pulse">
+                  <span className="px-2 py-0.5 rounded-full text-[12px] font-bold bg-amber-100 text-amber-900 border border-amber-300 animate-pulse">
                     {unreadCount} novos
                   </span>
                 )}
@@ -336,10 +336,10 @@ export const NotificationCenterModal: React.FC<NotificationCenterModalProps> = (
 
                     <div className="space-y-1 min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className={`text-[9px] font-bold px-2 py-0.5 rounded-full border ${badgeBg}`}>
+                        <span className={`text-[12px] font-bold px-2 py-0.5 rounded-full border ${badgeBg}`}>
                           {alert.tipo}
                         </span>
-                        <span className="text-[10px] text-slate-600 flex items-center gap-1 font-mono">
+                        <span className="text-[12px] text-slate-600 flex items-center gap-1 font-mono">
                           <Clock className="w-3 h-3" /> {alert.timestamp}
                         </span>
                       </div>
@@ -356,7 +356,7 @@ export const NotificationCenterModal: React.FC<NotificationCenterModalProps> = (
                               if (onClose) onClose();
                             }
                           }}
-                          className="text-[11px] font-bold text-[#285943] hover:text-[#1D4B38] flex items-center gap-1 hover:underline cursor-pointer"
+                          className="text-[12px] font-bold text-[#285943] hover:text-[#1D4B38] flex items-center gap-1 hover:underline cursor-pointer"
                         >
                           Ver no Módulo <ExternalLink className="w-3 h-3" />
                         </button>

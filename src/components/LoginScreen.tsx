@@ -212,7 +212,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
             >
               <BookOpen className="w-3.5 h-3.5 text-emerald-200" />
               <span className="hidden sm:inline">Manual do Sistema</span>
-              <span className="hidden sm:inline text-[9px] px-1 py-0.2 rounded bg-white/20 text-white font-mono">v2.6</span>
+              <span className="hidden sm:inline text-[12px] px-1 py-0.2 rounded bg-white/20 text-white font-mono">v2.6</span>
             </button>
           )}
 
@@ -245,7 +245,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                 src={loginJpg1600}
                 srcSet={`${loginJpg824} 824w, ${loginJpg1600} 1600w`}
                 sizes="(max-width: 1023px) 100vw, 420px"
-                alt="Colheitadeira trabalhando em lavoura dourada ao pôr do sol"
+                alt=""
                 loading="eager"
                 fetchPriority="high"
               />
@@ -273,7 +273,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                 </div>
                 <div className="text-xs">
                   <span className="font-bold text-white block">Criptografia Ponta a Ponta</span>
-                  <span className="text-[11px] text-slate-300">Certificado Digital A1 ICP-Brasil</span>
+                  <span className="text-[12px] text-slate-300">Certificado Digital A1 ICP-Brasil</span>
                 </div>
               </div>
 
@@ -283,12 +283,12 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                 </div>
                 <div className="text-xs">
                   <span className="font-bold text-white block">Sincronização Outbox Local</span>
-                  <span className="text-[11px] text-slate-300">Opera normalmente mesmo sem sinal 4G/5G</span>
+                  <span className="text-[12px] text-slate-300">Opera normalmente mesmo sem sinal 4G/5G</span>
                 </div>
               </div>
             </div>
 
-            <div className="pt-4 border-t border-white/15 flex items-center justify-between text-[11px] text-slate-300">
+            <div className="pt-4 border-t border-white/15 flex items-center justify-between text-[12px] text-slate-300">
               <span>Central Agronômica:</span>
               <b className="text-emerald-300 font-mono">0800 400 AGRO</b>
             </div>
@@ -315,10 +315,10 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
               {DEMO_MODE && (
               <div className="space-y-2.5">
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] uppercase tracking-wider font-extrabold text-slate-700 font-mono">
+                  <span className="text-[12px] uppercase tracking-wider font-extrabold text-slate-700 font-mono">
                     Acesso Rápido de Demonstração (1 Clique):
                   </span>
-                  <span className="text-[10px] text-emerald-800 font-bold bg-emerald-100 px-2 py-0.5 rounded-full border border-emerald-300">
+                  <span className="text-[12px] text-emerald-800 font-bold bg-emerald-100 px-2 py-0.5 rounded-full border border-emerald-300">
                     Ambiente Homologado
                   </span>
                 </div>
@@ -335,12 +335,12 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                         <span className="font-bold text-slate-900 text-xs block group-hover:text-emerald-900">
                           {p.nome}
                         </span>
-                        <span className="text-[9px] px-1.5 py-0.2 rounded bg-slate-200 text-slate-700 font-bold">
+                        <span className="text-[12px] px-1.5 py-0.2 rounded bg-slate-200 text-slate-700 font-bold">
                           {p.badge}
                         </span>
                       </div>
-                      <span className="text-[11px] text-slate-600 block font-medium">{p.cargoLabel || p.cargo}</span>
-                      <span className="text-[10px] text-emerald-800 font-mono block mt-0.5 font-semibold">{p.fazenda}</span>
+                      <span className="text-[12px] text-slate-600 block font-medium">{p.cargoLabel || p.cargo}</span>
+                      <span className="text-[12px] text-emerald-800 font-mono block mt-0.5 font-semibold">{p.fazenda}</span>
                     </button>
                   ))}
                 </div>
@@ -371,7 +371,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                     <label className="text-xs text-slate-800 font-bold">
                       Senha de Acesso
                     </label>
-                    <a href="#esqueci" className="text-[11px] font-bold text-emerald-800 hover:underline">
+                    <a href="#esqueci" className="text-[12px] font-bold text-emerald-800 hover:underline">
                       Esqueci minha senha
                     </a>
                   </div>

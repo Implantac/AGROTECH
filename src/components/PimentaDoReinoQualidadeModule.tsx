@@ -116,14 +116,14 @@ export const PimentaDoReinoQualidadeModule: React.FC = () => {
 
           <div className="flex items-center gap-3">
             <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-center min-w-[130px] shadow-inner">
-              <span className="text-[10px] font-bold text-slate-600 uppercase tracking-wider block">Pimenta Seca</span>
+              <span className="text-[12px] font-bold text-slate-600 uppercase tracking-wider block">Pimenta Seca</span>
               <span className="text-xl font-black text-emerald-700">114.000 kg</span>
-              <span className="text-[10px] text-slate-600 block mt-0.5">30 ha Pimental</span>
+              <span className="text-[12px] text-slate-600 block mt-0.5">30 ha Pimental</span>
             </div>
             <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-center min-w-[145px] shadow-inner">
-              <span className="text-[10px] font-bold text-slate-600 uppercase tracking-wider block">Faturamento</span>
+              <span className="text-[12px] font-bold text-slate-600 uppercase tracking-wider block">Faturamento</span>
               <span className="text-xl font-black text-amber-700">R$ 3,64M</span>
-              <span className="text-[10px] text-amber-700/80 block mt-0.5">ASTA Grade 1</span>
+              <span className="text-[12px] text-amber-700/80 block mt-0.5">ASTA Grade 1</span>
             </div>
           </div>
         </div>
@@ -137,7 +137,7 @@ export const PimentaDoReinoQualidadeModule: React.FC = () => {
             <Activity className="w-4 h-4 text-emerald-700" />
           </div>
           <div className="text-2xl font-black text-slate-900">4.60% Piperina</div>
-          <div className="text-[11px] text-emerald-700 font-medium mt-1 flex items-center gap-1">
+          <div className="text-[12px] text-emerald-700 font-medium mt-1 flex items-center gap-1">
             <CheckCircle2 className="w-3.5 h-3.5" />
             Acima do mínimo de 4.0%
           </div>
@@ -149,7 +149,7 @@ export const PimentaDoReinoQualidadeModule: React.FC = () => {
             <Box className="w-4 h-4 text-amber-700" />
           </div>
           <div className="text-2xl font-black text-amber-700">565 g / Litro</div>
-          <div className="text-[11px] text-slate-600 font-medium mt-1">
+          <div className="text-[12px] text-slate-600 font-medium mt-1">
             Padrão Grade 1 (Mínimo 550 g/L)
           </div>
         </div>
@@ -160,7 +160,7 @@ export const PimentaDoReinoQualidadeModule: React.FC = () => {
             <Award className="w-4 h-4 text-sky-700" />
           </div>
           <div className="text-2xl font-black text-sky-700">R$ 32,00 / kg</div>
-          <div className="text-[11px] text-slate-600 font-medium mt-1">
+          <div className="text-[12px] text-slate-600 font-medium mt-1">
             Mercado EUA e União Europeia
           </div>
         </div>
@@ -171,7 +171,7 @@ export const PimentaDoReinoQualidadeModule: React.FC = () => {
             <DollarSign className="w-4 h-4 text-teal-700" />
           </div>
           <div className="text-2xl font-black text-teal-700">R$ 2.568.000,00</div>
-          <div className="text-[11px] text-slate-600 font-medium mt-1">
+          <div className="text-[12px] text-slate-600 font-medium mt-1">
             R$ 85.600,00 por hectare
           </div>
         </div>
@@ -259,7 +259,7 @@ export const PimentaDoReinoQualidadeModule: React.FC = () => {
                     <tr key={l.id} className="hover:bg-slate-50/80 transition-colors">
                       <td className="py-3.5 px-3">
                         <div className="font-bold text-slate-900">{l.identificacao}</div>
-                        <div className="text-[11px] text-slate-600 font-mono">{l.id}</div>
+                        <div className="text-[12px] text-slate-600 font-mono">{l.id}</div>
                       </td>
                       <td className="py-3.5 px-3 text-emerald-800 font-semibold">{l.variedade}</td>
                       <td className="py-3.5 px-3 text-slate-900">{l.tipoTutor}</td>
@@ -268,7 +268,7 @@ export const PimentaDoReinoQualidadeModule: React.FC = () => {
                       <td className="py-3.5 px-3 font-mono text-sky-700 font-bold">{l.teorPiperinaPct}%</td>
                       <td className="py-3.5 px-3 font-mono text-amber-800">{l.densidadeLitroGramas} g/L</td>
                       <td className="py-3.5 px-3">
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-800 border border-emerald-500/30">
+                        <span className="px-2 py-0.5 rounded-full text-[12px] font-bold bg-emerald-500/20 text-emerald-800 border border-emerald-500/30">
                           {l.statusExportacao}
                         </span>
                       </td>
@@ -296,13 +296,13 @@ export const PimentaDoReinoQualidadeModule: React.FC = () => {
             <div className="space-y-3 text-xs">
               <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                 <span className="font-bold text-slate-900 block">Ativação da Polifenoloxidase (PPO)</span>
-                <span className="text-slate-600 text-[11px] block mt-0.5">
+                <span className="text-slate-600 text-[12px] block mt-0.5">
                   Promove oxidação rápida dos taninos, conferindo cor preto-ébano brilhante e homogênea aos grãos secos.
                 </span>
               </div>
               <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                 <span className="font-bold text-slate-900 block">Esterilização Superficial Térmica</span>
-                <span className="text-slate-600 text-[11px] block mt-0.5">
+                <span className="text-slate-600 text-[12px] block mt-0.5">
                   Elimina coliformes e esporos fúngicos trazidos da lavoura, garantindo umidade final estável em 11.5%.
                 </span>
               </div>
@@ -346,21 +346,21 @@ export const PimentaDoReinoQualidadeModule: React.FC = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Salmonella spp.</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Salmonella spp.</span>
                 <span className="text-2xl font-black text-slate-900 font-mono">Ausência / 25g</span>
-                <span className="text-[11px] text-emerald-700 block">100% Conforme</span>
+                <span className="text-[12px] text-emerald-700 block">100% Conforme</span>
               </div>
 
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Matérias Estranhas</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Matérias Estranhas</span>
                 <span className="text-2xl font-black text-sky-700 font-mono">&lt; 0.5%</span>
-                <span className="text-[11px] text-slate-600 block">Mesa densimétrica e ímãs</span>
+                <span className="text-[12px] text-slate-600 block">Mesa densimétrica e ímãs</span>
               </div>
 
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Pimenta Branca</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Pimenta Branca</span>
                 <span className="text-2xl font-black text-amber-700 font-mono">Maceração Lenta</span>
-                <span className="text-[11px] text-slate-600 block">Remoção mecânica do pericarpo</span>
+                <span className="text-[12px] text-slate-600 block">Remoção mecânica do pericarpo</span>
               </div>
             </div>
           </div>
@@ -449,35 +449,35 @@ export const PimentaDoReinoQualidadeModule: React.FC = () => {
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Pimenta Seca</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Pimenta Seca</span>
                 <span className="font-mono font-bold text-slate-900 text-base">
                   {(metricas.producaoTotalKg / 1000).toFixed(1)} ton
                 </span>
-                <span className="text-[10px] text-slate-600 block">{areaHa} ha colhidos</span>
+                <span className="text-[12px] text-slate-600 block">{areaHa} ha colhidos</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Piperina Pura</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Piperina Pura</span>
                 <span className="font-mono font-bold text-emerald-700 text-base">
                   {((metricas.producaoTotalKg * teorPiperinaPct) / 100).toFixed(0)} kg
                 </span>
-                <span className="text-[10px] text-emerald-700/80 block">{teorPiperinaPct}% ativo</span>
+                <span className="text-[12px] text-emerald-700/80 block">{teorPiperinaPct}% ativo</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Receita Bruta</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Receita Bruta</span>
                 <span className="font-mono font-bold text-slate-900 text-base">
                   R$ {(metricas.receitaBrutaReais / 1000000).toFixed(2)}M
                 </span>
-                <span className="text-[10px] text-slate-600 block">Padrão ASTA</span>
+                <span className="text-[12px] text-slate-600 block">Padrão ASTA</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Lucro Líquido</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Lucro Líquido</span>
                 <span className="font-mono font-bold text-emerald-700 text-base">
                   R$ {(metricas.lucroLiquidoReais / 1000000).toFixed(2)}M
                 </span>
-                <span className="text-[10px] text-emerald-700/80 block">{metricas.margemLiquidaPct}% margem</span>
+                <span className="text-[12px] text-emerald-700/80 block">{metricas.margemLiquidaPct}% margem</span>
               </div>
             </div>
 

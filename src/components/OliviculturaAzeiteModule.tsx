@@ -165,7 +165,7 @@ export const OliviculturaAzeiteModule: React.FC = () => {
             {olivalMetrics.producaoTotalAzeiteLitros.toLocaleString('pt-BR', { maximumFractionDigits: 0 })}{' '}
             <span className="text-xs font-normal text-slate-600">Litros</span>
           </div>
-          <p className="text-[11px] text-slate-500 mt-1">
+          <p className="text-[12px] text-slate-500 mt-1">
             {olivalMetrics.garrafas500mlTotal.toLocaleString('pt-BR')} garrafas de 500ml envasadas.
           </p>
         </div>
@@ -180,7 +180,7 @@ export const OliviculturaAzeiteModule: React.FC = () => {
             {Math.round(olivalMetrics.polifenoisMedios)}{' '}
             <span className="text-xs font-normal text-slate-600">mg/kg</span>
           </div>
-          <p className="text-[11px] text-slate-500 mt-1">
+          <p className="text-[12px] text-slate-500 mt-1">
             Alta estabilidade oxidativa e propriedades nutracêuticas comprovadas.
           </p>
         </div>
@@ -194,7 +194,7 @@ export const OliviculturaAzeiteModule: React.FC = () => {
           <div className="text-2xl font-black mt-2 font-mono text-amber-700">
             R$ {olivalMetrics.faturamentoBrutoReais.toLocaleString('pt-BR', { maximumFractionDigits: 0 })}
           </div>
-          <p className="text-[11px] text-slate-500 mt-1">
+          <p className="text-[12px] text-slate-500 mt-1">
             Preço: R$ {precoGarrafa500mlReais.toFixed(2)} por garrafa 500ml no mercado fino.
           </p>
         </div>
@@ -209,7 +209,7 @@ export const OliviculturaAzeiteModule: React.FC = () => {
             R$ {olivalMetrics.faturamentoPorHaReais.toLocaleString('pt-BR', { maximumFractionDigits: 0 })}{' '}
             <span className="text-xs font-normal text-emerald-700">/ ha</span>
           </div>
-          <p className="text-[11px] text-slate-500 mt-1">
+          <p className="text-[12px] text-slate-500 mt-1">
             Margem líquida: R$ {olivalMetrics.margemLiquidaReais.toLocaleString('pt-BR', { maximumFractionDigits: 0 })}.
           </p>
         </div>
@@ -252,14 +252,14 @@ export const OliviculturaAzeiteModule: React.FC = () => {
                         {p.id}
                       </span>
                       <h4 className="text-xs font-bold text-slate-900">{p.nome}</h4>
-                      <span className="text-[11px] text-slate-600 font-mono">({p.cultivar})</span>
+                      <span className="text-[12px] text-slate-600 font-mono">({p.cultivar})</span>
                     </div>
-                    <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-800 text-[10px] font-mono border border-emerald-500/30">
+                    <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-800 text-[12px] font-mono border border-emerald-500/30">
                       Acidez {p.acidezLivrePct}% • {p.polifenoisMgKg} mg/kg
                     </span>
                   </div>
 
-                  <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-900 text-[11px] font-mono text-slate-600">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-900 text-[12px] font-mono text-slate-600">
                     <span>Área: <strong className="text-white">{p.areaHa} ha</strong> ({p.densidadeArvoresHa} pl/ha)</span>
                     <span>Azeitonas: <strong className="text-white">{(azeitonaLoteKg / 1000).toFixed(1)} ton</strong></span>
                     <span>Rendimento: <strong className="text-lime-400">{p.rendimentoAzeitePct}%</strong> ({azeiteLitros.toFixed(0)} L)</span>

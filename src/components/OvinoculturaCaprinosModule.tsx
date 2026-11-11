@@ -157,7 +157,7 @@ export const OvinoculturaCaprinosModule: React.FC = () => {
           <div className="text-2xl font-black mt-2 font-mono text-emerald-700">
             R$ {ovinoMetrics.economiaVermifugoReais.toLocaleString('pt-BR', { maximumFractionDigits: 0 })}
           </div>
-          <p className="text-[11px] text-slate-500 mt-1">
+          <p className="text-[12px] text-slate-500 mt-1">
             Tratados apenas {ovinoMetrics.totalAnimaisTratadosSeletivo} de {ovinoMetrics.totalCabecas} animais (graus 4 e 5).
           </p>
         </div>
@@ -171,7 +171,7 @@ export const OvinoculturaCaprinosModule: React.FC = () => {
           <div className="text-2xl font-black mt-2 font-mono text-amber-700">
             R$ {ovinoMetrics.faturamentoCordeirosReais.toLocaleString('pt-BR', { maximumFractionDigits: 0 })}
           </div>
-          <p className="text-[11px] text-slate-500 mt-1">
+          <p className="text-[12px] text-slate-500 mt-1">
             Preço: R$ {precoKgVivoCordeiroReais.toFixed(2)}/kg vivo @ 35 kg.
           </p>
         </div>
@@ -185,7 +185,7 @@ export const OvinoculturaCaprinosModule: React.FC = () => {
           <div className="text-2xl font-black mt-2 font-mono text-sky-700">
             R$ {ovinoMetrics.faturamentoLeiteReais.toLocaleString('pt-BR', { maximumFractionDigits: 0 })}
           </div>
-          <p className="text-[11px] text-slate-500 mt-1">
+          <p className="text-[12px] text-slate-500 mt-1">
             Produção: {(ovinoMetrics.producaoAnualLitros / 1000).toFixed(1)} mil L/ano (R$ {precoLitroLeiteCaprinoReais.toFixed(2)}/L).
           </p>
         </div>
@@ -200,7 +200,7 @@ export const OvinoculturaCaprinosModule: React.FC = () => {
             R$ {ovinoMetrics.receitaTotalReais.toLocaleString('pt-BR', { maximumFractionDigits: 0 })}{' '}
             <span className="text-xs font-normal text-emerald-700">/ ano</span>
           </div>
-          <p className="text-[11px] text-slate-500 mt-1">
+          <p className="text-[12px] text-slate-500 mt-1">
             Corte ovino precoce + bacia leiteira especializada.
           </p>
         </div>
@@ -241,12 +241,12 @@ export const OvinoculturaCaprinosModule: React.FC = () => {
                       </span>
                       <h4 className="text-xs font-bold text-slate-900">{l.raca}</h4>
                     </div>
-                    <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-800 text-[10px] font-mono border border-emerald-500/30">
+                    <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-800 text-[12px] font-mono border border-emerald-500/30">
                       {l.statusSanitario}
                     </span>
                   </div>
 
-                  <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-900 text-[11px] font-mono text-slate-600">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-900 text-[12px] font-mono text-slate-600">
                     <span>Rebanho: <strong className="text-white">{l.quantidadeCabecas} cab</strong></span>
                     <span>ECC Médio: <strong className="text-sky-700">{l.escoreCorporalMedio.toFixed(1)}/5.0</strong></span>
                     <span>FAMACHA 4-5: <strong className="text-rose-700">{l.grauFamachaCriticoPct}% ({animaisTratar} cab)</strong></span>

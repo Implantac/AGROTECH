@@ -134,14 +134,14 @@ export const FungiculturaCogumelosModule: React.FC = () => {
 
           <div className="flex items-center gap-3">
             <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-center min-w-[130px] shadow-inner">
-              <span className="text-[10px] font-bold text-slate-600 uppercase tracking-wider block">Produção Anual</span>
+              <span className="text-[12px] font-bold text-slate-600 uppercase tracking-wider block">Produção Anual</span>
               <span className="text-xl font-black text-stone-300">18.000 kg</span>
-              <span className="text-[10px] text-slate-600 block mt-0.5">Frescos / In Natura</span>
+              <span className="text-[12px] text-slate-600 block mt-0.5">Frescos / In Natura</span>
             </div>
             <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-center min-w-[145px] shadow-inner">
-              <span className="text-[10px] font-bold text-slate-600 uppercase tracking-wider block">Faturamento</span>
+              <span className="text-[12px] font-bold text-slate-600 uppercase tracking-wider block">Faturamento</span>
               <span className="text-xl font-black text-emerald-700">R$ 756.000</span>
-              <span className="text-[10px] text-emerald-700/80 block mt-0.5">71.9% Margem</span>
+              <span className="text-[12px] text-emerald-700/80 block mt-0.5">71.9% Margem</span>
             </div>
           </div>
         </div>
@@ -155,7 +155,7 @@ export const FungiculturaCogumelosModule: React.FC = () => {
             <Activity className="w-4 h-4 text-emerald-700" />
           </div>
           <div className="text-2xl font-black text-slate-900">75.0%</div>
-          <div className="text-[11px] text-emerald-700 font-medium mt-1 flex items-center gap-1">
+          <div className="text-[12px] text-emerald-700 font-medium mt-1 flex items-center gap-1">
             <CheckCircle2 className="w-3.5 h-3.5" />
             750g cogumelo / kg substrato seco
           </div>
@@ -167,7 +167,7 @@ export const FungiculturaCogumelosModule: React.FC = () => {
             <Droplets className="w-4 h-4 text-sky-700" />
           </div>
           <div className="text-2xl font-black text-sky-700">92% a 95%</div>
-          <div className="text-[11px] text-slate-600 font-medium mt-1">
+          <div className="text-[12px] text-slate-600 font-medium mt-1">
             Nebulização Ultra-Sônica sem Gota
           </div>
         </div>
@@ -178,7 +178,7 @@ export const FungiculturaCogumelosModule: React.FC = () => {
             <Wind className="w-4 h-4 text-stone-300" />
           </div>
           <div className="text-2xl font-black text-stone-300">&lt; 850 ppm</div>
-          <div className="text-[11px] text-slate-600 font-medium mt-1">
+          <div className="text-[12px] text-slate-600 font-medium mt-1">
             Exaustão Forçada Automatizada
           </div>
         </div>
@@ -189,7 +189,7 @@ export const FungiculturaCogumelosModule: React.FC = () => {
             <DollarSign className="w-4 h-4 text-emerald-700" />
           </div>
           <div className="text-2xl font-black text-emerald-700">R$ 543.800,00</div>
-          <div className="text-[11px] text-slate-600 font-medium mt-1">
+          <div className="text-[12px] text-slate-600 font-medium mt-1">
             Retorno Rápido em Pequena Área
           </div>
         </div>
@@ -277,7 +277,7 @@ export const FungiculturaCogumelosModule: React.FC = () => {
                     <tr key={c.id} className="hover:bg-slate-50/80 transition-colors">
                       <td className="py-3.5 px-3">
                         <div className="font-bold text-slate-900">{c.identificacao}</div>
-                        <div className="text-[11px] text-slate-600 font-mono">{c.id}</div>
+                        <div className="text-[12px] text-slate-600 font-mono">{c.id}</div>
                       </td>
                       <td className="py-3.5 px-3 text-slate-900 font-semibold">{c.especie}</td>
                       <td className="py-3.5 px-3 font-mono text-stone-300">{c.blocosSubstrato} blocos</td>
@@ -286,7 +286,7 @@ export const FungiculturaCogumelosModule: React.FC = () => {
                       <td className="py-3.5 px-3 font-mono text-amber-800">{c.co2Ppm} ppm</td>
                       <td className="py-3.5 px-3 font-mono font-bold text-slate-900">{c.produtividadeKgDia} kg/dia</td>
                       <td className="py-3.5 px-3">
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-800 border border-emerald-500/30">
+                        <span className="px-2 py-0.5 rounded-full text-[12px] font-bold bg-emerald-500/20 text-emerald-800 border border-emerald-500/30">
                           {c.status}
                         </span>
                       </td>
@@ -314,19 +314,19 @@ export const FungiculturaCogumelosModule: React.FC = () => {
             <div className="space-y-3 text-xs">
               <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                 <span className="font-bold text-slate-900 block">Serragem de Eucalipto ou Bagaço de Cana (75%)</span>
-                <span className="text-slate-600 text-[11px] block mt-0.5">
+                <span className="text-slate-600 text-[12px] block mt-0.5">
                   Fonte primária de celulose e lignina livre de resinas aromáticas.
                 </span>
               </div>
               <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                 <span className="font-bold text-slate-900 block">Farelo de Trigo ou Soja (20%)</span>
-                <span className="text-slate-600 text-[11px] block mt-0.5">
+                <span className="text-slate-600 text-[12px] block mt-0.5">
                   Aporte de nitrogênio orgânico para impulsionar a colonização micelial e o peso dos primórdios.
                 </span>
               </div>
               <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                 <span className="font-bold text-slate-900 block">Carbonato de Cálcio / Gesso Agrícola (5%)</span>
-                <span className="text-slate-600 text-[11px] block mt-0.5">
+                <span className="text-slate-600 text-[12px] block mt-0.5">
                   Estabilização do pH do substrato na faixa ótima de 6,0 a 6,5.
                 </span>
               </div>
@@ -374,21 +374,21 @@ export const FungiculturaCogumelosModule: React.FC = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Calibre Especial</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Calibre Especial</span>
                 <span className="text-2xl font-black text-slate-900 font-mono">5 a 7 cm</span>
-                <span className="text-[11px] text-stone-300 block">Chapéu redondo sem rachaduras</span>
+                <span className="text-[12px] text-stone-300 block">Chapéu redondo sem rachaduras</span>
               </div>
 
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Vida de Prateleira</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Vida de Prateleira</span>
                 <span className="text-2xl font-black text-emerald-700 font-mono">18 dias</span>
-                <span className="text-[11px] text-slate-600 block">Sob refrigeração a 4°C</span>
+                <span className="text-[12px] text-slate-600 block">Sob refrigeração a 4°C</span>
               </div>
 
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Destino Comercial</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Destino Comercial</span>
                 <span className="text-2xl font-black text-sky-700 font-mono">Restaurantes & Empórios</span>
-                <span className="text-[11px] text-slate-600 block">Ágio de até +40% no atacado</span>
+                <span className="text-[12px] text-slate-600 block">Ágio de até +40% no atacado</span>
               </div>
             </div>
           </div>
@@ -477,35 +477,35 @@ export const FungiculturaCogumelosModule: React.FC = () => {
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Produção Total</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Produção Total</span>
                 <span className="font-mono font-bold text-slate-900 text-base">
                   {(metricas.producaoCogumelosFrescosKg / 1000).toFixed(1)} ton
                 </span>
-                <span className="text-[10px] text-slate-600 block">{eficienciaBiologicaPct}% EB</span>
+                <span className="text-[12px] text-slate-600 block">{eficienciaBiologicaPct}% EB</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Receita Bruta</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Receita Bruta</span>
                 <span className="font-mono font-bold text-stone-300 text-base">
                   R$ {(metricas.receitaBrutaReais / 1000).toFixed(0)}k
                 </span>
-                <span className="text-[10px] text-stone-400 block">Shitake & Shimeji</span>
+                <span className="text-[12px] text-stone-400 block">Shitake & Shimeji</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Custo Total</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Custo Total</span>
                 <span className="font-mono font-bold text-rose-700 text-base">
                   R$ {(metricas.custoTotalReais / 1000).toFixed(0)}k
                 </span>
-                <span className="text-[10px] text-rose-700/80 block">Substrato + Energia</span>
+                <span className="text-[12px] text-rose-700/80 block">Substrato + Energia</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Lucro Líquido</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Lucro Líquido</span>
                 <span className="font-mono font-bold text-emerald-700 text-base">
                   R$ {(metricas.lucroLiquidoReais / 1000).toFixed(0)}k
                 </span>
-                <span className="text-[10px] text-emerald-700/80 block">{metricas.margemLucroPct}% margem</span>
+                <span className="text-[12px] text-emerald-700/80 block">{metricas.margemLucroPct}% margem</span>
               </div>
             </div>
 

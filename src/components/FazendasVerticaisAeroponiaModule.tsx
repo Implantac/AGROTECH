@@ -124,14 +124,14 @@ export const FazendasVerticaisAeroponiaModule: React.FC = () => {
 
           <div className="flex items-center gap-3">
             <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-center min-w-[130px] shadow-inner">
-              <span className="text-[10px] font-bold text-slate-600 uppercase tracking-wider block">Área Efetiva</span>
+              <span className="text-[12px] font-bold text-slate-600 uppercase tracking-wider block">Área Efetiva</span>
               <span className="text-xl font-black text-violet-400">3.600 m²</span>
-              <span className="text-[10px] text-slate-600 block mt-0.5">Em 450 m² solo</span>
+              <span className="text-[12px] text-slate-600 block mt-0.5">Em 450 m² solo</span>
             </div>
             <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-center min-w-[145px] shadow-inner">
-              <span className="text-[10px] font-bold text-slate-600 uppercase tracking-wider block">Produção Anual</span>
+              <span className="text-[12px] font-bold text-slate-600 uppercase tracking-wider block">Produção Anual</span>
               <span className="text-xl font-black text-emerald-700">120.960 kg</span>
-              <span className="text-[10px] text-emerald-700/80 block mt-0.5">Baby Leaf Limpa</span>
+              <span className="text-[12px] text-emerald-700/80 block mt-0.5">Baby Leaf Limpa</span>
             </div>
           </div>
         </div>
@@ -145,7 +145,7 @@ export const FazendasVerticaisAeroponiaModule: React.FC = () => {
             <Activity className="w-4 h-4 text-emerald-700" />
           </div>
           <div className="text-2xl font-black text-slate-900">28 colheitas / ano</div>
-          <div className="text-[11px] text-emerald-700 font-medium mt-1 flex items-center gap-1">
+          <div className="text-[12px] text-emerald-700 font-medium mt-1 flex items-center gap-1">
             <CheckCircle2 className="w-3.5 h-3.5" />
             13 dias da semente ao prato
           </div>
@@ -157,7 +157,7 @@ export const FazendasVerticaisAeroponiaModule: React.FC = () => {
             <Droplets className="w-4 h-4 text-sky-700" />
           </div>
           <div className="text-2xl font-black text-sky-700">98.0%</div>
-          <div className="text-[11px] text-slate-600 font-medium mt-1">
+          <div className="text-[12px] text-slate-600 font-medium mt-1">
             Recirculação Fechada e Condensação
           </div>
         </div>
@@ -168,7 +168,7 @@ export const FazendasVerticaisAeroponiaModule: React.FC = () => {
             <DollarSign className="w-4 h-4 text-emerald-700" />
           </div>
           <div className="text-2xl font-black text-emerald-700">R$ 3.870.720,00</div>
-          <div className="text-[11px] text-slate-600 font-medium mt-1">
+          <div className="text-[12px] text-slate-600 font-medium mt-1">
             Preço Médio R$ 32,00/kg
           </div>
         </div>
@@ -179,7 +179,7 @@ export const FazendasVerticaisAeroponiaModule: React.FC = () => {
             <Award className="w-4 h-4 text-teal-700" />
           </div>
           <div className="text-2xl font-black text-teal-700">R$ 2.420.720,00</div>
-          <div className="text-[11px] text-slate-600 font-medium mt-1">
+          <div className="text-[12px] text-slate-600 font-medium mt-1">
             Margem Líquida de 62.5%
           </div>
         </div>
@@ -267,7 +267,7 @@ export const FazendasVerticaisAeroponiaModule: React.FC = () => {
                     <tr key={c.id} className="hover:bg-slate-50/80 transition-colors">
                       <td className="py-3.5 px-3">
                         <div className="font-bold text-slate-900">{c.identificacao}</div>
-                        <div className="text-[11px] text-slate-600 font-mono">{c.id}</div>
+                        <div className="text-[12px] text-slate-600 font-mono">{c.id}</div>
                       </td>
                       <td className="py-3.5 px-3 text-violet-300 font-semibold">{c.cultura}</td>
                       <td className="py-3.5 px-3 font-mono text-slate-800">{c.camadas} andares</td>
@@ -276,7 +276,7 @@ export const FazendasVerticaisAeroponiaModule: React.FC = () => {
                       <td className="py-3.5 px-3 font-mono text-slate-900">{c.temperaturaC}°C • {c.vpdKpa} kPa</td>
                       <td className="py-3.5 px-3 font-mono text-amber-800">{c.pressaoBicosPsi} PSI</td>
                       <td className="py-3.5 px-3">
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-800 border border-emerald-500/30">
+                        <span className="px-2 py-0.5 rounded-full text-[12px] font-bold bg-emerald-500/20 text-emerald-800 border border-emerald-500/30">
                           {c.status}
                         </span>
                       </td>
@@ -304,19 +304,19 @@ export const FazendasVerticaisAeroponiaModule: React.FC = () => {
             <div className="space-y-3 text-xs">
               <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                 <span className="font-bold text-slate-900 block">Azul Royal (450 nm - 20%)</span>
-                <span className="text-slate-600 text-[11px] block mt-0.5">
+                <span className="text-slate-600 text-[12px] block mt-0.5">
                   Estimula abertura estomática, densidade de clorofila e evita o estiolamento.
                 </span>
               </div>
               <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                 <span className="font-bold text-slate-900 block">Vermelho Profundo (660 nm - 70%)</span>
-                <span className="text-slate-600 text-[11px] block mt-0.5">
+                <span className="text-slate-600 text-[12px] block mt-0.5">
                   Pico de absorção dos fotossistemas PSI e PSII para ganho acelerado de massa fresca.
                 </span>
               </div>
               <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                 <span className="font-bold text-slate-900 block">Vermelho Distante / Far-Red (730 nm - 10%)</span>
-                <span className="text-slate-600 text-[11px] block mt-0.5">
+                <span className="text-slate-600 text-[12px] block mt-0.5">
                   Efeito Emerson: acelera a taxa fotossintética e expansão da área foliar.
                 </span>
               </div>
@@ -360,21 +360,21 @@ export const FazendasVerticaisAeroponiaModule: React.FC = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Tamanho da Gota</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Tamanho da Gota</span>
                 <span className="text-2xl font-black text-slate-900 font-mono">30 a 50 µm</span>
-                <span className="text-[11px] text-sky-700 block">Penetra os pelos radiculares</span>
+                <span className="text-[12px] text-sky-700 block">Penetra os pelos radiculares</span>
               </div>
 
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Oxigenação Radical</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Oxigenação Radical</span>
                 <span className="text-2xl font-black text-emerald-700 font-mono">100%</span>
-                <span className="text-[11px] text-slate-600 block">Sem asfixia ou podridão de raiz</span>
+                <span className="text-[12px] text-slate-600 block">Sem asfixia ou podridão de raiz</span>
               </div>
 
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Uso de Agrotóxicos</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Uso de Agrotóxicos</span>
                 <span className="text-2xl font-black text-emerald-700 font-mono">0.0%</span>
-                <span className="text-[11px] text-slate-600 block">Salas limpas com filtro HEPA</span>
+                <span className="text-[12px] text-slate-600 block">Salas limpas com filtro HEPA</span>
               </div>
             </div>
           </div>
@@ -463,35 +463,35 @@ export const FazendasVerticaisAeroponiaModule: React.FC = () => {
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Área Cultivada</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Área Cultivada</span>
                 <span className="font-mono font-bold text-slate-900 text-base">
                   {metricas.areaCultivoEquivalenteM2} m²
                 </span>
-                <span className="text-[10px] text-slate-600 block">{camadasVerticais}x multiplicação</span>
+                <span className="text-[12px] text-slate-600 block">{camadasVerticais}x multiplicação</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Produção Total</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Produção Total</span>
                 <span className="font-mono font-bold text-violet-400 text-base">
                   {(metricas.producaoTotalAnoKg / 1000).toFixed(1)} ton
                 </span>
-                <span className="text-[10px] text-violet-400/80 block">{ciclosPorAno} ciclos/ano</span>
+                <span className="text-[12px] text-violet-400/80 block">{ciclosPorAno} ciclos/ano</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Receita Bruta</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Receita Bruta</span>
                 <span className="font-mono font-bold text-slate-900 text-base">
                   R$ {(metricas.receitaBrutaReais / 1000).toFixed(0)}k
                 </span>
-                <span className="text-[10px] text-slate-600 block">Venda Direta</span>
+                <span className="text-[12px] text-slate-600 block">Venda Direta</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Lucro Líquido</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Lucro Líquido</span>
                 <span className="font-mono font-bold text-emerald-700 text-base">
                   R$ {(metricas.lucroLiquidoReais / 1000).toFixed(0)}k
                 </span>
-                <span className="text-[10px] text-emerald-700/80 block">{metricas.margemLiquidaPct}% margem</span>
+                <span className="text-[12px] text-emerald-700/80 block">{metricas.margemLiquidaPct}% margem</span>
               </div>
             </div>
 

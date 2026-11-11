@@ -354,19 +354,19 @@ export const TainhaAquiculturaEstuarinaModule: React.FC = () => {
             <div className="p-4 bg-slate-50/50 rounded-xl border border-slate-200">
               <span className="text-xs text-slate-600">Salinidade Ideal de Maturação</span>
               <p className="text-lg font-bold text-sky-700 mt-1">18 a 24 ppt</p>
-              <span className="text-[11px] text-slate-500">Estimula vitelogênese</span>
+              <span className="text-[12px] text-slate-500">Estimula vitelogênese</span>
             </div>
 
             <div className="p-4 bg-slate-50/50 rounded-xl border border-slate-200">
               <span className="text-xs text-slate-600">Oxigênio Dissolvido Crítico</span>
               <p className="text-lg font-bold text-emerald-700 mt-1">superior a 5.0 mg/L</p>
-              <span className="text-[11px] text-emerald-500/80">Aeradores tipo chafariz</span>
+              <span className="text-[12px] text-emerald-500/80">Aeradores tipo chafariz</span>
             </div>
 
             <div className="p-4 bg-slate-50/50 rounded-xl border border-slate-200">
               <span className="text-xs text-slate-600">Conversão Alimentar (FCR)</span>
               <p className="text-lg font-bold text-slate-900 mt-1">1.25 a 1.35 : 1</p>
-              <span className="text-[11px] text-slate-500">Ração peletizada flutuante</span>
+              <span className="text-[12px] text-slate-500">Ração peletizada flutuante</span>
             </div>
           </div>
         </div>

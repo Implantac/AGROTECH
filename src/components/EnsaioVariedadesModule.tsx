@@ -136,7 +136,7 @@ export const EnsaioVariedadesModule: React.FC = () => {
               Laudo do Ensaio
             </button>
             <div className="text-right pl-4 border-l border-slate-200 hidden sm:block">
-              <div className="text-[11px] text-slate-500">Variedade Campeã</div>
+              <div className="text-[12px] text-slate-500">Variedade Campeã</div>
               <div className="text-lg font-bold text-emerald-700">{campeao.nomeComercial}</div>
             </div>
           </div>
@@ -223,14 +223,14 @@ export const EnsaioVariedadesModule: React.FC = () => {
                             #{idx + 1}
                           </span>
                           <span className="font-bold text-slate-900 text-sm">{cult.nomeComercial}</span>
-                          <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-700 border border-slate-200">
+                          <span className="px-2 py-0.5 rounded-full text-[12px] font-semibold bg-slate-100 text-slate-700 border border-slate-200">
                             GMR {cult.gmr} • {cult.cicloMedioDias} dias
                           </span>
                         </div>
                         <div className="text-xs text-slate-500 mt-1">
                           Obtentor: <span className="text-slate-700">{cult.obtentor}</span> • PMS: {cult.pesoMilSementesGramas} g • {(cult.populacaoPlantasHa / 1000).toFixed(0)}k pl/ha
                         </div>
-                        <div className="text-[11px] text-slate-400 mt-0.5">
+                        <div className="text-[12px] text-slate-400 mt-0.5">
                           Tolerâncias: {cult.resistenciaDoencas.join(' • ')}
                         </div>
                       </div>
@@ -242,7 +242,7 @@ export const EnsaioVariedadesModule: React.FC = () => {
                         <div className="text-xl font-black text-emerald-700">
                           {cult.prodLiquidaScHa} <span className="text-xs font-normal text-slate-400">sc/ha</span>
                         </div>
-                        <div className="text-[11px] text-slate-500 font-mono">
+                        <div className="text-[12px] text-slate-500 font-mono">
                           R$ {cult.faturamentoBrutoHa.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}/ha
                         </div>
                       </div>

@@ -349,19 +349,19 @@ export const PitaiaculturaPrecisaoModule: React.FC = () => {
             <div className="p-4 bg-slate-50/50 rounded-xl border border-slate-200">
               <span className="text-xs text-slate-600">Classe Extra Gourmet</span>
               <p className="text-lg font-bold text-emerald-700 mt-1">superior a 16.0°Bx</p>
-              <span className="text-[11px] text-emerald-500/80">Peso médio superior a 450 gramas</span>
+              <span className="text-[12px] text-emerald-500/80">Peso médio superior a 450 gramas</span>
             </div>
 
             <div className="p-4 bg-slate-50/50 rounded-xl border border-slate-200">
               <span className="text-xs text-slate-600">Classe Comercial</span>
               <p className="text-lg font-bold text-yellow-400 mt-1">13.0°Bx a 15.9°Bx</p>
-              <span className="text-[11px] text-slate-500">Peso de 300g a 450g</span>
+              <span className="text-[12px] text-slate-500">Peso de 300g a 450g</span>
             </div>
 
             <div className="p-4 bg-slate-50/50 rounded-xl border border-slate-200">
               <span className="text-xs text-slate-600">Ponto de Colheita</span>
               <p className="text-lg font-bold text-slate-900 mt-1">80% Cor da Casca</p>
-              <span className="text-[11px] text-slate-500">Fruto não climatérico (não amadurece fora do pé)</span>
+              <span className="text-[12px] text-slate-500">Fruto não climatérico (não amadurece fora do pé)</span>
             </div>
           </div>
         </div>

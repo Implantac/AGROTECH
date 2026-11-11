@@ -122,7 +122,7 @@ export const BiofabricaManejoOnFarmModule: React.FC = () => {
               Laudo MAPA
             </button>
             <div className="text-right pl-4 border-l border-slate-200 hidden sm:block">
-              <div className="text-[11px] text-slate-500">Economia no Ciclo</div>
+              <div className="text-[12px] text-slate-500">Economia no Ciclo</div>
               <div className="text-lg font-bold text-emerald-700">{percentualEconomia}%</div>
             </div>
           </div>
@@ -265,7 +265,7 @@ export const BiofabricaManejoOnFarmModule: React.FC = () => {
                   <div className="text-lg font-bold text-emerald-700 mt-1">
                     {loteSelecionado.temperaturaC}°C
                   </div>
-                  <div className="text-[10px] text-slate-400 mt-0.5">Faixa: 28.0 - 30.0°C</div>
+                  <div className="text-[12px] text-slate-400 mt-0.5">Faixa: 28.0 - 30.0°C</div>
                 </div>
 
                 <div className="p-3 bg-white border border-slate-200 rounded-lg">
@@ -273,7 +273,7 @@ export const BiofabricaManejoOnFarmModule: React.FC = () => {
                   <div className="text-lg font-bold text-emerald-700 mt-1">
                     {loteSelecionado.phAtual}
                   </div>
-                  <div className="text-[10px] text-slate-400 mt-0.5">Faixa: 6.8 - 7.2</div>
+                  <div className="text-[12px] text-slate-400 mt-0.5">Faixa: 6.8 - 7.2</div>
                 </div>
 
                 <div className="p-3 bg-white border border-slate-200 rounded-lg">
@@ -281,7 +281,7 @@ export const BiofabricaManejoOnFarmModule: React.FC = () => {
                   <div className="text-lg font-bold text-slate-900 mt-1">
                     {loteSelecionado.tempoIncubacaoHoras}h
                   </div>
-                  <div className="text-[10px] text-slate-400 mt-0.5">Início: {loteSelecionado.dataFermentacao}</div>
+                  <div className="text-[12px] text-slate-400 mt-0.5">Início: {loteSelecionado.dataFermentacao}</div>
                 </div>
 
                 <div className="p-3 bg-white border border-slate-200 rounded-lg">
@@ -289,7 +289,7 @@ export const BiofabricaManejoOnFarmModule: React.FC = () => {
                   <div className="text-lg font-bold text-slate-900 mt-1">
                     R$ {loteSelecionado.custoTotalLoteRs.toFixed(2)}
                   </div>
-                  <div className="text-[10px] text-slate-400 mt-0.5">Inóculo + Melaço + Energia</div>
+                  <div className="text-[12px] text-slate-400 mt-0.5">Inóculo + Melaço + Energia</div>
                 </div>
               </div>
 
@@ -382,7 +382,7 @@ export const BiofabricaManejoOnFarmModule: React.FC = () => {
                   <div className="text-lg font-bold text-emerald-700">
                     R$ {economiaFinanceiraRs.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
                   </div>
-                  <div className="text-[10px] text-emerald-700 font-medium">
+                  <div className="text-[12px] text-emerald-700 font-medium">
                     Redução de {percentualEconomia}% no custo de manejo
                   </div>
                 </div>

@@ -303,7 +303,7 @@ export const GlobalQuickEntryModal: React.FC<GlobalQuickEntryModalProps> = ({
                 <h2 className="text-lg font-bold text-[#1D4B38] tracking-tight">
                   Central de Lançamentos Rápidos
                 </h2>
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
+                <span className="px-2 py-0.5 rounded-full text-[12px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
                   Offline-First & Validação Instantânea
                 </span>
               </div>
@@ -366,11 +366,11 @@ export const GlobalQuickEntryModal: React.FC<GlobalQuickEntryModalProps> = ({
                   >
                     <div className="space-y-1">
                       <div className="flex items-center gap-2">
-                        <span className="px-2 py-0.5 rounded text-[10px] font-bold font-mono bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                        <span className="px-2 py-0.5 rounded text-[12px] font-bold font-mono bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
                           {item.id}
                         </span>
                         <h4 className="text-xs font-bold text-[#1D4B38]">{item.titulo}</h4>
-                        <span className="px-1.5 py-0.5 rounded text-[9px] font-semibold bg-emerald-50 text-[#1D4B38]">
+                        <span className="px-1.5 py-0.5 rounded text-[12px] font-semibold bg-emerald-50 text-[#1D4B38]">
                           {item.tag}
                         </span>
                       </div>
@@ -378,11 +378,11 @@ export const GlobalQuickEntryModal: React.FC<GlobalQuickEntryModalProps> = ({
                     </div>
 
                     <div className="flex items-center gap-3 shrink-0">
-                      <span className="text-[11px] text-slate-600 flex items-center gap-1">
+                      <span className="text-[12px] text-slate-600 flex items-center gap-1">
                         <Clock className="w-3 h-3 text-slate-500" />
                         {item.horario}
                       </span>
-                      <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-950 text-emerald-400 border border-emerald-800 flex items-center gap-1">
+                      <span className="px-2 py-0.5 rounded text-[12px] font-bold bg-emerald-950 text-emerald-400 border border-emerald-800 flex items-center gap-1">
                         <CheckCircle2 className="w-3 h-3" />
                         {item.status}
                       </span>
@@ -1466,7 +1466,7 @@ export const GlobalQuickEntryModal: React.FC<GlobalQuickEntryModalProps> = ({
         <div className="p-4 sm:p-5 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3 bg-slate-50">
           <div className="flex items-center gap-2 text-xs text-slate-600">
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-            <span>Atalho rápido: pressione <kbd className="px-1.5 py-0.5 rounded bg-white border border-slate-200 text-slate-700 font-mono text-[10px]">N</kbd> no teclado para lançar</span>
+            <span>Atalho rápido: pressione <kbd className="px-1.5 py-0.5 rounded bg-white border border-slate-200 text-slate-700 font-mono text-[12px]">N</kbd> no teclado para lançar</span>
           </div>
 
           <div className="flex items-center gap-2 w-full sm:w-auto">

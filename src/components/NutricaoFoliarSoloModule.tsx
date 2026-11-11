@@ -452,7 +452,7 @@ export const NutricaoFoliarSoloModule: React.FC = () => {
                       <div className="flex items-center gap-2">
                         <span className="text-slate-600">{item.teorFoliar} {item.unidade}</span>
                         <span
-                          className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                          className={`px-2 py-0.5 rounded text-[12px] font-bold ${
                             isDeficit
                               ? 'bg-rose-500/20 text-rose-300 border border-rose-500/30'
                               : isExcesso
@@ -478,7 +478,7 @@ export const NutricaoFoliarSoloModule: React.FC = () => {
                       />
                     </div>
 
-                    <div className="flex justify-between items-center text-[10px] text-slate-600 mt-1">
+                    <div className="flex justify-between items-center text-[12px] text-slate-600 mt-1">
                       <span>Faixa ideal: {item.faixaIdeal}</span>
                       <span className={isDeficit ? 'text-rose-700 font-medium' : isExcesso ? 'text-amber-700' : 'text-slate-600'}>
                         {isDeficit ? 'Deficiência Relativa' : isExcesso ? 'Consumo de Luxo' : 'Equilíbrio'}

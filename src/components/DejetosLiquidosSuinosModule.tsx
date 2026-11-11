@@ -102,7 +102,7 @@ export const DejetosLiquidosSuinosModule: React.FC = () => {
               Laudo Ambiental DLS
             </button>
             <div className="text-right pl-4 border-l border-slate-200 hidden sm:block">
-              <div className="text-[11px] text-slate-500">Economia no Talhão</div>
+              <div className="text-[12px] text-slate-500">Economia no Talhão</div>
               <div className="text-lg font-bold text-emerald-700">
                 R$ {economiaTotalTalhaoReais.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
               </div>
@@ -186,11 +186,11 @@ export const DejetosLiquidosSuinosModule: React.FC = () => {
                   >
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-bold text-slate-900 truncate">{c.talhaoAlvo.split(' - ')[0]}</span>
-                      <span className="text-[10px] px-1.5 py-0.5 rounded font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
+                      <span className="text-[12px] px-1.5 py-0.5 rounded font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
                         {c.volumeM3Ha} m³/ha
                       </span>
                     </div>
-                    <div className="text-[11px] text-slate-400 mt-1 truncate">{c.areaTalhaoHa} ha • {c.tipoManejo.split(' ')[0]}</div>
+                    <div className="text-[12px] text-slate-400 mt-1 truncate">{c.areaTalhaoHa} ha • {c.tipoManejo.split(' ')[0]}</div>
                   </button>
                 );
               })}
@@ -211,7 +211,7 @@ export const DejetosLiquidosSuinosModule: React.FC = () => {
                 </span>
               </div>
 
-              <div className="p-3 bg-white border border-slate-200 rounded-lg text-slate-600 leading-relaxed text-[11px]">
+              <div className="p-3 bg-white border border-slate-200 rounded-lg text-slate-600 leading-relaxed text-[12px]">
                 <strong className="text-emerald-800 block mb-1">Boas Práticas de Manejo:</strong>
                 A injeção direta no solo reduz em até <strong>85% a perda de nitrogênio amoniacal por volatilização</strong> e elimina odores na vizinhança. A incorporação do efluente enriquece a fração de matéria orgânica lábil e ativa a biota edáfica benéfica.
               </div>
@@ -299,7 +299,7 @@ export const DejetosLiquidosSuinosModule: React.FC = () => {
 
               <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-lg flex items-center justify-between">
                 <div>
-                  <div className="text-[10px] uppercase font-bold text-emerald-800">Economia no Talhão ({carretaAtiva.areaTalhaoHa} ha)</div>
+                  <div className="text-[12px] uppercase font-bold text-emerald-800">Economia no Talhão ({carretaAtiva.areaTalhaoHa} ha)</div>
                   <div className="text-xl font-bold text-slate-900">
                     R$ {economiaTotalTalhaoReais.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                   </div>

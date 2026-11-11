@@ -116,7 +116,7 @@ export const UniformidadePlantioModule: React.FC = () => {
               Laudo de Singulação
             </button>
             <div className="text-right pl-4 border-l border-slate-200 hidden sm:block">
-              <div className="text-[11px] text-slate-500">CV% da Linha</div>
+              <div className="text-[12px] text-slate-500">CV% da Linha</div>
               <div className={`text-lg font-bold ${
                 cvPct < 15.0 ? 'text-emerald-700' : cvPct <= 30.0 ? 'text-amber-700' : 'text-rose-700'
               }`}>
@@ -212,9 +212,9 @@ export const UniformidadePlantioModule: React.FC = () => {
                   >
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-bold text-slate-900">Linha {l.numeroLinha}</span>
-                      <span className="text-[10px] text-slate-500">{l.pressaoVacuoMbar} mbar</span>
+                      <span className="text-[12px] text-slate-500">{l.pressaoVacuoMbar} mbar</span>
                     </div>
-                    <div className="text-[11px] text-slate-400 mt-1">{l.velocidadePlantioKmh} km/h</div>
+                    <div className="text-[12px] text-slate-400 mt-1">{l.velocidadePlantioKmh} km/h</div>
                   </button>
                 );
               })}
@@ -246,7 +246,7 @@ export const UniformidadePlantioModule: React.FC = () => {
                           : 'bg-emerald-50 text-emerald-800 border-emerald-300'
                       }`}
                     >
-                      <div className="text-[9px] text-slate-400">#{idx + 1}</div>
+                      <div className="text-[12px] text-slate-400">#{idx + 1}</div>
                       <div>{dist.toFixed(1)}</div>
                     </div>
                   );
@@ -349,7 +349,7 @@ export const UniformidadePlantioModule: React.FC = () => {
 
               <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-lg flex items-center justify-between">
                 <div>
-                  <div className="text-[10px] uppercase font-bold text-emerald-800">Retorno da Calibração da Linha</div>
+                  <div className="text-[12px] uppercase font-bold text-emerald-800">Retorno da Calibração da Linha</div>
                   <div className="text-xs font-medium text-slate-600 mt-0.5">
                     Ajustar o vácuo de {linhaSelecionada.pressaoVacuoMbar} mbar preserva até <strong>{perdaEstimadaScHa} sc/ha</strong>.
                   </div>

@@ -1583,15 +1583,15 @@ export const QuickAccessModal: React.FC<QuickAccessModalProps> = ({
         {enabledModuleIds && (
           <div className="px-4 py-2 bg-slate-100/70 border-b border-slate-200 flex flex-wrap items-center justify-between text-xs gap-3">
             <div className="flex items-center gap-2">
-              <span className="text-[11px] text-slate-600 font-medium">Perfil & Permissões:</span>
-              <span className="px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 font-bold border border-emerald-300 text-[11px]">
+              <span className="text-[12px] text-slate-600 font-medium">Perfil & Permissões:</span>
+              <span className="px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 font-bold border border-emerald-300 text-[12px]">
                 {activeProfileName || 'Perfil Ativo'} ({enabledModuleIds.size} liberados)
               </span>
             </div>
 
             {isSuperAdmin ? (
               <div className="flex items-center gap-3">
-                <label className="flex items-center gap-1.5 text-[11px] text-slate-600 cursor-pointer select-none font-medium">
+                <label className="flex items-center gap-1.5 text-[12px] text-slate-600 cursor-pointer select-none font-medium">
                   <input
                     type="checkbox"
                     checked={filterOnlySubscribed}
@@ -1607,14 +1607,14 @@ export const QuickAccessModal: React.FC<QuickAccessModalProps> = ({
                       onClose();
                       onOpenModuleConfig();
                     }}
-                    className="text-emerald-800 hover:text-emerald-950 font-bold text-[11px] underline cursor-pointer"
+                    className="text-emerald-800 hover:text-emerald-950 font-bold text-[12px] underline cursor-pointer"
                   >
                     Personalizar Módulos
                   </button>
                 )}
               </div>
             ) : (
-              <span className="text-[11px] text-slate-500 italic">
+              <span className="text-[12px] text-slate-500 italic">
                 Acesso restrito ao perfil. Recursos extras liberados pelo Superadmin.
               </span>
             )}
@@ -1726,12 +1726,12 @@ export const QuickAccessModal: React.FC<QuickAccessModalProps> = ({
                       <div className="flex items-center gap-2">
                         <h4 className="text-xs font-bold text-slate-900 truncate">{mod.fullName}</h4>
                         {mod.badge && (
-                          <span className="px-1.5 py-0.2 bg-slate-100 text-slate-700 text-[10px] font-mono rounded border border-slate-200 shrink-0">
+                          <span className="px-1.5 py-0.2 bg-slate-100 text-slate-700 text-[12px] font-mono rounded border border-slate-200 shrink-0">
                             {mod.badge}
                           </span>
                         )}
                       </div>
-                      <p className="text-[11px] text-slate-600 line-clamp-1 mt-0.5">
+                      <p className="text-[12px] text-slate-600 line-clamp-1 mt-0.5">
                         {mod.description}
                       </p>
                     </div>
@@ -1763,7 +1763,7 @@ export const QuickAccessModal: React.FC<QuickAccessModalProps> = ({
         </div>
 
         {/* Rodapé com Atalhos de Teclado */}
-        <div className="p-3 bg-slate-50 border-t border-slate-200 flex justify-between items-center text-[11px] text-slate-600">
+        <div className="p-3 bg-slate-50 border-t border-slate-200 flex justify-between items-center text-[12px] text-slate-600">
           <span>Dica: Use a estrela (⭐) para fixar os módulos que você mais utiliza no topo da tela.</span>
           <span className="font-mono bg-white border border-slate-300 px-2 py-0.5 rounded text-slate-700">ESC para fechar</span>
         </div>

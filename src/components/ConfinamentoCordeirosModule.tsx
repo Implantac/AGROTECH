@@ -150,14 +150,14 @@ export const ConfinamentoCordeirosModule: React.FC = () => {
 
           <div className="flex items-center gap-3">
             <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-center min-w-[130px] shadow-inner">
-              <span className="text-[10px] font-bold text-slate-600 uppercase tracking-wider block">Rebanho em Giro</span>
+              <span className="text-[12px] font-bold text-slate-600 uppercase tracking-wider block">Rebanho em Giro</span>
               <span className="text-xl font-black text-orange-400">1.200 cab</span>
-              <span className="text-[10px] text-slate-600 block mt-0.5">3 Baias Cobertas</span>
+              <span className="text-[12px] text-slate-600 block mt-0.5">3 Baias Cobertas</span>
             </div>
             <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-center min-w-[145px] shadow-inner">
-              <span className="text-[10px] font-bold text-slate-600 uppercase tracking-wider block">Margem do Giro</span>
+              <span className="text-[12px] font-bold text-slate-600 uppercase tracking-wider block">Margem do Giro</span>
               <span className="text-xl font-black text-emerald-700">R$ 408k</span>
-              <span className="text-[10px] text-emerald-700/80 block mt-0.5">R$ 340,02 / cab</span>
+              <span className="text-[12px] text-emerald-700/80 block mt-0.5">R$ 340,02 / cab</span>
             </div>
           </div>
         </div>
@@ -171,7 +171,7 @@ export const ConfinamentoCordeirosModule: React.FC = () => {
             <Activity className="w-4 h-4 text-orange-400" />
           </div>
           <div className="text-2xl font-black text-slate-900">320 g/dia</div>
-          <div className="text-[11px] text-emerald-700 font-medium mt-1 flex items-center gap-1">
+          <div className="text-[12px] text-emerald-700 font-medium mt-1 flex items-center gap-1">
             <CheckCircle2 className="w-3.5 h-3.5" />
             Meta &gt; 300 g/dia (Alto Desempenho)
           </div>
@@ -183,7 +183,7 @@ export const ConfinamentoCordeirosModule: React.FC = () => {
             <Scale className="w-4 h-4 text-sky-700" />
           </div>
           <div className="text-2xl font-black text-slate-900">3.85 kg MS/kg</div>
-          <div className="text-[11px] text-sky-700 font-medium mt-1">
+          <div className="text-[12px] text-sky-700 font-medium mt-1">
             Consumo total: 84.7 kg MS / cordeiro
           </div>
         </div>
@@ -194,7 +194,7 @@ export const ConfinamentoCordeirosModule: React.FC = () => {
             <Award className="w-4 h-4 text-emerald-700" />
           </div>
           <div className="text-2xl font-black text-emerald-700">49.5% (20.54 kg)</div>
-          <div className="text-[11px] text-slate-600 font-medium mt-1">
+          <div className="text-[12px] text-slate-600 font-medium mt-1">
             EGS 3.2 mm • Gordura Cobertura Grau 3
           </div>
         </div>
@@ -205,7 +205,7 @@ export const ConfinamentoCordeirosModule: React.FC = () => {
             <Calendar className="w-4 h-4 text-amber-700" />
           </div>
           <div className="text-2xl font-black text-amber-700">69 dias</div>
-          <div className="text-[11px] text-slate-600 font-medium mt-1">
+          <div className="text-[12px] text-slate-600 font-medium mt-1">
             Entrada 19.5 kg ➔ Abate 41.5 kg
           </div>
         </div>
@@ -294,7 +294,7 @@ export const ConfinamentoCordeirosModule: React.FC = () => {
                     <tr key={lote.id} className="hover:bg-slate-50/80 transition-colors">
                       <td className="py-3.5 px-3">
                         <div className="font-bold text-slate-900">{lote.identificacao}</div>
-                        <div className="text-[11px] text-slate-600 font-mono">{lote.id}</div>
+                        <div className="text-[12px] text-slate-600 font-mono">{lote.id}</div>
                       </td>
                       <td className="py-3.5 px-3">
                         <span className="px-2 py-0.5 rounded font-bold text-orange-300 bg-orange-950/50 border border-orange-800/50">
@@ -313,7 +313,7 @@ export const ConfinamentoCordeirosModule: React.FC = () => {
                         {lote.eccAtual.toFixed(1)}
                       </td>
                       <td className="py-3.5 px-3">
-                        <span className={`px-2 py-0.5 rounded font-mono font-bold text-[11px] ${
+                        <span className={`px-2 py-0.5 rounded font-mono font-bold text-[12px] ${
                           lote.famachaPredominante === 1
                             ? 'bg-rose-500/20 text-rose-300 border border-rose-500/30'
                             : 'bg-emerald-500/20 text-emerald-800 border border-emerald-500/30'
@@ -323,17 +323,17 @@ export const ConfinamentoCordeirosModule: React.FC = () => {
                       </td>
                       <td className="py-3.5 px-3">
                         {lote.statusLote === 'PRONTO_ABATE' && (
-                          <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-700 border border-emerald-500/30">
+                          <span className="px-2 py-0.5 rounded-full text-[12px] font-bold bg-emerald-500/20 text-emerald-700 border border-emerald-500/30">
                             Pronto para Abate
                           </span>
                         )}
                         {lote.statusLote === 'TERMINACAO_FINAL' && (
-                          <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-orange-500/20 text-orange-400 border border-orange-500/30">
+                          <span className="px-2 py-0.5 rounded-full text-[12px] font-bold bg-orange-500/20 text-orange-400 border border-orange-500/30">
                             Terminação Final
                           </span>
                         )}
                         {lote.statusLote === 'ADAPTACAO' && (
-                          <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-500/20 text-blue-700 border border-blue-500/30">
+                          <span className="px-2 py-0.5 rounded-full text-[12px] font-bold bg-blue-500/20 text-blue-700 border border-blue-500/30">
                             Fase Adaptação
                           </span>
                         )}
@@ -409,7 +409,7 @@ export const ConfinamentoCordeirosModule: React.FC = () => {
                   <span className="font-bold text-slate-900">Fase 1: Dias 1 ao 5 (Início da Adaptação)</span>
                   <span className="px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 font-mono font-bold">50% Concentrado</span>
                 </div>
-                <p className="text-slate-600 text-[11px]">
+                <p className="text-slate-600 text-[12px]">
                   50% de feno picado + 50% de concentrado. Vacinação preventiva com toxoide de *Clostridium perfringens* tipo D (Enterotoxemia / Doença do Rim Polposo).
                 </p>
               </div>
@@ -419,7 +419,7 @@ export const ConfinamentoCordeirosModule: React.FC = () => {
                   <span className="font-bold text-slate-900">Fase 2: Dias 6 ao 10 (Transição Média)</span>
                   <span className="px-2 py-0.5 rounded bg-amber-500/20 text-amber-800 font-mono font-bold">70% Concentrado</span>
                 </div>
-                <p className="text-slate-600 text-[11px]">
+                <p className="text-slate-600 text-[12px]">
                   30% de volumoso + 70% de concentrado. Monitoramento da consistência fecal (escore fecal 3 pastoso a normal).
                 </p>
               </div>
@@ -429,7 +429,7 @@ export const ConfinamentoCordeirosModule: React.FC = () => {
                   <span className="font-bold text-slate-900">Fase 3: Do 11º Dia até o Abate (Dieta Plena)</span>
                   <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-800 font-mono font-bold">85% Concentrado</span>
                 </div>
-                <p className="text-slate-600 text-[11px]">
+                <p className="text-slate-600 text-[12px]">
                   15% de feno + 85% de concentrado alto grão. Fornecimento parcelado em 3 tratos diários para evitar consumo excessivo em binga.
                 </p>
               </div>
@@ -454,7 +454,7 @@ export const ConfinamentoCordeirosModule: React.FC = () => {
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
                 <span className="text-xs font-bold text-amber-700 block">Carré Francês (French Rack)</span>
                 <div className="text-xl font-black text-white">12.5% da carcaça</div>
-                <p className="text-[11px] text-slate-600">
+                <p className="text-[12px] text-slate-600">
                   Corte ícone da alta gastronomia. Cotação média: R$ 85,00 a R$ 110,00/kg fracionado.
                 </p>
               </div>
@@ -462,7 +462,7 @@ export const ConfinamentoCordeirosModule: React.FC = () => {
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
                 <span className="text-xs font-bold text-amber-700 block">Pernil Desossado / Inteiro</span>
                 <div className="text-xl font-black text-white">33.5% da carcaça</div>
-                <p className="text-[11px] text-slate-600">
+                <p className="text-[12px] text-slate-600">
                   Principal corte em massa muscular magra. Cotação média: R$ 48,00 a R$ 56,00/kg.
                 </p>
               </div>
@@ -470,7 +470,7 @@ export const ConfinamentoCordeirosModule: React.FC = () => {
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
                 <span className="text-xs font-bold text-amber-700 block">Paleta Especial com Osso</span>
                 <div className="text-xl font-black text-white">19.0% da carcaça</div>
-                <p className="text-[11px] text-slate-600">
+                <p className="text-[12px] text-slate-600">
                   Maciez e sabor característico de animais jovens (&lt; 5 meses). Cotação: R$ 44,00 a R$ 52,00/kg.
                 </p>
               </div>
@@ -478,7 +478,7 @@ export const ConfinamentoCordeirosModule: React.FC = () => {
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
                 <span className="text-xs font-bold text-amber-700 block">T-Bone & Costela Prime</span>
                 <div className="text-xl font-black text-white">18.0% da carcaça</div>
-                <p className="text-[11px] text-slate-600">
+                <p className="text-[12px] text-slate-600">
                   Lombo com contrafilé e filé mignon ovino. Cotação: R$ 75,00 a R$ 90,00/kg.
                 </p>
               </div>
@@ -617,35 +617,35 @@ export const ConfinamentoCordeirosModule: React.FC = () => {
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Dias no Cocho</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Dias no Cocho</span>
                 <span className="font-mono font-bold text-slate-900 text-base">
                   {metricasConfinamento.diasConfinamento} dias
                 </span>
-                <span className="text-[10px] text-slate-600 block">Giro Rápido</span>
+                <span className="text-[12px] text-slate-600 block">Giro Rápido</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Peso Carcaça</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Peso Carcaça</span>
                 <span className="font-mono font-bold text-amber-700 text-base">
                   {metricasConfinamento.pesoCarcacaFriaKg} kg
                 </span>
-                <span className="text-[10px] text-amber-700/80 block">{rendimentoCarcacaPct}% RCQ</span>
+                <span className="text-[12px] text-amber-700/80 block">{rendimentoCarcacaPct}% RCQ</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Receita Bruta/Cab</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Receita Bruta/Cab</span>
                 <span className="font-mono font-bold text-slate-900 text-base">
                   R$ {metricasConfinamento.receitaBrutaCabeca.toFixed(2)}
                 </span>
-                <span className="text-[10px] text-slate-600 block">Frigorífico Gourmet</span>
+                <span className="text-[12px] text-slate-600 block">Frigorífico Gourmet</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Lucro Líquido Lote</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Lucro Líquido Lote</span>
                 <span className="font-mono font-bold text-emerald-700 text-base">
                   R$ {metricasConfinamento.margemLiquidaLote.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
                 </span>
-                <span className="text-[10px] text-emerald-700/80 block">{totalCabecas} cordeiros</span>
+                <span className="text-[12px] text-emerald-700/80 block">{totalCabecas} cordeiros</span>
               </div>
             </div>
 

@@ -134,14 +134,14 @@ export const EquinoculturaManejoModule: React.FC = () => {
 
           <div className="flex items-center gap-3">
             <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-center min-w-[130px] shadow-inner">
-              <span className="text-[10px] font-bold text-slate-600 uppercase tracking-wider block">Plantel Ativo</span>
+              <span className="text-[12px] font-bold text-slate-600 uppercase tracking-wider block">Plantel Ativo</span>
               <span className="text-xl font-black text-amber-700">85 equinos</span>
-              <span className="text-[10px] text-slate-600 block mt-0.5">35 Matrizes TE</span>
+              <span className="text-[12px] text-slate-600 block mt-0.5">35 Matrizes TE</span>
             </div>
             <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-center min-w-[145px] shadow-inner">
-              <span className="text-[10px] font-bold text-slate-600 uppercase tracking-wider block">Faturamento Haras</span>
+              <span className="text-[12px] font-bold text-slate-600 uppercase tracking-wider block">Faturamento Haras</span>
               <span className="text-xl font-black text-emerald-700">R$ 938k</span>
-              <span className="text-[10px] text-emerald-700/80 block mt-0.5">Potros & Coberturas</span>
+              <span className="text-[12px] text-emerald-700/80 block mt-0.5">Potros & Coberturas</span>
             </div>
           </div>
         </div>
@@ -155,7 +155,7 @@ export const EquinoculturaManejoModule: React.FC = () => {
             <Activity className="w-4 h-4 text-emerald-700" />
           </div>
           <div className="text-2xl font-black text-slate-900">82.0%</div>
-          <div className="text-[11px] text-emerald-700 font-medium mt-1 flex items-center gap-1">
+          <div className="text-[12px] text-emerald-700 font-medium mt-1 flex items-center gap-1">
             <CheckCircle2 className="w-3.5 h-3.5" />
             29 Potros TE Previstos / Nascidos
           </div>
@@ -167,7 +167,7 @@ export const EquinoculturaManejoModule: React.FC = () => {
             <Award className="w-4 h-4 text-amber-700" />
           </div>
           <div className="text-2xl font-black text-slate-900">5.6 / 9.0</div>
-          <div className="text-[11px] text-amber-700 font-medium mt-1 flex items-center gap-1">
+          <div className="text-[12px] text-amber-700 font-medium mt-1 flex items-center gap-1">
             <CheckCircle2 className="w-3.5 h-3.5" />
             Condição Corporal Moderada / Ideal
           </div>
@@ -179,7 +179,7 @@ export const EquinoculturaManejoModule: React.FC = () => {
             <ShieldCheck className="w-4 h-4 text-sky-700" />
           </div>
           <div className="text-2xl font-black text-sky-700">100% Negativo</div>
-          <div className="text-[11px] text-slate-600 font-medium mt-1">
+          <div className="text-[12px] text-slate-600 font-medium mt-1">
             AIE (Coggins) & Mormo • GTA Liberada
           </div>
         </div>
@@ -190,7 +190,7 @@ export const EquinoculturaManejoModule: React.FC = () => {
             <DollarSign className="w-4 h-4 text-emerald-700" />
           </div>
           <div className="text-2xl font-black text-emerald-700">R$ 71.000,00</div>
-          <div className="text-[11px] text-slate-600 font-medium mt-1">
+          <div className="text-[12px] text-slate-600 font-medium mt-1">
             Custeio Anual: R$ 867k coberto
           </div>
         </div>
@@ -278,19 +278,19 @@ export const EquinoculturaManejoModule: React.FC = () => {
                     <tr key={eq.id} className="hover:bg-slate-50/80 transition-colors">
                       <td className="py-3.5 px-3">
                         <div className="font-bold text-slate-900">{eq.nome}</div>
-                        <div className="text-[11px] text-slate-600 font-mono">{eq.id}</div>
+                        <div className="text-[12px] text-slate-600 font-mono">{eq.id}</div>
                       </td>
                       <td className="py-3.5 px-3 font-mono text-amber-700 font-bold">{eq.registro}</td>
                       <td className="py-3.5 px-3 text-slate-900">{eq.raca}</td>
                       <td className="py-3.5 px-3">
-                        <span className="px-2 py-0.5 rounded font-mono text-[10px] font-bold bg-slate-100 text-slate-700 border border-slate-200">
+                        <span className="px-2 py-0.5 rounded font-mono text-[12px] font-bold bg-slate-100 text-slate-700 border border-slate-200">
                           {eq.categoria}
                         </span>
                       </td>
                       <td className="py-3.5 px-3 font-mono text-slate-900">{eq.idadeAnos} anos</td>
                       <td className="py-3.5 px-3 font-mono font-bold text-emerald-700">{eq.escoreHenneke.toFixed(1)}/9</td>
                       <td className="py-3.5 px-3">
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-800 border border-emerald-500/30">
+                        <span className="px-2 py-0.5 rounded-full text-[12px] font-bold bg-emerald-500/20 text-emerald-800 border border-emerald-500/30">
                           {eq.statusReprodutivo}
                         </span>
                       </td>
@@ -321,28 +321,28 @@ export const EquinoculturaManejoModule: React.FC = () => {
             <div className="space-y-3 text-xs">
               <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                 <span className="font-bold text-slate-900 block">1. Monitoramento Folicular por Ultrassom</span>
-                <span className="text-slate-600 text-[11px] block mt-0.5">
+                <span className="text-slate-600 text-[12px] block mt-0.5">
                   Identificação de folículo pré-ovulatório &gt; 35 mm e padrão de edema endometrial grau 3 ("roda de carroça").
                 </span>
               </div>
 
               <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                 <span className="font-bold text-slate-900 block">2. Inseminação Artificial (IA) com Sêmen Certificado</span>
-                <span className="text-slate-600 text-[11px] block mt-0.5">
+                <span className="text-slate-600 text-[12px] block mt-0.5">
                   Dose inseminante com &gt; 500 milhões de espermatozoides móveis progressivos no corpo do útero.
                 </span>
               </div>
 
               <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                 <span className="font-bold text-slate-900 block">3. Lavagem Uterina (Flushing) no D8</span>
-                <span className="text-slate-600 text-[11px] block mt-0.5">
+                <span className="text-slate-600 text-[12px] block mt-0.5">
                   Colheita do blastocisto expandido com filtro de embrião de 75 µm em solução Ringer Lactato com BSA.
                 </span>
               </div>
 
               <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                 <span className="font-bold text-slate-900 block">4. Inovulação Transcervical na Receptora</span>
-                <span className="text-slate-600 text-[11px] block mt-0.5">
+                <span className="text-slate-600 text-[12px] block mt-0.5">
                   Deposição suave no corno ipsilateral à ovulação da receptora perfeitamente sincronizada (D6 a D8 pós-ovulação).
                 </span>
               </div>
@@ -360,15 +360,15 @@ export const EquinoculturaManejoModule: React.FC = () => {
 
             <div className="grid grid-cols-2 gap-3 text-center text-xs">
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Coletas Realizadas</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Coletas Realizadas</span>
                 <span className="font-mono font-bold text-slate-900 text-lg">42 flushings</span>
-                <span className="text-[10px] text-emerald-700 block">36 embriões (85.7%)</span>
+                <span className="text-[12px] text-emerald-700 block">36 embriões (85.7%)</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Prenhezes Confirmadas</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Prenhezes Confirmadas</span>
                 <span className="font-mono font-bold text-emerald-700 text-lg">29 receptoras</span>
-                <span className="text-[10px] text-slate-600 block">Diagnóstico precoce D14</span>
+                <span className="text-[12px] text-slate-600 block">Diagnóstico precoce D14</span>
               </div>
             </div>
           </div>
@@ -391,7 +391,7 @@ export const EquinoculturaManejoModule: React.FC = () => {
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 flex justify-between items-center">
                 <div>
                   <span className="font-bold text-slate-900 block">Aporte Mínimo de Volumoso</span>
-                  <span className="text-slate-600 text-[11px]">&gt; 1.5% do peso vivo em matéria seca de feno Coastcross</span>
+                  <span className="text-slate-600 text-[12px]">&gt; 1.5% do peso vivo em matéria seca de feno Coastcross</span>
                 </div>
                 <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-700 font-bold">ANTI-CÓLICA</span>
               </div>
@@ -399,7 +399,7 @@ export const EquinoculturaManejoModule: React.FC = () => {
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 flex justify-between items-center">
                 <div>
                   <span className="font-bold text-slate-900 block">Fracionamento do Concentrado</span>
-                  <span className="text-slate-600 text-[11px]">Máximo de 2.0 kg por trato para evitar sobrecarga de amido no ceco</span>
+                  <span className="text-slate-600 text-[12px]">Máximo de 2.0 kg por trato para evitar sobrecarga de amido no ceco</span>
                 </div>
                 <span className="px-2 py-0.5 rounded bg-amber-500/20 text-amber-700 font-bold">3 TRATOS/DIA</span>
               </div>
@@ -407,7 +407,7 @@ export const EquinoculturaManejoModule: React.FC = () => {
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 flex justify-between items-center">
                 <div>
                   <span className="font-bold text-slate-900 block">Suplementação Mineral & Biotina</span>
-                  <span className="text-slate-600 text-[11px]">Fortalecimento do estojo córneo do casco e pelagem</span>
+                  <span className="text-slate-600 text-[12px]">Fortalecimento do estojo córneo do casco e pelagem</span>
                 </div>
                 <span className="px-2 py-0.5 rounded bg-cyan-500/20 text-sky-700 font-bold">QUELATADOS</span>
               </div>
@@ -427,7 +427,7 @@ export const EquinoculturaManejoModule: React.FC = () => {
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 flex justify-between items-center">
                 <div>
                   <span className="font-bold text-slate-900 block">Anemia Infecciosa Equina (AIE - Coggins)</span>
-                  <span className="text-slate-600 text-[11px]">Validade de 60 dias (laboratório credenciado MAPA)</span>
+                  <span className="text-slate-600 text-[12px]">Validade de 60 dias (laboratório credenciado MAPA)</span>
                 </div>
                 <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-700 font-bold">100% REGULAR</span>
               </div>
@@ -435,7 +435,7 @@ export const EquinoculturaManejoModule: React.FC = () => {
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 flex justify-between items-center">
                 <div>
                   <span className="font-bold text-slate-900 block">Mormo (Fixação de Complemento / ELISA)</span>
-                  <span className="text-slate-600 text-[11px]">Validade de 60 dias</span>
+                  <span className="text-slate-600 text-[12px]">Validade de 60 dias</span>
                 </div>
                 <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-700 font-bold">100% REGULAR</span>
               </div>
@@ -443,7 +443,7 @@ export const EquinoculturaManejoModule: React.FC = () => {
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 flex justify-between items-center">
                 <div>
                   <span className="font-bold text-slate-900 block">Vacinação Quíntupla Equina</span>
-                  <span className="text-slate-600 text-[11px]">Tétano, Encefalomielite, Raiva, Influenza e Rinopneumonite</span>
+                  <span className="text-slate-600 text-[12px]">Tétano, Encefalomielite, Raiva, Influenza e Rinopneumonite</span>
                 </div>
                 <span className="px-2 py-0.5 rounded bg-cyan-500/20 text-sky-700 font-bold">IMUNIZADOS</span>
               </div>
@@ -566,35 +566,35 @@ export const EquinoculturaManejoModule: React.FC = () => {
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Potros Nascidos</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Potros Nascidos</span>
                 <span className="font-mono font-bold text-slate-900 text-base">
                   {metricasHaras.potrosNascidos} potros
                 </span>
-                <span className="text-[10px] text-slate-600 block">{taxaPrenhezPct}% Prenhez</span>
+                <span className="text-[12px] text-slate-600 block">{taxaPrenhezPct}% Prenhez</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Receita Potros</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Receita Potros</span>
                 <span className="font-mono font-bold text-emerald-700 text-base">
                   R$ {(metricasHaras.receitaAnualPotros / 1000).toFixed(0)}k
                 </span>
-                <span className="text-[10px] text-emerald-700/80 block">Leilão & Venda</span>
+                <span className="text-[12px] text-emerald-700/80 block">Leilão & Venda</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Receita Total Haras</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Receita Total Haras</span>
                 <span className="font-mono font-bold text-slate-900 text-base">
                   R$ {(metricasHaras.receitaTotalAnual / 1000).toFixed(0)}k
                 </span>
-                <span className="text-[10px] text-slate-600 block">Potros + Sêmen</span>
+                <span className="text-[12px] text-slate-600 block">Potros + Sêmen</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Lucro Líquido Anual</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Lucro Líquido Anual</span>
                 <span className="font-mono font-bold text-emerald-700 text-base">
                   R$ {(metricasHaras.margemLiquidaHarasAnual / 1000).toFixed(0)}k
                 </span>
-                <span className="text-[10px] text-emerald-700/80 block">Após Manutenção</span>
+                <span className="text-[12px] text-emerald-700/80 block">Após Manutenção</span>
               </div>
             </div>
 

@@ -64,7 +64,7 @@ export const CommoditiesTickerTape: React.FC<CommoditiesTickerTapeProps> = ({
           <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
           <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
         </span>
-        <span className="font-mono font-bold text-[10px] tracking-wider text-emerald-300 uppercase">
+        <span className="font-mono font-bold text-[12px] tracking-wider text-emerald-300 uppercase">
           MERCADO AGRO
         </span>
       </div>
@@ -76,7 +76,7 @@ export const CommoditiesTickerTape: React.FC<CommoditiesTickerTapeProps> = ({
           return (
             <div
               key={item.id}
-              className="flex items-center gap-2 whitespace-nowrap text-[11px] font-mono hover:bg-emerald-900/30 px-2 py-0.5 rounded cursor-default transition-colors shrink-0"
+              className="flex items-center gap-2 whitespace-nowrap text-[12px] font-mono hover:bg-emerald-900/30 px-2 py-0.5 rounded cursor-default transition-colors shrink-0"
             >
               <span className="text-slate-300 font-sans font-medium">{item.nome}:</span>
               <span className="font-bold text-white">
@@ -87,7 +87,7 @@ export const CommoditiesTickerTape: React.FC<CommoditiesTickerTapeProps> = ({
                   : `${item.preco.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 2 })} ${item.unidade}`}
               </span>
               <span
-                className={`flex items-center text-[10px] font-bold ${
+                className={`flex items-center text-[12px] font-bold ${
                   item.tendencia === 'FAVORAVEL'
                     ? 'text-emerald-400'
                     : isPositive
@@ -109,7 +109,7 @@ export const CommoditiesTickerTape: React.FC<CommoditiesTickerTapeProps> = ({
       </div>
 
       {/* Ações Rápidas à Direita: Atualizar & Abrir Barter / Dossiê */}
-      <div className="flex items-center gap-2 shrink-0 pl-3 border-l border-emerald-900/60 text-[10px]">
+      <div className="flex items-center gap-2 shrink-0 pl-3 border-l border-emerald-900/60 text-[12px]">
         <button
           type="button"
           onClick={fetchCotacoes}

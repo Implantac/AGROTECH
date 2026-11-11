@@ -135,10 +135,10 @@ export const CarbonoAgroModule: React.FC = () => {
             <div>
               <div className="flex items-center gap-2">
                 <h1 className="text-xl font-bold text-[#1D4B38]">Balanço de Carbono GHG Protocol & CPR Verde</h1>
-                <span className="px-2 py-0.5 text-[11px] font-semibold bg-emerald-500/20 text-emerald-800 border border-emerald-500/30 rounded-full">
+                <span className="px-2 py-0.5 text-[12px] font-semibold bg-emerald-500/20 text-emerald-800 border border-emerald-500/30 rounded-full">
                   Carbon Negative (Sumidouro)
                 </span>
-                <span className="px-2 py-0.5 text-[11px] font-semibold bg-cyan-500/20 text-sky-800 border border-cyan-500/30 rounded-full">
+                <span className="px-2 py-0.5 text-[12px] font-semibold bg-cyan-500/20 text-sky-800 border border-cyan-500/30 rounded-full">
                   Lei 13.986 (CPR Verde)
                 </span>
               </div>
@@ -238,12 +238,12 @@ export const CarbonoAgroModule: React.FC = () => {
                 <tr key={item.talhaoId} className="hover:bg-slate-50/80 transition-colors">
                   <td className="px-4 py-3.5">
                     <div className="font-bold text-slate-900">{item.codigo} - {item.nome}</div>
-                    <div className="text-[11px] text-slate-600 font-mono">{item.areaHa} ha</div>
+                    <div className="text-[12px] text-slate-600 font-mono">{item.areaHa} ha</div>
                   </td>
 
                   <td className="px-4 py-3.5">
                     <div className="text-slate-900 font-medium">{item.praticaRegenerativa}</div>
-                    <div className="text-[10px] text-emerald-700 font-mono mt-0.5">
+                    <div className="text-[12px] text-emerald-700 font-mono mt-0.5">
                       Taxa: {item.taxaSequestroTonHaAno} t CO₂e/ha/ano
                     </div>
                   </td>
@@ -252,7 +252,7 @@ export const CarbonoAgroModule: React.FC = () => {
                     <div className="font-bold text-amber-800">
                       {item.totalEmissoesTon.toFixed(2)} t CO₂e
                     </div>
-                    <div className="text-[10px] text-slate-500">
+                    <div className="text-[12px] text-slate-500">
                       Diesel: {item.emissaoDiesel.toFixed(1)}t • Calc: {item.emissaoCalcario.toFixed(1)}t
                     </div>
                   </td>
@@ -261,11 +261,11 @@ export const CarbonoAgroModule: React.FC = () => {
                     <div className="font-bold text-emerald-800">
                       {item.totalSequestroTon.toFixed(2)} t CO₂e
                     </div>
-                    <span className="text-[10px] text-slate-500">Fixado na Matéria Orgânica</span>
+                    <span className="text-[12px] text-slate-500">Fixado na Matéria Orgânica</span>
                   </td>
 
                   <td className="px-4 py-3.5">
-                    <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-800 border border-emerald-500/40 flex items-center gap-1 w-fit font-mono">
+                    <span className="px-2.5 py-1 rounded-full text-[12px] font-bold bg-emerald-500/20 text-emerald-800 border border-emerald-500/40 flex items-center gap-1 w-fit font-mono">
                       <CheckCircle2 className="w-3 h-3 text-emerald-700" />
                       {item.balancoLiquidoTon.toFixed(2)} t CO₂e (Negativo)
                     </span>

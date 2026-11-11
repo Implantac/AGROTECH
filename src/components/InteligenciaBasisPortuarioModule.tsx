@@ -130,14 +130,14 @@ export const InteligenciaBasisPortuarioModule: React.FC = () => {
 
           <div className="flex items-center gap-3">
             <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-center min-w-[130px] shadow-inner">
-              <span className="text-[10px] font-bold text-slate-600 uppercase tracking-wider block">FOB Porto</span>
+              <span className="text-[12px] font-bold text-slate-600 uppercase tracking-wider block">FOB Porto</span>
               <span className="text-xl font-black text-blue-700">R$ 156,55</span>
-              <span className="text-[10px] text-slate-600 block mt-0.5">Por Saca 60kg</span>
+              <span className="text-[12px] text-slate-600 block mt-0.5">Por Saca 60kg</span>
             </div>
             <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-center min-w-[145px] shadow-inner">
-              <span className="text-[10px] font-bold text-slate-600 uppercase tracking-wider block">Paridade Fazenda</span>
+              <span className="text-[12px] font-bold text-slate-600 uppercase tracking-wider block">Paridade Fazenda</span>
               <span className="text-xl font-black text-emerald-700">R$ 133,85</span>
-              <span className="text-[10px] text-emerald-700/80 block mt-0.5">Líquido no Interior</span>
+              <span className="text-[12px] text-emerald-700/80 block mt-0.5">Líquido no Interior</span>
             </div>
           </div>
         </div>
@@ -151,7 +151,7 @@ export const InteligenciaBasisPortuarioModule: React.FC = () => {
             <TrendingUp className="w-4 h-4 text-emerald-700" />
           </div>
           <div className="text-2xl font-black text-slate-900">1.250,0 ¢/bu</div>
-          <div className="text-[11px] text-emerald-700 font-medium mt-1 flex items-center gap-1">
+          <div className="text-[12px] text-emerald-700 font-medium mt-1 flex items-center gap-1">
             <CheckCircle2 className="w-3.5 h-3.5" />
             Vencimento Safra Ativo
           </div>
@@ -163,7 +163,7 @@ export const InteligenciaBasisPortuarioModule: React.FC = () => {
             <Anchor className="w-4 h-4 text-blue-700" />
           </div>
           <div className="text-2xl font-black text-blue-700">+ 65,0 ¢/bu</div>
-          <div className="text-[11px] text-slate-600 font-medium mt-1">
+          <div className="text-[12px] text-slate-600 font-medium mt-1">
             Prêmio Firme para Embarque Rápido
           </div>
         </div>
@@ -174,7 +174,7 @@ export const InteligenciaBasisPortuarioModule: React.FC = () => {
             <DollarSign className="w-4 h-4 text-amber-700" />
           </div>
           <div className="text-2xl font-black text-amber-700">R$ 5,4000</div>
-          <div className="text-[11px] text-slate-600 font-medium mt-1">
+          <div className="text-[12px] text-slate-600 font-medium mt-1">
             Taxa Referencial de Câmbio
           </div>
         </div>
@@ -185,7 +185,7 @@ export const InteligenciaBasisPortuarioModule: React.FC = () => {
             <DollarSign className="w-4 h-4 text-teal-700" />
           </div>
           <div className="text-2xl font-black text-teal-700">R$ 6.692.500,00</div>
-          <div className="text-[11px] text-slate-600 font-medium mt-1">
+          <div className="text-[12px] text-slate-600 font-medium mt-1">
             Receita Líquida na Fazenda
           </div>
         </div>
@@ -256,7 +256,7 @@ export const InteligenciaBasisPortuarioModule: React.FC = () => {
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs font-mono">
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block font-sans">1. Formação do Preço FOB</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block font-sans">1. Formação do Preço FOB</span>
                 <div className="flex justify-between">
                   <span className="text-slate-600 font-sans">CBOT Chicago:</span>
                   <span className="text-white font-bold">{cbotCentsBushel.toFixed(1)} ¢/bu</span>
@@ -272,7 +272,7 @@ export const InteligenciaBasisPortuarioModule: React.FC = () => {
               </div>
 
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block font-sans">2. Conversão Cambial</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block font-sans">2. Conversão Cambial</span>
                 <div className="flex justify-between">
                   <span className="text-slate-600 font-sans">Câmbio USD/BRL:</span>
                   <span className="text-amber-700 font-bold">R$ {cambioUsdBrl.toFixed(4)}</span>
@@ -288,7 +288,7 @@ export const InteligenciaBasisPortuarioModule: React.FC = () => {
               </div>
 
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block font-sans">3. Descontos Logísticos</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block font-sans">3. Descontos Logísticos</span>
                 <div className="flex justify-between">
                   <span className="text-slate-600 font-sans">Frete Rodoviário:</span>
                   <span className="text-rose-700 font-bold">- R$ {freteFazendaPortoSacaReais.toFixed(2)}</span>
@@ -342,7 +342,7 @@ export const InteligenciaBasisPortuarioModule: React.FC = () => {
                       <td className="py-3.5 px-3 font-mono text-slate-800">R$ {p.freteMedioReaisSaca.toFixed(2)}</td>
                       <td className="py-3.5 px-3 font-mono text-slate-900">{p.tempoEsperaNaviosDias} dias</td>
                       <td className="py-3.5 px-3">
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-500/20 text-blue-300 border border-blue-500/30">
+                        <span className="px-2 py-0.5 rounded-full text-[12px] font-bold bg-blue-500/20 text-blue-300 border border-blue-500/30">
                           {p.statusFila}
                         </span>
                       </td>
@@ -370,13 +370,13 @@ export const InteligenciaBasisPortuarioModule: React.FC = () => {
             <div className="space-y-3 text-xs">
               <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                 <span className="font-bold text-slate-900 block">Barcarena / Miritituba (Hidrovia Tapajós)</span>
-                <span className="text-slate-600 text-[11px] block mt-0.5">
+                <span className="text-slate-600 text-[12px] block mt-0.5">
                   Redução de até R$ 4,00 por saca no frete e 4 dias a menos de navegação marítima até a Europa e Canal do Panamá.
                 </span>
               </div>
               <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                 <span className="text-bold text-white block">Ferrovia Norte-Sul para o Porto do Itaqui</span>
-                <span className="text-slate-600 text-[11px] block mt-0.5">
+                <span className="text-slate-600 text-[12px] block mt-0.5">
                   Terminais de transbordo rodoferroviário de alta capacidade com calado natural profundo para navios Capesize.
                 </span>
               </div>
@@ -488,35 +488,35 @@ export const InteligenciaBasisPortuarioModule: React.FC = () => {
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">FOB USD</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">FOB USD</span>
                 <span className="font-mono font-bold text-emerald-700 text-base">
                   USD {metricas.precoFobUsdTon.toFixed(2)}
                 </span>
-                <span className="text-[10px] text-slate-600 block">por tonelada</span>
+                <span className="text-[12px] text-slate-600 block">por tonelada</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">FOB Reais</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">FOB Reais</span>
                 <span className="font-mono font-bold text-blue-700 text-base">
                   R$ {metricas.precoFobReaisSaca.toFixed(2)}
                 </span>
-                <span className="text-[10px] text-blue-700/80 block">no costado navio</span>
+                <span className="text-[12px] text-blue-700/80 block">no costado navio</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Paridade Fazenda</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Paridade Fazenda</span>
                 <span className="font-mono font-bold text-slate-900 text-base">
                   R$ {metricas.paridadeFazendaLiquidaSaca.toFixed(2)}
                 </span>
-                <span className="text-[10px] text-emerald-700 block">livre de frete</span>
+                <span className="text-[12px] text-emerald-700 block">livre de frete</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Faturamento Lote</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Faturamento Lote</span>
                 <span className="font-mono font-bold text-teal-700 text-base">
                   R$ {(metricas.receitaTotalVendaReais / 1000000).toFixed(2)}M
                 </span>
-                <span className="text-[10px] text-teal-700/80 block">{volumeVendaSacas.toLocaleString()} sacas</span>
+                <span className="text-[12px] text-teal-700/80 block">{volumeVendaSacas.toLocaleString()} sacas</span>
               </div>
             </div>
 

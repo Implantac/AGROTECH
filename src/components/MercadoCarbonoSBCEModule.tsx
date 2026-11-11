@@ -141,7 +141,7 @@ export const MercadoCarbonoSBCEModule: React.FC = () => {
             +{sbceMetrics.saldoLiquidoTonCo2Ano.toLocaleString('pt-BR')}{' '}
             <span className="text-xs font-normal text-slate-600">t CO₂eq/ano</span>
           </div>
-          <p className="text-[11px] text-slate-500 mt-1">
+          <p className="text-[12px] text-slate-500 mt-1">
             Remoção: {sbceMetrics.remocoesTotaisTonAno} t vs {emissaoTotalFazendaTon} t emitidas.
           </p>
         </div>
@@ -156,7 +156,7 @@ export const MercadoCarbonoSBCEModule: React.FC = () => {
             R$ {sbceMetrics.economiaJurosBancariosReais.toLocaleString('pt-BR', { maximumFractionDigits: 0 })}{' '}
             <span className="text-xs font-normal text-slate-600">/ ano</span>
           </div>
-          <p className="text-[11px] text-slate-500 mt-1">
+          <p className="text-[12px] text-slate-500 mt-1">
             Bonificação: -{descontoJurosVerdePct}% a.a. sobre R$ {(valorCusteioBancarioReais / 1000000).toFixed(1)}M.
           </p>
         </div>
@@ -170,7 +170,7 @@ export const MercadoCarbonoSBCEModule: React.FC = () => {
           <div className="text-2xl font-black mt-2 font-mono text-amber-700">
             R$ {sbceMetrics.receitaVendaCreditosReais.toLocaleString('pt-BR', { maximumFractionDigits: 0 })}
           </div>
-          <p className="text-[11px] text-slate-500 mt-1">
+          <p className="text-[12px] text-slate-500 mt-1">
             Cotação SBCE: R$ {precoCreditoSbceReais.toFixed(2)}/t CO₂eq.
           </p>
         </div>
@@ -185,7 +185,7 @@ export const MercadoCarbonoSBCEModule: React.FC = () => {
             R$ {sbceMetrics.beneficioEconomicoTotalReais.toLocaleString('pt-BR', { maximumFractionDigits: 0 })}{' '}
             <span className="text-xs font-normal text-emerald-700">/ ano</span>
           </div>
-          <p className="text-[11px] text-slate-500 mt-1">
+          <p className="text-[12px] text-slate-500 mt-1">
             Retorno: +R$ {sbceMetrics.beneficioPorHaReais.toFixed(2)}/ha em finanças sustentáveis.
           </p>
         </div>
@@ -223,12 +223,12 @@ export const MercadoCarbonoSBCEModule: React.FC = () => {
                     </span>
                     <h4 className="text-xs font-bold text-slate-900">{p.nome}</h4>
                   </div>
-                  <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-800 text-[10px] font-mono border border-emerald-500/30">
+                  <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-800 text-[12px] font-mono border border-emerald-500/30">
                     {p.statusCertificacao.replace(/_/g, ' ')}
                   </span>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-900 text-[11px] font-mono text-slate-600">
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-900 text-[12px] font-mono text-slate-600">
                   <span>Área: <strong className="text-white">{p.areaHa.toLocaleString('pt-BR')} ha</strong></span>
                   <span>Remoção Anual: <strong className="text-emerald-700">+{p.remocaoTonCo2Ano.toLocaleString('pt-BR')} t CO₂eq</strong></span>
                   <span>Taxa: <strong className="text-sky-700">{(p.remocaoTonCo2Ano / p.areaHa).toFixed(2)} t CO₂/ha</strong></span>

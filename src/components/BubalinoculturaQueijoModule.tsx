@@ -124,14 +124,14 @@ export const BubalinoculturaQueijoModule: React.FC = () => {
 
           <div className="flex items-center gap-3">
             <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-center min-w-[130px] shadow-inner">
-              <span className="text-[10px] font-bold text-slate-600 uppercase tracking-wider block">Búfalas Ordenha</span>
+              <span className="text-[12px] font-bold text-slate-600 uppercase tracking-wider block">Búfalas Ordenha</span>
               <span className="text-xl font-black text-blue-700">60 fêmeas</span>
-              <span className="text-[10px] text-slate-600 block mt-0.5">630 L/dia</span>
+              <span className="text-[12px] text-slate-600 block mt-0.5">630 L/dia</span>
             </div>
             <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-center min-w-[145px] shadow-inner">
-              <span className="text-[10px] font-bold text-slate-600 uppercase tracking-wider block">Lucro Líquido Anual</span>
+              <span className="text-[12px] font-bold text-slate-600 uppercase tracking-wider block">Lucro Líquido Anual</span>
               <span className="text-xl font-black text-emerald-700">R$ 1,56M</span>
-              <span className="text-[10px] text-emerald-700/80 block mt-0.5">R$ 9,20 / Litro Eq.</span>
+              <span className="text-[12px] text-emerald-700/80 block mt-0.5">R$ 9,20 / Litro Eq.</span>
             </div>
           </div>
         </div>
@@ -145,7 +145,7 @@ export const BubalinoculturaQueijoModule: React.FC = () => {
             <Scale className="w-4 h-4 text-emerald-700" />
           </div>
           <div className="text-2xl font-black text-slate-900">5.2 Litros / kg</div>
-          <div className="text-[11px] text-emerald-700 font-medium mt-1 flex items-center gap-1">
+          <div className="text-[12px] text-emerald-700 font-medium mt-1 flex items-center gap-1">
             <CheckCircle2 className="w-3.5 h-3.5" />
             2x mais eficiente que leite de vaca (10 L/kg)
           </div>
@@ -157,7 +157,7 @@ export const BubalinoculturaQueijoModule: React.FC = () => {
             <Milk className="w-4 h-4 text-blue-700" />
           </div>
           <div className="text-2xl font-black text-blue-700">7.8% Gord • 4.4% Prot</div>
-          <div className="text-[11px] text-slate-600 font-medium mt-1">
+          <div className="text-[12px] text-slate-600 font-medium mt-1">
             18.5% Sólidos Totais • Textura Cremosa
           </div>
         </div>
@@ -168,7 +168,7 @@ export const BubalinoculturaQueijoModule: React.FC = () => {
             <ShieldCheck className="w-4 h-4 text-sky-700" />
           </div>
           <div className="text-2xl font-black text-sky-700">100% A2A2 Puro</div>
-          <div className="text-[11px] text-sky-700/80 font-medium mt-1">
+          <div className="text-[12px] text-sky-700/80 font-medium mt-1">
             Sem Beta-Caseína A1 • Digestibilidade Total
           </div>
         </div>
@@ -179,7 +179,7 @@ export const BubalinoculturaQueijoModule: React.FC = () => {
             <Award className="w-4 h-4 text-emerald-700" />
           </div>
           <div className="text-2xl font-black text-emerald-700">32.712 kg</div>
-          <div className="text-[11px] text-slate-600 font-medium mt-1">
+          <div className="text-[12px] text-slate-600 font-medium mt-1">
             Mozzarella, Burrata & Bocconcini
           </div>
         </div>
@@ -267,7 +267,7 @@ export const BubalinoculturaQueijoModule: React.FC = () => {
                     <tr key={l.id} className="hover:bg-slate-50/80 transition-colors">
                       <td className="py-3.5 px-3">
                         <div className="font-bold text-slate-900">{l.identificacao}</div>
-                        <div className="text-[11px] text-slate-600 font-mono">{l.id}</div>
+                        <div className="text-[12px] text-slate-600 font-mono">{l.id}</div>
                       </td>
                       <td className="py-3.5 px-3 font-bold text-blue-300">{l.raca}</td>
                       <td className="py-3.5 px-3 font-mono text-slate-900">{l.totalCabecas} fêmeas</td>
@@ -278,7 +278,7 @@ export const BubalinoculturaQueijoModule: React.FC = () => {
                       <td className="py-3.5 px-3 font-mono font-bold text-amber-700">{l.teorGorduraPct}%</td>
                       <td className="py-3.5 px-3 font-mono font-bold text-sky-700">{l.teorProteinaPct}%</td>
                       <td className="py-3.5 px-3">
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-800 border border-emerald-500/30">
+                        <span className="px-2 py-0.5 rounded-full text-[12px] font-bold bg-emerald-500/20 text-emerald-800 border border-emerald-500/30">
                           {l.statusManejo}
                         </span>
                       </td>
@@ -376,7 +376,7 @@ export const BubalinoculturaQueijoModule: React.FC = () => {
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
                 <span className="text-xs font-bold text-blue-700 block">Mozzarella em Bola na Salmoura</span>
                 <div className="text-xl font-black text-white">50% do Volume</div>
-                <p className="text-[11px] text-slate-600">
+                <p className="text-[12px] text-slate-600">
                   Formato tradicional 150g e 250g. Preço médio: R$ 65,00 a R$ 75,00/kg.
                 </p>
               </div>
@@ -384,7 +384,7 @@ export const BubalinoculturaQueijoModule: React.FC = () => {
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
                 <span className="text-xs font-bold text-sky-700 block">Burrata com Stracciatella</span>
                 <div className="text-xl font-black text-white">25% do Volume</div>
-                <p className="text-[11px] text-slate-600">
+                <p className="text-[12px] text-slate-600">
                   Bolsa de mozzarella recheada com fios de queijo e creme de leite. Preço: R$ 90,00 a R$ 115,00/kg.
                 </p>
               </div>
@@ -392,7 +392,7 @@ export const BubalinoculturaQueijoModule: React.FC = () => {
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
                 <span className="text-xs font-bold text-amber-700 block">Bocconcini (Cerejinha)</span>
                 <div className="text-xl font-black text-white">15% do Volume</div>
-                <p className="text-[11px] text-slate-600">
+                <p className="text-[12px] text-slate-600">
                   Pequenas esferas de 15g ideais para saladas Caprese e coquetéis. Preço: R$ 70,00 a R$ 80,00/kg.
                 </p>
               </div>
@@ -400,7 +400,7 @@ export const BubalinoculturaQueijoModule: React.FC = () => {
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
                 <span className="text-xs font-bold text-emerald-700 block">Ricota Cremosa de Soro</span>
                 <div className="text-xl font-black text-white">10% Subproduto</div>
-                <p className="text-[11px] text-slate-600">
+                <p className="text-[12px] text-slate-600">
                   Aproveitamento integral do soro doce da queijaria. Preço: R$ 38,00 a R$ 45,00/kg.
                 </p>
               </div>
@@ -507,35 +507,35 @@ export const BubalinoculturaQueijoModule: React.FC = () => {
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Volume de Leite</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Volume de Leite</span>
                 <span className="font-mono font-bold text-slate-900 text-base">
                   {(metricasBubalinas.producaoLactacaoLitros / 1000).toFixed(1)}k L
                 </span>
-                <span className="text-[10px] text-slate-600 block">{diasLactacao} dias lactação</span>
+                <span className="text-[12px] text-slate-600 block">{diasLactacao} dias lactação</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Queijo Produzido</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Queijo Produzido</span>
                 <span className="font-mono font-bold text-blue-700 text-base">
                   {(metricasBubalinas.producaoQueijoKg / 1000).toFixed(1)} ton
                 </span>
-                <span className="text-[10px] text-blue-700/80 block">{litrosPorKgQueijo} L/kg</span>
+                <span className="text-[12px] text-blue-700/80 block">{litrosPorKgQueijo} L/kg</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Faturamento Bruto</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Faturamento Bruto</span>
                 <span className="font-mono font-bold text-slate-900 text-base">
                   R$ {(metricasBubalinas.receitaTotalQueijo / 1000000).toFixed(2)}M
                 </span>
-                <span className="text-[10px] text-slate-600 block">Linha Artesanal</span>
+                <span className="text-[12px] text-slate-600 block">Linha Artesanal</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[10px] text-slate-600 uppercase tracking-wider block">Lucro Líquido Anual</span>
+                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Lucro Líquido Anual</span>
                 <span className="font-mono font-bold text-emerald-700 text-base">
                   R$ {(metricasBubalinas.lucroLiquidoAgroindustria / 1000000).toFixed(2)}M
                 </span>
-                <span className="text-[10px] text-emerald-700/80 block">Alta Rentabilidade</span>
+                <span className="text-[12px] text-emerald-700/80 block">Alta Rentabilidade</span>
               </div>
             </div>
 

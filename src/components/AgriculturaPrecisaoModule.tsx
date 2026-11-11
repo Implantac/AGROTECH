@@ -142,11 +142,11 @@ Formato compatível com monitores John Deere GS4, Trimble FmX e Case IH AFS Pro 
         </div>
 
         <div className="bg-white/10 backdrop-blur-md p-4 rounded-xl border border-white/20 text-right min-w-[200px] shadow-sm">
-          <span className="text-[10px] text-[#EAF4E7] uppercase font-bold tracking-wider block">Economia em Fertilizantes</span>
+          <span className="text-[12px] text-[#EAF4E7] uppercase font-bold tracking-wider block">Economia em Fertilizantes</span>
           <p className="text-2xl font-black text-amber-700 mt-0.5">
             R$ {economiaTotalEstimada.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
           </p>
-          <span className="text-[10px] text-[#EAF4E7]/80 block mt-0.5">Média -18.4% de NPK</span>
+          <span className="text-[12px] text-[#EAF4E7]/80 block mt-0.5">Média -18.4% de NPK</span>
         </div>
       </div>
 
@@ -203,7 +203,7 @@ Formato compatível com monitores John Deere GS4, Trimble FmX e Case IH AFS Pro 
                 >
                   <div className="flex justify-between items-start">
                     <div>
-                      <span className="text-[10px] font-mono text-[#285943] bg-emerald-50 px-2 py-0.5 rounded border border-[#5F8F52]/30 font-bold">
+                      <span className="text-[12px] font-mono text-[#285943] bg-emerald-50 px-2 py-0.5 rounded border border-[#5F8F52]/30 font-bold">
                         {presc.gradeAmostragem}
                       </span>
                       <h3 className="text-base font-bold text-[#285943] mt-1.5">{presc.nomePrescricao}</h3>
@@ -212,7 +212,7 @@ Formato compatível com monitores John Deere GS4, Trimble FmX e Case IH AFS Pro 
                       </p>
                     </div>
 
-                    <span className="px-2.5 py-0.5 bg-emerald-50 text-[#285943] border border-[#5F8F52]/40 rounded-full text-[10px] font-bold">
+                    <span className="px-2.5 py-0.5 bg-emerald-50 text-[#285943] border border-[#5F8F52]/40 rounded-full text-[12px] font-bold">
                       {presc.statusExportacaoPiloto}
                     </span>
                   </div>
@@ -220,38 +220,38 @@ Formato compatível com monitores John Deere GS4, Trimble FmX e Case IH AFS Pro 
                   {/* Informações da Dosagem Variável */}
                   <div className="grid grid-cols-3 gap-2 text-center text-xs">
                     <div className="bg-slate-50 p-2.5 rounded-xl border border-slate-200">
-                      <span className="text-[10px] text-slate-600 block font-medium">Dose Mínima</span>
+                      <span className="text-[12px] text-slate-600 block font-medium">Dose Mínima</span>
                       <span className="text-sm font-black text-amber-700 font-mono mt-0.5 block">
                         {presc.doseMinimaKgHa}
                       </span>
-                      <span className="text-[9px] text-slate-600">kg / ha</span>
+                      <span className="text-[12px] text-slate-600">kg / ha</span>
                     </div>
 
                     <div className="bg-slate-50 p-2.5 rounded-xl border border-slate-200">
-                      <span className="text-[10px] text-slate-600 block font-medium">Dose Média</span>
+                      <span className="text-[12px] text-slate-600 block font-medium">Dose Média</span>
                       <span className="text-sm font-black text-emerald-700 font-mono mt-0.5 block">
                         {presc.doseMediaKgHa}
                       </span>
-                      <span className="text-[9px] text-slate-600">kg / ha</span>
+                      <span className="text-[12px] text-slate-600">kg / ha</span>
                     </div>
 
                     <div className="bg-slate-50 p-2.5 rounded-xl border border-slate-200">
-                      <span className="text-[10px] text-slate-600 block font-medium">Dose Máxima</span>
+                      <span className="text-[12px] text-slate-600 block font-medium">Dose Máxima</span>
                       <span className="text-sm font-black text-[#285943] font-mono mt-0.5 block">
                         {presc.doseMaximaKgHa}
                       </span>
-                      <span className="text-[9px] text-slate-600">kg / ha</span>
+                      <span className="text-[12px] text-slate-600">kg / ha</span>
                     </div>
                   </div>
 
                   {/* Insumo Recomendado */}
                   <div className="bg-slate-50 p-3 rounded-xl border border-slate-200 text-xs flex justify-between items-center">
                     <div>
-                      <span className="text-[10px] text-slate-600 block">Adubo / Corretivo Recomendado:</span>
+                      <span className="text-[12px] text-slate-600 block">Adubo / Corretivo Recomendado:</span>
                       <span className="font-bold text-slate-900">{presc.aduboRecomendado}</span>
                     </div>
                     <div className="text-right">
-                      <span className="text-[10px] text-slate-600 block">Economia Gerada:</span>
+                      <span className="text-[12px] text-slate-600 block">Economia Gerada:</span>
                       <span className="font-mono font-bold text-emerald-700">
                         +R$ {presc.economiaFinanceiraEstimada.toLocaleString('pt-BR')}
                       </span>
@@ -327,7 +327,7 @@ Formato compatível com monitores John Deere GS4, Trimble FmX e Case IH AFS Pro 
                     }`}
                   >
                     <span className="block font-semibold text-slate-900">{talhao.nome}</span>
-                    <span className="font-mono text-[11px] text-emerald-700 mt-0.5 block">
+                    <span className="font-mono text-[12px] text-emerald-700 mt-0.5 block">
                       NIR: {talhao.b08} • RED: {talhao.b04} • SCL: {talhao.scl}
                     </span>
                   </button>
@@ -430,32 +430,32 @@ Formato compatível com monitores John Deere GS4, Trimble FmX e Case IH AFS Pro 
                       {sentinelResult.pixelValidoSemNuvem ? '✓ Pixel Válido para Análise' : '⚠️ Pixel Obstruído por Nuvem / Sombra'}
                     </span>
                   </div>
-                  <span className="text-[11px] font-mono text-slate-600">
+                  <span className="text-[12px] font-mono text-slate-600">
                     {sentinelResult.fonte}
                   </span>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
                   <div className="bg-white p-4 rounded-xl border border-slate-200 space-y-1">
-                    <span className="text-[11px] text-slate-600 uppercase font-bold block">NDVI (Índice de Vigor)</span>
+                    <span className="text-[12px] text-slate-600 uppercase font-bold block">NDVI (Índice de Vigor)</span>
                     <span className="text-3xl font-black font-mono text-[#285943] block">{sentinelResult.ndvi}</span>
-                    <span className="text-[10px] font-bold text-emerald-700 block">
+                    <span className="text-[12px] font-bold text-emerald-700 block">
                       Biomassa: {sentinelResult.biomassaStatus}
                     </span>
                   </div>
 
                   <div className="bg-white p-4 rounded-xl border border-slate-200 space-y-1">
-                    <span className="text-[11px] text-slate-600 uppercase font-bold block">NDWI (Teor de Água)</span>
+                    <span className="text-[12px] text-slate-600 uppercase font-bold block">NDWI (Teor de Água)</span>
                     <span className="text-3xl font-black font-mono text-emerald-700 block">{sentinelResult.ndwi}</span>
-                    <span className="text-[10px] font-bold text-[#285943] block">
+                    <span className="text-[12px] font-bold text-[#285943] block">
                       Status Hídrico: {sentinelResult.estresseHidricoStatus}
                     </span>
                   </div>
 
                   <div className="bg-white p-4 rounded-xl border border-slate-200 space-y-1">
-                    <span className="text-[11px] text-slate-600 uppercase font-bold block">EVI (Biomassa Ajustada)</span>
+                    <span className="text-[12px] text-slate-600 uppercase font-bold block">EVI (Biomassa Ajustada)</span>
                     <span className="text-3xl font-black font-mono text-amber-700 block">{sentinelResult.evi}</span>
-                    <span className="text-[10px] text-slate-600 block">
+                    <span className="text-[12px] text-slate-600 block">
                       Sem saturação de dossel denso
                     </span>
                   </div>
@@ -538,7 +538,7 @@ Formato compatível com monitores John Deere GS4, Trimble FmX e Case IH AFS Pro 
                     onChange={(e) => setDoseZona1(Number(e.target.value))}
                     className="w-full accent-red-600"
                   />
-                  <span className="text-[10px] text-red-700 block">30% da área do talhão</span>
+                  <span className="text-[12px] text-red-700 block">30% da área do talhão</span>
                 </div>
 
                 <div className="bg-amber-50/60 border border-amber-200 p-3 rounded-xl space-y-1">
@@ -555,7 +555,7 @@ Formato compatível com monitores John Deere GS4, Trimble FmX e Case IH AFS Pro 
                     onChange={(e) => setDoseZona2(Number(e.target.value))}
                     className="w-full accent-amber-600"
                   />
-                  <span className="text-[10px] text-amber-700 block">50% da área do talhão</span>
+                  <span className="text-[12px] text-amber-700 block">50% da área do talhão</span>
                 </div>
 
                 <div className="bg-emerald-50/60 border border-emerald-200 p-3 rounded-xl space-y-1">
@@ -572,7 +572,7 @@ Formato compatível com monitores John Deere GS4, Trimble FmX e Case IH AFS Pro 
                     onChange={(e) => setDoseZona3(Number(e.target.value))}
                     className="w-full accent-[#285943]"
                   />
-                  <span className="text-[10px] text-emerald-700 block">20% da área do talhão</span>
+                  <span className="text-[12px] text-emerald-700 block">20% da área do talhão</span>
                 </div>
               </div>
             </div>
@@ -584,13 +584,13 @@ Formato compatível com monitores John Deere GS4, Trimble FmX e Case IH AFS Pro 
                 
                 <div className="grid grid-cols-2 gap-3">
                   <div className="bg-white p-3 rounded-xl border border-slate-200">
-                    <span className="text-[10px] text-slate-500 block uppercase font-bold">Dose Média Ponderada</span>
+                    <span className="text-[12px] text-slate-500 block uppercase font-bold">Dose Média Ponderada</span>
                     <span className="text-xl font-bold font-mono text-slate-900">
                       {Math.round(doseZona1 * 0.3 + doseZona2 * 0.5 + doseZona3 * 0.2)} kg/ha
                     </span>
                   </div>
                   <div className="bg-white p-3 rounded-xl border border-slate-200">
-                    <span className="text-[10px] text-slate-500 block uppercase font-bold">Consumo Total Estimado</span>
+                    <span className="text-[12px] text-slate-500 block uppercase font-bold">Consumo Total Estimado</span>
                     <span className="text-xl font-bold font-mono text-[#285943]">
                       {Math.round(420.5 * (doseZona1 * 0.3 + doseZona2 * 0.5 + doseZona3 * 0.2)).toLocaleString('pt-BR')} kg
                     </span>
@@ -602,16 +602,16 @@ Formato compatível com monitores John Deere GS4, Trimble FmX e Case IH AFS Pro 
                     <CheckCircle2 className="w-4 h-4 text-emerald-600" />
                     Economia Estimada vs Taxa Fixa: R$ 48.720,00
                   </div>
-                  <p className="text-[11px] text-emerald-800">
+                  <p className="text-[12px] text-emerald-800">
                     A aplicação em taxa variável reduz o desperdício em áreas de alto vigor e direciona o insumo onde a resposta produtiva é máxima.
                   </p>
                 </div>
 
                 <div className="space-y-2">
-                  <span className="text-[11px] font-bold text-slate-700 block">Monitores e Controladores Homologados:</span>
+                  <span className="text-[12px] font-bold text-slate-700 block">Monitores e Controladores Homologados:</span>
                   <div className="flex flex-wrap gap-1.5">
                     {['John Deere Gen4 / 4600', 'Trimble GFX-750', 'Case IH Pro 700 / AFS 1200', 'AGCO Datatronic 5', 'Jacto Otmis'].map((mon, i) => (
-                      <span key={i} className="px-2 py-0.5 bg-white border border-slate-200 text-[10px] font-medium text-slate-700 rounded-md">
+                      <span key={i} className="px-2 py-0.5 bg-white border border-slate-200 text-[12px] font-medium text-slate-700 rounded-md">
                         ✓ {mon}
                       </span>
                     ))}
