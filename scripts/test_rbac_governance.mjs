@@ -1,17 +1,23 @@
 import fs from 'fs';
 import path from 'path';
 
+// Caminho base do repositorio, resolvido a partir deste arquivo.
+// (antes o caminho '/home/user/agtech-platform' estava fixo no codigo,
+//  o que impedia QUALQUER outra pessoa ou maquina de rodar a suite)
+const BASE_DIR = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+
+
 console.log('================================================================');
 console.log('🔐 TESTE DE GOVERNANÇA RBAC & DELEGAÇÃO DE RECURSOS - AGROTECH');
 console.log('================================================================');
 
 // 1. Validar existência dos arquivos de RBAC
-const rbacServicePath = path.resolve('/home/user/agtech-platform/src/services/rbacService.ts');
-const superadminModalPath = path.resolve('/home/user/agtech-platform/src/components/PerfilAcessoSuperadminModal.tsx');
-const restrictedViewPath = path.resolve('/home/user/agtech-platform/src/components/AcessoRestritoView.tsx');
-const appPath = path.resolve('/home/user/agtech-platform/src/App.tsx');
-const serverPath = path.resolve('/home/user/agtech-platform/server.cjs');
-const dbPath = path.resolve('/home/user/agtech-platform/data/agtech_db.json');
+const rbacServicePath = path.join(BASE_DIR, 'src/services/rbacService.ts');
+const superadminModalPath = path.join(BASE_DIR, 'src/components/PerfilAcessoSuperadminModal.tsx');
+const restrictedViewPath = path.join(BASE_DIR, 'src/components/AcessoRestritoView.tsx');
+const appPath = path.join(BASE_DIR, 'src/App.tsx');
+const serverPath = path.join(BASE_DIR, 'server.cjs');
+const dbPath = path.join(BASE_DIR, 'data/agtech_db.json');
 
 const files = [
   { p: rbacServicePath, label: 'rbacService.ts' },

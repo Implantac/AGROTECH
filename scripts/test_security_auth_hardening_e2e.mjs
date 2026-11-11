@@ -2,13 +2,19 @@ import http from 'http';
 import fs from 'fs';
 import path from 'path';
 
+// Caminho base do repositorio, resolvido a partir deste arquivo.
+// (antes o caminho '/home/user/agtech-platform' estava fixo no codigo,
+//  o que impedia QUALQUER outra pessoa ou maquina de rodar a suite)
+const BASE_DIR = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+
+
 console.log('================================================================');
 console.log('🛡️ TESTE E2E: AUDITORIA DE SEGURANÇA, CRIPTOGRAFIA & AUTENTICAÇÃO (SECOPS)');
 console.log('================================================================');
 
 const BASE_URL = 'http://127.0.0.1:5173';
-const DB_PATH = path.resolve('/home/user/agtech-platform/data/agtech_db.json');
-const BACKUP_PATH = path.resolve('/home/user/agtech-platform/data/agtech_db.backup.json');
+const DB_PATH = path.join(BASE_DIR, 'data/agtech_db.json');
+const BACKUP_PATH = path.join(BASE_DIR, 'data/agtech_db.backup.json');
 
 function request(method, pathUrl, data = null, headers = {}) {
   return new Promise((resolve, reject) => {

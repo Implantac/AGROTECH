@@ -11,9 +11,22 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
-.github/
 *.backup.json
 *telemetry_buffer*.json
 dist-package/
 app_static/screenshots/
+
+# --- Hardening v0.1.0 ---
+# Build gerado: nao versionar (build no CI/CD)
+app_static/assets/
+# Banco local com dados de tenant: nunca versionar
+data/agtech_db.json
+data/agtech_db.backup.json
+!data/agtech_db.clean.template.json
+# Certificados e segredos
+*.pfx
+*.pem
+.env
+.env.local
+*.key
 

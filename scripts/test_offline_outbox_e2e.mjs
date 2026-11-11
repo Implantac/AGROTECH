@@ -8,6 +8,13 @@
 
 import http from 'http';
 import fs from 'fs';
+import path from 'path';
+
+// Caminho base do repositorio, resolvido a partir deste arquivo.
+// (antes o caminho '/home/user/agtech-platform' estava fixo no codigo,
+//  o que impedia QUALQUER outra pessoa ou maquina de rodar a suite)
+const BASE_DIR = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+
 
 function makeRequest(method, path, body = null) {
   return new Promise((resolve, reject) => {
@@ -111,12 +118,12 @@ async function runTests() {
 
   // TESTE 4: Verificação de Ativos PWA Offline (Service Worker & Manifest)
   console.log('\n--- 4. Validação de Ativos PWA Offline ---');
-  const swExists = fs.existsSync('/home/user/agtech-platform/public/sw.js') &&
-                   fs.existsSync('/home/user/agtech-platform/app_static/sw.js');
+  const swExists = fs.existsSync(BASE_DIR + '/public/sw.js') &&
+                   fs.existsSync(BASE_DIR + '/app_static/sw.js');
   assert(swExists, 'Service Worker sw.js presente tanto em public/ quanto em app_static/');
 
-  const manifestExists = fs.existsSync('/home/user/agtech-platform/public/manifest.json') &&
-                         fs.existsSync('/home/user/agtech-platform/app_static/manifest.json');
+  const manifestExists = fs.existsSync(BASE_DIR + '/public/manifest.json') &&
+                         fs.existsSync(BASE_DIR + '/app_static/manifest.json');
   assert(manifestExists, 'Web App Manifest manifest.json presente');
 
   // Testa entrega do Service Worker via HTTP

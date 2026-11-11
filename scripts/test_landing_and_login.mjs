@@ -1,15 +1,21 @@
 import fs from 'fs';
 import path from 'path';
 
+// Caminho base do repositorio, resolvido a partir deste arquivo.
+// (antes o caminho '/home/user/agtech-platform' estava fixo no codigo,
+//  o que impedia QUALQUER outra pessoa ou maquina de rodar a suite)
+const BASE_DIR = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+
+
 console.log('================================================================');
 console.log('🔍 TESTE DE VALIDAÇÃO: AGROTECH LANDING, ONBOARDING & LOGIN ENTERPRISE');
 console.log('================================================================');
 
 // 1. Verificar integridade e estrutura dos arquivos
-const landingPath = path.resolve('/home/user/agtech-platform/src/components/PublicLandingPage.tsx');
-const loginPath = path.resolve('/home/user/agtech-platform/src/components/LoginScreen.tsx');
-const onboardingPath = path.resolve('/home/user/agtech-platform/src/components/RegisterOnboardingScreen.tsx');
-const appPath = path.resolve('/home/user/agtech-platform/src/App.tsx');
+const landingPath = path.join(BASE_DIR, 'src/components/PublicLandingPage.tsx');
+const loginPath = path.join(BASE_DIR, 'src/components/LoginScreen.tsx');
+const onboardingPath = path.join(BASE_DIR, 'src/components/RegisterOnboardingScreen.tsx');
+const appPath = path.join(BASE_DIR, 'src/App.tsx');
 
 if (!fs.existsSync(landingPath)) {
   console.error('❌ PublicLandingPage.tsx não encontrado!');

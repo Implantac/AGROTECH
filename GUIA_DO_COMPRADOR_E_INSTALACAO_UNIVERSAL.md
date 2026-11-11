@@ -101,10 +101,26 @@ O instalador automatizado executa o script `scripts/init_clean_db.cjs`, garantin
 - **0 logs de webhook ou filas residuais**: Histórico de auditoria limpo.
 
 #### Credenciais do Administrador Mestre Inicial:
-- **E-mail**: `etcsuporte889@gmail.com`
-- **Senha Inicial**: `use1235use`
+
+> **Credenciais geradas na instalação (v0.1.0+).**
+> O instalador cria uma senha **provisória aleatória** para cada perfil e a
+> exibe **uma única vez no console**. Ela não é publicada em nenhum documento,
+> repositório ou canal. Anote-a no momento da instalação.
+
+- **E-mail do Administrador Mestre**: `etcsuporte889@gmail.com`
+- **Senha**: exibida no console do instalador — anote imediatamente
 - **Perfil de Acesso**: `SUPERADMIN` *(Acesso irrestrito a todas as telas, módulos, parametrizações e governança)*
-- **Administrador de Sistema (Backup)**: `admin@agrotech.com.br` (Senha: `admin123`)
+- **Administrador de Sistema (Backup)**: `admin@agrotech.com.br` (senha likewise exibida no instalador)
+- **Troca obrigatória**: no 1º login o sistema exige a troca da senha provisória
+
+**Como recuperar a senha se você a perdeu?** Não há "esqueci minha senha" por
+e-mail nesta versão. Reexecute `node scripts/init_clean_db.cjs` em um ambiente
+de manutenção — ele gera um banco limpo com novas senhas — ou restaurere o
+backup `data/agtech_db.backup.json` de uma instalação anterior à troca.
+
+⚠️ **Instalações anteriores à v0.1.0**: as senhas antigas estavam publicadas
+neste documento e em um repositório público. Considere-as comprometidas e
+rotacione imediatamente. Consulte `SECURITY.md`.
 
 #### Roteiro dos Cadastros Iniciais (Primeiros Passos do Cliente):
 1. **Cadastro da Fazenda**: Acesse a plataforma e informe a Razão Social, CNPJ, Inscrição Estadual e Município da sua propriedade rural.

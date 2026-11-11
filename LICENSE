@@ -1,0 +1,149 @@
+AGROTECH ENTERPRISE — LICENÇA COMERCIAL PROPRIETÁRIA
+====================================================
+
+Copyright (c) 2026 AGROTECH Enterprise. Todos os direitos reservados.
+
+VERSÃO DA LICENÇA: 1.0
+VIGÊNCIA: a partir da data de entrega do produto ao Licenciado.
+
+--------------------------------------------------------------------
+1. DEFINIÇÕES
+--------------------------------------------------------------------
+
+"Licenciante": AGROTECH Enterprise, detentora dos direitos de propriedade
+intelectual sobre o Software.
+
+"Licenciado": a pessoa física ou jurídica que adquiriu o direito de uso do
+Software mediante contrato de licenciamento vigente.
+
+"Software": o código-fonte, os artefatos de build, a documentação, os
+templates de dados e os serviços relacionados fornecidos neste repositório ou
+entregues empacotados, incluindo o Motor de Regras Agro, os módulos fiscais,
+de telemetria, de crédito rural e os módulos cunha.
+
+"Instalação": uma instância do Software em execução em um ou mais servidores,
+controlada por um único Licenciado.
+
+--------------------------------------------------------------------
+2. CONCESSÃO DE LICENÇA
+--------------------------------------------------------------------
+
+2.1. O Licenciante concede ao Licenciado, durante a vigência do contrato de
+licenciamento, uma licença não exclusiva, intransferível e não sublicenciável
+para instalar, executar e utilizar internamente o Software no número de
+Instalações e módulos contratados.
+
+2.2. O Licenciado PODE:
+  (a) instalar o Software em seus próprios servidores, ambientes de teste e
+      de produção, incluindo nuvens de terceiros;
+  (b) criar e manter suas próprias customizações, relatórios, integrações e
+      regras de negócio, desde que não constituam obras derivadas do Software
+      e não sejam redistribuídos;
+  (c) conceder o uso do Software exclusivamente a usuários seus, mediante
+      autenticação individual e controle de acesso por perfil;
+  (d) hiredar ou contratar terceiros (contadores, agrônomos, consultores)
+      para operar o Software em seu nome, sob sua responsabilidade.
+
+2.3. O Licenciado NÃO PODE:
+  (a) redistribuir, revender, sublicenciar ou disponibilizar o Software a
+      terceiros, no todo ou em parte, por qualquer meio, inclusive "white
+      label", revenda de instalação, hospedagem compartilhada ou modelo de
+      revenda;
+  (b) remover, alterar ou ocultar avisos de copyright, de titularidade ou de
+      marca;
+  (c) publicar, expor ou tornar acessível o código-fonte do Software em
+      repositórios públicos, marketplaces, bundles de template ou camadas
+      online;
+  (d) utilizar o Software para emissão ou conciliação de documentos fiscais,
+      certificados eletrônicos, CPRs ou documentos que dependam de
+      homologação junto ao emissor competente, sem a devida certificação;
+  (e) utilizar as marcas, o nome comercial ou a identidade visual do Software
+      para fins distintos da fruição da licença.
+
+2.4. Na hipótese de violação da cláusula 2.3, o Licenciado deverá pagar
+multa não compensatória de R$ 50.000,00 (cinquenta mil reais) por infração,
+sem prejuízo de perdas e danos adicionais, rescisão e medidas judiciais.
+
+--------------------------------------------------------------------
+3. GARANTIAS E LIMITAÇÕES
+--------------------------------------------------------------------
+
+3.1. O Software é entregue "COMO ESTÁ". O Licenciante não garante que o
+Software esteja livre de defeitos nem que os resultados fiscais, agronômicos,
+financeiros ou de telemetria produzidos sejam aceitos pela autoridade
+competente, pela instituição financeira ou pelo comprador do produto
+agrícola do Licenciado.
+
+3.2. A utilização de certificados digitais, assinatura XMLDSig, transmissão
+SEFAZ, registros em câmaras de compensação (B3), eSocial, SPED e demais
+integrações oficiais exige credenciamento e homologação prévios junto aos
+respectivos órgãos e entidades, que não são fornecidos pelo Licenciante.
+
+3.3. O Licenciado é o único responsável pela verificação contábil, fiscal,
+agronômica, veterinária e pelo preenchimento correto das informações inseridas, bem como pela
+guarda de dados pessoais sob a LGPD (Lei nº 13.709/2018).
+
+--------------------------------------------------------------------
+4. CONFIDENCIALIDADE E DADOS
+--------------------------------------------------------------------
+
+4.1. O Licenciado manterá em sigilo o código-fonte, a documentação técnica
+não publicada e as informações comerciais do Licenciante.
+
+4.2. Dados de produção do Licenciado (talhões, CAR, geolocalização, arquivos
+fiscais, credenciais de terceiros) são de exclusiva titularidade do
+Licenciado. O Licenciante não poderá utilizá-los para fins de treinamento de
+modelos, benchmark ou melhoria do produto sem autorização expressa.
+
+--------------------------------------------------------------------
+5. SUPORTE E ATUALIZAÇÕES
+--------------------------------------------------------------------
+
+5.1. O escopo de suporte técnico, os prazos de resposta e os canais de
+atendimento são definidos no contrato de licenciamento ou no Service Level
+Agreement específico.
+
+5.2. Atualizações do Software com correção de segurança crítica são
+entregues sem custo adicional durante a vigência da licença.
+
+--------------------------------------------------------------------
+6. LIMITAÇÃO DE RESPONSABILIDADE
+--------------------------------------------------------------------
+
+6.1. Na máxima extensão permitida pela legislação aplicável, a
+responsabilidade total acumulada do Licenciante fica limitada ao valor pago
+pelo Licenciado nos 12 (doze) meses anteriores ao evento gerador da
+responsabilidade.
+
+6.2. O Licenciante não responde por danos indiretos, perda de lucro, perda
+de dados, indisponibilidade de serviço, autuação fiscal, perda de safra,
+sazonalidade ou perda de receita do Licenciado.
+
+--------------------------------------------------------------------
+7. ENCERRAMENTO
+--------------------------------------------------------------------
+
+7.1. O término da licença, por qualquer causa, obriga o Licenciado a cessar
+o uso e remover todas as cópias do Software, exceto backups arquivados por
+obrigação legal, que deverão ser mantidos em sigilo e destruídos no prazo
+legal aplicável.
+
+7.2. A violação de sigilo, de propriedade intelectual ou de uso consentido
+constitui violação material, ensejando resolução imediata e indenização por
+danos.
+
+--------------------------------------------------------------------
+8. FORO E LEGISLAÇÃO APLICÁVEL
+--------------------------------------------------------------------
+
+8.1. Este contrato é regido pelas leis da República Federativa do Brasil.
+
+8.2. Fica eleito o foro da comarca da sede do Licenciante para dirimir
+quaisquer controvérsias.
+
+====================================================================
+AGROTECH Enterprise — Propriedade intelectual protegida.
+Este arquivo NÃO constitui licença de software livre; o Software NÃO é
+publicado sob GPL, MIT, Apache ou qualquer licença copyleft.
+Consulte o contrato de licenciamento da sua instalação.
+====================================================================
