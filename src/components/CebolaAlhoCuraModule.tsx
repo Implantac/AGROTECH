@@ -121,14 +121,14 @@ export const CebolaAlhoCuraModule: React.FC = () => {
 
           <div className="flex items-center gap-3">
             <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-center min-w-[130px] shadow-inner">
-              <span className="text-[12px] font-bold text-slate-600 uppercase tracking-wider block">Bulbos Curados</span>
+              <span className="text-xs font-bold text-slate-600 uppercase tracking-wider block">Bulbos Curados</span>
               <span className="text-xl font-black text-amber-700">999.6 ton</span>
-              <span className="text-[12px] text-slate-600 block mt-0.5">30 ha Cebola</span>
+              <span className="text-xs text-slate-600 block mt-0.5">30 ha Cebola</span>
             </div>
             <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-center min-w-[145px] shadow-inner">
-              <span className="text-[12px] font-bold text-slate-600 uppercase tracking-wider block">Faturamento</span>
+              <span className="text-xs font-bold text-slate-600 uppercase tracking-wider block">Faturamento</span>
               <span className="text-xl font-black text-emerald-700">R$ 2,40M</span>
-              <span className="text-[12px] text-emerald-700/80 block mt-0.5">52.5% Margem</span>
+              <span className="text-xs text-emerald-700/80 block mt-0.5">52.5% Margem</span>
             </div>
           </div>
         </div>
@@ -142,7 +142,7 @@ export const CebolaAlhoCuraModule: React.FC = () => {
             <Flame className="w-4 h-4 text-orange-400" />
           </div>
           <div className="text-2xl font-black text-slate-900">34.0°C Túnel</div>
-          <div className="text-[12px] text-emerald-700 font-medium mt-1 flex items-center gap-1">
+          <div className="text-xs text-emerald-700 font-medium mt-1 flex items-center gap-1">
             <CheckCircle2 className="w-3.5 h-3.5" />
             Ventilação 1.5 m/s por 5 dias
           </div>
@@ -154,7 +154,7 @@ export const CebolaAlhoCuraModule: React.FC = () => {
             <ShieldCheck className="w-4 h-4 text-emerald-700" />
           </div>
           <div className="text-2xl font-black text-emerald-700">100% Selado</div>
-          <div className="text-[12px] text-slate-600 font-medium mt-1">
+          <div className="text-xs text-slate-600 font-medium mt-1">
             Zero Podridão Bacteriana (Pectobacterium)
           </div>
         </div>
@@ -165,7 +165,7 @@ export const CebolaAlhoCuraModule: React.FC = () => {
             <ThermometerSnowflake className="w-4 h-4 text-sky-700" />
           </div>
           <div className="text-2xl font-black text-sky-700">4.0°C / 40 Dias</div>
-          <div className="text-[12px] text-slate-600 font-medium mt-1">
+          <div className="text-xs text-slate-600 font-medium mt-1">
             Indução Floral & Dentes Nobres
           </div>
         </div>
@@ -176,7 +176,7 @@ export const CebolaAlhoCuraModule: React.FC = () => {
             <DollarSign className="w-4 h-4 text-teal-700" />
           </div>
           <div className="text-2xl font-black text-teal-700">R$ 1.259.040,00</div>
-          <div className="text-[12px] text-slate-600 font-medium mt-1">
+          <div className="text-xs text-slate-600 font-medium mt-1">
             R$ 41.968,00 por hectare
           </div>
         </div>
@@ -263,7 +263,7 @@ export const CebolaAlhoCuraModule: React.FC = () => {
                     <tr key={l.id} className="hover:bg-slate-50/80 transition-colors">
                       <td className="py-3.5 px-3">
                         <div className="font-bold text-slate-900">{l.identificacao}</div>
-                        <div className="text-[12px] text-slate-600 font-mono">{l.id}</div>
+                        <div className="text-xs text-slate-600 font-mono">{l.id}</div>
                       </td>
                       <td className="py-3.5 px-3 text-amber-800 font-semibold">{l.cultura}</td>
                       <td className="py-3.5 px-3 font-mono text-slate-800">{l.areaHa} ha</td>
@@ -271,7 +271,7 @@ export const CebolaAlhoCuraModule: React.FC = () => {
                       <td className="py-3.5 px-3 font-mono text-orange-400 font-bold">{l.temperaturaCuraC}°C ({l.diasCura}d)</td>
                       <td className="py-3.5 px-3 font-mono text-emerald-700 font-bold">{l.massaCuradaTon} ton</td>
                       <td className="py-3.5 px-3">
-                        <span className="px-2 py-0.5 rounded-full text-[12px] font-bold bg-emerald-500/20 text-emerald-800 border border-emerald-500/30">
+                        <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-800 border border-emerald-500/30">
                           {l.statusCura}
                         </span>
                       </td>
@@ -299,13 +299,13 @@ export const CebolaAlhoCuraModule: React.FC = () => {
             <div className="space-y-3 text-xs">
               <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                 <span className="font-bold text-slate-900 block">Fechamento do Pescoço (Pescocinho)</span>
-                <span className="text-slate-600 text-[12px] block mt-0.5">
+                <span className="text-slate-600 text-xs block mt-0.5">
                   Desidrata o tecido vascular esponjoso do pseudocaule, impedindo a penetração de fungos de solo como Aspergillus niger e Botrytis aclada.
                 </span>
               </div>
               <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                 <span className="font-bold text-slate-900 block">Formação de Escamas Douradas Firmes</span>
-                <span className="text-slate-600 text-[12px] block mt-0.5">
+                <span className="text-slate-600 text-xs block mt-0.5">
                   Oxidação enzimática dos polifenóis na túnica externa formando coloração amarelo-ouro brilhante e retenção osmótica.
                 </span>
               </div>
@@ -349,21 +349,21 @@ export const CebolaAlhoCuraModule: React.FC = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Temperatura de Câmara</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Temperatura de Câmara</span>
                 <span className="text-2xl font-black text-slate-900 font-mono">4.0°C ± 0.5°C</span>
-                <span className="text-[12px] text-sky-700 block">Precisão PID</span>
+                <span className="text-xs text-sky-700 block">Precisão PID</span>
               </div>
 
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Índice Visual de Superação (IVS)</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Índice Visual de Superação (IVS)</span>
                 <span className="text-2xl font-black text-emerald-700 font-mono">75% a 80%</span>
-                <span className="text-[12px] text-slate-600 block">Ponto exato de plantio</span>
+                <span className="text-xs text-slate-600 block">Ponto exato de plantio</span>
               </div>
 
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Prevenção de Charutos</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Prevenção de Charutos</span>
                 <span className="text-2xl font-black text-emerald-700 font-mono">99.8% Eficácia</span>
-                <span className="text-[12px] text-slate-600 block">Bulbos com 8 a 12 dentes</span>
+                <span className="text-xs text-slate-600 block">Bulbos com 8 a 12 dentes</span>
               </div>
             </div>
           </div>
@@ -452,35 +452,35 @@ export const CebolaAlhoCuraModule: React.FC = () => {
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Massa Verde</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Massa Verde</span>
                 <span className="font-mono font-bold text-slate-900 text-base">
                   {metricas.massaVerdeTotalTon.toLocaleString()} ton
                 </span>
-                <span className="text-[12px] text-slate-600 block">{areaCebolaHa} ha colhidos</span>
+                <span className="text-xs text-slate-600 block">{areaCebolaHa} ha colhidos</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Bulbos Comerciais</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Bulbos Comerciais</span>
                 <span className="font-mono font-bold text-amber-700 text-base">
                   {metricas.massaComercialCuradaTon.toLocaleString()} ton
                 </span>
-                <span className="text-[12px] text-amber-700/80 block">4.8% quebra cura</span>
+                <span className="text-xs text-amber-700/80 block">4.8% quebra cura</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Receita Bruta</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Receita Bruta</span>
                 <span className="font-mono font-bold text-slate-900 text-base">
                   R$ {(metricas.receitaBrutaReais / 1000000).toFixed(2)}M
                 </span>
-                <span className="text-[12px] text-slate-600 block">Classe 3 Selecionada</span>
+                <span className="text-xs text-slate-600 block">Classe 3 Selecionada</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Lucro Líquido</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Lucro Líquido</span>
                 <span className="font-mono font-bold text-emerald-700 text-base">
                   R$ {(metricas.lucroLiquidoReais / 1000000).toFixed(2)}M
                 </span>
-                <span className="text-[12px] text-emerald-700/80 block">{metricas.margemLiquidaPct}% margem</span>
+                <span className="text-xs text-emerald-700/80 block">{metricas.margemLiquidaPct}% margem</span>
               </div>
             </div>
 

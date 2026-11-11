@@ -186,7 +186,7 @@ export const SefazGeoAuditorModule: React.FC = () => {
           <div className="text-sm font-bold text-slate-900">
             {regimeProdutor === 'PRODUTOR_PF_NAO_OPTANTE' ? 'Produtor Rural Não Optante' : 'Produtor Optante (Crédito Amplo)'}
           </div>
-          <div className="text-[12px] text-emerald-700 font-medium mt-1 flex items-center gap-1">
+          <div className="text-xs text-emerald-700 font-medium mt-1 flex items-center gap-1">
             <CheckCircle2 className="w-3.5 h-3.5" />
             {regimeProdutor === 'PRODUTOR_PF_NAO_OPTANTE' ? 'Gera 8,5% Crédito Presumido ao Comprador' : 'Apropriação ampla de insumos e diesel'}
           </div>
@@ -198,7 +198,7 @@ export const SefazGeoAuditorModule: React.FC = () => {
             <FileCode className="w-4 h-4 text-sky-700" />
           </div>
           <div className="text-sm font-mono font-bold text-sky-800">{cClassTribSelecionado}</div>
-          <div className="text-[12px] text-slate-600 font-medium mt-1 truncate">
+          <div className="text-xs text-slate-600 font-medium mt-1 truncate">
             {classTribInfo.descricao.slice(0, 38)}...
           </div>
         </div>
@@ -211,7 +211,7 @@ export const SefazGeoAuditorModule: React.FC = () => {
           <div className="text-xl font-bold font-mono text-emerald-700">
             R$ {calculoIbsCbsAtual.vTotalIbsCbs.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
           </div>
-          <div className="text-[12px] text-slate-500 font-medium mt-1">
+          <div className="text-xs text-slate-500 font-medium mt-1">
             {regimeProdutor === 'PRODUTOR_PF_NAO_OPTANTE' ? 'Débito zero na saída' : `IBS R$ ${calculoIbsCbsAtual.vIBS.toFixed(2)} + CBS R$ ${calculoIbsCbsAtual.vCBS.toFixed(2)}`}
           </div>
         </div>
@@ -222,7 +222,7 @@ export const SefazGeoAuditorModule: React.FC = () => {
             <ShieldCheck className="w-4 h-4 text-emerald-700" />
           </div>
           <div className="text-xl font-bold text-emerald-700">100% REGULAR</div>
-          <div className="text-[12px] text-slate-500 font-medium mt-1">
+          <div className="text-xs text-slate-500 font-medium mt-1">
             Zero sobreposição de desmate/IBAMA
           </div>
         </div>
@@ -364,7 +364,7 @@ export const SefazGeoAuditorModule: React.FC = () => {
                     Pessoa Jurídica Agropecuária (Lucro Presumido / Real)
                   </option>
                 </select>
-                <span className="text-[12px] text-slate-500 mt-1 block">
+                <span className="text-xs text-slate-500 mt-1 block">
                   {regimeProdutor === 'PRODUTOR_PF_NAO_OPTANTE'
                     ? 'Dispensa débito na saída; transfere crédito presumido ao comprador PJ.'
                     : 'Recolhe IBS/CBS com redução aplicável e apropria créditos de insumos/diesel.'}
@@ -384,7 +384,7 @@ export const SefazGeoAuditorModule: React.FC = () => {
                     </option>
                   ))}
                 </select>
-                <span className="text-[12px] text-emerald-700 font-medium mt-1 block">
+                <span className="text-xs text-emerald-700 font-medium mt-1 block">
                   {classTribInfo.fundamentoLegal}
                 </span>
               </div>
@@ -397,7 +397,7 @@ export const SefazGeoAuditorModule: React.FC = () => {
                   onChange={(e) => setValorOperacaoSimulacao(Number(e.target.value))}
                   className="w-full bg-white border border-slate-300 rounded-lg p-2.5 text-slate-900 font-mono font-medium focus:outline-none focus:ring-1 focus:ring-emerald-500"
                 />
-                <span className="text-[12px] text-slate-500 mt-1 block">
+                <span className="text-xs text-slate-500 mt-1 block">
                   Ex: 1.426 sacas de soja a R$ 130,00/sc = R$ 185.400,00
                 </span>
               </div>
@@ -409,7 +409,7 @@ export const SefazGeoAuditorModule: React.FC = () => {
                 <span className="text-xs font-bold text-slate-900 uppercase tracking-wide">
                   Quadro de Alíquotas e Repartição Federativa ({anoReferencia})
                 </span>
-                <span className="text-[12px] font-mono text-emerald-800 bg-emerald-100 px-2.5 py-0.5 rounded border border-emerald-300">
+                <span className="text-xs font-mono text-emerald-800 bg-emerald-100 px-2.5 py-0.5 rounded border border-emerald-300">
                   CST: {calculoIbsCbsAtual.classificacao.cstIbsCbs} • Redução: {calculoIbsCbsAtual.pRedIBS}%
                 </span>
               </div>
@@ -420,7 +420,7 @@ export const SefazGeoAuditorModule: React.FC = () => {
                   <div className="text-base font-bold font-mono text-slate-900 mt-0.5">
                     R$ {calculoIbsCbsAtual.vCBS.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
                   </div>
-                  <span className="text-[12px] text-slate-500">
+                  <span className="text-xs text-slate-500">
                     Alíquota: {calculoIbsCbsAtual.pCBSNominal}% (Efetiva: {calculoIbsCbsAtual.pCBSEfetiva}%)
                   </span>
                 </div>
@@ -430,7 +430,7 @@ export const SefazGeoAuditorModule: React.FC = () => {
                   <div className="text-base font-bold font-mono text-slate-900 mt-0.5">
                     R$ {calculoIbsCbsAtual.vIBSEst.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
                   </div>
-                  <span className="text-[12px] text-slate-500">
+                  <span className="text-xs text-slate-500">
                     Alíquota Efetiva: {calculoIbsCbsAtual.pIBSEst}%
                   </span>
                 </div>
@@ -440,7 +440,7 @@ export const SefazGeoAuditorModule: React.FC = () => {
                   <div className="text-base font-bold font-mono text-slate-900 mt-0.5">
                     R$ {calculoIbsCbsAtual.vIBSMun.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
                   </div>
-                  <span className="text-[12px] text-slate-500">
+                  <span className="text-xs text-slate-500">
                     Alíquota Efetiva: {calculoIbsCbsAtual.pIBSMun}%
                   </span>
                 </div>
@@ -450,7 +450,7 @@ export const SefazGeoAuditorModule: React.FC = () => {
                   <div className="text-base font-bold font-mono text-emerald-700 mt-0.5">
                     R$ {calculoIbsCbsAtual.vTotalIbsCbs.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
                   </div>
-                  <span className="text-[12px] text-slate-500">
+                  <span className="text-xs text-slate-500">
                     {regimeProdutor === 'PRODUTOR_PF_NAO_OPTANTE' ? 'Zero débito na saída' : `IBS R$ ${calculoIbsCbsAtual.vIBS.toFixed(2)} + CBS R$ ${calculoIbsCbsAtual.vCBS.toFixed(2)}`}
                   </span>
                 </div>
@@ -468,10 +468,10 @@ export const SefazGeoAuditorModule: React.FC = () => {
                   </div>
                   <div>
                     <h4 className="font-bold text-slate-900 text-sm">Produtor PF Não Optante (Regime Especial)</h4>
-                    <span className="text-[12px] text-slate-500">Art. 140 da LC 214/2025 • Padrão Pequeno/Médio Produtor</span>
+                    <span className="text-xs text-slate-500">Art. 140 da LC 214/2025 • Padrão Pequeno/Médio Produtor</span>
                   </div>
                 </div>
-                <span className="px-2 py-0.5 bg-emerald-100 text-emerald-800 text-[12px] font-bold rounded">
+                <span className="px-2 py-0.5 bg-emerald-100 text-emerald-800 text-xs font-bold rounded">
                   Recomendado
                 </span>
               </div>
@@ -513,10 +513,10 @@ export const SefazGeoAuditorModule: React.FC = () => {
                   </div>
                   <div>
                     <h4 className="font-bold text-slate-900 text-sm">Produtor Optante pelo Regime Pleno</h4>
-                    <span className="text-[12px] text-slate-500">Regra Geral de Débito e Crédito • Grandes Faturamentos</span>
+                    <span className="text-xs text-slate-500">Regra Geral de Débito e Crédito • Grandes Faturamentos</span>
                   </div>
                 </div>
-                <span className="px-2 py-0.5 bg-slate-100 text-slate-600 text-[12px] font-bold rounded">
+                <span className="px-2 py-0.5 bg-slate-100 text-slate-600 text-xs font-bold rounded">
                   Sob Demanda
                 </span>
               </div>
@@ -563,7 +563,7 @@ export const SefazGeoAuditorModule: React.FC = () => {
                   <ShieldCheck className="w-4 h-4 text-emerald-700" />
                   Demonstrativo da Convivência Tributária: Regra Vigente (Normal) & Reforma Tributária (IBS/CBS)
                 </h4>
-                <p className="text-[12px] text-slate-500">
+                <p className="text-xs text-slate-500">
                   Auditoria de coexistência obrigatória durante o período de transição constitucional (2026-2032).
                 </p>
               </div>
@@ -577,9 +577,9 @@ export const SefazGeoAuditorModule: React.FC = () => {
               <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-2.5">
                 <div className="flex justify-between items-center font-bold text-slate-900 border-b border-slate-200 pb-2">
                   <span className="text-emerald-800">1. Tributação Tradicional Vigente (Normal)</span>
-                  <span className="text-[12px] bg-slate-200 px-2 py-0.5 rounded text-slate-700">ICMS + PIS/COFINS + Funrural</span>
+                  <span className="text-xs bg-slate-200 px-2 py-0.5 rounded text-slate-700">ICMS + PIS/COFINS + Funrural</span>
                 </div>
-                <div className="space-y-1.5 text-[12px]">
+                <div className="space-y-1.5 text-xs">
                   <div className="flex justify-between">
                     <span className="text-slate-600">ICMS Saída Interna (CST 51):</span>
                     <span className="font-mono font-bold text-slate-900">R$ 0,00 (Diferimento Art. 358 RICMS/MT)</span>
@@ -607,9 +607,9 @@ export const SefazGeoAuditorModule: React.FC = () => {
               <div className="p-4 bg-sky-50/50 rounded-xl border border-sky-200 space-y-2.5">
                 <div className="flex justify-between items-center font-bold text-slate-900 border-b border-sky-200 pb-2">
                   <span className="text-sky-800">2. Nova Regra da Reforma (IBS & CBS)</span>
-                  <span className="text-[12px] bg-sky-100 text-sky-800 px-2 py-0.5 rounded font-mono font-bold">EC 132/2023 • LC 214/2025</span>
+                  <span className="text-xs bg-sky-100 text-sky-800 px-2 py-0.5 rounded font-mono font-bold">EC 132/2023 • LC 214/2025</span>
                 </div>
-                <div className="space-y-1.5 text-[12px]">
+                <div className="space-y-1.5 text-xs">
                   <div className="flex justify-between">
                     <span className="text-slate-600">Classificação cClassTrib:</span>
                     <span className="font-mono font-bold text-slate-900">{cClassTribSelecionado} (CST {tributacaoConsolidada.regraIbsCbs.classificacao.cstIbsCbs})</span>
@@ -648,7 +648,7 @@ export const SefazGeoAuditorModule: React.FC = () => {
                   <FileCode className="w-4 h-4 text-emerald-700" />
                   Estrutura XML Conforme Nota Técnica 2024.002 / 2025.002 (SEFAZ & Receita Federal)
                 </h4>
-                <p className="text-[12px] text-slate-500">
+                <p className="text-xs text-slate-500">
                   Tags &lt;IBSCBS&gt; no item e &lt;IBSCBSTot&gt; no total geradas automaticamente pelo motor AgTech.
                 </p>
               </div>
@@ -759,7 +759,7 @@ ${calculoIbsCbsAtual.xmlSnippetTot}`}
             <div className="flex justify-between items-center">
               <div>
                 <span className="text-xs font-bold text-slate-900">Envelope XML Assinado & Distribuído pela SEFAZ:</span>
-                <p className="text-[12px] text-slate-500">Chave de acesso: <span className="font-mono text-emerald-800 font-bold">{nfeAssinada.chaveAcesso}</span></p>
+                <p className="text-xs text-slate-500">Chave de acesso: <span className="font-mono text-emerald-800 font-bold">{nfeAssinada.chaveAcesso}</span></p>
               </div>
               <span className="text-xs font-mono text-emerald-800 bg-emerald-100 px-3 py-1 rounded-lg border border-emerald-300 font-bold">
                 {nfeAssinada.statusSefaz}
@@ -971,41 +971,41 @@ ${calculoIbsCbsAtual.xmlSnippetTot}`}
             {/* Decomposição dos 9 Campos da Chave */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 pt-2 text-xs">
               <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
-                <span className="text-slate-500 text-[12px] block font-medium">1. UF do Emitente (cUF):</span>
+                <span className="text-slate-500 text-xs block font-medium">1. UF do Emitente (cUF):</span>
                 <p className="text-slate-900 font-bold font-mono text-sm mt-0.5">{analiseChave.estadoNome}</p>
-                <span className="text-[12px] text-slate-500 font-mono">Código IBGE: {analiseChave.cUF}</span>
+                <span className="text-xs text-slate-500 font-mono">Código IBGE: {analiseChave.cUF}</span>
               </div>
 
               <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
-                <span className="text-slate-500 text-[12px] block font-medium">2. Ano e Mês de Emissão (AAMM):</span>
+                <span className="text-slate-500 text-xs block font-medium">2. Ano e Mês de Emissão (AAMM):</span>
                 <p className="text-slate-900 font-bold font-mono text-sm mt-0.5">{analiseChave.anoMesFormatado || '-'}</p>
-                <span className="text-[12px] text-slate-500 font-mono">AAMM: {analiseChave.aamm}</span>
+                <span className="text-xs text-slate-500 font-mono">AAMM: {analiseChave.aamm}</span>
               </div>
 
               <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
-                <span className="text-slate-500 text-[12px] block font-medium">3. CNPJ do Emitente:</span>
+                <span className="text-slate-500 text-xs block font-medium">3. CNPJ do Emitente:</span>
                 <p className="text-sky-800 font-bold font-mono text-sm mt-0.5">{analiseChave.cnpjFormatado || '-'}</p>
-                <span className="text-[12px] text-slate-500 font-mono">14 Dígitos RFB</span>
+                <span className="text-xs text-slate-500 font-mono">14 Dígitos RFB</span>
               </div>
 
               <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
-                <span className="text-slate-500 text-[12px] block font-medium">4. Modelo Fiscal (mod):</span>
+                <span className="text-slate-500 text-xs block font-medium">4. Modelo Fiscal (mod):</span>
                 <p className="text-slate-900 font-bold font-mono text-sm mt-0.5">{analiseChave.modeloDescricao}</p>
-                <span className="text-[12px] text-slate-500 font-mono">Modelo {analiseChave.modelo}</span>
+                <span className="text-xs text-slate-500 font-mono">Modelo {analiseChave.modelo}</span>
               </div>
 
               <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
-                <span className="text-slate-500 text-[12px] block font-medium">5. Série & 6. Número (nNF):</span>
+                <span className="text-slate-500 text-xs block font-medium">5. Série & 6. Número (nNF):</span>
                 <p className="text-slate-900 font-bold font-mono text-sm mt-0.5">
                   Série {analiseChave.serie} • NF nº {analiseChave.numeroNFe}
                 </p>
-                <span className="text-[12px] text-slate-500 font-mono">Emissão em lote</span>
+                <span className="text-xs text-slate-500 font-mono">Emissão em lote</span>
               </div>
 
               <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
-                <span className="text-slate-500 text-[12px] block font-medium">7. Tipo Emissão & 8. Código Aleatório:</span>
+                <span className="text-slate-500 text-xs block font-medium">7. Tipo Emissão & 8. Código Aleatório:</span>
                 <p className="text-slate-900 font-bold font-mono text-sm mt-0.5">{analiseChave.tipoEmissaoDescricao}</p>
-                <span className="text-[12px] text-slate-500 font-mono">cNF: {analiseChave.codigoNumerico}</span>
+                <span className="text-xs text-slate-500 font-mono">cNF: {analiseChave.codigoNumerico}</span>
               </div>
             </div>
           </div>

@@ -352,19 +352,19 @@ export const GergelimSegundaSafraModule: React.FC = () => {
             <div className="p-4 bg-slate-50/50 rounded-xl border border-slate-200">
               <span className="text-xs text-slate-600">China & Índia</span>
               <p className="text-lg font-bold text-slate-900 mt-1">Esmagamento & Óleo</p>
-              <span className="text-[12px] text-slate-500">Demanda em grande escala</span>
+              <span className="text-xs text-slate-500">Demanda em grande escala</span>
             </div>
 
             <div className="p-4 bg-slate-50/50 rounded-xl border border-slate-200">
               <span className="text-xs text-slate-600">Turquia & Oriente Médio</span>
               <p className="text-lg font-bold text-amber-700 mt-1">Tahine & Confeitaria</p>
-              <span className="text-[12px] text-amber-500/80">Exige grão branco extra limpo</span>
+              <span className="text-xs text-amber-500/80">Exige grão branco extra limpo</span>
             </div>
 
             <div className="p-4 bg-slate-50/50 rounded-xl border border-slate-200">
               <span className="text-xs text-slate-600">Embalagem de Trânsito</span>
               <p className="text-lg font-bold text-emerald-700 mt-1">Big Bag 1.000 kg c/ liner</p>
-              <span className="text-[12px] text-slate-500">Protege contra umidade marítima</span>
+              <span className="text-xs text-slate-500">Protege contra umidade marítima</span>
             </div>
           </div>
         </div>

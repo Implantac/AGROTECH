@@ -125,14 +125,14 @@ export const AlgotecnologiaMicroalgasModule: React.FC = () => {
 
           <div className="flex items-center gap-3">
             <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-center min-w-[130px] shadow-inner">
-              <span className="text-[12px] font-bold text-slate-600 uppercase tracking-wider block">Biomassa Seca</span>
+              <span className="text-xs font-bold text-slate-600 uppercase tracking-wider block">Biomassa Seca</span>
               <span className="text-xl font-black text-emerald-700">29.700 kg</span>
-              <span className="text-[12px] text-slate-600 block mt-0.5">5.000 m² raceway</span>
+              <span className="text-xs text-slate-600 block mt-0.5">5.000 m² raceway</span>
             </div>
             <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-center min-w-[145px] shadow-inner">
-              <span className="text-[12px] font-bold text-slate-600 uppercase tracking-wider block">CO₂ Fixado</span>
+              <span className="text-xs font-bold text-slate-600 uppercase tracking-wider block">CO₂ Fixado</span>
               <span className="text-xl font-black text-sky-700">54,35 ton</span>
-              <span className="text-[12px] text-sky-700/80 block mt-0.5">1.83 kg CO₂ / kg alga</span>
+              <span className="text-xs text-sky-700/80 block mt-0.5">1.83 kg CO₂ / kg alga</span>
             </div>
           </div>
         </div>
@@ -146,7 +146,7 @@ export const AlgotecnologiaMicroalgasModule: React.FC = () => {
             <Activity className="w-4 h-4 text-emerald-700" />
           </div>
           <div className="text-2xl font-black text-slate-900">18.0 g / m² / dia</div>
-          <div className="text-[12px] text-emerald-700 font-medium mt-1 flex items-center gap-1">
+          <div className="text-xs text-emerald-700 font-medium mt-1 flex items-center gap-1">
             <CheckCircle2 className="w-3.5 h-3.5" />
             90 kg biomassa seca / dia
           </div>
@@ -158,7 +158,7 @@ export const AlgotecnologiaMicroalgasModule: React.FC = () => {
             <Droplets className="w-4 h-4 text-sky-700" />
           </div>
           <div className="text-2xl font-black text-sky-700">9.5 a 10.0</div>
-          <div className="text-[12px] text-slate-600 font-medium mt-1">
+          <div className="text-xs text-slate-600 font-medium mt-1">
             Meio Zarrouk Protegido contra Invasores
           </div>
         </div>
@@ -169,7 +169,7 @@ export const AlgotecnologiaMicroalgasModule: React.FC = () => {
             <DollarSign className="w-4 h-4 text-emerald-700" />
           </div>
           <div className="text-2xl font-black text-emerald-700">R$ 1.930.500,00</div>
-          <div className="text-[12px] text-slate-600 font-medium mt-1">
+          <div className="text-xs text-slate-600 font-medium mt-1">
             R$ 65,00/kg biomassa pura
           </div>
         </div>
@@ -180,7 +180,7 @@ export const AlgotecnologiaMicroalgasModule: React.FC = () => {
             <Award className="w-4 h-4 text-teal-700" />
           </div>
           <div className="text-2xl font-black text-teal-700">R$ 1.210.500,00</div>
-          <div className="text-[12px] text-slate-600 font-medium mt-1">
+          <div className="text-xs text-slate-600 font-medium mt-1">
             Margem Líquida de 62.7%
           </div>
         </div>
@@ -268,7 +268,7 @@ export const AlgotecnologiaMicroalgasModule: React.FC = () => {
                     <tr key={l.id} className="hover:bg-slate-50/80 transition-colors">
                       <td className="py-3.5 px-3">
                         <div className="font-bold text-slate-900">{l.identificacao}</div>
-                        <div className="text-[12px] text-slate-600 font-mono">{l.id}</div>
+                        <div className="text-xs text-slate-600 font-mono">{l.id}</div>
                       </td>
                       <td className="py-3.5 px-3 text-emerald-800 font-semibold">{l.especie}</td>
                       <td className="py-3.5 px-3 font-mono text-slate-900">{l.areaM2} m²</td>
@@ -277,7 +277,7 @@ export const AlgotecnologiaMicroalgasModule: React.FC = () => {
                       <td className="py-3.5 px-3 font-mono text-emerald-700">{l.temperaturaC}°C</td>
                       <td className="py-3.5 px-3 font-mono text-slate-900">{l.velocidadeRodaAgitadoraRpm} RPM</td>
                       <td className="py-3.5 px-3">
-                        <span className="px-2 py-0.5 rounded-full text-[12px] font-bold bg-emerald-500/20 text-emerald-800 border border-emerald-500/30">
+                        <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-800 border border-emerald-500/30">
                           {l.status}
                         </span>
                       </td>
@@ -305,13 +305,13 @@ export const AlgotecnologiaMicroalgasModule: React.FC = () => {
             <div className="space-y-3 text-xs">
               <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                 <span className="font-bold text-slate-900 block">Estequiometria Fotossintética</span>
-                <span className="text-slate-600 text-[12px] block mt-0.5">
+                <span className="text-slate-600 text-xs block mt-0.5">
                   Para cada 1.000 kg de biomassa celular seca gerada, a cultura sequestra e fixa 1.830 kg de $CO_2$ da atmosfera ou gases de combustão limpos.
                 </span>
               </div>
               <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                 <span className="font-bold text-slate-900 block">Controle Automatizado de pH por Válvula Solenoide</span>
-                <span className="text-slate-600 text-[12px] block mt-0.5">
+                <span className="text-slate-600 text-xs block mt-0.5">
                   Quando o consumo de bicarbonatos eleva o pH acima de 10.0, a injeção de $CO_2$ é ligada automaticamente para acidificar o meio até 9.5.
                 </span>
               </div>
@@ -359,21 +359,21 @@ export const AlgotecnologiaMicroalgasModule: React.FC = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Eficiência de Coleta</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Eficiência de Coleta</span>
                 <span className="text-2xl font-black text-slate-900 font-mono">98.5%</span>
-                <span className="text-[12px] text-emerald-700 block">Peneira curva de 30 micras</span>
+                <span className="text-xs text-emerald-700 block">Peneira curva de 30 micras</span>
               </div>
 
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Umidade Pós-Secagem</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Umidade Pós-Secagem</span>
                 <span className="text-2xl font-black text-sky-700 font-mono">&lt; 7.0%</span>
-                <span className="text-[12px] text-slate-600 block">Estabilidade por 24 meses</span>
+                <span className="text-xs text-slate-600 block">Estabilidade por 24 meses</span>
               </div>
 
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Água Recirculada</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Água Recirculada</span>
                 <span className="text-2xl font-black text-teal-700 font-mono">95.0%</span>
-                <span className="text-[12px] text-slate-600 block">Reaproveitamento de nutrientes</span>
+                <span className="text-xs text-slate-600 block">Reaproveitamento de nutrientes</span>
               </div>
             </div>
           </div>
@@ -462,35 +462,35 @@ export const AlgotecnologiaMicroalgasModule: React.FC = () => {
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Biomassa Anual</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Biomassa Anual</span>
                 <span className="font-mono font-bold text-slate-900 text-base">
                   {(metricas.producaoAnualBiomassaKg / 1000).toFixed(1)} ton
                 </span>
-                <span className="text-[12px] text-slate-600 block">{diasOperacaoAno} dias/ano</span>
+                <span className="text-xs text-slate-600 block">{diasOperacaoAno} dias/ano</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">CO₂ Fixado</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">CO₂ Fixado</span>
                 <span className="font-mono font-bold text-sky-700 text-base">
                   {metricas.fixacaoTotalCO2Toneladas} ton
                 </span>
-                <span className="text-[12px] text-sky-700/80 block">Captura Ativa</span>
+                <span className="text-xs text-sky-700/80 block">Captura Ativa</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Receita Bruta</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Receita Bruta</span>
                 <span className="font-mono font-bold text-slate-900 text-base">
                   R$ {(metricas.receitaBrutaBiomassaReais / 1000).toFixed(0)}k
                 </span>
-                <span className="text-[12px] text-slate-600 block">Bioestimulantes</span>
+                <span className="text-xs text-slate-600 block">Bioestimulantes</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Lucro Líquido</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Lucro Líquido</span>
                 <span className="font-mono font-bold text-emerald-700 text-base">
                   R$ {(metricas.lucroLiquidoReais / 1000).toFixed(0)}k
                 </span>
-                <span className="text-[12px] text-emerald-700/80 block">{metricas.margemLiquidaPct}% margem</span>
+                <span className="text-xs text-emerald-700/80 block">{metricas.margemLiquidaPct}% margem</span>
               </div>
             </div>
 

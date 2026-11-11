@@ -340,19 +340,19 @@ export const AzeitonasDeMesaProcessamentoModule: React.FC = () => {
             <div className="p-4 bg-slate-50/50 rounded-xl border border-slate-200">
               <span className="text-xs text-slate-600">pH Seguro de Conservação</span>
               <p className="text-lg font-bold text-emerald-700 mt-1">pH inferior a 4.0</p>
-              <span className="text-[12px] text-slate-600">Inibição de Clostridium botulinum</span>
+              <span className="text-xs text-slate-600">Inibição de Clostridium botulinum</span>
             </div>
 
             <div className="p-4 bg-slate-50/50 rounded-xl border border-slate-200">
               <span className="text-xs text-slate-600">Concentração de NaCl</span>
               <p className="text-lg font-bold text-teal-700 mt-1">6.0% a 7.5%</p>
-              <span className="text-[12px] text-slate-600">Equilíbrio osmótico e palatabilidade</span>
+              <span className="text-xs text-slate-600">Equilíbrio osmótico e palatabilidade</span>
             </div>
 
             <div className="p-4 bg-slate-50/50 rounded-xl border border-slate-200">
               <span className="text-xs text-slate-600">Firmeza de Textura</span>
               <p className="text-lg font-bold text-yellow-400 mt-1">superior a 650 g/cm²</p>
-              <span className="text-[12px] text-slate-600">Crocância sem amolecimento péctico</span>
+              <span className="text-xs text-slate-600">Crocância sem amolecimento péctico</span>
             </div>
           </div>
         </div>

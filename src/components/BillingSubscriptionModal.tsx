@@ -322,7 +322,7 @@ export const BillingSubscriptionModal: React.FC<BillingSubscriptionModalProps> =
               </div>
               <div className="flex justify-between">
                 <span className="text-slate-500">Autenticação Bancária:</span>
-                <span className="font-mono text-[12px] text-slate-500">{activeReceipt.autenticacaoBancaria}</span>
+                <span className="font-mono text-xs text-slate-500">{activeReceipt.autenticacaoBancaria}</span>
               </div>
             </div>
 
@@ -370,7 +370,7 @@ export const BillingSubscriptionModal: React.FC<BillingSubscriptionModalProps> =
                   }`}
                 >
                   <span>Anual (2 Meses Grátis)</span>
-                  <span className="px-1.5 py-0.5 text-[12px] rounded-full bg-emerald-50 text-emerald-800 font-extrabold">
+                  <span className="px-1.5 py-0.5 text-xs rounded-full bg-emerald-50 text-emerald-800 font-extrabold">
                     -20%
                   </span>
                 </button>
@@ -397,7 +397,7 @@ export const BillingSubscriptionModal: React.FC<BillingSubscriptionModalProps> =
                     }`}
                   >
                     {plan.recommended && (
-                      <span className="absolute -top-3 left-1/2 -translate-x-1/2 px-2.5 py-0.5 bg-emerald-700 text-white text-[12px] font-bold rounded-full shadow-2xs">
+                      <span className="absolute -top-3 left-1/2 -translate-x-1/2 px-2.5 py-0.5 bg-emerald-700 text-white text-xs font-bold rounded-full shadow-2xs">
                         RECOMENDADO
                       </span>
                     )}
@@ -407,7 +407,7 @@ export const BillingSubscriptionModal: React.FC<BillingSubscriptionModalProps> =
                         <span className="text-xs font-bold text-slate-900">{plan.name}</span>
                         {isSelected && <CheckCircle2 className="w-4 h-4 text-emerald-700" />}
                       </div>
-                      <div className="text-[12px] text-slate-500 mt-0.5">{plan.hectaresLimit}</div>
+                      <div className="text-xs text-slate-500 mt-0.5">{plan.hectaresLimit}</div>
 
                       <div className="mt-3">
                         <span className="text-2xl font-black text-slate-900">
@@ -416,12 +416,12 @@ export const BillingSubscriptionModal: React.FC<BillingSubscriptionModalProps> =
                         <span className="text-xs text-slate-500">/mês</span>
                       </div>
                       {billingCycle === 'ANNUAL' && (
-                        <div className="text-[12px] text-emerald-700 font-semibold mt-0.5">
+                        <div className="text-xs text-emerald-700 font-semibold mt-0.5">
                           Faturado R$ {(price * 12).toLocaleString('pt-BR')}/ano
                         </div>
                       )}
 
-                      <div className="pt-3 mt-3 border-t border-slate-100 space-y-1.5 text-[12px] text-slate-600">
+                      <div className="pt-3 mt-3 border-t border-slate-100 space-y-1.5 text-xs text-slate-600">
                         {plan.features.slice(0, 4).map((f, i) => (
                           <div key={i} className="flex items-start gap-1.5">
                             <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
@@ -455,7 +455,7 @@ export const BillingSubscriptionModal: React.FC<BillingSubscriptionModalProps> =
                   <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider">
                     Forma de Pagamento
                   </h4>
-                  <p className="text-[12px] text-slate-500">
+                  <p className="text-xs text-slate-500">
                     Processamento seguro com criptografia TLS 1.3 de ponta a ponta.
                   </p>
                 </div>
@@ -532,7 +532,7 @@ export const BillingSubscriptionModal: React.FC<BillingSubscriptionModalProps> =
                       </svg>
                     </div>
 
-                    <div className="flex items-center gap-1.5 text-[12px] text-amber-700 font-semibold mt-2.5">
+                    <div className="flex items-center gap-1.5 text-xs text-amber-700 font-semibold mt-2.5">
                       <Clock className="w-3.5 h-3.5" />
                       Expira em {Math.floor(pixSecondsLeft / 60)}:{(pixSecondsLeft % 60).toString().padStart(2, '0')}
                     </div>
@@ -548,7 +548,7 @@ export const BillingSubscriptionModal: React.FC<BillingSubscriptionModalProps> =
                           type="text"
                           readOnly
                           value={pixPayload}
-                          className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-slate-600 font-mono text-[12px] truncate select-all focus:outline-none"
+                          className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-slate-600 font-mono text-xs truncate select-all focus:outline-none"
                         />
                         <button
                           type="button"
@@ -561,7 +561,7 @@ export const BillingSubscriptionModal: React.FC<BillingSubscriptionModalProps> =
                       </div>
                     </div>
 
-                    <div className="p-3 bg-white border border-slate-200 rounded-xl space-y-1 text-[12px] text-slate-600">
+                    <div className="p-3 bg-white border border-slate-200 rounded-xl space-y-1 text-xs text-slate-600">
                       <div className="flex justify-between">
                         <span>Favorecido:</span>
                         <strong className="text-slate-900">AGROTECH SISTEMAS RURAIS LTDA</strong>
@@ -579,7 +579,7 @@ export const BillingSubscriptionModal: React.FC<BillingSubscriptionModalProps> =
                     </div>
 
                     <div className="pt-2 flex items-center justify-between">
-                      <span className="text-[12px] text-slate-500 flex items-center gap-1">
+                      <span className="text-xs text-slate-500 flex items-center gap-1">
                         <ShieldCheck className="w-4 h-4 text-emerald-700" />
                         Liberação imediata via Webhook bancário
                       </span>
@@ -657,7 +657,7 @@ export const BillingSubscriptionModal: React.FC<BillingSubscriptionModalProps> =
                   </div>
 
                   <div className="pt-2 flex items-center justify-between">
-                    <span className="text-[12px] text-slate-500 flex items-center gap-1">
+                    <span className="text-xs text-slate-500 flex items-center gap-1">
                       <ShieldCheck className="w-4 h-4 text-emerald-700" />
                       Tokenização padrão PCI-DSS Nível 1
                     </span>
@@ -680,7 +680,7 @@ export const BillingSubscriptionModal: React.FC<BillingSubscriptionModalProps> =
                     <span className="text-slate-600">Linha Digitável (Banco do Brasil):</span>
                     <span className="font-mono text-slate-900 font-bold">00190.00009 01234.567802 00001.234567 1 98120000</span>
                   </div>
-                  <p className="text-[12px] text-slate-500">
+                  <p className="text-xs text-slate-500">
                     O boleto registrado será emitido para o CNPJ/CPF cadastrado no onboarding com vencimento para 3 dias úteis. A liberação do plano ocorre em até 24h após a compensação na CIP.
                   </p>
                   <div className="text-right">

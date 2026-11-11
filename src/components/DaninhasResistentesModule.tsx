@@ -132,7 +132,7 @@ export const DaninhasResistentesModule: React.FC = () => {
               Prescrição HRAC
             </button>
             <div className="text-right pl-4 border-l border-slate-200 hidden sm:block">
-              <div className="text-[12px] text-slate-500">Benefício no Talhão</div>
+              <div className="text-xs text-slate-500">Benefício no Talhão</div>
               <div className="text-lg font-bold text-emerald-700">
                 R$ {beneficioTotalTalhaoReais.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
               </div>
@@ -216,11 +216,11 @@ export const DaninhasResistentesModule: React.FC = () => {
                   >
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-bold text-slate-900 truncate">{est.especieDaninha.split(' (')[0]}</span>
-                      <span className="text-[12px] px-1.5 py-0.5 rounded font-bold bg-amber-100 text-amber-800">
+                      <span className="text-xs px-1.5 py-0.5 rounded font-bold bg-amber-100 text-amber-800">
                         {est.densidadeInfestacaoM2} pl/m²
                       </span>
                     </div>
-                    <div className="text-[12px] text-slate-500 mt-1 truncate">{est.talhaoAlvo}</div>
+                    <div className="text-xs text-slate-500 mt-1 truncate">{est.talhaoAlvo}</div>
                   </button>
                 );
               })}
@@ -236,16 +236,16 @@ export const DaninhasResistentesModule: React.FC = () => {
                 <div key={idx} className="p-3 bg-white border border-slate-200 rounded-lg flex items-center justify-between gap-3 text-xs">
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="px-2 py-0.5 bg-amber-50 text-amber-800 border border-amber-200 rounded font-mono font-bold text-[12px]">
+                      <span className="px-2 py-0.5 bg-amber-50 text-amber-800 border border-amber-200 rounded font-mono font-bold text-xs">
                         Grupo HRAC {item.grupoNumero}
                       </span>
                       <span className="font-semibold text-slate-900">{item.mecanismoAcao}</span>
                     </div>
-                    <div className="text-slate-500 text-[12px] mt-1">
+                    <div className="text-slate-500 text-xs mt-1">
                       {item.ingredienteAtivo}
                     </div>
                   </div>
-                  <span className="px-2 py-1 bg-slate-100 text-slate-700 border border-slate-200 rounded text-[12px] font-bold shrink-0">
+                  <span className="px-2 py-1 bg-slate-100 text-slate-700 border border-slate-200 rounded text-xs font-bold shrink-0">
                     {item.momento === 'DESSECACAO_1' ? '1ª Aplicação (-14 dias)' : item.momento === 'DESSECACAO_2' ? '2ª Aplicação (-2 dias)' : 'Plante-Aplique'}
                   </span>
                 </div>
@@ -325,7 +325,7 @@ export const DaninhasResistentesModule: React.FC = () => {
 
               <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-lg flex items-center justify-between">
                 <div>
-                  <div className="text-[12px] uppercase font-bold text-emerald-800">Benefício Total no Talhão ({estrategiaAtiva.areaHa} ha)</div>
+                  <div className="text-xs uppercase font-bold text-emerald-800">Benefício Total no Talhão ({estrategiaAtiva.areaHa} ha)</div>
                   <div className="text-xl font-black text-emerald-900">
                     R$ {beneficioTotalTalhaoReais.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                   </div>

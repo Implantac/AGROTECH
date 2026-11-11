@@ -360,19 +360,19 @@ export const CastanhaBrasilExtrativismoModule: React.FC = () => {
             <div className="p-4 bg-slate-50/50 rounded-xl border border-slate-200">
               <span className="text-xs text-slate-600">Polinização Natural</span>
               <p className="text-lg font-bold text-slate-900 mt-1">Abelhas Bombus & Euglossa</p>
-              <span className="text-[12px] text-slate-500">Dependência estrita da floresta nativa</span>
+              <span className="text-xs text-slate-500">Dependência estrita da floresta nativa</span>
             </div>
 
             <div className="p-4 bg-slate-50/50 rounded-xl border border-slate-200">
               <span className="text-xs text-slate-600">Teor Natural de Selênio</span>
               <p className="text-lg font-bold text-lime-400 mt-1">superior a 2.500 mcg/100g</p>
-              <span className="text-[12px] text-lime-500/80">Superalimento antioxidante</span>
+              <span className="text-xs text-lime-500/80">Superalimento antioxidante</span>
             </div>
 
             <div className="p-4 bg-slate-50/50 rounded-xl border border-slate-200">
               <span className="text-xs text-slate-600">Selos de Origem</span>
               <p className="text-lg font-bold text-emerald-700 mt-1">FSC & Orgânico Brasil</p>
-              <span className="text-[12px] text-slate-500">Prêmio de R$ 15,00/kg no mercado externo</span>
+              <span className="text-xs text-slate-500">Prêmio de R$ 15,00/kg no mercado externo</span>
             </div>
           </div>
         </div>

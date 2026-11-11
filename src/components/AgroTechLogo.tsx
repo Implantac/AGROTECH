@@ -68,7 +68,7 @@ export const AgroTechLogo: React.FC<AgroTechLogoProps> = ({
       <div className="flex flex-col leading-none">
         <div className="flex items-center gap-1.5">
           <span
-            className={`font-['Outfit',sans-serif] tracking-[-0.03em] font-extrabold text-[16px] min-[380px]:text-[18px] sm:text-[21px] transition-colors ${
+            className={`font-['Outfit',sans-serif] tracking-[-0.03em] font-extrabold text-base min-[380px]:text-[18px] sm:text-[21px] transition-colors ${
               isDark ? 'text-white' : 'text-[#1B4332]'
             }`}
           >
@@ -80,7 +80,7 @@ export const AgroTechLogo: React.FC<AgroTechLogoProps> = ({
 
           {showBadge && (
             <span
-              className={`hidden min-[380px]:inline-flex text-[12px] font-bold tracking-wider uppercase px-1.5 py-0.5 rounded transition-colors ${
+              className={`hidden min-[380px]:inline-flex text-xs font-bold tracking-wider uppercase px-1.5 py-0.5 rounded transition-colors ${
                 isDark
                   ? 'bg-[#183827] border border-[#22C55E]/30 text-[#86EFAC]'
                   : 'bg-[#DCFCE7] border border-[#86EFAC] text-[#15803D]'
@@ -93,7 +93,7 @@ export const AgroTechLogo: React.FC<AgroTechLogoProps> = ({
 
         {variant === 'full' && (
           <span
-            className={`text-[12px] tracking-wide font-semibold mt-0.5 uppercase transition-colors ${
+            className={`text-xs tracking-wide font-semibold mt-0.5 uppercase transition-colors ${
               isDark ? 'text-[#8DA697]' : 'text-[#52796F]'
             }`}
           >

@@ -149,14 +149,14 @@ export const CultivoProtegidoHidroponiaModule: React.FC = () => {
 
           <div className="flex items-center gap-3">
             <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-center min-w-[130px] shadow-inner">
-              <span className="text-[12px] font-bold text-slate-600 uppercase tracking-wider block">Área Coberta</span>
+              <span className="text-xs font-bold text-slate-600 uppercase tracking-wider block">Área Coberta</span>
               <span className="text-xl font-black text-emerald-700">2.500 m²</span>
-              <span className="text-[12px] text-slate-600 block mt-0.5">Arcos Geminados</span>
+              <span className="text-xs text-slate-600 block mt-0.5">Arcos Geminados</span>
             </div>
             <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-center min-w-[145px] shadow-inner">
-              <span className="text-[12px] font-bold text-slate-600 uppercase tracking-wider block">Produção Anual</span>
+              <span className="text-xs font-bold text-slate-600 uppercase tracking-wider block">Produção Anual</span>
               <span className="text-xl font-black text-sky-700">662k maços</span>
-              <span className="text-[12px] text-emerald-700/80 block mt-0.5">11.5 Ciclos/Ano</span>
+              <span className="text-xs text-emerald-700/80 block mt-0.5">11.5 Ciclos/Ano</span>
             </div>
           </div>
         </div>
@@ -170,7 +170,7 @@ export const CultivoProtegidoHidroponiaModule: React.FC = () => {
             <Droplets className="w-4 h-4 text-emerald-700" />
           </div>
           <div className="text-2xl font-black text-slate-900">1.62 dS/m • 5.85 pH</div>
-          <div className="text-[12px] text-emerald-700 font-medium mt-1 flex items-center gap-1">
+          <div className="text-xs text-emerald-700 font-medium mt-1 flex items-center gap-1">
             <CheckCircle2 className="w-3.5 h-3.5" />
             Biodisponibilidade Ótima (Fe-EDDHA e P)
           </div>
@@ -182,7 +182,7 @@ export const CultivoProtegidoHidroponiaModule: React.FC = () => {
             <Wind className="w-4 h-4 text-sky-700" />
           </div>
           <div className="text-2xl font-black text-slate-900">0.95 kPa</div>
-          <div className="text-[12px] text-sky-700 font-medium mt-1 flex items-center gap-1">
+          <div className="text-xs text-sky-700 font-medium mt-1 flex items-center gap-1">
             <CheckCircle2 className="w-3.5 h-3.5" />
             Faixa Ideal (0.8 a 1.2 kPa) • Sem Tip Burn
           </div>
@@ -194,7 +194,7 @@ export const CultivoProtegidoHidroponiaModule: React.FC = () => {
             <Activity className="w-4 h-4 text-blue-700" />
           </div>
           <div className="text-2xl font-black text-slate-900">6.8 mg/L</div>
-          <div className="text-[12px] text-slate-600 font-medium mt-1">
+          <div className="text-xs text-slate-600 font-medium mt-1">
             Temp. Calda 22.4°C • Prevenção de Pythium
           </div>
         </div>
@@ -205,7 +205,7 @@ export const CultivoProtegidoHidroponiaModule: React.FC = () => {
             <DollarSign className="w-4 h-4 text-emerald-700" />
           </div>
           <div className="text-2xl font-black text-emerald-700">R$ 437,18 / m²</div>
-          <div className="text-[12px] text-slate-600 font-medium mt-1">
+          <div className="text-xs text-slate-600 font-medium mt-1">
             Lucro Anual: R$ 1.092.960,00
           </div>
         </div>
@@ -276,27 +276,27 @@ export const CultivoProtegidoHidroponiaModule: React.FC = () => {
 
             <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Condutividade Elétrica</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Condutividade Elétrica</span>
                 <span className="text-2xl font-black text-emerald-700 font-mono">1.62 dS/m</span>
-                <span className="text-[12px] text-slate-600 block">Alvo: 1.40 a 1.80 dS/m</span>
+                <span className="text-xs text-slate-600 block">Alvo: 1.40 a 1.80 dS/m</span>
               </div>
 
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Potencial Hidrogeniônico (pH)</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Potencial Hidrogeniônico (pH)</span>
                 <span className="text-2xl font-black text-sky-700 font-mono">5.85 pH</span>
-                <span className="text-[12px] text-slate-600 block">Alvo: 5.50 a 6.20 pH</span>
+                <span className="text-xs text-slate-600 block">Alvo: 5.50 a 6.20 pH</span>
               </div>
 
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Temperatura da Água</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Temperatura da Água</span>
                 <span className="text-2xl font-black text-slate-900 font-mono">22.4°C</span>
-                <span className="text-[12px] text-emerald-700 block">&lt; 24°C Seguro contra Pythium</span>
+                <span className="text-xs text-emerald-700 block">&lt; 24°C Seguro contra Pythium</span>
               </div>
 
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Oxigenação Dissolvida</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Oxigenação Dissolvida</span>
                 <span className="text-2xl font-black text-blue-700 font-mono">6.8 mg/L</span>
-                <span className="text-[12px] text-blue-700/80 block">Super saturado (&gt;6 mg/L)</span>
+                <span className="text-xs text-blue-700/80 block">Super saturado (&gt;6 mg/L)</span>
               </div>
             </div>
 
@@ -305,7 +305,7 @@ export const CultivoProtegidoHidroponiaModule: React.FC = () => {
                 <Sparkles className="w-4 h-4 text-emerald-700" />
                 Composição Macro e Micronutrientes (Solução Padrão Alface)
               </div>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[12px] text-slate-700">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs text-slate-700">
                 <div className="p-2 rounded-lg bg-white border border-slate-200 font-medium">Nitrogênio (N): 180 ppm</div>
                 <div className="p-2 rounded-lg bg-white border border-slate-200 font-medium">Fósforo (P): 45 ppm</div>
                 <div className="p-2 rounded-lg bg-white border border-slate-200 font-medium">Potássio (K): 220 ppm</div>
@@ -365,7 +365,7 @@ export const CultivoProtegidoHidroponiaModule: React.FC = () => {
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 flex justify-between items-center">
                 <div>
                   <span className="font-bold text-slate-900 block">Tela Termorrefletora Aluminet (50%)</span>
-                  <span className="text-slate-600 text-[12px]">Acionamento automático com radiação &gt; 900 W/m²</span>
+                  <span className="text-slate-600 text-xs">Acionamento automático com radiação &gt; 900 W/m²</span>
                 </div>
                 <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-700 font-bold">ATIVA (FECHADA)</span>
               </div>
@@ -373,7 +373,7 @@ export const CultivoProtegidoHidroponiaModule: React.FC = () => {
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 flex justify-between items-center">
                 <div>
                   <span className="font-bold text-slate-900 block">Painel Evaporativo Pad & Fan</span>
-                  <span className="text-slate-600 text-[12px]">Resfriamento adiabático de ar com exaustores axiais</span>
+                  <span className="text-slate-600 text-xs">Resfriamento adiabático de ar com exaustores axiais</span>
                 </div>
                 <span className="px-2 py-0.5 rounded bg-cyan-500/20 text-sky-700 font-bold">VELOCIDADE 2</span>
               </div>
@@ -381,7 +381,7 @@ export const CultivoProtegidoHidroponiaModule: React.FC = () => {
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 flex justify-between items-center">
                 <div>
                   <span className="font-bold text-slate-900 block">Nebulizadores de Alta Pressão (Foggers)</span>
-                  <span className="text-slate-600 text-[12px]">Gotas de 20 micras para rápida evaporação sem molhar folhas</span>
+                  <span className="text-slate-600 text-xs">Gotas de 20 micras para rápida evaporação sem molhar folhas</span>
                 </div>
                 <span className="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-700 font-bold">STANDBY</span>
               </div>
@@ -421,7 +421,7 @@ export const CultivoProtegidoHidroponiaModule: React.FC = () => {
                     <tr key={b.id} className="hover:bg-slate-50/80 transition-colors">
                       <td className="py-3.5 px-3">
                         <div className="font-bold text-slate-900">{b.identificacao}</div>
-                        <div className="text-[12px] text-slate-600 font-mono">{b.id}</div>
+                        <div className="text-xs text-slate-600 font-mono">{b.id}</div>
                       </td>
                       <td className="py-3.5 px-3">
                         <span className="px-2 py-0.5 rounded font-bold text-emerald-800 bg-emerald-950/50 border border-emerald-200">
@@ -438,7 +438,7 @@ export const CultivoProtegidoHidroponiaModule: React.FC = () => {
                       <td className="py-3.5 px-3 font-mono font-bold text-emerald-700">{b.ceDsM.toFixed(2)}</td>
                       <td className="py-3.5 px-3 font-mono font-bold text-sky-700">{b.phAtual.toFixed(2)}</td>
                       <td className="py-3.5 px-3">
-                        <span className="px-2 py-0.5 rounded-full text-[12px] font-bold bg-emerald-500/20 text-emerald-700 border border-emerald-500/30">
+                        <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-700 border border-emerald-500/30">
                           {b.statusSanitario}
                         </span>
                       </td>
@@ -549,35 +549,35 @@ export const CultivoProtegidoHidroponiaModule: React.FC = () => {
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Capacidade Estática</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Capacidade Estática</span>
                 <span className="font-mono font-bold text-slate-900 text-base">
                   {metricasSimuladas.capacidadeBancadas.toLocaleString()} pl
                 </span>
-                <span className="text-[12px] text-slate-600 block">{areaEstufaM2} m²</span>
+                <span className="text-xs text-slate-600 block">{areaEstufaM2} m²</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Produção Comercial</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Produção Comercial</span>
                 <span className="font-mono font-bold text-emerald-700 text-base">
                   {metricasSimuladas.producaoComercial.toLocaleString()} un
                 </span>
-                <span className="text-[12px] text-emerald-700/80 block">96% Aproveitamento</span>
+                <span className="text-xs text-emerald-700/80 block">96% Aproveitamento</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Faturamento Bruto</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Faturamento Bruto</span>
                 <span className="font-mono font-bold text-slate-900 text-base">
                   R$ {(metricasSimuladas.receitaBruta / 1000000).toFixed(2)}M
                 </span>
-                <span className="text-[12px] text-slate-600 block">Venda Direta / Super</span>
+                <span className="text-xs text-slate-600 block">Venda Direta / Super</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Lucro Líquido Anual</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Lucro Líquido Anual</span>
                 <span className="font-mono font-bold text-emerald-700 text-base">
                   R$ {(metricasSimuladas.margemLiquidaTotal / 1000000).toFixed(2)}M
                 </span>
-                <span className="text-[12px] text-emerald-700/80 block">Margem Alta</span>
+                <span className="text-xs text-emerald-700/80 block">Margem Alta</span>
               </div>
             </div>
 

@@ -144,7 +144,7 @@ export const RenovabioCBIOModule: React.FC = () => {
             {renovaMetrics.neea.toFixed(2)}{' '}
             <span className="text-xs font-normal text-slate-600">gCO₂eq/MJ</span>
           </div>
-          <p className="text-[12px] text-slate-500 mt-1">
+          <p className="text-xs text-slate-500 mt-1">
             Redução de {((renovaMetrics.neea / emissaoReferenciaFossil) * 100).toFixed(1)}% vs fóssil.
           </p>
         </div>
@@ -159,7 +159,7 @@ export const RenovabioCBIOModule: React.FC = () => {
             {renovaMetrics.cbiosProdutor.toLocaleString('pt-BR')}{' '}
             <span className="text-xs font-normal text-slate-600">CBIOs ({percentualPartilhaProdutor}%)</span>
           </div>
-          <p className="text-[12px] text-slate-500 mt-1">
+          <p className="text-xs text-slate-500 mt-1">
             Total gerado na usina: {renovaMetrics.totalCbiosGerados.toLocaleString('pt-BR')} t CO₂eq.
           </p>
         </div>
@@ -173,7 +173,7 @@ export const RenovabioCBIOModule: React.FC = () => {
           <div className="text-2xl font-black mt-2 font-mono text-sky-700">
             R$ {renovaMetrics.receitaBrutaCbiosReais.toLocaleString('pt-BR', { maximumFractionDigits: 0 })}
           </div>
-          <p className="text-[12px] text-slate-500 mt-1">
+          <p className="text-xs text-slate-500 mt-1">
             Cotação B3: R$ {precoCbioB3.toFixed(2)} / CBIO.
           </p>
         </div>
@@ -188,7 +188,7 @@ export const RenovabioCBIOModule: React.FC = () => {
             +R$ {renovaMetrics.premioPorSacaReais.toFixed(2)}{' '}
             <span className="text-xs font-normal text-emerald-700">/ sc milho</span>
           </div>
-          <p className="text-[12px] text-slate-500 mt-1">
+          <p className="text-xs text-slate-500 mt-1">
             Sobre 300.000 sacas entregues às biorrefinarias.
           </p>
         </div>
@@ -225,7 +225,7 @@ export const RenovabioCBIOModule: React.FC = () => {
                   </div>
                   <div>
                     <h4 className="text-xs font-bold text-slate-900">{c.usinaNome}</h4>
-                    <p className="text-[12px] text-slate-600">
+                    <p className="text-xs text-slate-600">
                       {c.localizacao} • {c.tipoBiocombustivel.replace(/_/g, ' ')}
                     </p>
                   </div>
@@ -236,11 +236,11 @@ export const RenovabioCBIOModule: React.FC = () => {
                     <span className="text-xs font-mono font-bold text-slate-900 block">
                       {c.volumeContratadoTon.toLocaleString('pt-BR')} t
                     </span>
-                    <span className="text-[12px] text-slate-500 font-mono">
+                    <span className="text-xs text-slate-500 font-mono">
                       {(c.volumeContratadoTon * 16.6667).toLocaleString('pt-BR', { maximumFractionDigits: 0 })} sacas
                     </span>
                   </div>
-                  <span className="px-2.5 py-1 bg-emerald-500/20 text-emerald-800 border border-emerald-500/30 rounded-lg text-[12px] font-bold font-mono">
+                  <span className="px-2.5 py-1 bg-emerald-500/20 text-emerald-800 border border-emerald-500/30 rounded-lg text-xs font-bold font-mono">
                     {c.statusCertificacao === 'CERTIFICADA_ELEGIVEL' ? 'Elegível' : 'Em Auditoria'}
                   </span>
                 </div>

@@ -89,7 +89,7 @@ export const SensibilidadeSafraModule: React.FC = () => {
               onChange={(e) => setProdutividadeScHa(Number(e.target.value))}
               className="w-full accent-emerald-500 cursor-pointer"
             />
-            <div className="flex justify-between text-[12px] text-slate-500 font-medium">
+            <div className="flex justify-between text-xs text-slate-500 font-medium">
               <span>45 sc/ha (Quebra)</span>
               <span>65 sc/ha (Média Brasil)</span>
               <span>85 sc/ha (Recorde)</span>
@@ -113,7 +113,7 @@ export const SensibilidadeSafraModule: React.FC = () => {
               onChange={(e) => setPrecoSacaVenda(Number(e.target.value))}
               className="w-full accent-amber-500 cursor-pointer"
             />
-            <div className="flex justify-between text-[12px] text-slate-500 font-medium">
+            <div className="flex justify-between text-xs text-slate-500 font-medium">
               <span>R$ 95,00 (Baixa)</span>
               <span>R$ 130,00 (Base)</span>
               <span>R$ 165,00 (Alta)</span>
@@ -137,7 +137,7 @@ export const SensibilidadeSafraModule: React.FC = () => {
               onChange={(e) => setDolarPtax(Number(e.target.value))}
               className="w-full accent-blue-500 cursor-pointer"
             />
-            <div className="flex justify-between text-[12px] text-slate-500 font-medium">
+            <div className="flex justify-between text-xs text-slate-500 font-medium">
               <span>R$ 4,80</span>
               <span>R$ 5,45</span>
               <span>R$ 6,20</span>
@@ -153,7 +153,7 @@ export const SensibilidadeSafraModule: React.FC = () => {
           <p className="text-xl font-black text-white mt-1">
             R$ {receitaBrutaTotal.toLocaleString('pt-BR', { minimumFractionDigits: 0, maximumFractionDigits: 0 })}
           </p>
-          <span className="text-[12px] text-slate-500 mt-1 block">
+          <span className="text-xs text-slate-500 mt-1 block">
             {totalSacasProduzidas.toLocaleString('pt-BR')} sacas colhidas
           </span>
         </div>
@@ -167,7 +167,7 @@ export const SensibilidadeSafraModule: React.FC = () => {
           >
             R$ {lucroLiquidoSafra.toLocaleString('pt-BR', { minimumFractionDigits: 0, maximumFractionDigits: 0 })}
           </p>
-          <span className="text-[12px] text-slate-500 mt-1 block">
+          <span className="text-xs text-slate-500 mt-1 block">
             {lucroLiquidoSafra >= 0 ? 'Lucro de ' : 'Prejuízo de '}
             R$ {lucroPorHectare.toFixed(2)} / ha
           </span>
@@ -182,7 +182,7 @@ export const SensibilidadeSafraModule: React.FC = () => {
           >
             {margemEbitda.toFixed(1)}%
           </p>
-          <span className="text-[12px] text-slate-500 mt-1 block">
+          <span className="text-xs text-slate-500 mt-1 block">
             {margemEbitda >= 25 ? 'Excelente Rentabilidade' : 'Margem Comprimida'}
           </span>
         </div>
@@ -192,7 +192,7 @@ export const SensibilidadeSafraModule: React.FC = () => {
           <p className="text-xl font-black text-amber-700 mt-1 font-mono">
             {breakEvenScHa.toFixed(1)} <span className="text-xs text-slate-600 font-normal">sc/ha</span>
           </p>
-          <span className="text-[12px] text-emerald-700 mt-1 block font-semibold">
+          <span className="text-xs text-emerald-700 mt-1 block font-semibold">
             Folga: +{(produtividadeScHa - breakEvenScHa).toFixed(1)} sc/ha
           </span>
         </div>
@@ -211,7 +211,7 @@ export const SensibilidadeSafraModule: React.FC = () => {
 
         <div className="overflow-x-auto">
           <table className="w-full text-xs text-center text-slate-900">
-            <thead className="bg-slate-50 text-slate-600 uppercase text-[12px] tracking-wider">
+            <thead className="bg-slate-50 text-slate-600 uppercase text-xs tracking-wider">
               <tr>
                 <th className="px-4 py-3 text-left">Produtividade \ Preço</th>
                 {cenariosPreco.map((p) => (

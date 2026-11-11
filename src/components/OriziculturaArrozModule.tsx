@@ -151,7 +151,7 @@ export const OriziculturaArrozModule: React.FC = () => {
             {oriziMetrics.produtividadeMediaScHa.toFixed(1)}{' '}
             <span className="text-xs font-normal text-slate-600">sc/ha (50 kg)</span>
           </div>
-          <p className="text-[12px] text-slate-500 mt-1">
+          <p className="text-xs text-slate-500 mt-1">
             Produção total de {oriziMetrics.producaoTotalSacas.toLocaleString('pt-BR')} sacas em {oriziMetrics.areaTotalHa} ha.
           </p>
         </div>
@@ -166,7 +166,7 @@ export const OriziculturaArrozModule: React.FC = () => {
             {oriziMetrics.rendimentoMedioInteiros.toFixed(1)}%{' '}
             <span className="text-xs font-normal text-slate-600">(Tipo 1 Nobre)</span>
           </div>
-          <p className="text-[12px] text-slate-500 mt-1">
+          <p className="text-xs text-slate-500 mt-1">
             Qualidade industrial com quebra reduzida na colheita e secagem.
           </p>
         </div>
@@ -180,7 +180,7 @@ export const OriziculturaArrozModule: React.FC = () => {
           <div className="text-2xl font-black mt-2 font-mono text-amber-700">
             R$ {oriziMetrics.faturamentoBrutoReais.toLocaleString('pt-BR', { maximumFractionDigits: 0 })}
           </div>
-          <p className="text-[12px] text-slate-500 mt-1">
+          <p className="text-xs text-slate-500 mt-1">
             Cotação: R$ {precoSaca50kgReais.toFixed(2)}/sc de 50 kg em casca.
           </p>
         </div>
@@ -195,7 +195,7 @@ export const OriziculturaArrozModule: React.FC = () => {
             {(oriziMetrics.economiaAguaM3Total / 1000).toFixed(0)}{' '}
             <span className="text-xs font-normal text-slate-600">mil m³</span>
           </div>
-          <p className="text-[12px] text-slate-500 mt-1">
+          <p className="text-xs text-slate-500 mt-1">
             Em {oriziMetrics.areaAwdHa} ha sob alternância hídrica inteligente.
           </p>
         </div>
@@ -236,10 +236,10 @@ export const OriziculturaArrozModule: React.FC = () => {
                         {q.id}
                       </span>
                       <h4 className="text-xs font-bold text-slate-900">{q.nome}</h4>
-                      <span className="text-[12px] text-slate-600 font-mono">({q.cultivar})</span>
+                      <span className="text-xs text-slate-600 font-mono">({q.cultivar})</span>
                     </div>
                     <span
-                      className={`px-2 py-0.5 rounded text-[12px] font-mono border ${
+                      className={`px-2 py-0.5 rounded text-xs font-mono border ${
                         q.manejoIrrigacao === 'AWD_INTERMITENTE'
                           ? 'bg-emerald-500/20 text-emerald-800 border-emerald-500/30'
                           : 'bg-amber-500/20 text-amber-800 border-amber-500/30'
@@ -249,7 +249,7 @@ export const OriziculturaArrozModule: React.FC = () => {
                     </span>
                   </div>
 
-                  <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-900 text-[12px] font-mono text-slate-600">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-900 text-xs font-mono text-slate-600">
                     <span>Área: <strong className="text-white">{q.areaHa} ha</strong></span>
                     <span>Lâmina: <strong className="text-sky-700">{q.laminaAguaCm} cm</strong></span>
                     <span>Inteiros: <strong className="text-emerald-700">{q.rendimentoInteirosPct}%</strong></span>

@@ -138,7 +138,13 @@ function validateTenantAccess(req, body = {}) {
     }
     return { allowed: true, tenantId: decoded.tenantId };
   }
-  return { allowed: true, tenantId: body.tenantId || 'tenant-fazenda-santa-helena' };
+  // D1: escritas de tenant exigem JWT. Antes qualquer requisição SEM token
+  // era aceita com tenant default — bypass completo do RBAC/IDOR nas7 rotas.
+  return {
+    allowed: false,
+    status: 401,
+    erro: 'Autenticação necessária: envie o token Bearer (JWT) para gravar recursos do tenant.'
+  };
 }
 
 function getDefaultTenantCredentials(tenantId = 'tenant-fazenda-santa-helena') {

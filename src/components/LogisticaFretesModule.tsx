@@ -323,7 +323,7 @@ export const LogisticaFretesModule: React.FC = () => {
             <Truck className="w-4 h-4 text-blue-700" />
           </div>
           <p className="text-2xl font-black text-[#1D4B38]">{totalCargasExpedidas}</p>
-          <span className="text-[12px] text-slate-500 mt-1 block">Bitrens & Rodotrens rastreados</span>
+          <span className="text-xs text-slate-500 mt-1 block">Bitrens & Rodotrens rastreados</span>
         </div>
 
         <div className="bg-white border border-slate-200 p-4 rounded-xl shadow">
@@ -334,7 +334,7 @@ export const LogisticaFretesModule: React.FC = () => {
           <p className="text-2xl font-black text-emerald-700">
             {totalVolumeTransportadoTon.toLocaleString('pt-BR')} <span className="text-xs font-normal text-slate-600">t</span>
           </p>
-          <span className="text-[12px] text-slate-500 mt-1 block">
+          <span className="text-xs text-slate-500 mt-1 block">
             {((totalVolumeTransportadoTon * 1000) / 60).toLocaleString('pt-BR', { maximumFractionDigits: 0 })} sacas 60kg
           </span>
         </div>
@@ -347,7 +347,7 @@ export const LogisticaFretesModule: React.FC = () => {
           <p className="text-2xl font-black text-amber-700">
             R$ {totalGastoFretes.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
           </p>
-          <span className="text-[12px] text-slate-500 mt-1 block">Inclui pedágio e CIOT bancário</span>
+          <span className="text-xs text-slate-500 mt-1 block">Inclui pedágio e CIOT bancário</span>
         </div>
 
         <div className="bg-white border border-slate-200 p-4 rounded-xl shadow">
@@ -358,7 +358,7 @@ export const LogisticaFretesModule: React.FC = () => {
           <p className="text-2xl font-black text-purple-700">
             R$ {mediaFreteSaca.toFixed(2)} <span className="text-xs font-normal text-slate-600">/sc</span>
           </p>
-          <span className="text-[12px] text-slate-500 mt-1 block">Média ponderada das rotas</span>
+          <span className="text-xs text-slate-500 mt-1 block">Média ponderada das rotas</span>
         </div>
       </div>
 
@@ -381,7 +381,7 @@ export const LogisticaFretesModule: React.FC = () => {
 
           <div className="overflow-x-auto flex-1">
             <table className="w-full text-xs text-left text-slate-900">
-              <thead className="bg-slate-50 text-slate-600 uppercase text-[12px] tracking-wider">
+              <thead className="bg-slate-50 text-slate-600 uppercase text-xs tracking-wider">
                 <tr>
                   <th className="px-4 py-3">MDF-e / Chave SEFAZ</th>
                   <th className="px-4 py-3">Veículo & Motorista</th>
@@ -397,33 +397,33 @@ export const LogisticaFretesModule: React.FC = () => {
                   <tr key={v.id} className="hover:bg-slate-50 transition-colors">
                     <td className="px-4 py-3">
                       <span className="font-mono font-bold text-[#1D4B38] block">{v.numeroMdfe}</span>
-                      <span className="text-[12px] font-mono text-blue-700 flex items-center gap-1">
+                      <span className="text-xs font-mono text-blue-700 flex items-center gap-1">
                         <Landmark className="w-3 h-3 text-slate-500" /> CIOT: {v.ciot || '0948120491820'}
                       </span>
                     </td>
                     <td className="px-4 py-3">
                       <span className="font-semibold text-slate-900 block">{v.placaCavalo} ({v.motoristaNome})</span>
-                      <span className="text-[12px] text-slate-600">{v.transportadora}</span>
+                      <span className="text-xs text-slate-600">{v.transportadora}</span>
                     </td>
                     <td className="px-4 py-3 max-w-xs">
                       <span className="font-medium text-slate-900 block line-clamp-1">{v.rotaDestino}</span>
-                      <span className="text-[12px] text-slate-500 font-mono">{v.distanciaKm} km</span>
+                      <span className="text-xs text-slate-500 font-mono">{v.distanciaKm} km</span>
                     </td>
                     <td className="px-4 py-3 text-right font-mono font-bold text-slate-900">
                       {v.pesoCargaTon.toFixed(1)} t
-                      <span className="text-[12px] text-slate-500 block">
+                      <span className="text-xs text-slate-500 block">
                         {((v.pesoCargaTon * 1000) / 60).toFixed(0)} sc
                       </span>
                     </td>
                     <td className="px-4 py-3 text-right font-mono font-bold text-emerald-700">
                       R$ {v.custoTotalFrete.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
-                      <span className="text-[12px] text-slate-600 block font-normal">
+                      <span className="text-xs text-slate-600 block font-normal">
                         R$ {v.fretePorSaca.toFixed(2)}/sc
                       </span>
                     </td>
                     <td className="px-4 py-3 text-center">
                       <span
-                        className={`px-2.5 py-0.5 rounded-full text-[12px] font-bold ${
+                        className={`px-2.5 py-0.5 rounded-full text-xs font-bold ${
                           v.statusFila === 'ENCERRADO'
                             ? 'bg-slate-50 text-slate-600 border border-emerald-300'
                             : v.statusFila === 'EXPEDIDO_EM_TRANSITO'
@@ -443,7 +443,7 @@ export const LogisticaFretesModule: React.FC = () => {
                         <button
                           onClick={() => setModalDamdfe(v)}
                           title="Imprimir DAMDFE Oficial"
-                          className="px-2.5 py-1 bg-slate-50 hover:bg-slate-700 text-slate-900 rounded-lg text-[12px] font-semibold flex items-center gap-1 transition-all border border-emerald-300 cursor-pointer"
+                          className="px-2.5 py-1 bg-slate-50 hover:bg-slate-700 text-slate-900 rounded-lg text-xs font-semibold flex items-center gap-1 transition-all border border-emerald-300 cursor-pointer"
                         >
                           <Printer className="w-3.5 h-3.5 text-blue-700" /> DAMDFE
                         </button>
@@ -451,7 +451,7 @@ export const LogisticaFretesModule: React.FC = () => {
                           <button
                             onClick={() => handleEncerrarMdfe(v.id)}
                             title="Encerrar MDF-e no destino"
-                            className="px-2 py-1 bg-emerald-900/40 hover:bg-emerald-800 text-emerald-800 rounded-lg text-[12px] font-semibold transition-all border border-emerald-700 cursor-pointer"
+                            className="px-2 py-1 bg-emerald-900/40 hover:bg-emerald-800 text-emerald-800 rounded-lg text-xs font-semibold transition-all border border-emerald-700 cursor-pointer"
                           >
                             Baixar
                           </button>
@@ -472,7 +472,7 @@ export const LogisticaFretesModule: React.FC = () => {
               <Sparkles className="w-4 h-4 text-amber-700" />
               Calculadora ANTT (Res. 5.867)
             </h3>
-            <span className="text-[12px] font-mono bg-slate-50 px-2 py-0.5 rounded text-amber-700 border border-slate-200">
+            <span className="text-xs font-mono bg-slate-50 px-2 py-0.5 rounded text-amber-700 border border-slate-200">
               Piso Obrigatório
             </span>
           </div>
@@ -534,7 +534,7 @@ export const LogisticaFretesModule: React.FC = () => {
                 R$ {calcFreteSaca.toFixed(2)} / sc
               </span>
             </div>
-            <span className="text-[12px] text-slate-500 block">
+            <span className="text-xs text-slate-500 block">
               Equivalente a {(calcFreteTotal / 135).toFixed(1)} sacas de soja para custear o transporte
             </span>
           </div>
@@ -701,7 +701,7 @@ export const LogisticaFretesModule: React.FC = () => {
                 </div>
               </div>
 
-              <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 text-[12px] text-slate-600">
+              <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 text-xs text-slate-600">
                 O MDF-e será transmitido com averbação automática do seguro RCTR-C, registro do CIOT e autorização SEFAZ-MT.
               </div>
 
@@ -760,17 +760,17 @@ export const LogisticaFretesModule: React.FC = () => {
             <div className="border border-slate-400 p-4 rounded-xl grid grid-cols-3 gap-4">
               <div className="col-span-2 space-y-1">
                 <h3 className="font-black text-sm uppercase">FAZENDA SANTA HELENA - AGROPECUÁRIA LTDA</h3>
-                <p className="text-[12px] text-slate-600">Rodovia MT-242 Km 38 - Zona Rural - Sorriso / MT</p>
-                <p className="text-[12px] text-slate-600">CNPJ: 18.491.029/0001-88 • Inscrição Estadual: 13.489.102-9</p>
-                <p className="text-[12px] text-slate-500 font-mono mt-1">EMITENTE DO MANIFESTO DE CARGA ELETRÔNICO</p>
+                <p className="text-xs text-slate-600">Rodovia MT-242 Km 38 - Zona Rural - Sorriso / MT</p>
+                <p className="text-xs text-slate-600">CNPJ: 18.491.029/0001-88 • Inscrição Estadual: 13.489.102-9</p>
+                <p className="text-xs text-slate-500 font-mono mt-1">EMITENTE DO MANIFESTO DE CARGA ELETRÔNICO</p>
               </div>
 
               <div className="border-l border-slate-300 pl-4 text-center space-y-1">
                 <h4 className="font-black text-base text-slate-900">DAMDFE</h4>
-                <p className="text-[12px] text-slate-600 leading-tight">
+                <p className="text-xs text-slate-600 leading-tight">
                   Documento Auxiliar do Manifesto Eletrônico de Documentos Fiscais
                 </p>
-                <div className="bg-slate-100 border border-slate-300 p-1.5 rounded font-mono text-[12px] font-bold">
+                <div className="bg-slate-100 border border-slate-300 p-1.5 rounded font-mono text-xs font-bold">
                   Nº {modalDamdfe.numeroMdfe} • Série 1
                 </div>
               </div>
@@ -779,18 +779,18 @@ export const LogisticaFretesModule: React.FC = () => {
             {/* Chave de Acesso e Código de Barras */}
             <div className="border border-slate-400 p-3 rounded-xl flex items-center justify-between font-mono text-xs bg-slate-50">
               <div>
-                <span className="text-[12px] text-slate-500 block uppercase">CHAVE DE ACESSO SEFAZ</span>
+                <span className="text-xs text-slate-500 block uppercase">CHAVE DE ACESSO SEFAZ</span>
                 <span className="font-bold text-slate-900 tracking-wider">{modalDamdfe.chaveAcessoMdfe}</span>
               </div>
               <div className="text-right">
-                <span className="text-[12px] text-slate-500 block uppercase">PROTOCOLO DE AUTORIZAÇÃO</span>
+                <span className="text-xs text-slate-500 block uppercase">PROTOCOLO DE AUTORIZAÇÃO</span>
                 <span className="font-bold text-emerald-700">{modalDamdfe.protocoloAutorizacao || '151260009481029'}</span>
               </div>
             </div>
 
             {/* Dados do Transporte, Veículos e Motorista */}
             <div className="border border-slate-400 rounded-xl p-4 text-xs space-y-3">
-              <span className="font-bold text-slate-800 uppercase text-[12px] block border-b border-slate-200 pb-1">
+              <span className="font-bold text-slate-800 uppercase text-xs block border-b border-slate-200 pb-1">
                 DADOS DO CONDUTOR, VEÍCULOS E OPERAÇÃO DE TRANSPORTE
               </span>
 
@@ -807,49 +807,49 @@ export const LogisticaFretesModule: React.FC = () => {
                 </div>
               </div>
 
-              <div className="p-2.5 bg-slate-100 rounded-lg text-[12px]">
+              <div className="p-2.5 bg-slate-100 rounded-lg text-xs">
                 <p><strong>Seguro de Carga Obrigatório (RCTR-C):</strong> {modalDamdfe.seguradoraRctrc || 'Porto Seguro Cargas • Apólice 849.201 • Averbação ATTM-9410'}</p>
               </div>
             </div>
 
             {/* Documentos Fiscais Vinculados (NF-e e Romaneio) */}
             <div className="border border-slate-400 rounded-xl p-4 text-xs space-y-2">
-              <span className="font-bold text-slate-800 uppercase text-[12px] block border-b border-slate-200 pb-1">
+              <span className="font-bold text-slate-800 uppercase text-xs block border-b border-slate-200 pb-1">
                 DOCUMENTOS FISCAIS DA CARGA MANIFESTADA
               </span>
 
-              <div className="grid grid-cols-3 gap-3 font-mono text-[12px]">
+              <div className="grid grid-cols-3 gap-3 font-mono text-xs">
                 <div className="p-2 bg-slate-50 border border-slate-200 rounded">
-                  <span className="text-[12px] text-slate-500 block">DOCUMENTO FISCAL</span>
+                  <span className="text-xs text-slate-500 block">DOCUMENTO FISCAL</span>
                   <strong>{modalDamdfe.nfeVinculada || 'NF-e 001.004.128'}</strong>
                 </div>
                 <div className="p-2 bg-slate-50 border border-slate-200 rounded">
-                  <span className="text-[12px] text-slate-500 block">TICKET BALANÇA / ROMANEIO</span>
+                  <span className="text-xs text-slate-500 block">TICKET BALANÇA / ROMANEIO</span>
                   <strong>{modalDamdfe.romaneioVinculado || 'ROM-2026-416210'}</strong>
                 </div>
                 <div className="p-2 bg-slate-50 border border-slate-200 rounded">
-                  <span className="text-[12px] text-slate-500 block">PESO LÍQUIDO TRANSPORTADO</span>
+                  <span className="text-xs text-slate-500 block">PESO LÍQUIDO TRANSPORTADO</span>
                   <strong>{modalDamdfe.pesoCargaTon.toFixed(1)} t ({modalDamdfe.sacas60kg || ((modalDamdfe.pesoCargaTon * 1000) / 60).toFixed(0)} sc)</strong>
                 </div>
               </div>
 
-              <p className="text-[12px] text-slate-600 pt-1">
+              <p className="text-xs text-slate-600 pt-1">
                 <strong>Percurso:</strong> {modalDamdfe.municipioOrigem || 'Sorriso/MT'} ➔ {modalDamdfe.municipioDestino || 'Terminal Ferroviário Rondonópolis/MT'} ({modalDamdfe.distanciaKm} km)
               </p>
             </div>
 
             {/* Rodapé com QR Code e Validação SEFAZ */}
-            <div className="border-t border-slate-300 pt-4 flex items-center justify-between text-[12px]">
+            <div className="border-t border-slate-300 pt-4 flex items-center justify-between text-xs">
               <div className="flex items-center gap-3">
                 <QrCode className="w-14 h-14 text-slate-800 shrink-0" />
                 <div>
                   <p className="font-bold">CONSULTA NACIONAL DE AUTENTICIDADE</p>
-                  <p className="text-[12px] text-slate-500 font-mono">https://dfe-portal.svrs.rs.gov.br/mdfe/consulta</p>
-                  <p className="text-[12px] text-slate-500">Documento impresso em {new Date().toLocaleString('pt-BR')}</p>
+                  <p className="text-xs text-slate-500 font-mono">https://dfe-portal.svrs.rs.gov.br/mdfe/consulta</p>
+                  <p className="text-xs text-slate-500">Documento impresso em {new Date().toLocaleString('pt-BR')}</p>
                 </div>
               </div>
 
-              <div className="text-right text-[12px] text-slate-600 space-y-0.5">
+              <div className="text-right text-xs text-slate-600 space-y-0.5">
                 <p>FISCALIZAÇÃO DE TRÂNSITO DE CARGAS ANTT / SEFAZ</p>
                 <p className="font-mono font-bold text-slate-800">AUTORIZADO PARA CIRCULAÇÃO EM TODO O TERRITÓRIO NACIONAL</p>
               </div>

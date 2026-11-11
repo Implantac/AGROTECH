@@ -189,14 +189,14 @@ export const BananiculturaClimatizadaModule: React.FC = () => {
 
           <div className="flex items-center gap-3">
             <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-center min-w-[140px] shadow-inner">
-              <span className="text-[12px] font-bold text-slate-600 uppercase tracking-wider block">Área Ativa</span>
+              <span className="text-xs font-bold text-slate-600 uppercase tracking-wider block">Área Ativa</span>
               <span className="text-xl font-black text-amber-700">45 ha</span>
-              <span className="text-[12px] text-slate-600 block mt-0.5">3 Talhões Comerciais</span>
+              <span className="text-xs text-slate-600 block mt-0.5">3 Talhões Comerciais</span>
             </div>
             <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-center min-w-[150px] shadow-inner">
-              <span className="text-[12px] font-bold text-slate-600 uppercase tracking-wider block">Faturamento Estimado</span>
+              <span className="text-xs font-bold text-slate-600 uppercase tracking-wider block">Faturamento Estimado</span>
               <span className="text-xl font-black text-emerald-700">R$ 5,57M</span>
-              <span className="text-[12px] text-emerald-700/80 block mt-0.5">70% Exportação</span>
+              <span className="text-xs text-emerald-700/80 block mt-0.5">70% Exportação</span>
             </div>
           </div>
         </div>
@@ -210,7 +210,7 @@ export const BananiculturaClimatizadaModule: React.FC = () => {
             <ShieldCheck className="w-4 h-4 text-emerald-700" />
           </div>
           <div className="text-2xl font-black text-slate-900">4.8%</div>
-          <div className="text-[12px] text-emerald-700 font-medium mt-1 flex items-center gap-1">
+          <div className="text-xs text-emerald-700 font-medium mt-1 flex items-center gap-1">
             <CheckCircle2 className="w-3.5 h-3.5" />
             Meta &lt; 10.0% • Risco Mínimo de Desfolha
           </div>
@@ -222,7 +222,7 @@ export const BananiculturaClimatizadaModule: React.FC = () => {
             <Leaf className="w-4 h-4 text-amber-700" />
           </div>
           <div className="text-2xl font-black text-slate-900">9.5 folhas</div>
-          <div className="text-[12px] text-amber-700 font-medium mt-1 flex items-center gap-1">
+          <div className="text-xs text-amber-700 font-medium mt-1 flex items-center gap-1">
             <CheckCircle2 className="w-3.5 h-3.5" />
             Exigência Export: &ge; 8.0 folhas ativas
           </div>
@@ -234,7 +234,7 @@ export const BananiculturaClimatizadaModule: React.FC = () => {
             <Thermometer className="w-4 h-4 text-sky-700" />
           </div>
           <div className="text-2xl font-black text-slate-900">2.640 cx</div>
-          <div className="text-[12px] text-sky-700 font-medium mt-1">
+          <div className="text-xs text-sky-700 font-medium mt-1">
             Temp. 15.5°C • Sem Chilling Injury (&gt;12.5°C)
           </div>
         </div>
@@ -245,7 +245,7 @@ export const BananiculturaClimatizadaModule: React.FC = () => {
             <DollarSign className="w-4 h-4 text-emerald-700" />
           </div>
           <div className="text-2xl font-black text-emerald-700">R$ 75.900,00</div>
-          <div className="text-[12px] text-slate-600 font-medium mt-1">
+          <div className="text-xs text-slate-600 font-medium mt-1">
             Custo: R$ 48k/ha • Lucro Líquido R$ 3,41M
           </div>
         </div>
@@ -339,7 +339,7 @@ export const BananiculturaClimatizadaModule: React.FC = () => {
                     <tr key={parc.id} className="hover:bg-slate-50/80 transition-colors">
                       <td className="py-3.5 px-3">
                         <div className="font-bold text-slate-900">{parc.talhao}</div>
-                        <div className="text-[12px] text-amber-700/90">{parc.variedade}</div>
+                        <div className="text-xs text-amber-700/90">{parc.variedade}</div>
                       </td>
                       <td className="py-3.5 px-3 text-slate-900 font-mono">{parc.areaHa} ha</td>
                       <td className="py-3.5 px-3 text-slate-900 font-mono">{parc.densidadeTouceirasHa} plantas/ha</td>
@@ -357,12 +357,12 @@ export const BananiculturaClimatizadaModule: React.FC = () => {
                       </td>
                       <td className="py-3.5 px-3">
                         {parc.statusSigatoka === 'CONTROLADO' && (
-                          <span className="px-2.5 py-1 rounded-full text-[12px] font-bold bg-emerald-500/20 text-emerald-700 border border-emerald-500/30">
+                          <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-700 border border-emerald-500/30">
                             Controlado (&lt;6%)
                           </span>
                         )}
                         {parc.statusSigatoka === 'ALERTA_PREVENTIVO' && (
-                          <span className="px-2.5 py-1 rounded-full text-[12px] font-bold bg-amber-500/20 text-amber-700 border border-amber-500/30">
+                          <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-500/20 text-amber-700 border border-amber-500/30">
                             Alerta Preventivo (&gt;8%)
                           </span>
                         )}
@@ -510,26 +510,26 @@ export const BananiculturaClimatizadaModule: React.FC = () => {
                   <div key={c.id} className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
                     <div className="flex items-center justify-between">
                       <span className="font-bold text-slate-900 text-sm">{c.camara}</span>
-                      <span className="px-2 py-0.5 text-[12px] font-bold rounded bg-cyan-500/20 text-sky-700 border border-cyan-500/30">
+                      <span className="px-2 py-0.5 text-xs font-bold rounded bg-cyan-500/20 text-sky-700 border border-cyan-500/30">
                         {c.statusProcesso}
                       </span>
                     </div>
 
                     <div className="grid grid-cols-3 gap-2 text-center text-xs">
                       <div className="p-2 rounded-lg bg-white border border-slate-200">
-                        <span className="text-[12px] text-slate-600 block">Temperatura</span>
+                        <span className="text-xs text-slate-600 block">Temperatura</span>
                         <span className="font-mono font-bold text-slate-900 text-sm">{c.temperaturaAtualC}°C</span>
-                        <span className="text-[12px] text-emerald-700 block">&gt; 12.5°C Seguro</span>
+                        <span className="text-xs text-emerald-700 block">&gt; 12.5°C Seguro</span>
                       </div>
                       <div className="p-2 rounded-lg bg-white border border-slate-200">
-                        <span className="text-[12px] text-slate-600 block">Umidade (UR)</span>
+                        <span className="text-xs text-slate-600 block">Umidade (UR)</span>
                         <span className="font-mono font-bold text-slate-900 text-sm">{c.umidadeRelativaPct}%</span>
-                        <span className="text-[12px] text-sky-700 block">Anti-murchamento</span>
+                        <span className="text-xs text-sky-700 block">Anti-murchamento</span>
                       </div>
                       <div className="p-2 rounded-lg bg-white border border-slate-200">
-                        <span className="text-[12px] text-slate-600 block">Gás C₂H₄</span>
+                        <span className="text-xs text-slate-600 block">Gás C₂H₄</span>
                         <span className="font-mono font-bold text-slate-900 text-sm">{c.etilenoPpm} ppm</span>
-                        <span className="text-[12px] text-amber-700 block">Dosagem Oficial</span>
+                        <span className="text-xs text-amber-700 block">Dosagem Oficial</span>
                       </div>
                     </div>
 
@@ -537,7 +537,7 @@ export const BananiculturaClimatizadaModule: React.FC = () => {
                       {loesecke.desc}
                     </div>
 
-                    <div className="flex justify-between items-center text-[12px] text-slate-600 pt-1 border-t border-slate-200/80">
+                    <div className="flex justify-between items-center text-xs text-slate-600 pt-1 border-t border-slate-200/80">
                       <span>Carga: {c.capacidadeCaixas} caixas (20 kg)</span>
                       <span>CO₂ atual: {c.co2Ppm} ppm</span>
                     </div>
@@ -558,7 +558,7 @@ export const BananiculturaClimatizadaModule: React.FC = () => {
                 return (
                   <div key={grau} className={`p-3 rounded-xl border text-center text-xs space-y-1 ${item.cor}`}>
                     <div className="font-black text-lg">Grau {grau}</div>
-                    <div className="text-[12px] leading-tight opacity-90">{item.desc.split('•')[1]}</div>
+                    <div className="text-xs leading-tight opacity-90">{item.desc.split('•')[1]}</div>
                   </div>
                 );
               })}
@@ -665,35 +665,35 @@ export const BananiculturaClimatizadaModule: React.FC = () => {
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Volume Total</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Volume Total</span>
                 <span className="font-mono font-bold text-slate-900 text-base">
                   {(metricasSimuladas.producaoTotalKg / 1000).toLocaleString()} ton
                 </span>
-                <span className="text-[12px] text-slate-600 block">{metricasSimuladas.totalCaixas20kg.toLocaleString()} caixas</span>
+                <span className="text-xs text-slate-600 block">{metricasSimuladas.totalCaixas20kg.toLocaleString()} caixas</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Caixas Export</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Caixas Export</span>
                 <span className="font-mono font-bold text-emerald-700 text-base">
                   {metricasSimuladas.caixasExportacao.toLocaleString()} cx
                 </span>
-                <span className="text-[12px] text-emerald-700/80 block">Prêmio Alto</span>
+                <span className="text-xs text-emerald-700/80 block">Prêmio Alto</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Receita Bruta</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Receita Bruta</span>
                 <span className="font-mono font-bold text-slate-900 text-base">
                   R$ {(metricasSimuladas.receitaTotal / 1000000).toFixed(2)}M
                 </span>
-                <span className="text-[12px] text-slate-600 block">Nacional + Export</span>
+                <span className="text-xs text-slate-600 block">Nacional + Export</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Lucro Líquido</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Lucro Líquido</span>
                 <span className="font-mono font-bold text-emerald-700 text-base">
                   R$ {(metricasSimuladas.margemLiquidaTotal / 1000000).toFixed(2)}M
                 </span>
-                <span className="text-[12px] text-emerald-700/80 block">Margem Plena</span>
+                <span className="text-xs text-emerald-700/80 block">Margem Plena</span>
               </div>
             </div>
 

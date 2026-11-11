@@ -171,7 +171,7 @@ export const BovinoculturaLeiteModule: React.FC = () => {
             {leiteMetrics.producaoDiariaLitros.toLocaleString('pt-BR', { maximumFractionDigits: 0 })}{' '}
             <span className="text-xs font-normal text-slate-600">L/dia</span>
           </div>
-          <p className="text-[12px] text-slate-500 mt-1">
+          <p className="text-xs text-slate-500 mt-1">
             Média: {leiteMetrics.mediaLitrosPorVaca.toFixed(1)} L/vaca/dia em {leiteMetrics.totalVacasLactacao} vacas em lactação.
           </p>
         </div>
@@ -186,7 +186,7 @@ export const BovinoculturaLeiteModule: React.FC = () => {
             R$ {leiteMetrics.iofcVacaDia.toFixed(2)}{' '}
             <span className="text-xs font-normal text-slate-600">/ vaca / dia</span>
           </div>
-          <p className="text-[12px] text-slate-500 mt-1">
+          <p className="text-xs text-slate-500 mt-1">
             Receita: R$ {(leiteMetrics.mediaLitrosPorVaca * leiteMetrics.precoEfetivoLitro).toFixed(2)} vs R$ {leiteMetrics.custoMedioVacaDia.toFixed(2)} ração.
           </p>
         </div>
@@ -200,7 +200,7 @@ export const BovinoculturaLeiteModule: React.FC = () => {
           <div className="text-2xl font-black mt-2 font-mono text-amber-700">
             R$ {leiteMetrics.faturamentoMensalReais.toLocaleString('pt-BR', { maximumFractionDigits: 0 })}
           </div>
-          <p className="text-[12px] text-slate-500 mt-1">
+          <p className="text-xs text-slate-500 mt-1">
             Preço efetivo: R$ {leiteMetrics.precoEfetivoLitro.toFixed(2)}/L (inclui +R$ {bonusQualidadeReais.toFixed(2)} bônus).
           </p>
         </div>
@@ -215,7 +215,7 @@ export const BovinoculturaLeiteModule: React.FC = () => {
             {Math.round(leiteMetrics.mediaCcs / 1000)}k{' '}
             <span className="text-xs font-normal text-slate-600">CCS • {Math.round(leiteMetrics.mediaCbt / 1000)}k CBT</span>
           </div>
-          <p className="text-[12px] text-slate-500 mt-1">
+          <p className="text-xs text-slate-500 mt-1">
             100% conforme: CCS &lt; 400k cel/mL e CBT &lt; 100k UFC/mL.
           </p>
         </div>
@@ -256,14 +256,14 @@ export const BovinoculturaLeiteModule: React.FC = () => {
                         {l.id}
                       </span>
                       <h4 className="text-xs font-bold text-slate-900">{l.nome}</h4>
-                      <span className="text-[12px] text-slate-600 font-mono">({l.raca})</span>
+                      <span className="text-xs text-slate-600 font-mono">({l.raca})</span>
                     </div>
-                    <span className="px-2 py-0.5 rounded bg-cyan-500/20 text-sky-800 text-[12px] font-mono border border-cyan-500/30">
+                    <span className="px-2 py-0.5 rounded bg-cyan-500/20 text-sky-800 text-xs font-mono border border-cyan-500/30">
                       {l.sistemaOrdenha.replace(/_/g, ' ')}
                     </span>
                   </div>
 
-                  <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-900 text-[12px] font-mono text-slate-600">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-900 text-xs font-mono text-slate-600">
                     <span>Vacas: <strong className="text-white">{l.vacasLactacao} cab</strong> (DEL {l.delMedioDias}d)</span>
                     <span>Produção: <strong className="text-sky-400">{l.producaoMediaLitroDia} L/vaca</strong></span>
                     <span>Sólidos: <strong className="text-amber-700">{l.gorduraPct}% Gord • {l.proteinaPct}% Prot</strong></span>

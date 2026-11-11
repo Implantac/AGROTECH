@@ -289,7 +289,7 @@ export const PerdasColheitaModule: React.FC = () => {
                   <div className="text-lg font-bold text-slate-800 mt-1">
                     {selecionada.perdaPreColheitaScHa} sc/ha
                   </div>
-                  <div className="text-[12px] text-slate-400 mt-0.5">Vagens caídas antes da ceifa</div>
+                  <div className="text-xs text-slate-400 mt-0.5">Vagens caídas antes da ceifa</div>
                 </div>
 
                 <div className="p-3 bg-white border border-slate-200 rounded-lg">
@@ -297,7 +297,7 @@ export const PerdasColheitaModule: React.FC = () => {
                   <div className="text-lg font-bold text-amber-700 mt-1">
                     {selecionada.perdaPlataformaScHa} sc/ha
                   </div>
-                  <div className="text-[12px] text-slate-400 mt-0.5">Molinete e navalhas de corte</div>
+                  <div className="text-xs text-slate-400 mt-0.5">Molinete e navalhas de corte</div>
                 </div>
 
                 <div className="p-3 bg-white border border-slate-200 rounded-lg">
@@ -305,7 +305,7 @@ export const PerdasColheitaModule: React.FC = () => {
                   <div className="text-lg font-bold text-rose-700 mt-1">
                     {selecionada.perdaInternaScHa} sc/ha
                   </div>
-                  <div className="text-[12px] text-slate-400 mt-0.5">Rotor axial, côncavo e vento</div>
+                  <div className="text-xs text-slate-400 mt-0.5">Rotor axial, côncavo e vento</div>
                 </div>
               </div>
 
@@ -332,7 +332,7 @@ export const PerdasColheitaModule: React.FC = () => {
                     style={{ width: `${(selecionada.perdaInternaScHa / perdaTotalScHa) * 100}%` }}
                   />
                 </div>
-                <div className="flex justify-between text-[12px] text-slate-500">
+                <div className="flex justify-between text-xs text-slate-500">
                   <span>Cinza: Pré-colheita</span>
                   <span>Amarelo: Plataforma</span>
                   <span>Vermelho: Mecanismos Internos</span>
@@ -377,7 +377,7 @@ export const PerdasColheitaModule: React.FC = () => {
                   onChange={(e) => setRotacaoRotor(Number(e.target.value))}
                   className="w-full accent-amber-600 bg-slate-200 rounded-lg h-2 cursor-pointer"
                 />
-                <div className="flex justify-between text-[12px] text-slate-400">
+                <div className="flex justify-between text-xs text-slate-400">
                   <span>420 RPM</span>
                   <span>Faixa Recomendada: 520 - 620 RPM</span>
                   <span>750 RPM</span>
@@ -399,7 +399,7 @@ export const PerdasColheitaModule: React.FC = () => {
                   onChange={(e) => setAberturaConcavo(Number(e.target.value))}
                   className="w-full accent-amber-600 bg-slate-200 rounded-lg h-2 cursor-pointer"
                 />
-                <div className="flex justify-between text-[12px] text-slate-400">
+                <div className="flex justify-between text-xs text-slate-400">
                   <span>14 mm (Fechado)</span>
                   <span>24 mm (Ideal)</span>
                   <span>35 mm (Aberto)</span>
@@ -421,7 +421,7 @@ export const PerdasColheitaModule: React.FC = () => {
                   onChange={(e) => setRotacaoVentilador(Number(e.target.value))}
                   className="w-full accent-amber-600 bg-slate-200 rounded-lg h-2 cursor-pointer"
                 />
-                <div className="flex justify-between text-[12px] text-slate-400">
+                <div className="flex justify-between text-xs text-slate-400">
                   <span>800 RPM</span>
                   <span>900 - 960 RPM</span>
                   <span>1150 RPM</span>
@@ -443,7 +443,7 @@ export const PerdasColheitaModule: React.FC = () => {
                   onChange={(e) => setVelocidadeKmH(Number(e.target.value))}
                   className="w-full accent-amber-600 bg-slate-200 rounded-lg h-2 cursor-pointer"
                 />
-                <div className="flex justify-between text-[12px] text-slate-400">
+                <div className="flex justify-between text-xs text-slate-400">
                   <span>4.0 km/h</span>
                   <span>5.5 - 6.5 km/h</span>
                   <span>9.0 km/h</span>

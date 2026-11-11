@@ -126,7 +126,7 @@ export const RemineralizadoresRochagemModule: React.FC = () => {
               Laudo Mineral MAPA
             </button>
             <div className="text-right pl-4 border-l border-slate-200 hidden sm:block">
-              <div className="text-[12px] text-slate-500">ROI Trienal</div>
+              <div className="text-xs text-slate-500">ROI Trienal</div>
               <div className="text-lg font-bold text-emerald-700">+{roiTrienalPct}%</div>
             </div>
           </div>
@@ -247,7 +247,7 @@ export const RemineralizadoresRochagemModule: React.FC = () => {
                   <div className="text-lg font-bold text-emerald-700 mt-1">
                     {fonteSelecionada.teorK2Opct}%
                   </div>
-                  <div className="text-[12px] text-slate-400 mt-0.5">{aporteTotalK2O} kg/ha K₂O total</div>
+                  <div className="text-xs text-slate-400 mt-0.5">{aporteTotalK2O} kg/ha K₂O total</div>
                 </div>
 
                 <div className="p-3 bg-white border border-slate-200 rounded-lg">
@@ -255,7 +255,7 @@ export const RemineralizadoresRochagemModule: React.FC = () => {
                   <div className="text-lg font-bold text-sky-700 mt-1">
                     {fonteSelecionada.teorSiO2pct}%
                   </div>
-                  <div className="text-[12px] text-slate-400 mt-0.5">Fortalece colmos e folhas</div>
+                  <div className="text-xs text-slate-400 mt-0.5">Fortalece colmos e folhas</div>
                 </div>
 
                 <div className="p-3 bg-white border border-slate-200 rounded-lg">
@@ -263,7 +263,7 @@ export const RemineralizadoresRochagemModule: React.FC = () => {
                   <div className="text-lg font-bold text-slate-900 mt-1">
                     {(fonteSelecionada.teorCaOpct + fonteSelecionada.teorMgOpct).toFixed(1)}%
                   </div>
-                  <div className="text-[12px] text-slate-400 mt-0.5">{aporteTotalCaMg} kg/ha CaO+MgO</div>
+                  <div className="text-xs text-slate-400 mt-0.5">{aporteTotalCaMg} kg/ha CaO+MgO</div>
                 </div>
 
                 <div className="p-3 bg-white border border-slate-200 rounded-lg">
@@ -271,7 +271,7 @@ export const RemineralizadoresRochagemModule: React.FC = () => {
                   <div className="text-lg font-bold text-amber-700 mt-1">
                     {fonteSelecionada.passanteMalha100Pct}%
                   </div>
-                  <div className="text-[12px] text-slate-400 mt-0.5">Fração ultrafina reativa</div>
+                  <div className="text-xs text-slate-400 mt-0.5">Fração ultrafina reativa</div>
                 </div>
               </div>
 
@@ -365,7 +365,7 @@ export const RemineralizadoresRochagemModule: React.FC = () => {
                 <span className="font-semibold text-slate-900">Retorno sobre Investimento (ROI):</span>
                 <div className="text-right">
                   <div className="text-base font-bold text-emerald-700">+{roiTrienalPct}%</div>
-                  <div className="text-[12px] text-emerald-800">
+                  <div className="text-xs text-emerald-800">
                     Lucro de R$ {(beneficioTrienioPorHa - investimentoTotalHa).toFixed(2)}/ha em 3 safras
                   </div>
                 </div>

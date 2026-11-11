@@ -135,14 +135,14 @@ export const PalmaForrageiraSemiAridoModule: React.FC = () => {
 
           <div className="flex items-center gap-3">
             <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-center min-w-[130px] shadow-inner">
-              <span className="text-[12px] font-bold text-slate-600 uppercase tracking-wider block">Área Implantada</span>
+              <span className="text-xs font-bold text-slate-600 uppercase tracking-wider block">Área Implantada</span>
               <span className="text-xl font-black text-lime-400">20 ha</span>
-              <span className="text-[12px] text-slate-600 block mt-0.5">Superadensado</span>
+              <span className="text-xs text-slate-600 block mt-0.5">Superadensado</span>
             </div>
             <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-center min-w-[145px] shadow-inner">
-              <span className="text-[12px] font-bold text-slate-600 uppercase tracking-wider block">Segurança Hídrica</span>
+              <span className="text-xs font-bold text-slate-600 uppercase tracking-wider block">Segurança Hídrica</span>
               <span className="text-xl font-black text-sky-700">3,22M Litros</span>
-              <span className="text-[12px] text-sky-700/80 block mt-0.5">Água Vegetal Nativa</span>
+              <span className="text-xs text-sky-700/80 block mt-0.5">Água Vegetal Nativa</span>
             </div>
           </div>
         </div>
@@ -156,7 +156,7 @@ export const PalmaForrageiraSemiAridoModule: React.FC = () => {
             <Leaf className="w-4 h-4 text-lime-400" />
           </div>
           <div className="text-2xl font-black text-slate-900">3.600 ton MV</div>
-          <div className="text-[12px] text-lime-400 font-medium mt-1 flex items-center gap-1">
+          <div className="text-xs text-lime-400 font-medium mt-1 flex items-center gap-1">
             <CheckCircle2 className="w-3.5 h-3.5" />
             378 ton de Matéria Seca Nobre (10.5% MS)
           </div>
@@ -168,7 +168,7 @@ export const PalmaForrageiraSemiAridoModule: React.FC = () => {
             <Calendar className="w-4 h-4 text-amber-700" />
           </div>
           <div className="text-2xl font-black text-amber-700">857 dias</div>
-          <div className="text-[12px] text-slate-600 font-medium mt-1">
+          <div className="text-xs text-slate-600 font-medium mt-1">
             Garantia para 120 vacas @ 35 kg/dia
           </div>
         </div>
@@ -179,7 +179,7 @@ export const PalmaForrageiraSemiAridoModule: React.FC = () => {
             <ShieldCheck className="w-4 h-4 text-emerald-700" />
           </div>
           <div className="text-2xl font-black text-emerald-700">100% Blindado</div>
-          <div className="text-[12px] text-emerald-700/80 font-medium mt-1">
+          <div className="text-xs text-emerald-700/80 font-medium mt-1">
             Clones Imunes (OEM & IPA Sertânia)
           </div>
         </div>
@@ -190,7 +190,7 @@ export const PalmaForrageiraSemiAridoModule: React.FC = () => {
             <DollarSign className="w-4 h-4 text-emerald-700" />
           </div>
           <div className="text-2xl font-black text-emerald-700">R$ 622.000,00</div>
-          <div className="text-[12px] text-slate-600 font-medium mt-1">
+          <div className="text-xs text-slate-600 font-medium mt-1">
             vs Compra Externa de Silagem de Milho
           </div>
         </div>
@@ -279,7 +279,7 @@ export const PalmaForrageiraSemiAridoModule: React.FC = () => {
                     <tr key={t.id} className="hover:bg-slate-50/80 transition-colors">
                       <td className="py-3.5 px-3">
                         <div className="font-bold text-slate-900">{t.identificacao}</div>
-                        <div className="text-[12px] text-slate-600 font-mono">{t.id}</div>
+                        <div className="text-xs text-slate-600 font-mono">{t.id}</div>
                       </td>
                       <td className="py-3.5 px-3 font-bold text-lime-300">{t.cultivar}</td>
                       <td className="py-3.5 px-3 font-mono text-slate-900">{t.areaHa} ha</td>
@@ -287,7 +287,7 @@ export const PalmaForrageiraSemiAridoModule: React.FC = () => {
                       <td className="py-3.5 px-3 font-mono text-slate-900">{t.idadeMeses} meses</td>
                       <td className="py-3.5 px-3 font-mono font-bold text-slate-900">{t.produtividadeEstimadaTonHa} ton/ha</td>
                       <td className="py-3.5 px-3">
-                        <span className="px-2 py-0.5 rounded font-bold text-[12px] bg-emerald-500/20 text-emerald-800 border border-emerald-500/30">
+                        <span className="px-2 py-0.5 rounded font-bold text-xs bg-emerald-500/20 text-emerald-800 border border-emerald-500/30">
                           {t.resistenciaCochonilhaCarmim}
                         </span>
                       </td>
@@ -320,7 +320,7 @@ export const PalmaForrageiraSemiAridoModule: React.FC = () => {
               <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex justify-between items-center">
                 <div>
                   <span className="font-bold text-slate-900 block">Palma Forrageira Picada no Cocho</span>
-                  <span className="text-slate-600 text-[12px]">Aporte de energia (NDT 65%) e água biológica</span>
+                  <span className="text-slate-600 text-xs">Aporte de energia (NDT 65%) e água biológica</span>
                 </div>
                 <span className="font-mono font-bold text-lime-400 text-sm">65% da Dieta</span>
               </div>
@@ -328,7 +328,7 @@ export const PalmaForrageiraSemiAridoModule: React.FC = () => {
               <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex justify-between items-center">
                 <div>
                   <span className="font-bold text-slate-900 block">Fonte de Fibra Efetiva (Feno Buffel / Silagem Sorgo)</span>
-                  <span className="text-slate-600 text-[12px]">Estímulo à ruminação e motilidade do rúmen</span>
+                  <span className="text-slate-600 text-xs">Estímulo à ruminação e motilidade do rúmen</span>
                 </div>
                 <span className="font-mono font-bold text-amber-700 text-sm">25% da Dieta</span>
               </div>
@@ -336,7 +336,7 @@ export const PalmaForrageiraSemiAridoModule: React.FC = () => {
               <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex justify-between items-center">
                 <div>
                   <span className="font-bold text-slate-900 block">Mistura Ureia Agrícola + Sulfato de Amônio (9:1)</span>
-                  <span className="text-slate-600 text-[12px]">Correção da proteína bruta (eleva de 4% para 12% PB)</span>
+                  <span className="text-slate-600 text-xs">Correção da proteína bruta (eleva de 4% para 12% PB)</span>
                 </div>
                 <span className="font-mono font-bold text-sky-700 text-sm">1.0% Mistura</span>
               </div>
@@ -344,7 +344,7 @@ export const PalmaForrageiraSemiAridoModule: React.FC = () => {
               <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex justify-between items-center">
                 <div>
                   <span className="font-bold text-slate-900 block">Farelo Proteico (Soja ou Algodão) + Sal Mineral</span>
-                  <span className="text-slate-600 text-[12px]">Nutrição completa para vacas leiteiras de 18 L/dia</span>
+                  <span className="text-slate-600 text-xs">Nutrição completa para vacas leiteiras de 18 L/dia</span>
                 </div>
                 <span className="font-mono font-bold text-emerald-700 text-sm">9.0% da Dieta</span>
               </div>
@@ -363,12 +363,12 @@ export const PalmaForrageiraSemiAridoModule: React.FC = () => {
             <div className="space-y-2 text-xs">
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
                 <span className="font-bold text-slate-900 block">Corte e Picagem Imediata</span>
-                <span className="text-slate-600 text-[12px]">Picar a palma em picadeira mecânica no dia do fornecimento. Evitar deixar a massa verde fermentando em pilhas expostas ao sol forte do Sertão.</span>
+                <span className="text-slate-600 text-xs">Picar a palma em picadeira mecânica no dia do fornecimento. Evitar deixar a massa verde fermentando em pilhas expostas ao sol forte do Sertão.</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
                 <span className="font-bold text-slate-900 block">Homogeneização da Ureia</span>
-                <span className="text-slate-600 text-[12px]">Dissolver a ureia prévia em água e regar sobre o feno triturado antes de misturar à palma, garantindo ingestão uniforme por todos os animais da baia.</span>
+                <span className="text-slate-600 text-xs">Dissolver a ureia prévia em água e regar sobre o feno triturado antes de misturar à palma, garantindo ingestão uniforme por todos os animais da baia.</span>
               </div>
             </div>
           </div>
@@ -389,21 +389,21 @@ export const PalmaForrageiraSemiAridoModule: React.FC = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Água Total Armazenada</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Água Total Armazenada</span>
                 <span className="text-2xl font-black text-sky-700 font-mono">3.222.000 L</span>
-                <span className="text-[12px] text-slate-600 block">Equivalente a 200 caminhões-pipa</span>
+                <span className="text-xs text-slate-600 block">Equivalente a 200 caminhões-pipa</span>
               </div>
 
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Água Ingerida / Vaca / Dia</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Água Ingerida / Vaca / Dia</span>
                 <span className="text-2xl font-black text-slate-900 font-mono">31.3 Litros</span>
-                <span className="text-[12px] text-emerald-700 block">Redução de 45% na ida ao bebedouro</span>
+                <span className="text-xs text-emerald-700 block">Redução de 45% na ida ao bebedouro</span>
               </div>
 
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Eficiência de Uso da Chuva</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Eficiência de Uso da Chuva</span>
                 <span className="text-2xl font-black text-lime-400 font-mono">18.5 kg MS/mm</span>
-                <span className="text-[12px] text-slate-600 block">3x mais eficiente que gramíneas</span>
+                <span className="text-xs text-slate-600 block">3x mais eficiente que gramíneas</span>
               </div>
             </div>
           </div>
@@ -508,35 +508,35 @@ export const PalmaForrageiraSemiAridoModule: React.FC = () => {
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Massa Verde Total</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Massa Verde Total</span>
                 <span className="font-mono font-bold text-slate-900 text-base">
                   {metricasPalma.producaoMassaVerdeTon.toLocaleString()} ton
                 </span>
-                <span className="text-[12px] text-slate-600 block">{metricasPalma.producaoMateriaSecaTon} t MS</span>
+                <span className="text-xs text-slate-600 block">{metricasPalma.producaoMateriaSecaTon} t MS</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Autonomia Seca</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Autonomia Seca</span>
                 <span className="font-mono font-bold text-amber-700 text-base">
                   {metricasPalma.diasSegurancaForrageira} dias
                 </span>
-                <span className="text-[12px] text-amber-700/80 block">Segurança Total</span>
+                <span className="text-xs text-amber-700/80 block">Segurança Total</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Valor da Forragem</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Valor da Forragem</span>
                 <span className="font-mono font-bold text-slate-900 text-base">
                   R$ {(metricasPalma.valorEconomicoBiomassa / 1000).toFixed(0)}k
                 </span>
-                <span className="text-[12px] text-slate-600 block">Equivalente Silagem</span>
+                <span className="text-xs text-slate-600 block">Equivalente Silagem</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Economia Líquida</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Economia Líquida</span>
                 <span className="font-mono font-bold text-emerald-700 text-base">
                   R$ {(metricasPalma.economiaLiquidaForragem / 1000).toFixed(0)}k
                 </span>
-                <span className="text-[12px] text-emerald-700/80 block">Economia Real</span>
+                <span className="text-xs text-emerald-700/80 block">Economia Real</span>
               </div>
             </div>
 

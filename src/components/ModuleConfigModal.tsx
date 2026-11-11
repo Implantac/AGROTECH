@@ -162,7 +162,7 @@ export const ModuleConfigModal: React.FC<ModuleConfigModalProps> = ({
                 <h2 className="text-base sm:text-lg font-bold tracking-tight text-slate-900">
                   Configuração Modular de Atividades & Módulos
                 </h2>
-                <span className="px-2 py-0.5 text-[12px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300 rounded-full">
+                <span className="px-2 py-0.5 text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-300 rounded-full">
                   Atividade do Cliente
                 </span>
               </div>
@@ -227,7 +227,7 @@ export const ModuleConfigModal: React.FC<ModuleConfigModalProps> = ({
           >
             <span>2. Culturas & Criações ({AVAILABLE_CULTURES.length})</span>
             {config.selectedCultures.length > 0 && (
-              <span className="px-1.5 py-0.2 bg-emerald-100 text-emerald-800 text-[12px] rounded-full border border-emerald-300 font-bold">
+              <span className="px-1.5 py-0.2 bg-emerald-100 text-emerald-800 text-xs rounded-full border border-emerald-300 font-bold">
                 {config.selectedCultures.length}
               </span>
             )}
@@ -276,7 +276,7 @@ export const ModuleConfigModal: React.FC<ModuleConfigModalProps> = ({
                             <span className="text-2xl">{prof.icon}</span>
                             <div>
                               <h3 className="font-bold text-sm text-slate-900">{prof.name}</h3>
-                              <span className="text-[12px] font-bold text-emerald-800 uppercase tracking-wider">
+                              <span className="text-xs font-bold text-emerald-800 uppercase tracking-wider">
                                 {prof.badge}
                               </span>
                             </div>
@@ -293,7 +293,7 @@ export const ModuleConfigModal: React.FC<ModuleConfigModalProps> = ({
                         </p>
                       </div>
 
-                      <div className="pt-2 border-t border-slate-200 flex items-center justify-between text-[12px] text-slate-500">
+                      <div className="pt-2 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500">
                         <span>
                           {prof.defaultModules.includes('*')
                             ? '135 módulos ativos'
@@ -339,7 +339,7 @@ export const ModuleConfigModal: React.FC<ModuleConfigModalProps> = ({
                         <span className="text-xl shrink-0">{cult.icon}</span>
                         <div className="truncate">
                           <p className="font-bold text-xs text-slate-900 truncate">{cult.name}</p>
-                          <p className="text-[12px] text-slate-500 capitalize">{cult.category.toLowerCase()}</p>
+                          <p className="text-xs text-slate-500 capitalize">{cult.category.toLowerCase()}</p>
                         </div>
                       </div>
 
@@ -384,8 +384,8 @@ export const ModuleConfigModal: React.FC<ModuleConfigModalProps> = ({
                 </div>
 
                 {/* Filtro por categoria */}
-                <div className="flex items-center gap-1.5 overflow-x-auto w-full sm:w-auto text-[12px]">
-                  <span className="text-slate-500 font-bold uppercase text-[12px]">Categoria:</span>
+                <div className="flex items-center gap-1.5 overflow-x-auto w-full sm:w-auto text-xs">
+                  <span className="text-slate-500 font-bold uppercase text-xs">Categoria:</span>
                   {(['TODOS', 'CAMPO', 'FROTA', 'MERCADO', 'FISCAL', 'PECUARIA'] as const).map(
                     (cat) => (
                       <button
@@ -439,17 +439,17 @@ export const ModuleConfigModal: React.FC<ModuleConfigModalProps> = ({
                               {mod.name}
                             </span>
                             {mod.badge && (
-                              <span className="px-1.5 py-0.2 text-[12px] font-bold rounded bg-slate-100 text-slate-700 border border-slate-200 shrink-0">
+                              <span className="px-1.5 py-0.2 text-xs font-bold rounded bg-slate-100 text-slate-700 border border-slate-200 shrink-0">
                                 {mod.badge}
                               </span>
                             )}
                             {isCore && (
-                              <span className="px-1.5 py-0.2 text-[12px] font-bold rounded bg-sky-50 text-sky-800 border border-sky-200 shrink-0">
+                              <span className="px-1.5 py-0.2 text-xs font-bold rounded bg-sky-50 text-sky-800 border border-sky-200 shrink-0">
                                 Essencial
                               </span>
                             )}
                           </div>
-                          <p className="text-[12px] text-slate-500 truncate">
+                          <p className="text-xs text-slate-500 truncate">
                             {mod.fullName}
                           </p>
                         </div>
@@ -458,7 +458,7 @@ export const ModuleConfigModal: React.FC<ModuleConfigModalProps> = ({
                       {/* Switch Toggle */}
                       <div className="shrink-0 flex items-center">
                         {isCore ? (
-                          <span className="text-[12px] text-slate-500 font-semibold px-2 py-0.5 rounded bg-slate-100 border border-slate-200">
+                          <span className="text-xs text-slate-500 font-semibold px-2 py-0.5 rounded bg-slate-100 border border-slate-200">
                             Fixo
                           </span>
                         ) : (

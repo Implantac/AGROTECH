@@ -140,14 +140,14 @@ export const MinhoculturaHumusModule: React.FC = () => {
 
           <div className="flex items-center gap-3">
             <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-center min-w-[130px] shadow-inner">
-              <span className="text-[12px] font-bold text-slate-600 uppercase tracking-wider block">Húmus Peneirado</span>
+              <span className="text-xs font-bold text-slate-600 uppercase tracking-wider block">Húmus Peneirado</span>
               <span className="text-xl font-black text-amber-700">300 ton</span>
-              <span className="text-[12px] text-slate-600 block mt-0.5">50% Rendimento Seco</span>
+              <span className="text-xs text-slate-600 block mt-0.5">50% Rendimento Seco</span>
             </div>
             <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-center min-w-[145px] shadow-inner">
-              <span className="text-[12px] font-bold text-slate-600 uppercase tracking-wider block">Biofertilizante</span>
+              <span className="text-xs font-bold text-slate-600 uppercase tracking-wider block">Biofertilizante</span>
               <span className="text-xl font-black text-emerald-700">90.000 L</span>
-              <span className="text-[12px] text-emerald-700/80 block mt-0.5">Extrato Purificado</span>
+              <span className="text-xs text-emerald-700/80 block mt-0.5">Extrato Purificado</span>
             </div>
           </div>
         </div>
@@ -161,7 +161,7 @@ export const MinhoculturaHumusModule: React.FC = () => {
             <Activity className="w-4 h-4 text-emerald-700" />
           </div>
           <div className="text-2xl font-black text-slate-900">8.500 minh / m²</div>
-          <div className="text-[12px] text-emerald-700 font-medium mt-1 flex items-center gap-1">
+          <div className="text-xs text-emerald-700 font-medium mt-1 flex items-center gap-1">
             <CheckCircle2 className="w-3.5 h-3.5" />
             Digestão Rápida em 60 dias
           </div>
@@ -173,7 +173,7 @@ export const MinhoculturaHumusModule: React.FC = () => {
             <Layers className="w-4 h-4 text-amber-700" />
           </div>
           <div className="text-2xl font-black text-amber-700">54.0%</div>
-          <div className="text-[12px] text-slate-600 font-medium mt-1">
+          <div className="text-xs text-slate-600 font-medium mt-1">
             Rico em Ácidos Fúlvicos e Húmicos
           </div>
         </div>
@@ -184,7 +184,7 @@ export const MinhoculturaHumusModule: React.FC = () => {
             <DollarSign className="w-4 h-4 text-emerald-700" />
           </div>
           <div className="text-2xl font-black text-emerald-700">R$ 1.305.000,00</div>
-          <div className="text-[12px] text-slate-600 font-medium mt-1">
+          <div className="text-xs text-slate-600 font-medium mt-1">
             Húmus Sólido + Líquido
           </div>
         </div>
@@ -195,7 +195,7 @@ export const MinhoculturaHumusModule: React.FC = () => {
             <Award className="w-4 h-4 text-teal-700" />
           </div>
           <div className="text-2xl font-black text-teal-700">R$ 925.000,00</div>
-          <div className="text-[12px] text-slate-600 font-medium mt-1">
+          <div className="text-xs text-slate-600 font-medium mt-1">
             Margem Líquida de 70.9%
           </div>
         </div>
@@ -283,7 +283,7 @@ export const MinhoculturaHumusModule: React.FC = () => {
                     <tr key={c.id} className="hover:bg-slate-50/80 transition-colors">
                       <td className="py-3.5 px-3">
                         <div className="font-bold text-slate-900">{c.identificacao}</div>
-                        <div className="text-[12px] text-slate-600 font-mono">{c.id}</div>
+                        <div className="text-xs text-slate-600 font-mono">{c.id}</div>
                       </td>
                       <td className="py-3.5 px-3 text-slate-900">{c.substratoBase}</td>
                       <td className="py-3.5 px-3 font-mono text-slate-800">{c.diasProcessamento} dias</td>
@@ -292,7 +292,7 @@ export const MinhoculturaHumusModule: React.FC = () => {
                       <td className="py-3.5 px-3 font-mono text-emerald-700">{c.densidadeMinhocasPorM2.toLocaleString()} / m²</td>
                       <td className="py-3.5 px-3 font-mono font-bold text-teal-700">{c.extracaoChorumeLitrosSemana} L/sem</td>
                       <td className="py-3.5 px-3">
-                        <span className="px-2 py-0.5 rounded-full text-[12px] font-bold bg-amber-500/20 text-amber-800 border border-amber-500/30">
+                        <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-800 border border-amber-500/30">
                           {c.status}
                         </span>
                       </td>
@@ -320,13 +320,13 @@ export const MinhoculturaHumusModule: React.FC = () => {
             <div className="space-y-3 text-xs">
               <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                 <span className="font-bold text-slate-900 block">Pré-Compostagem Térmica Obrigatória</span>
-                <span className="text-slate-600 text-[12px] block mt-0.5">
+                <span className="text-slate-600 text-xs block mt-0.5">
                   Os dejetos passam por 15 dias de fermentação aeróbica a 60°C para eliminar sementes de invasoras e patógenos entéricos antes de serem fornecidos às minhocas.
                 </span>
               </div>
               <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                 <span className="font-bold text-slate-900 block">Reprodução Hermafrodita e Casulos</span>
-                <span className="text-slate-600 text-[12px] block mt-0.5">
+                <span className="text-slate-600 text-xs block mt-0.5">
                   Cada casulo eclode em 21 dias gerando de 2 a 4 novas minhocas, dobrando a biomassa do canteiro a cada 60 a 90 dias.
                 </span>
               </div>
@@ -370,21 +370,21 @@ export const MinhoculturaHumusModule: React.FC = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Ácidos Fúlvicos</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Ácidos Fúlvicos</span>
                 <span className="text-2xl font-black text-slate-900 font-mono">18.5%</span>
-                <span className="text-[12px] text-amber-700 block">Absorção foliar ultra-rápida</span>
+                <span className="text-xs text-amber-700 block">Absorção foliar ultra-rápida</span>
               </div>
 
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Ácidos Húmicos</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Ácidos Húmicos</span>
                 <span className="text-2xl font-black text-emerald-700 font-mono">24.2%</span>
-                <span className="text-[12px] text-slate-600 block">Estruturação de agregados de solo</span>
+                <span className="text-xs text-slate-600 block">Estruturação de agregados de solo</span>
               </div>
 
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Carga Microbiana Viva</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Carga Microbiana Viva</span>
                 <span className="text-2xl font-black text-sky-700 font-mono">10⁹ UFC / g</span>
-                <span className="text-[12px] text-slate-600 block">Antagonismo a fungos de raiz</span>
+                <span className="text-xs text-slate-600 block">Antagonismo a fungos de raiz</span>
               </div>
             </div>
           </div>
@@ -473,35 +473,35 @@ export const MinhoculturaHumusModule: React.FC = () => {
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Húmus Peneirado</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Húmus Peneirado</span>
                 <span className="font-mono font-bold text-slate-900 text-base">
                   {(metricas.humusSolidoKgAno / 1000).toFixed(0)} ton
                 </span>
-                <span className="text-[12px] text-slate-600 block">{taxaConversaoHumusSolidoPct}% rendimento</span>
+                <span className="text-xs text-slate-600 block">{taxaConversaoHumusSolidoPct}% rendimento</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Biofertilizante</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Biofertilizante</span>
                 <span className="font-mono font-bold text-amber-700 text-base">
                   {(metricas.biofertilizanteLiquidoLitrosAno / 1000).toFixed(0)}k L
                 </span>
-                <span className="text-[12px] text-amber-700/80 block">Extrato Concentrado</span>
+                <span className="text-xs text-amber-700/80 block">Extrato Concentrado</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Receita Bruta</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Receita Bruta</span>
                 <span className="font-mono font-bold text-slate-900 text-base">
                   R$ {(metricas.receitaBrutaTotalReais / 1000).toFixed(0)}k
                 </span>
-                <span className="text-[12px] text-slate-600 block">Sólido + Líquido</span>
+                <span className="text-xs text-slate-600 block">Sólido + Líquido</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Lucro Líquido</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Lucro Líquido</span>
                 <span className="font-mono font-bold text-emerald-700 text-base">
                   R$ {(metricas.lucroLiquidoAnoReais / 1000).toFixed(0)}k
                 </span>
-                <span className="text-[12px] text-emerald-700/80 block">{metricas.margemLiquidaPct}% margem</span>
+                <span className="text-xs text-emerald-700/80 block">{metricas.margemLiquidaPct}% margem</span>
               </div>
             </div>
 

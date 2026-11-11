@@ -175,9 +175,16 @@ class AgroApiService {
         },
       };
 
+      // D1: o backend exige JWT nas escritas de tenant (401 sem Bearer).
+      const token = (typeof window !== 'undefined' && sessionStorage)
+        ? sessionStorage.getItem('agtech_token') || ''
+        : '';
       const res = await fetch(`${this.baseUrl}/talhoes`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        },
         body: JSON.stringify(geoJsonFeature),
       });
 

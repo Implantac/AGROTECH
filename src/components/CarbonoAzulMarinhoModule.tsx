@@ -118,14 +118,14 @@ export const CarbonoAzulMarinhoModule: React.FC = () => {
 
           <div className="flex items-center gap-3">
             <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-center min-w-[130px] shadow-inner">
-              <span className="text-[12px] font-bold text-slate-600 uppercase tracking-wider block">CO₂eq Fixado</span>
+              <span className="text-xs font-bold text-slate-600 uppercase tracking-wider block">CO₂eq Fixado</span>
               <span className="text-xl font-black text-sky-700">75.24 t</span>
-              <span className="text-[12px] text-slate-600 block mt-0.5">171 t Conchas</span>
+              <span className="text-xs text-slate-600 block mt-0.5">171 t Conchas</span>
             </div>
             <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-center min-w-[145px] shadow-inner">
-              <span className="text-[12px] font-bold text-slate-600 uppercase tracking-wider block">Créditos PSA</span>
+              <span className="text-xs font-bold text-slate-600 uppercase tracking-wider block">Créditos PSA</span>
               <span className="text-xl font-black text-emerald-700">R$ 78.919</span>
-              <span className="text-[12px] text-emerald-700/80 block mt-0.5">Tokens Verificados</span>
+              <span className="text-xs text-emerald-700/80 block mt-0.5">Tokens Verificados</span>
             </div>
           </div>
         </div>
@@ -139,7 +139,7 @@ export const CarbonoAzulMarinhoModule: React.FC = () => {
             <Layers className="w-4 h-4 text-sky-700" />
           </div>
           <div className="text-2xl font-black text-slate-900">95% CaCO₃ Puro</div>
-          <div className="text-[12px] text-emerald-700 font-medium mt-1 flex items-center gap-1">
+          <div className="text-xs text-emerald-700 font-medium mt-1 flex items-center gap-1">
             <CheckCircle2 className="w-3.5 h-3.5" />
             Biomineralização Estável
           </div>
@@ -151,7 +151,7 @@ export const CarbonoAzulMarinhoModule: React.FC = () => {
             <Filter className="w-4 h-4 text-emerald-700" />
           </div>
           <div className="text-2xl font-black text-emerald-700">756.0 kg N / ano</div>
-          <div className="text-[12px] text-slate-600 font-medium mt-1">
+          <div className="text-xs text-slate-600 font-medium mt-1">
             Mitigação de Eutrofização Costeira
           </div>
         </div>
@@ -162,7 +162,7 @@ export const CarbonoAzulMarinhoModule: React.FC = () => {
             <Award className="w-4 h-4 text-blue-700" />
           </div>
           <div className="text-2xl font-black text-blue-700">R$ 185,00 / ton</div>
-          <div className="text-[12px] text-slate-600 font-medium mt-1">
+          <div className="text-xs text-slate-600 font-medium mt-1">
             Ágio de +40% vs Créditos Terrestres
           </div>
         </div>
@@ -173,7 +173,7 @@ export const CarbonoAzulMarinhoModule: React.FC = () => {
             <DollarSign className="w-4 h-4 text-teal-700" />
           </div>
           <div className="text-2xl font-black text-teal-700">R$ 78.919,40</div>
-          <div className="text-[12px] text-slate-600 font-medium mt-1">
+          <div className="text-xs text-slate-600 font-medium mt-1">
             Pagamento por Serviços Ambientais
           </div>
         </div>
@@ -260,7 +260,7 @@ export const CarbonoAzulMarinhoModule: React.FC = () => {
                     <tr key={c.id} className="hover:bg-slate-50/80 transition-colors">
                       <td className="py-3.5 px-3">
                         <div className="font-bold text-slate-900">{c.identificacao}</div>
-                        <div className="text-[12px] text-slate-600 font-mono">{c.id}</div>
+                        <div className="text-xs text-slate-600 font-mono">{c.id}</div>
                       </td>
                       <td className="py-3.5 px-3 font-mono text-slate-800">{c.duziasOstrasAno.toLocaleString()} dz</td>
                       <td className="py-3.5 px-3 font-mono text-sky-800 font-bold">{c.conchasSecasTon} ton</td>
@@ -268,7 +268,7 @@ export const CarbonoAzulMarinhoModule: React.FC = () => {
                       <td className="py-3.5 px-3 font-mono text-emerald-700 font-bold">{c.co2eqCapturadoTon} ton CO₂eq</td>
                       <td className="py-3.5 px-3 font-mono text-teal-300">{c.nitrogenioRemovidoKg} kg N</td>
                       <td className="py-3.5 px-3">
-                        <span className="px-2 py-0.5 rounded-full text-[12px] font-bold bg-emerald-500/20 text-emerald-800 border border-emerald-500/30">
+                        <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-800 border border-emerald-500/30">
                           {c.statusCertificacao}
                         </span>
                       </td>
@@ -296,13 +296,13 @@ export const CarbonoAzulMarinhoModule: React.FC = () => {
             <div className="space-y-3 text-xs">
               <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                 <span className="font-bold text-slate-900 block">Remoção de Nitrogênio (N)</span>
-                <span className="text-slate-600 text-[12px] block mt-0.5">
+                <span className="text-slate-600 text-xs block mt-0.5">
                   Cada dúzia de ostras retira cerca de 4,2 gramas de nitrogênio elementar da água, convertendo-o em proteína muscular e biomassa de concha.
                 </span>
               </div>
               <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                 <span className="font-bold text-slate-900 block">Clarificação Óptica da Água</span>
-                <span className="text-slate-600 text-[12px] block mt-0.5">
+                <span className="text-slate-600 text-xs block mt-0.5">
                   A remoção de partículas suspensas aumenta a penetração solar e estimula o retorno de bancos naturais de gramas marinhas (*seagrass*).
                 </span>
               </div>
@@ -346,21 +346,21 @@ export const CarbonoAzulMarinhoModule: React.FC = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Permanência Geológica</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Permanência Geológica</span>
                 <span className="text-2xl font-black text-slate-900 font-mono">&gt; 1.000 Anos</span>
-                <span className="text-[12px] text-emerald-700 block">Carbonato inerte</span>
+                <span className="text-xs text-emerald-700 block">Carbonato inerte</span>
               </div>
 
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Metodologia Verra / Gold</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Metodologia Verra / Gold</span>
                 <span className="text-2xl font-black text-sky-700 font-mono">VM0033 / Blue</span>
-                <span className="text-[12px] text-slate-600 block">Rigor MRV com telemetria</span>
+                <span className="text-xs text-slate-600 block">Rigor MRV com telemetria</span>
               </div>
 
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Investidores ESG</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Investidores ESG</span>
                 <span className="text-2xl font-black text-blue-700 font-mono">Empresas Portuárias</span>
-                <span className="text-[12px] text-slate-600 block">Compensação de fretes marítimos</span>
+                <span className="text-xs text-slate-600 block">Compensação de fretes marítimos</span>
               </div>
             </div>
           </div>
@@ -433,35 +433,35 @@ export const CarbonoAzulMarinhoModule: React.FC = () => {
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Conchas Secas</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Conchas Secas</span>
                 <span className="font-mono font-bold text-slate-900 text-base">
                   {metricas.conchasSecasTon} ton
                 </span>
-                <span className="text-[12px] text-slate-600 block">Carbonato estável</span>
+                <span className="text-xs text-slate-600 block">Carbonato estável</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">CO₂eq Capturado</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">CO₂eq Capturado</span>
                 <span className="font-mono font-bold text-sky-700 text-base">
                   {metricas.co2EquivalenteTon} ton
                 </span>
-                <span className="text-[12px] text-sky-700/80 block">Sequestro líquido</span>
+                <span className="text-xs text-sky-700/80 block">Sequestro líquido</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">N Removido</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">N Removido</span>
                 <span className="font-mono font-bold text-emerald-700 text-base">
                   {metricas.nitrogenioRemovidoKg} kg
                 </span>
-                <span className="text-[12px] text-emerald-700/80 block">Água mais limpa</span>
+                <span className="text-xs text-emerald-700/80 block">Água mais limpa</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Receita Verde Total</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Receita Verde Total</span>
                 <span className="font-mono font-bold text-teal-700 text-base">
                   R$ {(metricas.receitaTotalSustentavelReais / 1000).toFixed(1)}k
                 </span>
-                <span className="text-[12px] text-teal-700/80 block">Carbono + PSA</span>
+                <span className="text-xs text-teal-700/80 block">Carbono + PSA</span>
               </div>
             </div>
 

@@ -303,7 +303,7 @@ export const AlmoxarifadoModule: React.FC = () => {
           <p className="text-2xl font-black text-emerald-700">
             R$ {totalFinanceiroEstoque.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
           </p>
-          <span className="text-[12px] text-slate-600 mt-1 block">Apropriado em DRE Safra</span>
+          <span className="text-xs text-slate-600 mt-1 block">Apropriado em DRE Safra</span>
         </div>
 
         <div className="bg-white border border-slate-200 p-4 rounded-xl shadow">
@@ -314,7 +314,7 @@ export const AlmoxarifadoModule: React.FC = () => {
           <p className="text-2xl font-black text-amber-700">
             {itensAbaixoMinimo} <span className="text-xs font-normal text-slate-600">insumos</span>
           </p>
-          <span className="text-[12px] text-amber-700/90 mt-1 block font-medium">Requer compra imediata</span>
+          <span className="text-xs text-amber-700/90 mt-1 block font-medium">Requer compra imediata</span>
         </div>
 
         <div className="bg-white border border-slate-200 p-4 rounded-xl shadow">
@@ -325,7 +325,7 @@ export const AlmoxarifadoModule: React.FC = () => {
           <p className="text-2xl font-black text-sky-700">
             {insumosEnriquecidos.filter((i) => i.classeABC === 'A').length} <span className="text-xs font-normal text-slate-600">itens críticos</span>
           </p>
-          <span className="text-[12px] text-slate-600 mt-1 block">Fertilizantes e Defensivos nobres</span>
+          <span className="text-xs text-slate-600 mt-1 block">Fertilizantes e Defensivos nobres</span>
         </div>
 
         <div className="bg-white border border-slate-200 p-4 rounded-xl shadow">
@@ -334,7 +334,7 @@ export const AlmoxarifadoModule: React.FC = () => {
             <ShieldCheck className="w-4 h-4 text-emerald-700" />
           </div>
           <p className="text-2xl font-black text-[#1D4B38]">100%</p>
-          <span className="text-[12px] text-emerald-700 mt-1 block font-medium">Lotes e validade auditados</span>
+          <span className="text-xs text-emerald-700 mt-1 block font-medium">Lotes e validade auditados</span>
         </div>
       </div>
 
@@ -354,7 +354,7 @@ export const AlmoxarifadoModule: React.FC = () => {
               </p>
             </div>
           </div>
-          <span className="text-[12px] font-mono bg-emerald-900 text-emerald-800 px-2.5 py-1 rounded-full font-bold">
+          <span className="text-xs font-mono bg-emerald-900 text-emerald-800 px-2.5 py-1 rounded-full font-bold">
             Auditado SEFAZ
           </span>
         </div>
@@ -444,7 +444,7 @@ export const AlmoxarifadoModule: React.FC = () => {
 
           <div className="overflow-x-auto">
             <table className="w-full text-xs text-left text-slate-900">
-              <thead className="bg-slate-50 text-slate-600 uppercase text-[12px] tracking-wider">
+              <thead className="bg-slate-50 text-slate-600 uppercase text-xs tracking-wider">
                 <tr>
                   <th className="px-4 py-3">Insumo Comercial</th>
                   <th className="px-4 py-3">Princípio Ativo</th>
@@ -466,15 +466,15 @@ export const AlmoxarifadoModule: React.FC = () => {
                     <tr key={ins.id} className="hover:bg-slate-50/50">
                       <td className="px-4 py-3 font-bold text-[#1D4B38]">
                         {ins.nomeComercial}
-                        <span className="block text-[12px] text-slate-500 font-mono">ID: {ins.id}</span>
+                        <span className="block text-xs text-slate-500 font-mono">ID: {ins.id}</span>
                       </td>
                       <td className="px-4 py-3 text-slate-600">{ins.principioAtivo}</td>
                       <td className="px-4 py-3">
                         <span className="font-mono text-sky-700 block font-semibold">{ins.lote.loteNumero}</span>
-                        <span className="text-[12px] text-slate-500">{ins.lote.registroMapa}</span>
+                        <span className="text-xs text-slate-500">{ins.lote.registroMapa}</span>
                       </td>
                       <td className="px-4 py-3">
-                        <span className="px-2 py-0.5 rounded text-[12px] font-bold bg-slate-50 text-slate-900">
+                        <span className="px-2 py-0.5 rounded text-xs font-bold bg-slate-50 text-slate-900">
                           {ins.categoria}
                         </span>
                       </td>
@@ -489,11 +489,11 @@ export const AlmoxarifadoModule: React.FC = () => {
                       </td>
                       <td className="px-4 py-3 text-center">
                         {isBaixo ? (
-                          <span className="px-2 py-0.5 bg-red-950 text-red-400 border border-red-800 rounded-full text-[12px] font-bold inline-flex items-center gap-1">
+                          <span className="px-2 py-0.5 bg-red-950 text-red-400 border border-red-800 rounded-full text-xs font-bold inline-flex items-center gap-1">
                             <AlertTriangle className="w-3 h-3" /> Abaixo do Mínimo
                           </span>
                         ) : (
-                          <span className="px-2 py-0.5 bg-emerald-50 text-emerald-800 border border-emerald-200 rounded-full text-[12px] font-bold">
+                          <span className="px-2 py-0.5 bg-emerald-50 text-emerald-800 border border-emerald-200 rounded-full text-xs font-bold">
                             Normal
                           </span>
                         )}
@@ -531,7 +531,7 @@ export const AlmoxarifadoModule: React.FC = () => {
 
           <div className="overflow-x-auto">
             <table className="w-full text-xs text-left text-slate-900">
-              <thead className="bg-slate-50 text-slate-600 uppercase text-[12px] tracking-wider">
+              <thead className="bg-slate-50 text-slate-600 uppercase text-xs tracking-wider">
                 <tr>
                   <th className="px-4 py-3 text-center">Classe</th>
                   <th className="px-4 py-3">Insumo</th>
@@ -576,7 +576,7 @@ export const AlmoxarifadoModule: React.FC = () => {
                       <td className="px-4 py-3 text-right font-mono font-bold text-sky-700">
                         {pctCapital.toFixed(1)}%
                       </td>
-                      <td className="px-4 py-3 text-center text-[12px] text-slate-600">
+                      <td className="px-4 py-3 text-center text-xs text-slate-600">
                         {ins.classeABC === 'A'
                           ? 'Auditoria Semanal & Travamento Barter'
                           : ins.classeABC === 'B'
@@ -615,10 +615,10 @@ export const AlmoxarifadoModule: React.FC = () => {
                   <div className="flex justify-between items-start">
                     <div>
                       <h4 className="font-bold text-[#1D4B38] text-sm">{ins.nomeComercial}</h4>
-                      <span className="text-[12px] text-slate-600 font-mono">Lote: {ins.lote.loteNumero}</span>
+                      <span className="text-xs text-slate-600 font-mono">Lote: {ins.lote.loteNumero}</span>
                     </div>
                     <span
-                      className={`px-2 py-0.5 rounded text-[12px] font-bold ${
+                      className={`px-2 py-0.5 rounded text-xs font-bold ${
                         ins.lote.statusValidade === 'CRITICO_30D'
                           ? 'bg-red-950 text-red-400 border border-red-800'
                           : ins.lote.statusValidade === 'ATENCAO_90D'
@@ -645,7 +645,7 @@ export const AlmoxarifadoModule: React.FC = () => {
                     </div>
                     <div className="flex justify-between">
                       <span className="text-slate-500">Reg. MAPA:</span>
-                      <span className="font-mono text-[12px] text-slate-600">{ins.lote.registroMapa}</span>
+                      <span className="font-mono text-xs text-slate-600">{ins.lote.registroMapa}</span>
                     </div>
                   </div>
                 </div>
@@ -689,7 +689,7 @@ export const AlmoxarifadoModule: React.FC = () => {
                       <span className="text-xs text-slate-600">{ins.categoria}</span>
                     </div>
                     <span
-                      className={`px-2 py-0.5 rounded text-[12px] font-bold ${
+                      className={`px-2 py-0.5 rounded text-xs font-bold ${
                         precisaComprar
                           ? 'bg-rose-50 text-rose-800 border border-rose-200'
                           : 'bg-emerald-50 text-emerald-800 border border-emerald-200'
@@ -701,17 +701,17 @@ export const AlmoxarifadoModule: React.FC = () => {
 
                   <div className="grid grid-cols-3 gap-2 text-xs pt-2">
                     <div className="bg-white p-2.5 rounded-xl border border-slate-200 shadow-2xs">
-                      <span className="text-[12px] text-slate-500 block">Lead Time Fornecedor</span>
+                      <span className="text-xs text-slate-500 block">Lead Time Fornecedor</span>
                       <span className="font-bold text-[#1D4B38] font-mono">{ins.tempoReposicaoDias} dias</span>
                     </div>
                     <div className="bg-white p-2.5 rounded-xl border border-slate-200 shadow-2xs">
-                      <span className="text-[12px] text-slate-500 block">Ponto de Pedido</span>
+                      <span className="text-xs text-slate-500 block">Ponto de Pedido</span>
                       <span className="font-bold text-amber-700 font-mono">
                         {pontoPedidoRecomendado.toLocaleString('pt-BR')} {ins.unidade}
                       </span>
                     </div>
                     <div className="bg-white p-2.5 rounded-xl border border-slate-200 shadow-2xs">
-                      <span className="text-[12px] text-slate-500 block">Saldo Atual</span>
+                      <span className="text-xs text-slate-500 block">Saldo Atual</span>
                       <span className="font-bold text-sky-700 font-mono">
                         {ins.saldoAtual.toLocaleString('pt-BR')} {ins.unidade}
                       </span>
@@ -897,14 +897,14 @@ export const AlmoxarifadoModule: React.FC = () => {
             </div>
 
             <div className="p-4 bg-white rounded-xl inline-block shadow">
-              <div className="w-36 h-36 bg-slate-100 text-slate-800 flex flex-col items-center justify-center border border-slate-200 font-mono text-[12px] rounded p-2">
+              <div className="w-36 h-36 bg-slate-100 text-slate-800 flex flex-col items-center justify-center border border-slate-200 font-mono text-xs rounded p-2">
                 <QrCode className="w-20 h-20 text-emerald-700 mb-1" />
                 <span>GS1-128 AGRO</span>
               </div>
             </div>
 
-            <div className="text-left bg-slate-50 p-3 rounded-xl border border-slate-200 font-mono text-[12px] space-y-1">
-              <span className="text-slate-500 text-[12px] block">String de Dados GS1:</span>
+            <div className="text-left bg-slate-50 p-3 rounded-xl border border-slate-200 font-mono text-xs space-y-1">
+              <span className="text-slate-500 text-xs block">String de Dados GS1:</span>
               <p className="text-sky-700 break-all">{codigoLido}</p>
             </div>
 

@@ -102,7 +102,7 @@ export const SilagemForragemModule: React.FC = () => {
               Laudo Bromatológico
             </button>
             <div className="text-right pl-4 border-l border-slate-200 hidden sm:block">
-              <div className="text-[12px] text-slate-500">Total Ensilado</div>
+              <div className="text-xs text-slate-500">Total Ensilado</div>
               <div className="text-lg font-bold text-amber-700">{massaTotalMvTon.toLocaleString('pt-BR')} ton MV</div>
             </div>
           </div>
@@ -184,11 +184,11 @@ export const SilagemForragemModule: React.FC = () => {
                   >
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-bold text-slate-900 truncate">{s.nomeSilo.split(' (')[0]}</span>
-                      <span className="text-[12px] px-1.5 py-0.5 rounded font-bold bg-amber-100 text-amber-800">
+                      <span className="text-xs px-1.5 py-0.5 rounded font-bold bg-amber-100 text-amber-800">
                         {s.volumeM3} m³
                       </span>
                     </div>
-                    <div className="text-[12px] text-slate-500 mt-1 truncate">{s.tipoCultura.split(' (')[0]}</div>
+                    <div className="text-xs text-slate-500 mt-1 truncate">{s.tipoCultura.split(' (')[0]}</div>
                   </button>
                 );
               })}
@@ -220,7 +220,7 @@ export const SilagemForragemModule: React.FC = () => {
                 </span>
               </div>
 
-              <div className="p-3 bg-amber-50/60 border border-amber-200/80 rounded-lg text-slate-600 leading-relaxed text-[12px]">
+              <div className="p-3 bg-amber-50/60 border border-amber-200/80 rounded-lg text-slate-600 leading-relaxed text-xs">
                 <strong className="text-amber-900 block mb-1">Impacto no Desempenho do Gado:</strong>
                 O processamento adequado do grão (KPS de {siloAtivo.kpsScorePct}%) quebra o pericarpo rígido, permitindo que as bactérias ruminais digiram até <strong>92% do amido total</strong>, elevando o ganho médio diário (GMD) no confinamento sem necessidade de aumento da proporção de concentrado na dieta.
               </div>
@@ -283,7 +283,7 @@ export const SilagemForragemModule: React.FC = () => {
 
               <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-lg flex items-center justify-between">
                 <div>
-                  <div className="text-[12px] uppercase font-bold text-emerald-800">Eficiência da Compactação</div>
+                  <div className="text-xs uppercase font-bold text-emerald-800">Eficiência da Compactação</div>
                   <div className="text-xs text-slate-600 mt-0.5">
                     Atingir 235 kg MS/m³ preserva mais de <strong>R$ 38.000,00</strong> em alimento de alto valor energético.
                   </div>

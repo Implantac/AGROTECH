@@ -343,19 +343,19 @@ export const AcaiTerraFirmeModule: React.FC = () => {
             <div className="p-4 bg-slate-50/50 rounded-xl border border-slate-200">
               <span className="text-xs text-slate-600">Vazão Média por Touceira</span>
               <p className="text-lg font-bold text-sky-400 mt-1">120 L / dia</p>
-              <span className="text-[12px] text-slate-500">Microaspersor autocompensante</span>
+              <span className="text-xs text-slate-500">Microaspersor autocompensante</span>
             </div>
 
             <div className="p-4 bg-slate-50/50 rounded-xl border border-slate-200">
               <span className="text-xs text-slate-600">Fertirrigação Nitrogênio/Potássio</span>
               <p className="text-lg font-bold text-emerald-700 mt-1">Relação N:K 1:1.5</p>
-              <span className="text-[12px] text-emerald-500/80">Injeção semanal via Venturi</span>
+              <span className="text-xs text-emerald-500/80">Injeção semanal via Venturi</span>
             </div>
 
             <div className="p-4 bg-slate-50/50 rounded-xl border border-slate-200">
               <span className="text-xs text-slate-600">Densidade de Plantio</span>
               <p className="text-lg font-bold text-purple-700 mt-1">400 touceiras / ha</p>
-              <span className="text-[12px] text-slate-500">Espaçamento 5×5m com 3 a 4 estipes</span>
+              <span className="text-xs text-slate-500">Espaçamento 5×5m com 3 a 4 estipes</span>
             </div>
           </div>
         </div>

@@ -237,7 +237,7 @@ export const AgrometeorologiaModule: React.FC = () => {
         <div className={`px-4 py-2.5 rounded-xl border text-xs font-bold flex items-center gap-3 ${badgeColor}`}>
           <Gauge className="w-5 h-5 shrink-0" />
           <div>
-            <span className="block text-[12px] uppercase font-semibold text-slate-600">Janela de Pulverização</span>
+            <span className="block text-xs uppercase font-semibold text-slate-600">Janela de Pulverização</span>
             <span className="text-sm">Delta T: {deltaT}°C ({statusDeltaT === 'IDEAL' ? 'LIBERADA' : 'RESTRITA'})</span>
           </div>
         </div>
@@ -330,7 +330,7 @@ export const AgrometeorologiaModule: React.FC = () => {
                   onChange={(e) => setTemperatura(Number(e.target.value))}
                   className="w-full accent-amber-500 cursor-pointer"
                 />
-                <div className="flex justify-between text-[12px] text-slate-500 font-mono">
+                <div className="flex justify-between text-xs text-slate-500 font-mono">
                   <span>15°C</span>
                   <span>25°C</span>
                   <span>40°C</span>
@@ -352,7 +352,7 @@ export const AgrometeorologiaModule: React.FC = () => {
                   onChange={(e) => setUmidadeRelativa(Number(e.target.value))}
                   className="w-full accent-cyan-500 cursor-pointer"
                 />
-                <div className="flex justify-between text-[12px] text-slate-500 font-mono">
+                <div className="flex justify-between text-xs text-slate-500 font-mono">
                   <span>20% (Seco)</span>
                   <span>60% (Ideal)</span>
                   <span>95% (Úmido)</span>
@@ -374,7 +374,7 @@ export const AgrometeorologiaModule: React.FC = () => {
                   onChange={(e) => setVelocidadeVento(Number(e.target.value))}
                   className="w-full accent-emerald-500 cursor-pointer"
                 />
-                <div className="flex justify-between text-[12px] text-slate-500 font-mono">
+                <div className="flex justify-between text-xs text-slate-500 font-mono">
                   <span>&lt; 3 km/h (Inversão)</span>
                   <span>3-10 km/h (Seguro)</span>
                   <span>&gt; 12 km/h (Deriva)</span>
@@ -393,7 +393,7 @@ export const AgrometeorologiaModule: React.FC = () => {
               <p className="text-2xl font-black text-slate-900">
                 {temperatura}°C <span className="text-xs font-normal text-slate-600">/ {umidadeRelativa}%</span>
               </p>
-              <span className="text-[12px] text-slate-600 mt-1 block">Ponto de Orvalho: 20.1°C</span>
+              <span className="text-xs text-slate-600 mt-1 block">Ponto de Orvalho: 20.1°C</span>
             </div>
 
             <div className="bg-white border border-slate-200 p-4 rounded-xl shadow">
@@ -404,7 +404,7 @@ export const AgrometeorologiaModule: React.FC = () => {
               <p className="text-2xl font-black text-sky-700">
                 {velocidadeVento} <span className="text-xs font-normal text-slate-600">km/h</span>
               </p>
-              <span className="text-[12px] text-slate-600 mt-1 block">{direcaoVento} • Rajada 11.4 km/h</span>
+              <span className="text-xs text-slate-600 mt-1 block">{direcaoVento} • Rajada 11.4 km/h</span>
             </div>
 
             <div className="bg-white border border-slate-200 p-4 rounded-xl shadow">
@@ -415,7 +415,7 @@ export const AgrometeorologiaModule: React.FC = () => {
               <p className="text-2xl font-black text-blue-700">
                 {pluviometriaHojeMm} <span className="text-xs font-normal text-slate-600">mm</span>
               </p>
-              <span className="text-[12px] text-slate-600 mt-1 block">Intensidade: 2.8 mm/h (Chuva leve)</span>
+              <span className="text-xs text-slate-600 mt-1 block">Intensidade: 2.8 mm/h (Chuva leve)</span>
             </div>
 
             <div className="bg-white border border-slate-200 p-4 rounded-xl shadow">
@@ -426,7 +426,7 @@ export const AgrometeorologiaModule: React.FC = () => {
               <p className="text-2xl font-black text-emerald-700">
                 {etoDiariaMm} <span className="text-xs font-normal text-slate-600">mm/dia</span>
               </p>
-              <span className="text-[12px] text-emerald-700 mt-1 block font-semibold">
+              <span className="text-xs text-emerald-700 mt-1 block font-semibold">
                 ETc Cultura: {etcDiariaMm} mm/dia (Kc {kcAtual})
               </span>
             </div>
@@ -455,7 +455,7 @@ export const AgrometeorologiaModule: React.FC = () => {
                 <div className="bg-emerald-500 h-full w-[60%]" title="Janela Ideal (2°C a 8°C)"></div>
                 <div className="bg-red-500 h-full w-[20%]" title="Risco de Evaporação (> 8°C)"></div>
               </div>
-              <div className="flex justify-between text-[12px] text-slate-600 font-medium px-1">
+              <div className="flex justify-between text-xs text-slate-600 font-medium px-1">
                 <span>&lt; 2°C (Deriva Alta / Inversão)</span>
                 <span className="text-emerald-700 font-bold">Faixa Ótima Agronômica (2°C a 8°C)</span>
                 <span>&gt; 8°C (Evaporação Excessiva de Gotas)</span>
@@ -536,15 +536,15 @@ export const AgrometeorologiaModule: React.FC = () => {
                       </td>
                       <td className="p-3 text-center">
                         {bh.deficitMm > 20 ? (
-                          <span className="px-2 py-0.5 rounded text-[12px] font-bold bg-amber-950 text-amber-700 border border-amber-800">
+                          <span className="px-2 py-0.5 rounded text-xs font-bold bg-amber-950 text-amber-700 border border-amber-800">
                             Estresse Hídrico Moderado
                           </span>
                         ) : bh.excedenteMm > 0 ? (
-                          <span className="px-2 py-0.5 rounded text-[12px] font-bold bg-emerald-950 text-emerald-700 border border-emerald-800">
+                          <span className="px-2 py-0.5 rounded text-xs font-bold bg-emerald-950 text-emerald-700 border border-emerald-800">
                             Armazenamento Pleno
                           </span>
                         ) : (
-                          <span className="px-2 py-0.5 rounded text-[12px] font-bold bg-blue-950 text-blue-700 border border-blue-800">
+                          <span className="px-2 py-0.5 rounded text-xs font-bold bg-blue-950 text-blue-700 border border-blue-800">
                             Consumo de Reserva
                           </span>
                         )}
@@ -560,17 +560,17 @@ export const AgrometeorologiaModule: React.FC = () => {
               <div className="bg-slate-50 p-4 rounded-xl border border-slate-200">
                 <span className="text-slate-600 text-xs">Água Facilmente Disponível (AFD):</span>
                 <p className="text-xl font-bold text-slate-900 mt-1">60.0 mm</p>
-                <p className="text-[12px] text-slate-500 mt-1">Fator de depleção p = 0.50 (Sem estresse)</p>
+                <p className="text-xs text-slate-500 mt-1">Fator de depleção p = 0.50 (Sem estresse)</p>
               </div>
               <div className="bg-slate-50 p-4 rounded-xl border border-slate-200">
                 <span className="text-slate-600 text-xs">Autonomia sem Chuva (Dias):</span>
                 <p className="text-xl font-bold text-emerald-700 mt-1">11 a 13 Dias</p>
-                <p className="text-[12px] text-slate-500 mt-1">Consumo atual ETc de 5.18 mm/dia</p>
+                <p className="text-xs text-slate-500 mt-1">Consumo atual ETc de 5.18 mm/dia</p>
               </div>
               <div className="bg-slate-50 p-4 rounded-xl border border-slate-200">
                 <span className="text-slate-600 text-xs">Risco de Veranico Decendial:</span>
                 <p className="text-xl font-bold text-sky-700 mt-1">BAIXO (12%)</p>
-                <p className="text-[12px] text-slate-500 mt-1">Frente fria e corredor de umidade previstos</p>
+                <p className="text-xs text-slate-500 mt-1">Frente fria e corredor de umidade previstos</p>
               </div>
             </div>
           </div>
@@ -601,35 +601,35 @@ export const AgrometeorologiaModule: React.FC = () => {
                   }`}
                 >
                   <div className="border-b border-slate-200/80 pb-2 mb-2">
-                    <span className="text-[12px] font-bold text-slate-900 block">{p.dia}</span>
-                    <span className="text-[12px] text-slate-600">{p.data}</span>
+                    <span className="text-xs font-bold text-slate-900 block">{p.dia}</span>
+                    <span className="text-xs text-slate-600">{p.data}</span>
                   </div>
 
                   <div className="space-y-1.5 text-xs my-2">
                     <div className="flex justify-between items-center">
-                      <span className="text-slate-600 text-[12px]">Temp:</span>
+                      <span className="text-slate-600 text-xs">Temp:</span>
                       <span className="font-mono font-bold text-amber-700">{p.tempMin}° - {p.tempMax}°</span>
                     </div>
 
                     <div className="flex justify-between items-center">
-                      <span className="text-slate-600 text-[12px]">Chuva:</span>
+                      <span className="text-slate-600 text-xs">Chuva:</span>
                       <span className="font-mono font-bold text-blue-700">{p.chuvaMm} mm ({p.probabilidadeChuvaPct}%)</span>
                     </div>
 
                     <div className="flex justify-between items-center">
-                      <span className="text-slate-600 text-[12px]">Vento:</span>
+                      <span className="text-slate-600 text-xs">Vento:</span>
                       <span className="font-mono text-sky-700">{p.ventoKmh} km/h</span>
                     </div>
 
                     <div className="flex justify-between items-center">
-                      <span className="text-slate-600 text-[12px]">Delta T:</span>
+                      <span className="text-slate-600 text-xs">Delta T:</span>
                       <span className="font-mono font-bold text-emerald-700">{p.deltaTEstimado}°C</span>
                     </div>
                   </div>
 
                   <div className="mt-2 pt-2 border-t border-slate-200/80">
                     <span
-                      className={`block text-center py-1 px-1.5 rounded text-[12px] font-bold ${
+                      className={`block text-center py-1 px-1.5 rounded text-xs font-bold ${
                         p.janelaPulverizacao === 'RECOMENDADA'
                           ? 'bg-emerald-950 text-emerald-700 border border-emerald-800'
                           : p.janelaPulverizacao === 'JANELA_CURTA'
@@ -670,25 +670,25 @@ export const AgrometeorologiaModule: React.FC = () => {
               <div className="bg-slate-50 p-4 rounded-xl border border-slate-200">
                 <span className="text-xs text-slate-600">GDD Acumulado Hoje:</span>
                 <p className="text-2xl font-black text-amber-700 mt-1 font-mono">+{gddHoje.toFixed(1)} °C.dia</p>
-                <span className="text-[12px] text-slate-500">Tb = 10°C (Soja)</span>
+                <span className="text-xs text-slate-500">Tb = 10°C (Soja)</span>
               </div>
 
               <div className="bg-slate-50 p-4 rounded-xl border border-slate-200">
                 <span className="text-xs text-slate-600">Total da Safra:</span>
                 <p className="text-2xl font-black text-slate-900 mt-1 font-mono">{gddAcumuladoSafra} °C.dia</p>
-                <span className="text-[12px] text-emerald-700 font-semibold">68% da soma térmica total</span>
+                <span className="text-xs text-emerald-700 font-semibold">68% da soma térmica total</span>
               </div>
 
               <div className="bg-slate-50 p-4 rounded-xl border border-slate-200">
                 <span className="text-xs text-slate-600">Estádio Fenológico Atual:</span>
                 <p className="text-lg font-bold text-emerald-700 mt-1">R1 (Início Florescimento)</p>
-                <span className="text-[12px] text-slate-500">Janela crítica para controle de ferrugem</span>
+                <span className="text-xs text-slate-500">Janela crítica para controle de ferrugem</span>
               </div>
 
               <div className="bg-slate-50 p-4 rounded-xl border border-slate-200">
                 <span className="text-xs text-slate-600">Previsão de Maturação R8:</span>
                 <p className="text-lg font-bold text-sky-700 mt-1">05 a 10 de Fevereiro</p>
-                <span className="text-[12px] text-slate-500">Restam 660 °C.dia</span>
+                <span className="text-xs text-slate-500">Restam 660 °C.dia</span>
               </div>
             </div>
 
@@ -702,7 +702,7 @@ export const AgrometeorologiaModule: React.FC = () => {
                 <div className="bg-slate-700 h-full w-[15%]" title="R4 a R5 (Enchimento)"></div>
                 <div className="bg-slate-300 h-full w-[15%]" title="R6 a R8 (Colheita)"></div>
               </div>
-              <div className="flex justify-between text-[12px] text-slate-600">
+              <div className="flex justify-between text-xs text-slate-600">
                 <span>Emergência (VE)</span>
                 <span>Vegetativo (V4)</span>
                 <span className="text-amber-700 font-bold">★ Floração R1 (Hoje)</span>

@@ -531,7 +531,7 @@ export const BovinoculturaSisbovRfidModule: React.FC = () => {
                   <tr key={a.id} className="hover:bg-slate-50/80">
                     <td className="px-4 py-3">
                       <span className="font-bold text-slate-900 block">{a.brincoVisual}</span>
-                      <span className="text-[12px] font-mono text-slate-600">{a.chipRfidUhf}</span>
+                      <span className="text-xs font-mono text-slate-600">{a.chipRfidUhf}</span>
                     </td>
                     <td className="px-4 py-3 text-slate-900">{a.raca}</td>
                     <td className="px-4 py-3 text-xs text-slate-600">{a.lotePasto}</td>
@@ -594,7 +594,7 @@ export const BovinoculturaSisbovRfidModule: React.FC = () => {
 
                 {/* Status do Animal Lido */}
                 <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 min-w-[240px]">
-                  <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Animal no Tronco</span>
+                  <span className="text-xs text-slate-600 uppercase tracking-wider block">Animal no Tronco</span>
                   <p className="text-base font-bold text-slate-900">{animalNaBalanca?.brincoVisual || 'Aguardando animal...'}</p>
                   <p className="text-xs font-mono text-slate-600 mt-0.5">{animalNaBalanca?.chipRfidUhf}</p>
                   <div className="mt-2 pt-2 border-t border-slate-200 flex justify-between text-xs">
@@ -646,13 +646,13 @@ export const BovinoculturaSisbovRfidModule: React.FC = () => {
                   <div key={idx} className="p-3 bg-slate-50 rounded-xl border border-slate-200/80 text-xs flex flex-col gap-1">
                     <div className="flex justify-between items-center">
                       <span className="font-bold text-slate-900">{p.brinco}</span>
-                      <span className="font-mono text-[12px] text-slate-600">{p.hora}</span>
+                      <span className="font-mono text-xs text-slate-600">{p.hora}</span>
                     </div>
-                    <div className="flex justify-between items-center text-[12px]">
+                    <div className="flex justify-between items-center text-xs">
                       <span className="text-amber-700 font-bold">{p.peso} kg</span>
                       <span className="text-emerald-700 font-semibold">+{p.gmd} kg/dia</span>
                     </div>
-                    <span className="text-[12px] text-slate-600 truncate">{p.destino}</span>
+                    <span className="text-xs text-slate-600 truncate">{p.destino}</span>
                   </div>
                 ))}
               </div>
@@ -693,34 +693,34 @@ export const BovinoculturaSisbovRfidModule: React.FC = () => {
               <div key={g.id} className="bg-white border border-slate-200 hover:border-emerald-500/40 transition-all rounded-2xl p-5 space-y-3">
                 <div className="flex justify-between items-start">
                   <div>
-                    <span className="text-[12px] uppercase font-mono tracking-wider text-emerald-700">{g.serie}</span>
+                    <span className="text-xs uppercase font-mono tracking-wider text-emerald-700">{g.serie}</span>
                     <h4 className="text-base font-bold text-slate-900 font-mono mt-0.5">{g.numeroGta}</h4>
                   </div>
-                  <span className="px-2.5 py-1 rounded-full text-[12px] font-bold bg-emerald-950 text-emerald-700 border border-emerald-800 flex items-center gap-1">
+                  <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-950 text-emerald-700 border border-emerald-800 flex items-center gap-1">
                     <CheckCircle2 className="w-3.5 h-3.5" /> HABILITADA
                   </span>
                 </div>
 
                 <div className="grid grid-cols-2 gap-2 text-xs bg-slate-50 p-3 rounded-xl border border-slate-200">
                   <div>
-                    <span className="text-[12px] text-slate-500 block">Qtd. Cabeças</span>
+                    <span className="text-xs text-slate-500 block">Qtd. Cabeças</span>
                     <b className="text-white text-sm">{g.quantidadeCabecas} Bois</b>
                   </div>
                   <div>
-                    <span className="text-[12px] text-slate-500 block">Finalidade</span>
+                    <span className="text-xs text-slate-500 block">Finalidade</span>
                     <b className="text-amber-700">{g.finalidade}</b>
                   </div>
                   <div className="col-span-2 pt-1 border-t border-slate-200">
-                    <span className="text-[12px] text-slate-500 block">Destino (Frigorífico)</span>
+                    <span className="text-xs text-slate-500 block">Destino (Frigorífico)</span>
                     <span className="text-slate-900 truncate block font-medium">{g.destino}</span>
                   </div>
-                  <div className="col-span-2 text-[12px] text-slate-600">
+                  <div className="col-span-2 text-xs text-slate-600">
                     <span>Lacre Veículo: <b className="text-slate-900">{g.lacreVeiculo}</b> • Placa: <b className="text-slate-900">{g.placaVeiculo}</b></span>
                   </div>
                 </div>
 
                 <div className="flex items-center justify-between text-xs pt-1">
-                  <span className="text-[12px] text-slate-500">Emitido por: {g.emitenteCrmv}</span>
+                  <span className="text-xs text-slate-500">Emitido por: {g.emitenteCrmv}</span>
                   <button
                     onClick={() => setGtaSelecionadaParaImpressao(g)}
                     className="px-3 py-1.5 bg-white hover:bg-slate-100 text-slate-700 rounded-lg text-xs font-semibold flex items-center gap-1.5 border border-slate-300 cursor-pointer"
@@ -796,19 +796,19 @@ export const BovinoculturaSisbovRfidModule: React.FC = () => {
             <div className="p-4 bg-slate-50/50 rounded-xl border border-slate-200">
               <span className="text-xs text-slate-600">Frequência ISO</span>
               <p className="text-lg font-bold text-amber-700 mt-1">134.2 kHz FDX/HDX</p>
-              <span className="text-[12px] text-slate-600">Compatível com leitores universais</span>
+              <span className="text-xs text-slate-600">Compatível com leitores universais</span>
             </div>
 
             <div className="p-4 bg-slate-50/50 rounded-xl border border-slate-200">
               <span className="text-xs text-slate-600">GMD Automático</span>
               <p className="text-lg font-bold text-emerald-700 mt-1">+1.45 kg/dia</p>
-              <span className="text-[12px] text-slate-600">Curva individual de ganho diário</span>
+              <span className="text-xs text-slate-600">Curva individual de ganho diário</span>
             </div>
 
             <div className="p-4 bg-slate-50/50 rounded-xl border border-slate-200">
               <span className="text-xs text-slate-600">Guia GTA Eletrônica</span>
               <p className="text-lg font-bold text-yellow-400 mt-1">e-GTA Integrada</p>
-              <span className="text-[12px] text-slate-600">Emissão expressa junto ao INDEA/Defesa</span>
+              <span className="text-xs text-slate-600">Emissão expressa junto ao INDEA/Defesa</span>
             </div>
           </div>
         </div>
@@ -963,7 +963,7 @@ export const BovinoculturaSisbovRfidModule: React.FC = () => {
                 </div>
               </div>
 
-              <div className="p-3 bg-emerald-950/40 rounded-xl border border-emerald-800 text-[12px] text-emerald-800 space-y-1">
+              <div className="p-3 bg-emerald-950/40 rounded-xl border border-emerald-800 text-xs text-emerald-800 space-y-1">
                 <span className="font-bold flex items-center gap-1"><ShieldCheck className="w-3.5 h-3.5" /> Declaração Sanitária Automática</span>
                 <p>Propriedade com certificação oficial de área livre de Febre Aftosa sem vacinação (reconhecida pela OMSA) e atestado negativo para Brucelose e Tuberculose.</p>
               </div>
@@ -995,13 +995,13 @@ export const BovinoculturaSisbovRfidModule: React.FC = () => {
           <div className="bg-white text-slate-900 rounded-2xl max-w-2xl w-full p-8 shadow-2xl relative overflow-y-auto max-h-[90vh]">
             <div className="flex justify-between items-start border-b-2 border-slate-900 pb-4 mb-4">
               <div>
-                <span className="text-[12px] font-bold tracking-widest text-slate-600 uppercase">Ministério da Agricultura e Pecuária (MAPA)</span>
+                <span className="text-xs font-bold tracking-widest text-slate-600 uppercase">Ministério da Agricultura e Pecuária (MAPA)</span>
                 <h2 className="text-xl font-black text-slate-950 tracking-tight">GUIA DE TRÂNSITO ANIMAL (e-GTA)</h2>
                 <p className="text-xs font-mono font-bold text-emerald-800 mt-0.5">{gtaSelecionadaParaImpressao.serie}</p>
               </div>
               <div className="text-right">
                 <span className="text-xs font-mono font-bold text-slate-800 block">Nº {gtaSelecionadaParaImpressao.numeroGta}</span>
-                <span className="text-[12px] text-slate-500">Validade: {gtaSelecionadaParaImpressao.vencimentoDias} dias</span>
+                <span className="text-xs text-slate-500">Validade: {gtaSelecionadaParaImpressao.vencimentoDias} dias</span>
               </div>
             </div>
 
@@ -1009,55 +1009,55 @@ export const BovinoculturaSisbovRfidModule: React.FC = () => {
             <div className="space-y-4 text-xs font-sans">
               <div className="grid grid-cols-2 gap-4 p-3 bg-slate-100 rounded-lg border border-slate-300">
                 <div>
-                  <span className="text-[12px] font-bold text-slate-600 block uppercase">1. Origem</span>
+                  <span className="text-xs font-bold text-slate-600 block uppercase">1. Origem</span>
                   <p className="font-semibold text-slate-900">{gtaSelecionadaParaImpressao.origem}</p>
                 </div>
                 <div>
-                  <span className="text-[12px] font-bold text-slate-600 block uppercase">2. Destino</span>
+                  <span className="text-xs font-bold text-slate-600 block uppercase">2. Destino</span>
                   <p className="font-semibold text-slate-900">{gtaSelecionadaParaImpressao.destino}</p>
                 </div>
               </div>
 
               <div className="grid grid-cols-3 gap-3 p-3 bg-slate-50 rounded-lg border border-slate-200">
                 <div>
-                  <span className="text-[12px] text-slate-600 block">Espécie</span>
+                  <span className="text-xs text-slate-600 block">Espécie</span>
                   <p className="font-bold text-slate-900">{gtaSelecionadaParaImpressao.especie}</p>
                 </div>
                 <div>
-                  <span className="text-[12px] text-slate-600 block">Total de Cabeças</span>
+                  <span className="text-xs text-slate-600 block">Total de Cabeças</span>
                   <p className="font-bold text-slate-900 text-sm">{gtaSelecionadaParaImpressao.quantidadeCabecas} animais</p>
                 </div>
                 <div>
-                  <span className="text-[12px] text-slate-600 block">Categoria</span>
+                  <span className="text-xs text-slate-600 block">Categoria</span>
                   <p className="font-semibold text-slate-800">{gtaSelecionadaParaImpressao.categoriaIdade}</p>
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-3 p-3 bg-slate-50 rounded-lg border border-slate-200">
                 <div>
-                  <span className="text-[12px] text-slate-600 block">Transportador / Placa</span>
+                  <span className="text-xs text-slate-600 block">Transportador / Placa</span>
                   <p className="font-medium text-slate-900">{gtaSelecionadaParaImpressao.motorista}</p>
-                  <p className="font-mono text-[12px] text-slate-700">{gtaSelecionadaParaImpressao.placaVeiculo}</p>
+                  <p className="font-mono text-xs text-slate-700">{gtaSelecionadaParaImpressao.placaVeiculo}</p>
                 </div>
                 <div>
-                  <span className="text-[12px] text-slate-600 block">Lacre Oficial Sanitário</span>
+                  <span className="text-xs text-slate-600 block">Lacre Oficial Sanitário</span>
                   <p className="font-mono font-bold text-slate-900">{gtaSelecionadaParaImpressao.lacreVeiculo}</p>
                 </div>
               </div>
 
               <div className="p-3 bg-slate-100 rounded-lg border border-slate-300">
-                <span className="text-[12px] font-bold text-slate-700 block uppercase">Atestado Sanitário e Vacinações</span>
-                <p className="text-[12px] text-slate-800 mt-1">{gtaSelecionadaParaImpressao.statusSanitario}</p>
+                <span className="text-xs font-bold text-slate-700 block uppercase">Atestado Sanitário e Vacinações</span>
+                <p className="text-xs text-slate-800 mt-1">{gtaSelecionadaParaImpressao.statusSanitario}</p>
               </div>
 
               <div className="pt-4 border-t border-slate-300 flex items-center justify-between">
                 <div>
-                  <span className="text-[12px] text-slate-500 font-mono block">Chave de Autenticação SHA-256:</span>
-                  <span className="text-[12px] font-mono font-semibold text-slate-700 break-all">{gtaSelecionadaParaImpressao.hashAutenticidade}</span>
-                  <span className="text-[12px] text-slate-600 block mt-1">Responsável Técnico: {gtaSelecionadaParaImpressao.emitenteCrmv}</span>
+                  <span className="text-xs text-slate-500 font-mono block">Chave de Autenticação SHA-256:</span>
+                  <span className="text-xs font-mono font-semibold text-slate-700 break-all">{gtaSelecionadaParaImpressao.hashAutenticidade}</span>
+                  <span className="text-xs text-slate-600 block mt-1">Responsável Técnico: {gtaSelecionadaParaImpressao.emitenteCrmv}</span>
                 </div>
                 <div className="text-center pl-4 shrink-0">
-                  <div className="w-16 h-16 bg-slate-200 border border-slate-400 rounded flex items-center justify-center font-mono text-[12px] text-slate-600">
+                  <div className="w-16 h-16 bg-slate-200 border border-slate-400 rounded flex items-center justify-center font-mono text-xs text-slate-600">
                     [QR CODE INDEA]
                   </div>
                 </div>

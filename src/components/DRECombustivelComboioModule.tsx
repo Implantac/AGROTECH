@@ -313,10 +313,10 @@ export const DRECombustivelComboioModule: React.FC = () => {
             <div>
               <div className="flex items-center gap-2">
                 <h1 className="text-xl font-bold text-[#1D4B38]">DRE por Talhão & Gestão de Combustível</h1>
-                <span className="px-2 py-0.5 text-[12px] font-semibold bg-emerald-500/20 text-emerald-800 border border-emerald-500/30 rounded-full">
+                <span className="px-2 py-0.5 text-xs font-semibold bg-emerald-500/20 text-emerald-800 border border-emerald-500/30 rounded-full">
                   Margem R$/sc & ha
                 </span>
-                <span className="px-2 py-0.5 text-[12px] font-semibold bg-amber-500/20 text-amber-800 border border-amber-500/30 rounded-full">
+                <span className="px-2 py-0.5 text-xs font-semibold bg-amber-500/20 text-amber-800 border border-amber-500/30 rounded-full">
                   Melosa & Comboio
                 </span>
               </div>
@@ -439,7 +439,7 @@ export const DRECombustivelComboioModule: React.FC = () => {
                     <span className="text-xs font-bold uppercase tracking-wider text-emerald-700">
                       Campeão de Rentabilidade Safra
                     </span>
-                    <span className="px-2 py-0.5 text-[12px] font-bold bg-emerald-500/20 text-emerald-800 rounded-full">
+                    <span className="px-2 py-0.5 text-xs font-bold bg-emerald-500/20 text-emerald-800 rounded-full">
                       {campeaoMargem.codigo} - {campeaoMargem.nome}
                     </span>
                   </div>
@@ -494,16 +494,16 @@ export const DRECombustivelComboioModule: React.FC = () => {
                       <tr key={item.talhaoId} className="hover:bg-slate-50/80 transition-colors">
                         <td className="px-4 py-3.5">
                           <div className="font-bold text-slate-900">{item.codigo}</div>
-                          <div className="text-slate-600 text-[12px]">{item.nome}</div>
-                          <div className="text-[12px] text-emerald-700 font-medium mt-0.5">{item.cultura}</div>
+                          <div className="text-slate-600 text-xs">{item.nome}</div>
+                          <div className="text-xs text-emerald-700 font-medium mt-0.5">{item.cultura}</div>
                         </td>
 
                         <td className="px-4 py-3.5">
                           <div className="font-semibold text-slate-900 font-mono">{item.areaHa} ha</div>
-                          <div className="text-[12px] text-slate-600 font-mono">
+                          <div className="text-xs text-slate-600 font-mono">
                             {item.produtividadeScHa} sc/ha @ R$ {item.precoVendaSaca}/sc
                           </div>
-                          <div className="text-[12px] text-amber-700 mt-0.5">
+                          <div className="text-xs text-amber-700 mt-0.5">
                             Desc. Balança: -{item.pctDescontoBalanca}%
                           </div>
                         </td>
@@ -512,7 +512,7 @@ export const DRECombustivelComboioModule: React.FC = () => {
                           <div className="font-mono font-bold text-[#1D4B38]">
                             R$ {item.receitaLiquidaHa.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
                           </div>
-                          <div className="text-[12px] text-slate-500">
+                          <div className="text-xs text-slate-500">
                             Bruta: R$ {item.receitaBrutaHa.toFixed(2)}
                           </div>
                         </td>
@@ -521,7 +521,7 @@ export const DRECombustivelComboioModule: React.FC = () => {
                           <div className="font-mono text-slate-900 font-medium">
                             R$ {insumosHa.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
                           </div>
-                          <div className="text-[12px] text-slate-500">
+                          <div className="text-xs text-slate-500">
                             Adubo R${item.custoFertilizantesHa} • Def. R${item.custoDefensivosHa}
                           </div>
                         </td>
@@ -530,7 +530,7 @@ export const DRECombustivelComboioModule: React.FC = () => {
                           <div className="font-mono text-slate-900 font-medium">
                             R$ {frotaHa.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
                           </div>
-                          <div className="text-[12px] text-slate-500">
+                          <div className="text-xs text-slate-500">
                             Diesel: R$ {item.custoDieselHa.toFixed(2)}/ha
                           </div>
                         </td>
@@ -539,7 +539,7 @@ export const DRECombustivelComboioModule: React.FC = () => {
                           <div className="font-mono font-bold text-amber-800">
                             R$ {item.custoPorSaca.toFixed(2)}
                           </div>
-                          <div className="text-[12px] text-slate-500">
+                          <div className="text-xs text-slate-500">
                             Total: R$ {item.custoTotalHa.toFixed(2)}/ha
                           </div>
                         </td>
@@ -552,7 +552,7 @@ export const DRECombustivelComboioModule: React.FC = () => {
                           >
                             R$ {item.margemLiquidaPorSaca.toFixed(2)}
                           </div>
-                          <div className="text-[12px] text-slate-600">
+                          <div className="text-xs text-slate-600">
                             R$ {item.margemLiquidaHa.toFixed(2)} / ha
                           </div>
                         </td>
@@ -561,7 +561,7 @@ export const DRECombustivelComboioModule: React.FC = () => {
                           <div className="font-mono font-bold text-emerald-800">
                             R$ {item.lucroLiquidoTalhao.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
                           </div>
-                          <span className="text-[12px] text-emerald-700/80">Líquido</span>
+                          <span className="text-xs text-emerald-700/80">Líquido</span>
                         </td>
                       </tr>
                     );
@@ -601,7 +601,7 @@ export const DRECombustivelComboioModule: React.FC = () => {
                   style={{ width: `${(tanqueSedeLitros / tanqueSedeCapacidade) * 100}%` }}
                 ></div>
               </div>
-              <div className="flex items-center justify-between text-[12px] text-slate-600 mt-2">
+              <div className="flex items-center justify-between text-xs text-slate-600 mt-2">
                 <span>Nível: {((tanqueSedeLitros / tanqueSedeCapacidade) * 100).toFixed(1)}%</span>
                 <span className="text-emerald-700">Autonomia: ~18 dias de safra</span>
               </div>
@@ -629,7 +629,7 @@ export const DRECombustivelComboioModule: React.FC = () => {
                   style={{ width: `${(comboio01Litros / comboio01Capacidade) * 100}%` }}
                 ></div>
               </div>
-              <div className="flex items-center justify-between text-[12px] text-slate-600 mt-2">
+              <div className="flex items-center justify-between text-xs text-slate-600 mt-2">
                 <span>Nível: {((comboio01Litros / comboio01Capacidade) * 100).toFixed(1)}%</span>
                 <span className="text-indigo-400">Em operação no TAL-01/02</span>
               </div>
@@ -657,7 +657,7 @@ export const DRECombustivelComboioModule: React.FC = () => {
                   style={{ width: `${(comboio02Litros / comboio02Capacidade) * 100}%` }}
                 ></div>
               </div>
-              <div className="flex items-center justify-between text-[12px] text-slate-600 mt-2">
+              <div className="flex items-center justify-between text-xs text-slate-600 mt-2">
                 <span className="text-rose-700 font-semibold">Nível: 30.0% (Crítico)</span>
                 <span className="text-amber-700 hover:underline cursor-pointer">Solicitar Recarga Sede</span>
               </div>
@@ -702,20 +702,20 @@ export const DRECombustivelComboioModule: React.FC = () => {
                 <tbody className="divide-y divide-slate-100">
                   {abastecimentos.map((abs) => {
                     let badge = (
-                      <span className="px-2.5 py-1 rounded-full text-[12px] font-bold bg-emerald-500/10 text-emerald-700 border border-emerald-500/30 flex items-center gap-1 w-fit">
+                      <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/10 text-emerald-700 border border-emerald-500/30 flex items-center gap-1 w-fit">
                         <CheckCircle2 className="w-3 h-3" /> Em Conformidade ({abs.desvioPct}%)
                       </span>
                     );
 
                     if (abs.statusAuditoria === 'CRITICO_EXCESSIVO') {
                       badge = (
-                        <span className="px-2.5 py-1 rounded-full text-[12px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40 flex items-center gap-1 w-fit animate-pulse">
+                        <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40 flex items-center gap-1 w-fit animate-pulse">
                           <AlertTriangle className="w-3 h-3 text-rose-700" /> Desvio Alto (+{abs.desvioPct}%)
                         </span>
                       );
                     } else if (abs.statusAuditoria === 'ALERTA_DESVIO') {
                       badge = (
-                        <span className="px-2.5 py-1 rounded-full text-[12px] font-bold bg-amber-500/20 text-amber-800 border border-amber-500/40 flex items-center gap-1 w-fit">
+                        <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-500/20 text-amber-800 border border-amber-500/40 flex items-center gap-1 w-fit">
                           <AlertTriangle className="w-3 h-3 text-amber-700" /> Atenção (+{abs.desvioPct}%)
                         </span>
                       );
@@ -725,7 +725,7 @@ export const DRECombustivelComboioModule: React.FC = () => {
                       <tr key={abs.id} className="hover:bg-slate-50/80 transition-colors">
                         <td className="px-4 py-3.5">
                           <div className="font-bold text-slate-900">{abs.maquinaNome}</div>
-                          <div className="text-[12px] text-slate-600">{abs.dataHora}</div>
+                          <div className="text-xs text-slate-600">{abs.dataHora}</div>
                         </td>
 
                         <td className="px-4 py-3.5 text-slate-900 font-medium">
@@ -734,14 +734,14 @@ export const DRECombustivelComboioModule: React.FC = () => {
 
                         <td className="px-4 py-3.5">
                           <div className="text-slate-900 font-medium">{abs.operadorNome}</div>
-                          <div className="text-[12px] text-slate-600">{abs.talhaoLocal}</div>
+                          <div className="text-xs text-slate-600">{abs.talhaoLocal}</div>
                         </td>
 
                         <td className="px-4 py-3.5">
                           <div className="font-bold text-amber-800 font-mono text-sm">
                             {abs.litrosAbastecidos} Litros
                           </div>
-                          <div className="text-[12px] text-slate-600 font-mono">
+                          <div className="text-xs text-slate-600 font-mono">
                             Horímetro: {abs.horimetroMomento} h ({abs.horasTrabalhadasPeriodo}h trab.)
                           </div>
                         </td>
@@ -951,7 +951,7 @@ export const DRECombustivelComboioModule: React.FC = () => {
                 </div>
               </div>
 
-              <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 text-[12px] text-slate-600">
+              <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 text-xs text-slate-600">
                 Consumo estimado: <strong>{((formLitros / (formHoras || 1))).toFixed(2)} L/h</strong>. Desvios acima de +15% disparam alerta de auditoria de combustível.
               </div>
 

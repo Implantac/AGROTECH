@@ -197,17 +197,17 @@ export const RelatorioSafraModule: React.FC<RelatorioSafraModuleProps> = ({ prof
                 <div className="p-3 bg-slate-50 border border-slate-200 rounded-lg">
                   <span className="text-slate-500 block">Nutrição (Silagem, Milho Moído, Minerais)</span>
                   <p className="text-lg font-black text-slate-900 mt-0.5">68,0%</p>
-                  <span className="text-slate-600 text-[12px]">R$ 121,31 / @ produzida</span>
+                  <span className="text-slate-600 text-xs">R$ 121,31 / @ produzida</span>
                 </div>
                 <div className="p-3 bg-slate-50 border border-slate-200 rounded-lg">
                   <span className="text-slate-500 block">Sanidade, Vacinas & Brincos RFID</span>
                   <p className="text-lg font-black text-slate-900 mt-0.5">14,0%</p>
-                  <span className="text-slate-600 text-[12px]">R$ 24,98 / @ produzida</span>
+                  <span className="text-slate-600 text-xs">R$ 24,98 / @ produzida</span>
                 </div>
                 <div className="p-3 bg-slate-50 border border-slate-200 rounded-lg">
                   <span className="text-slate-500 block">Operacional (Vagão Misturador & Pessoal)</span>
                   <p className="text-lg font-black text-slate-900 mt-0.5">18,0%</p>
-                  <span className="text-slate-600 text-[12px]">R$ 32,11 / @ produzida</span>
+                  <span className="text-slate-600 text-xs">R$ 32,11 / @ produzida</span>
                 </div>
               </div>
             </div>
@@ -221,7 +221,7 @@ export const RelatorioSafraModule: React.FC<RelatorioSafraModuleProps> = ({ prof
                 <div className="flex justify-between items-center p-2 bg-slate-50 border border-slate-200 rounded">
                   <div>
                     <span className="font-bold text-slate-900">GTA Eletrônica #MS-2026-918204</span> • Guia de Trânsito Animal para Frigorífico Exportador
-                    <span className="block text-[12px] text-slate-500">Vacinação Aftosa/Brucelose 100% em dia • Período de Carência Medicamentosa: Zero dias</span>
+                    <span className="block text-xs text-slate-500">Vacinação Aftosa/Brucelose 100% em dia • Período de Carência Medicamentosa: Zero dias</span>
                   </div>
                   <span className="font-bold text-emerald-700">HOMOLOGADA</span>
                 </div>
@@ -355,17 +355,17 @@ export const RelatorioSafraModule: React.FC<RelatorioSafraModuleProps> = ({ prof
                 <div className="p-3 bg-slate-50 border border-slate-200 rounded-lg">
                   <span className="text-slate-500 block">Fertirrigação & Solução Nutritiva</span>
                   <p className="text-lg font-black text-slate-900 mt-0.5">42,0%</p>
-                  <span className="text-slate-600 text-[12px]">R$ 18,20 / caixa média</span>
+                  <span className="text-slate-600 text-xs">R$ 18,20 / caixa média</span>
                 </div>
                 <div className="p-3 bg-slate-50 border border-slate-200 rounded-lg">
                   <span className="text-slate-500 block">Embalagens & Packing House</span>
                   <p className="text-lg font-black text-slate-900 mt-0.5">31,0%</p>
-                  <span className="text-slate-600 text-[12px]">R$ 13,40 / caixa média</span>
+                  <span className="text-slate-600 text-xs">R$ 13,40 / caixa média</span>
                 </div>
                 <div className="p-3 bg-slate-50 border border-slate-200 rounded-lg">
                   <span className="text-slate-500 block">Mão de Obra de Colheita Seletiva</span>
                   <p className="text-lg font-black text-slate-900 mt-0.5">27,0%</p>
-                  <span className="text-slate-600 text-[12px]">R$ 11,70 / caixa média</span>
+                  <span className="text-slate-600 text-xs">R$ 11,70 / caixa média</span>
                 </div>
               </div>
             </div>
@@ -489,17 +489,17 @@ export const RelatorioSafraModule: React.FC<RelatorioSafraModuleProps> = ({ prof
                 <div className="p-3 bg-slate-50 border border-slate-200 rounded-lg">
                   <span className="text-slate-500 block">Corte, Transbordo e Transporte (CTT)</span>
                   <p className="text-lg font-black text-slate-900 mt-0.5">48,0%</p>
-                  <span className="text-slate-600 text-[12px]">R$ 56,20 / ton cana</span>
+                  <span className="text-slate-600 text-xs">R$ 56,20 / ton cana</span>
                 </div>
                 <div className="p-3 bg-slate-50 border border-slate-200 rounded-lg">
                   <span className="text-slate-500 block">Tratos & Vinhaça Localizada</span>
                   <p className="text-lg font-black text-slate-900 mt-0.5">28,0%</p>
-                  <span className="text-slate-600 text-[12px]">R$ 32,70 / ton cana</span>
+                  <span className="text-slate-600 text-xs">R$ 32,70 / ton cana</span>
                 </div>
                 <div className="p-3 bg-slate-50 border border-slate-200 rounded-lg">
                   <span className="text-slate-500 block">Extração Industrial Moenda / Vapor</span>
                   <p className="text-lg font-black text-slate-900 mt-0.5">24,0%</p>
-                  <span className="text-slate-600 text-[12px]">R$ 28,10 / ton cana</span>
+                  <span className="text-slate-600 text-xs">R$ 28,10 / ton cana</span>
                 </div>
               </div>
             </div>
@@ -619,17 +619,17 @@ export const RelatorioSafraModule: React.FC<RelatorioSafraModuleProps> = ({ prof
                 <div className="p-3 bg-slate-50 border border-slate-200 rounded-lg">
                   <span className="text-slate-500 block">Insumos (Calda, Sementes, Adubo)</span>
                   <p className="text-lg font-black text-slate-900 mt-0.5">66,0%</p>
-                  <span className="text-slate-600 text-[12px]">R$ 1.048,00 / ha</span>
+                  <span className="text-slate-600 text-xs">R$ 1.048,00 / ha</span>
                 </div>
                 <div className="p-3 bg-slate-50 border border-slate-200 rounded-lg">
                   <span className="text-slate-500 block">Máquinas & Diesel S10</span>
                   <p className="text-lg font-black text-slate-900 mt-0.5">23,0%</p>
-                  <span className="text-slate-600 text-[12px]">R$ 365,20 / ha</span>
+                  <span className="text-slate-600 text-xs">R$ 365,20 / ha</span>
                 </div>
                 <div className="p-3 bg-slate-50 border border-slate-200 rounded-lg">
                   <span className="text-slate-500 block">Mão de Obra Operacional</span>
                   <p className="text-lg font-black text-slate-900 mt-0.5">11,0%</p>
-                  <span className="text-slate-600 text-[12px]">R$ 174,70 / ha</span>
+                  <span className="text-slate-600 text-xs">R$ 174,70 / ha</span>
                 </div>
               </div>
             </div>
@@ -644,7 +644,7 @@ export const RelatorioSafraModule: React.FC<RelatorioSafraModuleProps> = ({ prof
                   <div key={r.id} className="flex justify-between items-center p-2 bg-slate-50 border border-slate-200 rounded">
                     <div>
                       <span className="font-bold text-slate-900">{r.numeroReceita}</span> • {r.produtoComercial} (Dose: {r.doseRecomendada})
-                      <span className="block text-[12px] text-slate-500">ART: {r.numeroArt} • Resp. Técnico: {r.agronomoResponsavel} ({r.creaNumero})</span>
+                      <span className="block text-xs text-slate-500">ART: {r.numeroArt} • Resp. Técnico: {r.agronomoResponsavel} ({r.creaNumero})</span>
                     </div>
                     <span className="font-bold text-emerald-700">{r.status}</span>
                   </div>

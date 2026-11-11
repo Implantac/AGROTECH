@@ -337,19 +337,19 @@ export const MicorrizasBioinsumosModule: React.FC = () => {
             <div className="p-4 bg-slate-50/50 rounded-xl border border-slate-200">
               <span className="text-xs text-slate-600">Glomalina no Solo</span>
               <p className="text-lg font-bold text-emerald-700 mt-1">4.2 mg/g solo</p>
-              <span className="text-[12px] text-slate-600">Resistente à degradação térmica</span>
+              <span className="text-xs text-slate-600">Resistente à degradação térmica</span>
             </div>
 
             <div className="p-4 bg-slate-50/50 rounded-xl border border-slate-200">
               <span className="text-xs text-slate-600">Macroagregados Estáveis</span>
               <p className="text-lg font-bold text-teal-700 mt-1">superior a 82%</p>
-              <span className="text-[12px] text-slate-600">Aumento da aeração e infiltração</span>
+              <span className="text-xs text-slate-600">Aumento da aeração e infiltração</span>
             </div>
 
             <div className="p-4 bg-slate-50/50 rounded-xl border border-slate-200">
               <span className="text-xs text-slate-600">Créditos de Carbono</span>
               <p className="text-lg font-bold text-yellow-400 mt-1">+1.4 t CO2eq/ha/ano</p>
-              <span className="text-[12px] text-slate-600">Elegível para CPR Verde</span>
+              <span className="text-xs text-slate-600">Elegível para CPR Verde</span>
             </div>
           </div>
         </div>

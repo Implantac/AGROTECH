@@ -3,6 +3,16 @@ import assert from 'assert';
 
 const BASE_URL = 'http://127.0.0.1:5173';
 
+import { createRequire } from 'module';
+const requireAux = createRequire(import.meta.url);
+const { TEST_PASSWORD } = requireAux('./seed_test_db.cjs');
+
+async function loginAdmin() {
+  const r = await makeRequest('POST', '/api/v1/auth/login', { email: 'admin@agrotech.com.br', senha: TEST_PASSWORD });
+  if (r.status === 200 && r.data && r.data.token) return r.data.token;
+  throw new Error(`login admin falhou para tenant JWT: status ${r.status}`);
+}
+
 function makeRequest(method, path, body = null, headers = {}) {
   return new Promise((resolve, reject) => {
     const payload = body ? JSON.stringify(body) : null;
@@ -58,13 +68,14 @@ async function runTests() {
 
   // TEST 2: Emissão de CPR Digital com Registro B3 (Lei 13.986)
   console.log('\n[2/5] Testando Emissão de CPR Digital com Registro na B3...');
+  const tokenAdminBarter = await loginAdmin();
   const resCpr = await makeRequest('POST', '/api/v1/barter/cpr/emitir', {
     tipoCpr: 'CPR_FISICA_LIQUIDACAO_PRODUTO',
     produto: 'Soja em Grãos Safra 2025/2026',
     quantidadeSacas: 8000,
     valorReferenciaBrl: 1092000.00,
     dataVencimento: '30/04/2026'
-  });
+  }, { Authorization: `Bearer ${tokenAdminBarter}` });
   assert.strictEqual(resCpr.status, 201);
   assert.strictEqual(resCpr.data.sucesso, true);
   assert.strictEqual(resCpr.data.statusRegistro, 'REGISTRADA_E_ATIVA_NA_B3');

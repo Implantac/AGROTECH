@@ -127,14 +127,14 @@ export const SericiculturaSedaModule: React.FC = () => {
 
           <div className="flex items-center gap-3">
             <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-center min-w-[130px] shadow-inner">
-              <span className="text-[12px] font-bold text-slate-600 uppercase tracking-wider block">Casulos Verdes</span>
+              <span className="text-xs font-bold text-slate-600 uppercase tracking-wider block">Casulos Verdes</span>
               <span className="text-xl font-black text-purple-700">11.440 kg</span>
-              <span className="text-[12px] text-slate-600 block mt-0.5">8 ha Amoreira</span>
+              <span className="text-xs text-slate-600 block mt-0.5">8 ha Amoreira</span>
             </div>
             <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-center min-w-[145px] shadow-inner">
-              <span className="text-[12px] font-bold text-slate-600 uppercase tracking-wider block">Seda Bruta</span>
+              <span className="text-xs font-bold text-slate-600 uppercase tracking-wider block">Seda Bruta</span>
               <span className="text-xl font-black text-emerald-700">2.116 kg</span>
-              <span className="text-[12px] text-emerald-700/80 block mt-0.5">18.5% Fio Fíavel</span>
+              <span className="text-xs text-emerald-700/80 block mt-0.5">18.5% Fio Fíavel</span>
             </div>
           </div>
         </div>
@@ -148,7 +148,7 @@ export const SericiculturaSedaModule: React.FC = () => {
             <Activity className="w-4 h-4 text-purple-700" />
           </div>
           <div className="text-2xl font-black text-slate-900">2.10 gramas</div>
-          <div className="text-[12px] text-emerald-700 font-medium mt-1 flex items-center gap-1">
+          <div className="text-xs text-emerald-700 font-medium mt-1 flex items-center gap-1">
             <CheckCircle2 className="w-3.5 h-3.5" />
             Classificação Superior A1
           </div>
@@ -160,7 +160,7 @@ export const SericiculturaSedaModule: React.FC = () => {
             <Scissors className="w-4 h-4 text-pink-400" />
           </div>
           <div className="text-2xl font-black text-pink-400">18.5%</div>
-          <div className="text-[12px] text-slate-600 font-medium mt-1">
+          <div className="text-xs text-slate-600 font-medium mt-1">
             Filamento Contínuo sem Quebra
           </div>
         </div>
@@ -171,7 +171,7 @@ export const SericiculturaSedaModule: React.FC = () => {
             <Leaf className="w-4 h-4 text-emerald-700" />
           </div>
           <div className="text-2xl font-black text-emerald-700">22.0 t / ha</div>
-          <div className="text-[12px] text-slate-600 font-medium mt-1">
+          <div className="text-xs text-slate-600 font-medium mt-1">
             Variedade Miura & Korin
           </div>
         </div>
@@ -182,7 +182,7 @@ export const SericiculturaSedaModule: React.FC = () => {
             <DollarSign className="w-4 h-4 text-emerald-700" />
           </div>
           <div className="text-2xl font-black text-emerald-700">R$ 194.040,00</div>
-          <div className="text-[12px] text-slate-600 font-medium mt-1">
+          <div className="text-xs text-slate-600 font-medium mt-1">
             R$ 24.255,00 por hectare/ano
           </div>
         </div>
@@ -269,7 +269,7 @@ export const SericiculturaSedaModule: React.FC = () => {
                     <tr key={l.id} className="hover:bg-slate-50/80 transition-colors">
                       <td className="py-3.5 px-3">
                         <div className="font-bold text-slate-900">{l.identificacao}</div>
-                        <div className="text-[12px] text-slate-600 font-mono">{l.id}</div>
+                        <div className="text-xs text-slate-600 font-mono">{l.id}</div>
                       </td>
                       <td className="py-3.5 px-3 text-purple-800 font-semibold">{l.instarAtual}</td>
                       <td className="py-3.5 px-3 font-mono text-slate-800">{l.lagartasAproximadas.toLocaleString()} lagartas</td>
@@ -277,7 +277,7 @@ export const SericiculturaSedaModule: React.FC = () => {
                       <td className="py-3.5 px-3 font-mono text-emerald-700">{l.consumoFolhaKgDia} kg/dia</td>
                       <td className="py-3.5 px-3 font-mono text-sky-700">{l.temperaturaC}°C • {l.umidadeRelativaPct}%</td>
                       <td className="py-3.5 px-3">
-                        <span className="px-2 py-0.5 rounded-full text-[12px] font-bold bg-purple-500/20 text-purple-800 border border-purple-500/30">
+                        <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-purple-500/20 text-purple-800 border border-purple-500/30">
                           {l.status}
                         </span>
                       </td>
@@ -305,13 +305,13 @@ export const SericiculturaSedaModule: React.FC = () => {
             <div className="space-y-3 text-xs">
               <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                 <span className="font-bold text-slate-900 block">Espaçamento e Densidade</span>
-                <span className="text-slate-600 text-[12px] block mt-0.5">
+                <span className="text-slate-600 text-xs block mt-0.5">
                   Plantio de 2,5m x 0,8m (5.000 plantas/ha) facilitando podas mecânicas ou manuais escalonadas.
                 </span>
               </div>
               <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                 <span className="font-bold text-slate-900 block">Poda Drástica e Cepilho</span>
-                <span className="text-slate-600 text-[12px] block mt-0.5">
+                <span className="text-slate-600 text-xs block mt-0.5">
                   Poda de inverno para rejuvenescimento das brotações e alinhamento com a entrega dos ovos (lagartas neonatas).
                 </span>
               </div>
@@ -355,21 +355,21 @@ export const SericiculturaSedaModule: React.FC = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Tempo de Tecelagem</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Tempo de Tecelagem</span>
                 <span className="text-2xl font-black text-slate-900 font-mono">72 horas</span>
-                <span className="text-[12px] text-purple-700 block">Movimento em forma de oito (8)</span>
+                <span className="text-xs text-purple-700 block">Movimento em forma de oito (8)</span>
               </div>
 
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Colheita de Casulos</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Colheita de Casulos</span>
                 <span className="text-2xl font-black text-emerald-700 font-mono">7º dia pós-bosque</span>
-                <span className="text-[12px] text-slate-600 block">Antes da emergência da mariposa</span>
+                <span className="text-xs text-slate-600 block">Antes da emergência da mariposa</span>
               </div>
 
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Destino Industrial</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Destino Industrial</span>
                 <span className="text-2xl font-black text-sky-700 font-mono">Fiação Bratac Silk</span>
-                <span className="text-[12px] text-slate-600 block">Exportação para tecelagens de luxo</span>
+                <span className="text-xs text-slate-600 block">Exportação para tecelagens de luxo</span>
               </div>
             </div>
           </div>
@@ -458,35 +458,35 @@ export const SericiculturaSedaModule: React.FC = () => {
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Casulos Verdes</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Casulos Verdes</span>
                 <span className="font-mono font-bold text-slate-900 text-base">
                   {(metricas.producaoCasulosVerdesKg / 1000).toFixed(1)} ton
                 </span>
-                <span className="text-[12px] text-slate-600 block">{areaAmoreiraHa} ha pomar</span>
+                <span className="text-xs text-slate-600 block">{areaAmoreiraHa} ha pomar</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Seda Bruta</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Seda Bruta</span>
                 <span className="font-mono font-bold text-purple-700 text-base">
                   {metricas.producaoSedaBrutaKg.toFixed(0)} kg
                 </span>
-                <span className="text-[12px] text-purple-700/80 block">{teorSedaBrutaFiavelPct}% teor</span>
+                <span className="text-xs text-purple-700/80 block">{teorSedaBrutaFiavelPct}% teor</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Receita Bruta</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Receita Bruta</span>
                 <span className="font-mono font-bold text-slate-900 text-base">
                   R$ {(metricas.receitaBrutaCasulosReais / 1000).toFixed(0)}k
                 </span>
-                <span className="text-[12px] text-slate-600 block">Venda Indústria</span>
+                <span className="text-xs text-slate-600 block">Venda Indústria</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Lucro Líquido</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Lucro Líquido</span>
                 <span className="font-mono font-bold text-emerald-700 text-base">
                   R$ {(metricas.lucroLiquidoReais / 1000).toFixed(0)}k
                 </span>
-                <span className="text-[12px] text-emerald-700/80 block">{metricas.margemLiquidaPct}% margem</span>
+                <span className="text-xs text-emerald-700/80 block">{metricas.margemLiquidaPct}% margem</span>
               </div>
             </div>
 

@@ -155,7 +155,7 @@ export const BiodigestorBiometanoModule: React.FC = () => {
             {bioMetrics.energiaEletricaMesKwh.toLocaleString('pt-BR', { maximumFractionDigits: 0 })}{' '}
             <span className="text-xs font-normal text-slate-600">kWh/mês</span>
           </div>
-          <p className="text-[12px] text-slate-500 mt-1">
+          <p className="text-xs text-slate-500 mt-1">
             Produção: {bioMetrics.energiaEletricaKwhDia.toFixed(0)} kWh/dia no motogerador.
           </p>
         </div>
@@ -170,7 +170,7 @@ export const BiodigestorBiometanoModule: React.FC = () => {
             R$ {bioMetrics.economiaAnualReais.toLocaleString('pt-BR', { maximumFractionDigits: 0 })}{' '}
             <span className="text-xs font-normal text-slate-600">/ ano</span>
           </div>
-          <p className="text-[12px] text-slate-500 mt-1">
+          <p className="text-xs text-slate-500 mt-1">
             R$ {bioMetrics.economiaMensalReais.toLocaleString('pt-BR', { maximumFractionDigits: 0 })}/mês compensados.
           </p>
         </div>
@@ -185,7 +185,7 @@ export const BiodigestorBiometanoModule: React.FC = () => {
             {bioMetrics.volumeBiogasDiaM3.toFixed(0)}{' '}
             <span className="text-xs font-normal text-slate-600">m³/dia ({teorMetanoCh4Pct}% CH₄)</span>
           </div>
-          <p className="text-[12px] text-slate-500 mt-1">
+          <p className="text-xs text-slate-500 mt-1">
             Metano líquido: {bioMetrics.volumeMetanoDiaM3.toFixed(0)} m³/dia.
           </p>
         </div>
@@ -200,7 +200,7 @@ export const BiodigestorBiometanoModule: React.FC = () => {
             {bioMetrics.co2AbatidoTonAno.toLocaleString('pt-BR', { maximumFractionDigits: 0 })}{' '}
             <span className="text-xs font-normal text-teal-700">t CO₂eq/ano</span>
           </div>
-          <p className="text-[12px] text-slate-500 mt-1">
+          <p className="text-xs text-slate-500 mt-1">
             Receita carbono: +R$ {bioMetrics.receitaCreditosCarbonoReais.toLocaleString('pt-BR', { maximumFractionDigits: 0 })}/ano.
           </p>
         </div>
@@ -240,11 +240,11 @@ export const BiodigestorBiometanoModule: React.FC = () => {
                 >
                   <div className="flex items-center justify-between mb-2">
                     <h4 className="text-xs font-bold text-slate-900">{u.nome}</h4>
-                    <span className="px-2 py-0.5 rounded bg-teal-50 border border-teal-200 text-teal-800 text-[12px] font-mono">
+                    <span className="px-2 py-0.5 rounded bg-teal-50 border border-teal-200 text-teal-800 text-xs font-mono">
                       {u.tipoPlantel.replace(/_/g, ' ')}
                     </span>
                   </div>
-                  <div className="grid grid-cols-2 gap-2 text-[12px] font-mono text-slate-600">
+                  <div className="grid grid-cols-2 gap-2 text-xs font-mono text-slate-600">
                     <div>Plantel: <span className="text-white">{u.numeroCabecas.toLocaleString('pt-BR')} cab.</span></div>
                     <div>Volume: <span className="text-white">{u.volumeBiodigestorM3} m³</span></div>
                     <div>Gerador: <span className="text-white">{u.geradorPotenciaKw} kW</span></div>

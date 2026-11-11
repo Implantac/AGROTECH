@@ -274,10 +274,10 @@ export const MIPManejoPragasModule: React.FC = () => {
             <div>
               <div className="flex items-center gap-2">
                 <h1 className="text-xl font-bold text-[#1D4B38]">MIP & Proteção de Culturas</h1>
-                <span className="px-2 py-0.5 text-[12px] font-semibold bg-rose-500/20 text-rose-300 border border-rose-500/30 rounded-full">
+                <span className="px-2 py-0.5 text-xs font-semibold bg-rose-500/20 text-rose-300 border border-rose-500/30 rounded-full">
                   Embrapa Soja / NDE
                 </span>
-                <span className="px-2 py-0.5 text-[12px] font-semibold bg-blue-500/20 text-blue-300 border border-blue-500/30 rounded-full">
+                <span className="px-2 py-0.5 text-xs font-semibold bg-blue-500/20 text-blue-300 border border-blue-500/30 rounded-full">
                   GPS Geolocalizado
                 </span>
               </div>
@@ -362,7 +362,7 @@ export const MIPManejoPragasModule: React.FC = () => {
               </h2>
               <p className="text-xs text-slate-600">Classificação agronômica baseada no ponto mais crítico do talhão</p>
             </div>
-            <span className="text-[12px] font-mono text-slate-700 bg-slate-100 border border-slate-200 px-2 py-1 rounded">
+            <span className="text-xs font-mono text-slate-700 bg-slate-100 border border-slate-200 px-2 py-1 rounded">
               Safra 2025/2026
             </span>
           </div>
@@ -397,19 +397,19 @@ export const MIPManejoPragasModule: React.FC = () => {
                 >
                   <div className="flex items-center justify-between mb-2">
                     <span className="font-bold text-slate-900 text-sm">{talhao.codigo}</span>
-                    <span className={`text-[12px] font-bold px-2 py-0.5 rounded-full border ${badgeColor}`}>
+                    <span className={`text-xs font-bold px-2 py-0.5 rounded-full border ${badgeColor}`}>
                       {badgeText}
                     </span>
                   </div>
                   <div className="text-xs text-slate-900 font-medium truncate">{talhao.nome}</div>
-                  <div className="text-[12px] text-slate-600 mt-1">{talhao.cultura} • {talhao.areaHa} ha</div>
+                  <div className="text-xs text-slate-600 mt-1">{talhao.cultura} • {talhao.areaHa} ha</div>
 
                   <div className="mt-3 pt-2 border-t border-slate-200/80 flex items-center justify-between text-xs">
                     <span className="text-slate-600">Amostragens:</span>
                     <span className="font-semibold text-slate-900">{amostragensDoTalhao.length} pontos</span>
                   </div>
                   {amostragensDoTalhao.length > 0 && (
-                    <div className="text-[12px] text-slate-600 mt-1 truncate">
+                    <div className="text-xs text-slate-600 mt-1 truncate">
                       Alvo: <span className="text-slate-900 font-medium">{amostragensDoTalhao[0].alvoPraga}</span>
                     </div>
                   )}
@@ -499,7 +499,7 @@ export const MIPManejoPragasModule: React.FC = () => {
               <span>Nível de Ação Preventivo (85%):</span>
               <span className="font-mono text-amber-800 font-semibold">{calcNA.toFixed(2)} insetos/m</span>
             </div>
-            <div className="mt-2 text-[12px] text-slate-600 border-t border-emerald-900/50 pt-2">
+            <div className="mt-2 text-xs text-slate-600 border-t border-emerald-900/50 pt-2">
               Se amostragem &ge; {calcNDE.toFixed(2)} insetos/m, o prejuízo da praga supera o custo de entrar com o pulverizador.
             </div>
           </div>
@@ -570,20 +570,20 @@ export const MIPManejoPragasModule: React.FC = () => {
                 const talhao = TALHOES_INICIAIS.find((t) => t.id === amostra.talhaoId);
 
                 let statusBadge = (
-                  <span className="px-2.5 py-1 rounded-full text-[12px] font-bold bg-emerald-500/10 text-emerald-700 border border-emerald-500/30 flex items-center gap-1 w-fit">
+                  <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/10 text-emerald-700 border border-emerald-500/30 flex items-center gap-1 w-fit">
                     <CheckCircle2 className="w-3 h-3" /> Seguro
                   </span>
                 );
 
                 if (amostra.status === 'CRITICO') {
                   statusBadge = (
-                    <span className="px-2.5 py-1 rounded-full text-[12px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40 flex items-center gap-1 w-fit animate-pulse">
+                    <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40 flex items-center gap-1 w-fit animate-pulse">
                       <Flame className="w-3 h-3 text-rose-700" /> Pulverizar Imediato
                     </span>
                   );
                 } else if (amostra.status === 'ATENCAO') {
                   statusBadge = (
-                    <span className="px-2.5 py-1 rounded-full text-[12px] font-bold bg-amber-500/20 text-amber-800 border border-amber-500/40 flex items-center gap-1 w-fit">
+                    <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-500/20 text-amber-800 border border-amber-500/40 flex items-center gap-1 w-fit">
                       <AlertTriangle className="w-3 h-3 text-amber-700" /> Nível de Ação
                     </span>
                   );
@@ -595,26 +595,26 @@ export const MIPManejoPragasModule: React.FC = () => {
                       <div className="font-semibold text-slate-900">
                         {talhao ? `${talhao.codigo} - ${talhao.nome}` : amostra.talhaoId}
                       </div>
-                      <div className="text-[12px] text-slate-600 flex items-center gap-1 mt-0.5">
+                      <div className="text-xs text-slate-600 flex items-center gap-1 mt-0.5">
                         <MapPin className="w-3 h-3 text-indigo-400" />
                         {amostra.pontoNome}
                       </div>
-                      <div className="text-[12px] text-slate-500 mt-0.5">
+                      <div className="text-xs text-slate-500 mt-0.5">
                         {amostra.dataAmostragem} • {amostra.avaliador}
                       </div>
                     </td>
 
                     <td className="px-4 py-3.5">
                       <div className="font-bold text-slate-900">{amostra.alvoPraga}</div>
-                      <div className="text-[12px] text-slate-600 italic">{amostra.alvoCientifico}</div>
-                      <div className="text-[12px] text-slate-500 mt-0.5 uppercase tracking-wide">
+                      <div className="text-xs text-slate-600 italic">{amostra.alvoCientifico}</div>
+                      <div className="text-xs text-slate-500 mt-0.5 uppercase tracking-wide">
                         {amostra.metodoAmostragem.replace(/_/g, ' ')}
                       </div>
                     </td>
 
                     <td className="px-4 py-3.5 text-slate-900">
                       <div className="font-medium">{amostra.estadioFenologico}</div>
-                      <div className="text-[12px] text-slate-600">{amostra.cultura}</div>
+                      <div className="text-xs text-slate-600">{amostra.cultura}</div>
                     </td>
 
                     <td className="px-4 py-3.5">
@@ -627,7 +627,7 @@ export const MIPManejoPragasModule: React.FC = () => {
                       <div className="text-slate-900 font-mono">
                         NDE: <span className="font-bold text-rose-700">{amostra.ndeReferencia}</span>
                       </div>
-                      <div className="text-slate-600 font-mono text-[12px]">
+                      <div className="text-slate-600 font-mono text-xs">
                         Ação: <span className="text-amber-700">{amostra.nivelAcao}</span>
                       </div>
                     </td>
@@ -636,10 +636,10 @@ export const MIPManejoPragasModule: React.FC = () => {
 
                     <td className="px-4 py-3.5">
                       <div className="text-slate-900 font-medium">{amostra.recomendacaoQuimica}</div>
-                      <div className="text-[12px] text-slate-600">
+                      <div className="text-xs text-slate-600">
                         {amostra.principioAtivoSugerido} • {amostra.doseSugerida}
                       </div>
-                      <div className="text-[12px] text-emerald-700 mt-0.5">
+                      <div className="text-xs text-emerald-700 mt-0.5">
                         Carência: {amostra.carenciaDias} dias (Conforme Receita)
                       </div>
                     </td>
@@ -760,7 +760,7 @@ export const MIPManejoPragasModule: React.FC = () => {
                 </div>
               </div>
 
-              <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 text-[12px] text-slate-600">
+              <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 text-xs text-slate-600">
                 O sistema calculará automaticamente o NDE em relação ao custo de controle e indicará se o ponto exige emissão imediata de ordem de pulverização.
               </div>
 

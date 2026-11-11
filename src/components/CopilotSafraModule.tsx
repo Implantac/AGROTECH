@@ -502,10 +502,10 @@ export const CopilotSafraModule: React.FC<CopilotSafraModuleProps> = ({ profileI
             <div>
               <div className="flex items-center gap-2 flex-wrap">
                 <h1 className="text-xl font-bold text-slate-900">Copilot Safra • Inteligência Prescritiva</h1>
-                <span className="px-2.5 py-0.5 text-[12px] font-bold bg-slate-100 text-slate-700 border border-slate-200 rounded-full flex items-center gap-1">
+                <span className="px-2.5 py-0.5 text-xs font-bold bg-slate-100 text-slate-700 border border-slate-200 rounded-full flex items-center gap-1">
                   <Sparkles className="w-3 h-3 text-emerald-700" /> Perfil: {profileId.replace(/_/g, ' ')}
                 </span>
-                <span className="px-2.5 py-0.5 text-[12px] font-bold bg-emerald-100 text-emerald-900 border border-emerald-200 rounded-full">
+                <span className="px-2.5 py-0.5 text-xs font-bold bg-emerald-100 text-emerald-900 border border-emerald-200 rounded-full">
                   Telemetria &amp; IA Conectados
                 </span>
               </div>
@@ -552,26 +552,26 @@ export const CopilotSafraModule: React.FC<CopilotSafraModuleProps> = ({ profileI
           <div className="space-y-4">
             {insightsFiltrados.map((ins) => {
               let prioridadeBadge = (
-                <span className="px-2.5 py-0.5 rounded-full text-[12px] font-bold bg-rose-100 text-rose-800 border border-rose-300">
+                <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-800 border border-rose-300">
                   PRIORIDADE CRÍTICA
                 </span>
               );
 
               if (ins.prioridade === 'ALTA') {
                 prioridadeBadge = (
-                  <span className="px-2.5 py-0.5 rounded-full text-[12px] font-bold bg-amber-100 text-amber-900 border border-amber-300">
+                  <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300">
                     PRIORIDADE ALTA
                   </span>
                 );
               } else if (ins.prioridade === 'MODERADA') {
                 prioridadeBadge = (
-                  <span className="px-2.5 py-0.5 rounded-full text-[12px] font-bold bg-sky-100 text-sky-900 border border-sky-300">
+                  <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-100 text-sky-900 border border-sky-300">
                     PRIORIDADE MODERADA
                   </span>
                 );
               } else {
                 prioridadeBadge = (
-                  <span className="px-2.5 py-0.5 rounded-full text-[12px] font-bold bg-emerald-100 text-emerald-900 border border-emerald-300">
+                  <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-900 border border-emerald-300">
                     INFORMATIVO
                   </span>
                 );
@@ -586,11 +586,11 @@ export const CopilotSafraModule: React.FC<CopilotSafraModuleProps> = ({ profileI
                     <div>
                       <div className="flex items-center gap-2 mb-1.5">
                         {prioridadeBadge}
-                        <span className="text-[12px] text-slate-500 font-semibold uppercase tracking-wider">
+                        <span className="text-xs text-slate-500 font-semibold uppercase tracking-wider">
                           {ins.categoria.replace(/_/g, ' ')}
                         </span>
                         <span className="text-slate-300">•</span>
-                        <span className="text-[12px] text-slate-500 flex items-center gap-1">
+                        <span className="text-xs text-slate-500 flex items-center gap-1">
                           <Clock className="w-3 h-3 text-slate-400" /> {ins.dataGeracao}
                         </span>
                       </div>
@@ -612,8 +612,8 @@ export const CopilotSafraModule: React.FC<CopilotSafraModuleProps> = ({ profileI
                             <IconComponent className="w-3.5 h-3.5" />
                           </div>
                           <div className="min-w-0">
-                            <span className="text-[12px] text-slate-500 block truncate">{fat.label}</span>
-                            <span className="text-[12px] font-bold text-slate-900 block truncate">{fat.dado}</span>
+                            <span className="text-xs text-slate-500 block truncate">{fat.label}</span>
+                            <span className="text-xs font-bold text-slate-900 block truncate">{fat.dado}</span>
                           </div>
                         </div>
                       );
@@ -628,7 +628,7 @@ export const CopilotSafraModule: React.FC<CopilotSafraModuleProps> = ({ profileI
                     </div>
                   </div>
 
-                  <div className="bg-emerald-50 border border-emerald-200 p-2.5 rounded-xl text-[12px] text-emerald-900 flex items-center gap-2">
+                  <div className="bg-emerald-50 border border-emerald-200 p-2.5 rounded-xl text-xs text-emerald-900 flex items-center gap-2">
                     <TrendingUp className="w-4 h-4 text-emerald-700 shrink-0" />
                     <span><strong>Impacto Financeiro Estimado:</strong> {ins.impactoEstimado}</span>
                   </div>
@@ -659,7 +659,7 @@ export const CopilotSafraModule: React.FC<CopilotSafraModuleProps> = ({ profileI
               </div>
               <div>
                 <h3 className="text-xs font-bold text-slate-900">Chat Copilot Agro</h3>
-                <span className="text-[12px] text-emerald-700 font-medium flex items-center gap-1">
+                <span className="text-xs text-emerald-700 font-medium flex items-center gap-1">
                   <span className="w-1.5 h-1.5 bg-emerald-600 rounded-full animate-pulse"></span> Online • Responde em &lt; 1s
                 </span>
               </div>
@@ -686,7 +686,7 @@ export const CopilotSafraModule: React.FC<CopilotSafraModuleProps> = ({ profileI
                   }`}
                 >
                   <p>{msg.texto}</p>
-                  <span className={`text-[12px] block mt-1 text-right ${msg.remetente === 'USUARIO' ? 'text-emerald-100' : 'text-slate-400'}`}>
+                  <span className={`text-xs block mt-1 text-right ${msg.remetente === 'USUARIO' ? 'text-emerald-100' : 'text-slate-400'}`}>
                     {msg.hora}
                   </span>
                 </div>
@@ -716,7 +716,7 @@ export const CopilotSafraModule: React.FC<CopilotSafraModuleProps> = ({ profileI
               <button
                 key={idx}
                 onClick={() => handleEnviarPergunta(p)}
-                className="text-[12px] bg-white hover:bg-emerald-50 text-slate-700 hover:text-emerald-800 px-2.5 py-1 rounded-lg border border-slate-200 hover:border-emerald-300 font-medium transition-colors cursor-pointer shadow-2xs"
+                className="text-xs bg-white hover:bg-emerald-50 text-slate-700 hover:text-emerald-800 px-2.5 py-1 rounded-lg border border-slate-200 hover:border-emerald-300 font-medium transition-colors cursor-pointer shadow-2xs"
               >
                 {p}
               </button>

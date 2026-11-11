@@ -359,7 +359,7 @@ export const PublicLandingPage: React.FC<PublicLandingPageProps> = ({
       <div className="agro-grad-deep agro-grad-animated text-white px-4 py-2 border-b border-emerald-700/40 text-xs">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
           <div className="flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-emerald-700 text-white text-[12px] font-black tracking-wider uppercase">v2.6</span>
+            <span className="px-2 py-0.5 rounded bg-emerald-700 text-white text-xs font-black tracking-wider uppercase">v2.6</span>
             <span className="text-slate-200">
               Manual Técnico Ilustrado, Diagrama CAN Bus Deutsch HD10 e Guias de Implantação Disponíveis.
             </span>
@@ -412,7 +412,7 @@ export const PublicLandingPage: React.FC<PublicLandingPageProps> = ({
               >
                 <BookOpen className="w-3.5 h-3.5 text-emerald-200" />
                 <span>Manual &amp; Guias</span>
-                <span className="text-[12px] px-1 py-0.2 rounded bg-white/20 text-white font-mono">v2.6</span>
+                <span className="text-xs px-1 py-0.2 rounded bg-white/20 text-white font-mono">v2.6</span>
               </button>
             )}
             <button
@@ -522,7 +522,7 @@ export const PublicLandingPage: React.FC<PublicLandingPageProps> = ({
                           <Icon className="w-7 h-7" />
                         </div>
                         <div className="flex-1 min-w-0">
-                          <span className="inline-block text-[12px] font-black tracking-widest uppercase bg-black/25 px-2.5 py-1 rounded-full mb-2">
+                          <span className="inline-block text-xs font-black tracking-widest uppercase bg-black/25 px-2.5 py-1 rounded-full mb-2">
                             {slide.tag}
                           </span>
                           <h3 className="text-lg sm:text-2xl font-black leading-snug">{slide.titulo}</h3>
@@ -530,7 +530,7 @@ export const PublicLandingPage: React.FC<PublicLandingPageProps> = ({
                         </div>
                         <div className="shrink-0 sm:text-right">
                           <div className="text-2xl sm:text-3xl font-black tabular-nums whitespace-nowrap">{slide.metrica}</div>
-                          <div className="text-[12px] uppercase tracking-widest text-white/70 mt-1">indicador-chave</div>
+                          <div className="text-xs uppercase tracking-widest text-white/70 mt-1">indicador-chave</div>
                         </div>
                       </div>
                     </div>
@@ -570,63 +570,63 @@ export const PublicLandingPage: React.FC<PublicLandingPageProps> = ({
             <div className="mt-12 text-left bg-white rounded-2xl border border-slate-200 shadow-md p-6">
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between border-b border-slate-100 pb-4 mb-5 gap-2">
                 <div className="flex items-center gap-2.5">
-                  <span className="px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-800 text-[12px] font-bold tracking-wider uppercase border border-emerald-200">
+                  <span className="px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-800 text-xs font-bold tracking-wider uppercase border border-emerald-200">
                     Cockpit da Empresa Rural
                   </span>
                   <h3 className="text-xs font-bold text-slate-800">
                     As 4 Perguntas Cruciais Que o Produtor Quer Responder Todos os Dias
                   </h3>
                 </div>
-                <span className="text-[12px] text-slate-600 font-mono font-medium">
+                <span className="text-xs text-slate-600 font-mono font-medium">
                   Safra 2026/27 • Dados Reais Integrados
                 </span>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-emerald-300 transition-all group">
-                  <span className="text-[12px] font-bold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded font-mono uppercase">
+                  <span className="text-xs font-bold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded font-mono uppercase">
                     01 • Custos
                   </span>
                   <h4 className="text-xs font-bold text-slate-900 mt-2.5 group-hover:text-emerald-900 transition-colors">
                     Quanto custou produzir cada saca neste talhão?
                   </h4>
-                  <p className="text-[12px] text-slate-600 mt-1.5 leading-relaxed">
+                  <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">
                     Custeio ABC real com insumos, combustível e mão de obra alocados ao metro quadrado.
                   </p>
                 </div>
 
                 <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-emerald-300 transition-all group">
-                  <span className="text-[12px] font-bold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded font-mono uppercase">
+                  <span className="text-xs font-bold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded font-mono uppercase">
                     02 • Telemetria
                   </span>
                   <h4 className="text-xs font-bold text-slate-900 mt-2.5 group-hover:text-emerald-900 transition-colors">
                     Minhas máquinas estão trabalhando ou paradas agora?
                   </h4>
-                  <p className="text-[12px] text-slate-600 mt-1.5 leading-relaxed">
+                  <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">
                     Telemetria CAN Bus J1939 ao vivo: velocidade, diesel L/h, área e paradas de comboio.
                   </p>
                 </div>
 
                 <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-emerald-300 transition-all group">
-                  <span className="text-[12px] font-bold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded font-mono uppercase">
+                  <span className="text-xs font-bold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded font-mono uppercase">
                     03 • Finanças
                   </span>
                   <h4 className="text-xs font-bold text-slate-900 mt-2.5 group-hover:text-emerald-900 transition-colors">
                     Qual é o meu resultado financeiro real consolidado?
                   </h4>
-                  <p className="text-[12px] text-slate-600 mt-1.5 leading-relaxed">
+                  <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">
                     DRE por safra, fluxo de caixa diário, Livro Caixa LCDPR e rateio de condomínio.
                   </p>
                 </div>
 
                 <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-emerald-300 transition-all group">
-                  <span className="text-[12px] font-bold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded font-mono uppercase">
+                  <span className="text-xs font-bold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded font-mono uppercase">
                     04 • Comercial
                   </span>
                   <h4 className="text-xs font-bold text-slate-900 mt-2.5 group-hover:text-emerald-900 transition-colors">
                     Quando e quanto devo vender da minha produção futura?
                   </h4>
-                  <p className="text-[12px] text-slate-600 mt-1.5 leading-relaxed">
+                  <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">
                     Preço de equilíbrio (break-even), contratos a termo, Barter com CPR e B3 ao vivo.
                   </p>
                 </div>
@@ -640,7 +640,7 @@ export const PublicLandingPage: React.FC<PublicLandingPageProps> = ({
       <section id="complexidade" className="py-16 sm:py-24 border-b border-slate-200 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="text-center max-w-3xl mx-auto space-y-3">
-            <span className="text-[12px] font-bold text-slate-700 uppercase tracking-wider font-mono bg-slate-100 border border-slate-200 px-3 py-1 rounded-full inline-block">
+            <span className="text-xs font-bold text-slate-700 uppercase tracking-wider font-mono bg-slate-100 border border-slate-200 px-3 py-1 rounded-full inline-block">
               O DESAFIO DA GESTÃO RURAL
             </span>
             <h2 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">
@@ -725,9 +725,9 @@ export const PublicLandingPage: React.FC<PublicLandingPageProps> = ({
               <div className="p-6 bg-slate-50 text-slate-800 rounded-2xl border border-slate-200 shadow-xs space-y-3 font-mono text-xs">
                 <div className="flex justify-between items-center text-slate-900 font-bold border-b border-slate-200 pb-2">
                   <span className="text-slate-900 font-extrabold">Talhão 02 • Pivô Central</span>
-                  <span className="text-emerald-800 font-bold bg-emerald-100 px-2 py-0.5 rounded text-[12px]">420 ha • Soja</span>
+                  <span className="text-emerald-800 font-bold bg-emerald-100 px-2 py-0.5 rounded text-xs">420 ha • Soja</span>
                 </div>
-                <div className="space-y-2 text-slate-600 text-[12px]">
+                <div className="space-y-2 text-slate-600 text-xs">
                   <div className="flex justify-between"><span>Plantio Realizado:</span><b className="text-slate-900 font-bold">12/10/2026 (14.2 sementes/m)</b></div>
                   <div className="flex justify-between"><span>Manejo MIP:</span><b className="text-emerald-700 font-bold">NDE Controlado (1.2 pragas/m)</b></div>
                   <div className="flex justify-between"><span>Previsão de Colheita:</span><b className="text-amber-800 font-bold">Fevereiro/2027 (71.5 sc/ha)</b></div>
@@ -754,9 +754,9 @@ export const PublicLandingPage: React.FC<PublicLandingPageProps> = ({
               <div className="p-6 bg-slate-50 text-slate-800 rounded-2xl border border-slate-200 shadow-xs space-y-3 font-mono text-xs lg:order-1">
                 <div className="flex justify-between items-center text-slate-900 font-bold border-b border-slate-200 pb-2">
                   <span className="text-slate-900 font-extrabold">Trator John Deere 8370R (#04)</span>
-                  <span className="text-emerald-800 font-bold bg-emerald-100 px-2 py-0.5 rounded text-[12px]">CAN Bus J1939</span>
+                  <span className="text-emerald-800 font-bold bg-emerald-100 px-2 py-0.5 rounded text-xs">CAN Bus J1939</span>
                 </div>
-                <div className="space-y-2 text-slate-600 text-[12px]">
+                <div className="space-y-2 text-slate-600 text-xs">
                   <div className="flex justify-between"><span>Horímetro Atual:</span><b className="text-slate-900 font-bold">3.421,5h</b></div>
                   <div className="flex justify-between"><span>Consumo Médio:</span><b className="text-amber-800 font-bold">28.4 L/h (-12% da meta)</b></div>
                   <div className="flex justify-between"><span>Próxima Revisão:</span><b className="text-emerald-700 font-bold">Em 78,5h (3.500h Preventiva)</b></div>
@@ -783,9 +783,9 @@ export const PublicLandingPage: React.FC<PublicLandingPageProps> = ({
               <div className="p-6 bg-slate-50 text-slate-800 rounded-2xl border border-slate-200 shadow-xs space-y-3 font-mono text-xs">
                 <div className="flex justify-between items-center text-slate-900 font-bold border-b border-slate-200 pb-2">
                   <span className="text-slate-900 font-extrabold">DRE Analítica por Hectare</span>
-                  <span className="text-emerald-800 font-bold bg-emerald-100 px-2 py-0.5 rounded text-[12px]">Safra 2026/27</span>
+                  <span className="text-emerald-800 font-bold bg-emerald-100 px-2 py-0.5 rounded text-xs">Safra 2026/27</span>
                 </div>
-                <div className="space-y-2 text-slate-600 text-[12px]">
+                <div className="space-y-2 text-slate-600 text-xs">
                   <div className="flex justify-between"><span>Insumos & Fertilizantes:</span><b className="text-slate-900 font-bold">R$ 2.450,00/ha</b></div>
                   <div className="flex justify-between"><span>Operações & Diesel:</span><b className="text-slate-900 font-bold">R$ 840,00/ha</b></div>
                   <div className="flex justify-between"><span>Custo Total Apurado:</span><b className="text-slate-900 font-bold">R$ 4.290,00/ha (R$ 61,28/sc)</b></div>
@@ -815,9 +815,9 @@ export const PublicLandingPage: React.FC<PublicLandingPageProps> = ({
               <div className="p-6 bg-slate-50 text-slate-800 rounded-2xl border border-slate-200 shadow-xs space-y-3 font-mono text-xs lg:order-1">
                 <div className="flex justify-between items-center text-slate-900 font-bold border-b border-slate-200 pb-2">
                   <span className="text-slate-900 font-extrabold">Alerta Preventivo de Pulverização</span>
-                  <span className="text-rose-800 font-bold bg-rose-100 px-2 py-0.5 rounded text-[12px]">Delta T Crítico</span>
+                  <span className="text-rose-800 font-bold bg-rose-100 px-2 py-0.5 rounded text-xs">Delta T Crítico</span>
                 </div>
-                <div className="space-y-2 text-slate-600 text-[12px]">
+                <div className="space-y-2 text-slate-600 text-xs">
                   <div className="flex justify-between"><span>Temperatura / UR:</span><b className="text-slate-900 font-bold">32°C / 42% (Delta T = 8.2)</b></div>
                   <div className="flex justify-between"><span>Risco de Deriva e Evaporação:</span><b className="text-rose-700 font-bold">ELEVADO</b></div>
                   <div className="flex justify-between text-amber-800 font-bold pt-1.5 border-t border-slate-200">
@@ -866,7 +866,7 @@ export const PublicLandingPage: React.FC<PublicLandingPageProps> = ({
               >
                 <div className="text-2xl mb-1">{op.icon}</div>
                 <h4 className="text-xs font-bold text-slate-900">{op.nome}</h4>
-                <p className="text-[12px] text-slate-600 leading-relaxed">{op.desc}</p>
+                <p className="text-xs text-slate-600 leading-relaxed">{op.desc}</p>
               </div>
             ))}
           </div>
@@ -930,24 +930,24 @@ export const PublicLandingPage: React.FC<PublicLandingPageProps> = ({
 
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
                   <div className="p-4 bg-slate-50 rounded-2xl border border-slate-300">
-                    <span className="text-[12px] text-slate-600 block">Produtividade Média Ponderada</span>
+                    <span className="text-xs text-slate-600 block">Produtividade Média Ponderada</span>
                     <span className="text-2xl font-black text-slate-900 font-mono mt-1 block">71.2 sc/ha</span>
-                    <span className="text-[12px] text-emerald-700 font-semibold">+3.8% acima da safra passada</span>
+                    <span className="text-xs text-emerald-700 font-semibold">+3.8% acima da safra passada</span>
                   </div>
                   <div className="p-4 bg-slate-50 rounded-2xl border border-slate-300">
-                    <span className="text-[12px] text-slate-600 block">Custo Médio Operacional</span>
+                    <span className="text-xs text-slate-600 block">Custo Médio Operacional</span>
                     <span className="text-2xl font-black text-slate-900 font-mono mt-1 block">R$ 61,40/sc</span>
-                    <span className="text-[12px] text-emerald-700 font-semibold">Dentro do orçamento planejado</span>
+                    <span className="text-xs text-emerald-700 font-semibold">Dentro do orçamento planejado</span>
                   </div>
                   <div className="p-4 bg-slate-50 rounded-2xl border border-slate-300">
-                    <span className="text-[12px] text-slate-600 block">Máquinas em Operação</span>
+                    <span className="text-xs text-slate-600 block">Máquinas em Operação</span>
                     <span className="text-2xl font-black text-slate-900 font-mono mt-1 block">14 / 16 ativas</span>
-                    <span className="text-[12px] text-slate-600">87.5% de disponibilidade OEE</span>
+                    <span className="text-xs text-slate-600">87.5% de disponibilidade OEE</span>
                   </div>
                   <div className="p-4 bg-slate-50 rounded-2xl border border-slate-300">
-                    <span className="text-[12px] text-slate-600 block">Margem Líquida Projetada</span>
+                    <span className="text-xs text-slate-600 block">Margem Líquida Projetada</span>
                     <span className="text-2xl font-black text-emerald-700 font-mono mt-1 block">52.8%</span>
-                    <span className="text-[12px] text-emerald-700 font-semibold">R$ 1.842.000 de resultado líquido</span>
+                    <span className="text-xs text-emerald-700 font-semibold">R$ 1.842.000 de resultado líquido</span>
                   </div>
                 </div>
               </div>
@@ -960,12 +960,12 @@ export const PublicLandingPage: React.FC<PublicLandingPageProps> = ({
                     <Radio className="w-3.5 h-3.5 text-emerald-700" />
                     Modo Campo Offline Ativo
                   </span>
-                  <span className="text-[12px] px-2 py-0.5 rounded bg-emerald-50 text-slate-900 font-mono">0 Pendências</span>
+                  <span className="text-xs px-2 py-0.5 rounded bg-emerald-50 text-slate-900 font-mono">0 Pendências</span>
                 </div>
                 <div className="p-3 bg-white rounded-xl border border-slate-300 space-y-1">
-                  <span className="text-[12px] text-slate-600 uppercase font-bold">Último Lançamento no Talhão:</span>
+                  <span className="text-xs text-slate-600 uppercase font-bold">Último Lançamento no Talhão:</span>
                   <p className="text-xs font-bold text-slate-900">Abastecimento Comboio • 380 L Diesel S10</p>
-                  <span className="text-[12px] text-emerald-700 block">Gravado localmente na Outbox com ACID local</span>
+                  <span className="text-xs text-emerald-700 block">Gravado localmente na Outbox com ACID local</span>
                 </div>
                 <button
                   type="button"
@@ -1001,19 +1001,19 @@ export const PublicLandingPage: React.FC<PublicLandingPageProps> = ({
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div className="p-4 bg-slate-50 rounded-xl border border-slate-300">
-                    <span className="text-[12px] text-slate-600 block uppercase">Pulverizador Jacto Uniport</span>
+                    <span className="text-xs text-slate-600 block uppercase">Pulverizador Jacto Uniport</span>
                     <span className="text-sm font-bold text-slate-900 mt-1 block">85 L/ha • 18 km/h</span>
-                    <span className="text-[12px] text-emerald-700">Taxa de Aplicação Perfeita</span>
+                    <span className="text-xs text-emerald-700">Taxa de Aplicação Perfeita</span>
                   </div>
                   <div className="p-4 bg-slate-50 rounded-xl border border-slate-300">
-                    <span className="text-[12px] text-slate-600 block uppercase">Colheitadeira John Deere S780</span>
+                    <span className="text-xs text-slate-600 block uppercase">Colheitadeira John Deere S780</span>
                     <span className="text-sm font-bold text-slate-900 mt-1 block">Umidade 13.9% • Perda 0.8%</span>
-                    <span className="text-[12px] text-emerald-700">Dessecação dentro do padrão</span>
+                    <span className="text-xs text-emerald-700">Dessecação dentro do padrão</span>
                   </div>
                   <div className="p-4 bg-slate-50 rounded-xl border border-slate-300">
-                    <span className="text-[12px] text-slate-600 block uppercase">Trator Case Magnum 340</span>
+                    <span className="text-xs text-slate-600 block uppercase">Trator Case Magnum 340</span>
                     <span className="text-sm font-bold text-slate-900 mt-1 block">Horímetro: 2.190h</span>
-                    <span className="text-[12px] text-slate-900">Próxima troca de filtro em 60h</span>
+                    <span className="text-xs text-slate-900">Próxima troca de filtro em 60h</span>
                   </div>
                 </div>
               </div>
@@ -1053,7 +1053,7 @@ export const PublicLandingPage: React.FC<PublicLandingPageProps> = ({
                   <p className="text-slate-900 leading-relaxed">
                     "Identificamos que a frente de dessecação do Talhão 08 apresentou consumo de 34.2 L/h, contra a meta de 28.0 L/h. Causa: trabalho com rotação do motor a 2.100 RPM em velocidade incompatível com a topografia."
                   </p>
-                  <span className="text-[12px] text-slate-600 block font-mono">
+                  <span className="text-xs text-slate-600 block font-mono">
                     Origem dos dados: Telemetria CAN Bus J1939 + Apontamentos de Comboio
                   </span>
                 </div>
@@ -1116,7 +1116,7 @@ export const PublicLandingPage: React.FC<PublicLandingPageProps> = ({
                 </p>
               </div>
               <div className="text-left lg:text-right shrink-0 bg-white/5 p-4 rounded-2xl border border-white/10 lg:bg-transparent lg:p-0 lg:border-0">
-                <span className="text-[12px] text-slate-400 block font-mono">RETORNO ESTIMADO / SAFRA</span>
+                <span className="text-xs text-slate-400 block font-mono">RETORNO ESTIMADO / SAFRA</span>
                 <span className="text-3xl sm:text-4xl font-black text-emerald-400 font-mono">
                   R$ {retornoEstimado.retornoTotalAnual.toLocaleString('pt-BR', { minimumFractionDigits: 0, maximumFractionDigits: 0 })}
                 </span>
@@ -1144,7 +1144,7 @@ export const PublicLandingPage: React.FC<PublicLandingPageProps> = ({
                   onChange={(e) => setAreaHaCalculadora(Number(e.target.value))}
                   className="w-full h-2.5 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-emerald-500"
                 />
-                <div className="flex justify-between text-[12px] text-slate-400 font-mono">
+                <div className="flex justify-between text-xs text-slate-400 font-mono">
                   <span>200 ha (Familiar)</span>
                   <span>5.000 ha (Médio)</span>
                   <span>15.000 ha+ (Mega Grupo)</span>
@@ -1180,31 +1180,31 @@ export const PublicLandingPage: React.FC<PublicLandingPageProps> = ({
             {/* Decomposição dos Ganhos e Economias */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div className="p-4 rounded-xl bg-white/5 border border-white/10 space-y-1">
-                <span className="text-[12px] font-mono text-slate-400 uppercase">1. Ganho em Produtividade</span>
+                <span className="text-xs font-mono text-slate-400 uppercase">1. Ganho em Produtividade</span>
                 <span className="text-xl font-bold font-mono text-white block">
                   R$ {retornoEstimado.ganhoProdutividadeTotal.toLocaleString('pt-BR', { maximumFractionDigits: 0 })}
                 </span>
-                <p className="text-[12px] text-slate-300">
+                <p className="text-xs text-slate-300">
                   +2.4 sacas/ha por controle de janelas climáticas e vigor NDVI.
                 </p>
               </div>
 
               <div className="p-4 rounded-xl bg-white/5 border border-white/10 space-y-1">
-                <span className="text-[12px] font-mono text-slate-400 uppercase">2. Corte de Insumos & Diesel</span>
+                <span className="text-xs font-mono text-slate-400 uppercase">2. Corte de Insumos & Diesel</span>
                 <span className="text-xl font-bold font-mono text-emerald-300 block">
                   R$ {retornoEstimado.economiaInsumosTotal.toLocaleString('pt-BR', { maximumFractionDigits: 0 })}
                 </span>
-                <p className="text-[12px] text-slate-300">
+                <p className="text-xs text-slate-300">
                   Prescrições ISO-XML em taxa variável e eliminação de marcha lenta.
                 </p>
               </div>
 
               <div className="p-4 rounded-xl bg-white/5 border border-white/10 space-y-1">
-                <span className="text-[12px] font-mono text-slate-400 uppercase">3. Blindagem Fiscal SPED</span>
+                <span className="text-xs font-mono text-slate-400 uppercase">3. Blindagem Fiscal SPED</span>
                 <span className="text-xl font-bold font-mono text-cyan-300 block">
                   R$ {retornoEstimado.economiaGlosasFiscais.toLocaleString('pt-BR', { maximumFractionDigits: 0 })}
                 </span>
-                <p className="text-[12px] text-slate-300">
+                <p className="text-xs text-slate-300">
                   LCDPR sem glosas da Receita Federal e conciliação bancária OFX.
                 </p>
               </div>
@@ -1261,7 +1261,7 @@ export const PublicLandingPage: React.FC<PublicLandingPageProps> = ({
                 >
                   <div className="flex items-center justify-between">
                     <span>{item.pergunta}</span>
-                    <span className="text-[12px] px-2 py-0.5 rounded bg-emerald-50 text-slate-900">
+                    <span className="text-xs px-2 py-0.5 rounded bg-emerald-50 text-slate-900">
                       {item.status}
                     </span>
                   </div>
@@ -1279,7 +1279,7 @@ export const PublicLandingPage: React.FC<PublicLandingPageProps> = ({
                   <h4 className="text-sm font-bold text-slate-900">
                     {perguntasIa[perguntaIaAtiva].pergunta}
                   </h4>
-                  <span className="text-[12px] text-emerald-700 font-semibold">Análise contextual gerada em tempo real</span>
+                  <span className="text-xs text-emerald-700 font-semibold">Análise contextual gerada em tempo real</span>
                 </div>
               </div>
 
@@ -1289,7 +1289,7 @@ export const PublicLandingPage: React.FC<PublicLandingPageProps> = ({
                 </p>
 
                 <div className="p-4 bg-slate-50 rounded-xl border border-slate-300 space-y-1">
-                  <span className="text-[12px] font-bold text-slate-600 uppercase tracking-wider block font-mono">
+                  <span className="text-xs font-bold text-slate-600 uppercase tracking-wider block font-mono">
                     Rastreabilidade da Origem dos Dados (Princípio 11):
                   </span>
                   <span className="text-xs font-mono text-slate-900 font-semibold block">
@@ -1298,7 +1298,7 @@ export const PublicLandingPage: React.FC<PublicLandingPageProps> = ({
                 </div>
               </div>
 
-              <div className="flex items-center justify-between pt-2 text-[12px] text-slate-600 border-t border-slate-200">
+              <div className="flex items-center justify-between pt-2 text-xs text-slate-600 border-t border-slate-200">
                 <span>✓ Dados estritamente isolados pelo seu Tenant ID</span>
                 <button
                   type="button"
@@ -1344,7 +1344,7 @@ export const PublicLandingPage: React.FC<PublicLandingPageProps> = ({
                 ></div>
               </button>
               <span className={`text-xs font-bold flex items-center gap-1.5 ${faturamentoPeriodo === 'ANUAL' ? 'text-slate-900' : 'text-slate-600'}`}>
-                Faturamento Anual <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-slate-900 text-[12px] border border-emerald-300">Economize 20%</span>
+                Faturamento Anual <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-slate-900 text-xs border border-emerald-300">Economize 20%</span>
               </span>
             </div>
           </div>
@@ -1355,7 +1355,7 @@ export const PublicLandingPage: React.FC<PublicLandingPageProps> = ({
               <div className="space-y-4">
                 <div className="flex justify-between items-center">
                   <span className="text-xs font-bold text-slate-600 uppercase font-mono">START</span>
-                  <span className="text-[12px] px-2 py-0.5 rounded bg-white text-slate-900 font-mono border border-slate-300">Até 800 ha</span>
+                  <span className="text-xs px-2 py-0.5 rounded bg-white text-slate-900 font-mono border border-slate-300">Até 800 ha</span>
                 </div>
                 <div>
                   <span className="text-3xl font-black text-slate-900 font-mono">
@@ -1387,14 +1387,14 @@ export const PublicLandingPage: React.FC<PublicLandingPageProps> = ({
 
             {/* PLANO 2: PROFESSIONAL */}
             <div className="bg-white rounded-3xl border-2 border-emerald-700 p-8 space-y-6 flex flex-col justify-between shadow-xl relative">
-              <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-emerald-700 text-white text-[12px] font-black uppercase tracking-wider">
+              <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-emerald-700 text-white text-xs font-black uppercase tracking-wider">
                 MAIS ESCOLHIDO
               </div>
 
               <div className="space-y-4">
                 <div className="flex justify-between items-center">
                   <span className="text-xs font-bold text-slate-900 uppercase font-mono">PROFESSIONAL</span>
-                  <span className="text-[12px] px-2 py-0.5 rounded bg-emerald-50 text-slate-900 font-mono">Até 3.500 ha</span>
+                  <span className="text-xs px-2 py-0.5 rounded bg-emerald-50 text-slate-900 font-mono">Até 3.500 ha</span>
                 </div>
                 <div>
                   <span className="text-3xl font-black text-slate-900 font-mono">
@@ -1429,7 +1429,7 @@ export const PublicLandingPage: React.FC<PublicLandingPageProps> = ({
               <div className="space-y-4">
                 <div className="flex justify-between items-center">
                   <span className="text-xs font-bold text-slate-600 uppercase font-mono">ENTERPRISE</span>
-                  <span className="text-[12px] px-2 py-0.5 rounded bg-white text-slate-900 font-mono border border-slate-300">Área Ilimitada</span>
+                  <span className="text-xs px-2 py-0.5 rounded bg-white text-slate-900 font-mono border border-slate-300">Área Ilimitada</span>
                 </div>
                 <div>
                   <span className="text-3xl font-black text-slate-900 font-mono">
@@ -1535,13 +1535,13 @@ export const PublicLandingPage: React.FC<PublicLandingPageProps> = ({
               <p className="text-xs text-slate-600 max-w-sm leading-relaxed">
                 O sistema operacional da empresa rural. Conectando campo, máquinas, estoque, financeiro e inteligência de ponta a ponta.
               </p>
-              <span className="text-[12px] text-emerald-700 block font-mono">
+              <span className="text-xs text-emerald-700 block font-mono">
                 PostGIS 3.4 Spatial • Outbox PWA Offline • ISO 11783 CAN Bus
               </span>
             </div>
 
             <div className="space-y-2">
-              <h5 className="font-bold text-white uppercase tracking-wider text-[12px]">Plataforma</h5>
+              <h5 className="font-bold text-white uppercase tracking-wider text-xs">Plataforma</h5>
               <ul className="space-y-1.5 text-xs">
                 <li><a href="#plataforma" className="hover:text-white">Operação Agrícola</a></li>
                 <li><a href="#plataforma" className="hover:text-white">Máquinas & Frotas</a></li>
@@ -1552,7 +1552,7 @@ export const PublicLandingPage: React.FC<PublicLandingPageProps> = ({
             </div>
 
             <div className="space-y-2">
-              <h5 className="font-bold text-white uppercase tracking-wider text-[12px]">Recursos & Soluções</h5>
+              <h5 className="font-bold text-white uppercase tracking-wider text-xs">Recursos & Soluções</h5>
               <ul className="space-y-1.5 text-xs">
                 <li><a href="#operacoes" className="hover:text-white">Para Produtores de Grãos</a></li>
                 <li><a href="#operacoes" className="hover:text-white">Para Pecuária SISBOV</a></li>
@@ -1563,7 +1563,7 @@ export const PublicLandingPage: React.FC<PublicLandingPageProps> = ({
             </div>
 
             <div className="space-y-2">
-              <h5 className="font-bold text-white uppercase tracking-wider text-[12px]">Suporte & Legal</h5>
+              <h5 className="font-bold text-white uppercase tracking-wider text-xs">Suporte & Legal</h5>
               <ul className="space-y-1.5 text-xs">
                 {onOpenManual && (
                   <li>
@@ -1608,7 +1608,7 @@ export const PublicLandingPage: React.FC<PublicLandingPageProps> = ({
             </div>
           </div>
 
-          <div className="pt-8 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-[12px]">
+          <div className="pt-8 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
             <span>© 2026 AGROTECH Sistemas Agrícolas S.A. Todos os direitos reservados.</span>
             <span>Ambiente Auditado e Conforme com Normas da Receita Federal & BACEN</span>
           </div>
@@ -1627,10 +1627,10 @@ export const PublicLandingPage: React.FC<PublicLandingPageProps> = ({
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 text-[12px] font-bold font-mono border border-emerald-300">
+                    <span className="px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 text-xs font-bold font-mono border border-emerald-300">
                       PASSO {tourActiveStep + 1} DE {tourSteps.length}
                     </span>
-                    <span className="text-[12px] text-slate-500 font-medium font-mono">TOUR EXECUTIVO (90s)</span>
+                    <span className="text-xs text-slate-500 font-medium font-mono">TOUR EXECUTIVO (90s)</span>
                   </div>
                   <h3 className="text-base sm:text-lg font-bold text-slate-900 mt-0.5">
                     {tourSteps[tourActiveStep].titulo}
@@ -1674,7 +1674,7 @@ export const PublicLandingPage: React.FC<PublicLandingPageProps> = ({
               <div className="grid grid-cols-3 gap-3">
                 {tourSteps[tourActiveStep].metricas.map((m, mIdx) => (
                   <div key={mIdx} className="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 text-center space-y-1">
-                    <span className="text-[12px] font-mono text-slate-500 uppercase block">{m.rotulo}</span>
+                    <span className="text-xs font-mono text-slate-500 uppercase block">{m.rotulo}</span>
                     <span className="text-base sm:text-lg font-black text-emerald-800 font-mono block">{m.valor}</span>
                   </div>
                 ))}
@@ -1682,7 +1682,7 @@ export const PublicLandingPage: React.FC<PublicLandingPageProps> = ({
 
               {/* Lista de Recursos Chave do Capítulo */}
               <div className="bg-emerald-50/50 border border-emerald-200 rounded-2xl p-4 sm:p-5 space-y-2.5">
-                <span className="text-[12px] font-bold text-emerald-800 uppercase tracking-wider block font-mono">
+                <span className="text-xs font-bold text-emerald-800 uppercase tracking-wider block font-mono">
                   Destaques Operacionais em Campo:
                 </span>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">

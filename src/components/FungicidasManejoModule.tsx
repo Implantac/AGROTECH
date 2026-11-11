@@ -197,7 +197,7 @@ export const FungicidasManejoModule: React.FC = () => {
           <div className="text-2xl font-black mt-2 font-mono text-emerald-700">
             {auditMetrics.eficaciaControlePct.toFixed(1)}%
           </div>
-          <p className="text-[12px] text-slate-500 mt-1">
+          <p className="text-xs text-slate-500 mt-1">
             Contra Phakopsora pachyrhizi e Mancha Alvo.
           </p>
         </div>
@@ -212,7 +212,7 @@ export const FungicidasManejoModule: React.FC = () => {
             +{auditMetrics.sacasPreservadasHa.toFixed(1)}{' '}
             <span className="text-xs font-normal text-slate-600">sc/ha</span>
           </div>
-          <p className="text-[12px] text-slate-500 mt-1">
+          <p className="text-xs text-slate-500 mt-1">
             R$ {auditMetrics.receitaProtegidaHa.toFixed(2)}/ha em grãos preservados.
           </p>
         </div>
@@ -226,7 +226,7 @@ export const FungicidasManejoModule: React.FC = () => {
           <div className="text-2xl font-black mt-2 font-mono text-amber-700">
             {auditMetrics.conformidadeMultissitioPct.toFixed(0)}%
           </div>
-          <p className="text-[12px] text-slate-500 mt-1">
+          <p className="text-xs text-slate-500 mt-1">
             Mancozeb, Clorotalonil ou Cobre associados.
           </p>
         </div>
@@ -243,7 +243,7 @@ export const FungicidasManejoModule: React.FC = () => {
               (+R$ {auditMetrics.beneficioLiquidoHa.toFixed(2)}/ha)
             </span>
           </div>
-          <p className="text-[12px] text-slate-500 mt-1">
+          <p className="text-xs text-slate-500 mt-1">
             Total protegido: R$ {auditMetrics.receitaProtegidaTotal.toLocaleString('pt-BR', { maximumFractionDigits: 0 })}
           </p>
         </div>
@@ -281,7 +281,7 @@ export const FungicidasManejoModule: React.FC = () => {
                     </span>
                     <div>
                       <h4 className="text-xs font-bold text-slate-900">{app.estadioFenologico}</h4>
-                      <p className="text-[12px] text-slate-600 font-mono">
+                      <p className="text-xs text-slate-600 font-mono">
                         {app.diasAposSemeadura} DAE • {app.produtoComercial}
                       </p>
                     </div>
@@ -289,7 +289,7 @@ export const FungicidasManejoModule: React.FC = () => {
 
                   {app.intervaloAposUltimaDias > 0 && (
                     <span
-                      className={`text-[12px] font-mono px-2 py-0.5 rounded border self-start sm:self-auto ${
+                      className={`text-xs font-mono px-2 py-0.5 rounded border self-start sm:self-auto ${
                         app.intervaloAposUltimaDias <= 16
                           ? 'bg-emerald-50 text-emerald-800 border-emerald-200 font-semibold'
                           : 'bg-rose-50 text-rose-800 border-rose-200 font-semibold'
@@ -304,11 +304,11 @@ export const FungicidasManejoModule: React.FC = () => {
                 <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-900 text-xs">
                   {/* Sítios Específicos Usados */}
                   <div className="flex flex-wrap gap-1.5 items-center">
-                    <span className="text-[12px] text-slate-500 uppercase font-bold">FRAC:</span>
+                    <span className="text-xs text-slate-500 uppercase font-bold">FRAC:</span>
                     {app.sitiosEspecificos.map((frac) => (
                       <span
                         key={frac}
-                        className="px-2 py-0.5 rounded bg-sky-50 border border-sky-200 text-sky-800 font-mono text-[12px]"
+                        className="px-2 py-0.5 rounded bg-sky-50 border border-sky-200 text-sky-800 font-mono text-xs"
                       >
                         {frac}
                       </span>
@@ -317,12 +317,12 @@ export const FungicidasManejoModule: React.FC = () => {
 
                   {/* Seletor de Multissítio Protetor */}
                   <div className="flex items-center gap-1.5">
-                    <span className="text-[12px] text-slate-600">Multissítio:</span>
+                    <span className="text-xs text-slate-600">Multissítio:</span>
                     {(['MANCOZEB', 'CLOROTALONIL', 'COBRE', 'NENHUM'] as const).map((ms) => (
                       <button
                         key={ms}
                         onClick={() => alternarMultissitio(app.id, ms)}
-                        className={`px-2 py-0.5 rounded text-[12px] font-bold transition-all border ${
+                        className={`px-2 py-0.5 rounded text-xs font-bold transition-all border ${
                           app.multissitioAdicionado === ms
                             ? ms === 'NENHUM'
                               ? 'bg-rose-500/20 text-rose-300 border-rose-500/40'

@@ -60,10 +60,10 @@ export const DossieCreditoRuralModal: React.FC<DossieCreditoRuralModalProps> = (
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[12px] font-bold font-mono border border-emerald-300">
+                <span className="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-xs font-bold font-mono border border-emerald-300">
                   BACEN MCR SEÇÃO 2-1
                 </span>
-                <span className="text-[12px] text-slate-500 font-medium font-mono">PROTOCOLO: {protocolo}</span>
+                <span className="text-xs text-slate-500 font-medium font-mono">PROTOCOLO: {protocolo}</span>
               </div>
               <h2 className="text-base sm:text-lg font-bold text-slate-900 mt-0.5">
                 Dossiê Técnico da Fazenda para Crédito Rural
@@ -93,7 +93,7 @@ export const DossieCreditoRuralModal: React.FC<DossieCreditoRuralModalProps> = (
         {/* Controles de Simulação (Ocultos na Impressão) */}
         <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 grid grid-cols-1 sm:grid-cols-3 gap-4 print:hidden">
           <div>
-            <label className="text-[12px] font-bold font-mono text-slate-600 uppercase block mb-1">
+            <label className="text-xs font-bold font-mono text-slate-600 uppercase block mb-1">
               Linha de Financiamento
             </label>
             <select
@@ -108,7 +108,7 @@ export const DossieCreditoRuralModal: React.FC<DossieCreditoRuralModalProps> = (
           </div>
 
           <div>
-            <label className="text-[12px] font-bold font-mono text-slate-600 uppercase block mb-1">
+            <label className="text-xs font-bold font-mono text-slate-600 uppercase block mb-1">
               Instituição Financeira
             </label>
             <select
@@ -125,7 +125,7 @@ export const DossieCreditoRuralModal: React.FC<DossieCreditoRuralModalProps> = (
           </div>
 
           <div>
-            <label className="text-[12px] font-bold font-mono text-slate-600 uppercase block mb-1">
+            <label className="text-xs font-bold font-mono text-slate-600 uppercase block mb-1">
               Valor Solicitado (R$)
             </label>
             <input
@@ -145,7 +145,7 @@ export const DossieCreditoRuralModal: React.FC<DossieCreditoRuralModalProps> = (
           {/* Cabeçalho do Laudo */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b-2 border-emerald-800 pb-4 gap-4">
             <div>
-              <span className="text-[12px] font-bold font-mono text-emerald-800 uppercase tracking-widest block">
+              <span className="text-xs font-bold font-mono text-emerald-800 uppercase tracking-widest block">
                 REPÚBLICA FEDERATIVA DO BRASIL • SISTEMA NACIONAL DE CRÉDITO RURAL
               </span>
               <h1 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
@@ -169,35 +169,35 @@ export const DossieCreditoRuralModal: React.FC<DossieCreditoRuralModalProps> = (
             </h3>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs bg-slate-50/70 p-3.5 rounded-xl border border-slate-200">
               <div>
-                <span className="text-[12px] text-slate-500 uppercase block font-mono">Proponente:</span>
+                <span className="text-xs text-slate-500 uppercase block font-mono">Proponente:</span>
                 <span className="font-bold text-slate-900">Schneider Agronegócios Ltda</span>
               </div>
               <div>
-                <span className="text-[12px] text-slate-500 uppercase block font-mono">CPF / CNPJ:</span>
+                <span className="text-xs text-slate-500 uppercase block font-mono">CPF / CNPJ:</span>
                 <span className="font-bold text-slate-900 font-mono">04.812.049/0001-20</span>
               </div>
               <div>
-                <span className="text-[12px] text-slate-500 uppercase block font-mono">Propriedade:</span>
+                <span className="text-xs text-slate-500 uppercase block font-mono">Propriedade:</span>
                 <span className="font-bold text-slate-900">{farmName}</span>
               </div>
               <div>
-                <span className="text-[12px] text-slate-500 uppercase block font-mono">CAR Inscrito:</span>
+                <span className="text-xs text-slate-500 uppercase block font-mono">CAR Inscrito:</span>
                 <span className="font-bold text-slate-900 font-mono">MT-5107909-E8192841029</span>
               </div>
               <div>
-                <span className="text-[12px] text-slate-500 uppercase block font-mono">Área Total:</span>
+                <span className="text-xs text-slate-500 uppercase block font-mono">Área Total:</span>
                 <span className="font-bold text-slate-900">{farmArea}</span>
               </div>
               <div>
-                <span className="text-[12px] text-slate-500 uppercase block font-mono">Área Financiada:</span>
+                <span className="text-xs text-slate-500 uppercase block font-mono">Área Financiada:</span>
                 <span className="font-bold text-emerald-800 font-mono">420,50 ha (Soja Grãos)</span>
               </div>
               <div>
-                <span className="text-[12px] text-slate-500 uppercase block font-mono">Reserva Legal (20%):</span>
+                <span className="text-xs text-slate-500 uppercase block font-mono">Reserva Legal (20%):</span>
                 <span className="font-bold text-slate-900">151,20 ha (Preservada)</span>
               </div>
               <div>
-                <span className="text-[12px] text-slate-500 uppercase block font-mono">ZARC Clima:</span>
+                <span className="text-xs text-slate-500 uppercase block font-mono">ZARC Clima:</span>
                 <span className="font-bold text-emerald-700">Risco 20% (Ótimo)</span>
               </div>
             </div>
@@ -211,19 +211,19 @@ export const DossieCreditoRuralModal: React.FC<DossieCreditoRuralModalProps> = (
             </h3>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs bg-slate-50/70 p-3.5 rounded-xl border border-slate-200 font-mono">
               <div>
-                <span className="text-[12px] text-slate-500 uppercase block">Produtividade Média:</span>
+                <span className="text-xs text-slate-500 uppercase block">Produtividade Média:</span>
                 <span className="font-bold text-slate-900 text-sm">68,5 sc/ha</span>
               </div>
               <div>
-                <span className="text-[12px] text-slate-500 uppercase block">Volume Estimado:</span>
+                <span className="text-xs text-slate-500 uppercase block">Volume Estimado:</span>
                 <span className="font-bold text-slate-900 text-sm">28.804 sacas</span>
               </div>
               <div>
-                <span className="text-[12px] text-slate-500 uppercase block">Preço Base Soja Sorriso:</span>
+                <span className="text-xs text-slate-500 uppercase block">Preço Base Soja Sorriso:</span>
                 <span className="font-bold text-slate-900 text-sm">R$ 136,50 / sc</span>
               </div>
               <div>
-                <span className="text-[12px] text-slate-500 uppercase block">Receita Bruta da Área:</span>
+                <span className="text-xs text-slate-500 uppercase block">Receita Bruta da Área:</span>
                 <span className="font-bold text-emerald-800 text-sm">R$ 3.931.746,00</span>
               </div>
             </div>
@@ -237,7 +237,7 @@ export const DossieCreditoRuralModal: React.FC<DossieCreditoRuralModalProps> = (
             </h3>
             <div className="overflow-x-auto">
               <table className="w-full text-xs text-left border border-slate-200 rounded-xl overflow-hidden">
-                <thead className="bg-slate-100 text-[12px] font-mono text-slate-600 uppercase">
+                <thead className="bg-slate-100 text-xs font-mono text-slate-600 uppercase">
                   <tr>
                     <th className="p-2.5">Etapa Agronômica</th>
                     <th className="p-2.5">Mês de Aplicação</th>
@@ -271,7 +271,7 @@ export const DossieCreditoRuralModal: React.FC<DossieCreditoRuralModalProps> = (
                     </td>
                   </tr>
                   <tr className="bg-emerald-50 font-bold">
-                    <td colSpan={2} className="p-2.5 font-sans text-emerald-950 uppercase text-[12px]">
+                    <td colSpan={2} className="p-2.5 font-sans text-emerald-950 uppercase text-xs">
                       Total do Financiamento Solicitado
                     </td>
                     <td className="p-2.5 text-center text-emerald-900">100%</td>
@@ -291,14 +291,14 @@ export const DossieCreditoRuralModal: React.FC<DossieCreditoRuralModalProps> = (
                 <ShieldCheck className="w-4 h-4 text-emerald-700" />
                 <span>4. Certidão de Regularidade Socioambiental e Desmatamento Zero (EUDR)</span>
               </span>
-              <span className="px-2 py-0.5 rounded bg-emerald-200 text-emerald-900 text-[12px] font-bold font-mono">
+              <span className="px-2 py-0.5 rounded bg-emerald-200 text-emerald-900 text-xs font-bold font-mono">
                 CONFORME PRODES
               </span>
             </div>
             <p className="text-xs text-slate-700 leading-relaxed font-sans">
               O imóvel rural não possui sobreposição com terras indígenas homologadas, unidades de conservação de proteção integral ou embargos do IBAMA. Cadastro Ambiental Rural ativo e retificado. Marco temporal de desmatamento zero cumprido integralmente.
             </p>
-            <div className="pt-2 text-[12px] font-mono text-slate-500 break-all border-t border-emerald-200">
+            <div className="pt-2 text-xs font-mono text-slate-500 break-all border-t border-emerald-200">
               HASH SHA-256 DO PROJETO: {hashSha256}
             </div>
           </div>
@@ -307,11 +307,11 @@ export const DossieCreditoRuralModal: React.FC<DossieCreditoRuralModalProps> = (
           <div className="pt-6 grid grid-cols-1 sm:grid-cols-2 gap-8 text-center text-xs text-slate-600 font-medium">
             <div className="border-t border-slate-300 pt-2 space-y-0.5">
               <span className="block font-bold text-slate-900">Schneider Agronegócios Ltda</span>
-              <span className="block text-[12px] text-slate-500">Proponente / Produtor Rural Titular</span>
+              <span className="block text-xs text-slate-500">Proponente / Produtor Rural Titular</span>
             </div>
             <div className="border-t border-slate-300 pt-2 space-y-0.5">
               <span className="block font-bold text-slate-900">Eng. Agrônomo Responsável Técnico</span>
-              <span className="block text-[12px] text-slate-500">CREA-MT 12849/D • ART Vinculada</span>
+              <span className="block text-xs text-slate-500">CREA-MT 12849/D • ART Vinculada</span>
             </div>
           </div>
         </div>

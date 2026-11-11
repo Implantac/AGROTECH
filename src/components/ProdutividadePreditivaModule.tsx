@@ -131,7 +131,7 @@ export const ProdutividadePreditivaModule: React.FC = () => {
               Exportar Estimativa
             </button>
             <div className="text-right pl-4 border-l border-slate-200 hidden sm:block">
-              <div className="text-[12px] text-slate-500">P50 Provável</div>
+              <div className="text-xs text-slate-500">P50 Provável</div>
               <div className="text-lg font-bold text-emerald-700">{p50Ajustado} sc/ha</div>
             </div>
           </div>
@@ -250,7 +250,7 @@ export const ProdutividadePreditivaModule: React.FC = () => {
                   <div className="text-lg font-bold text-slate-900 mt-1">
                     {selecionada.gddAcumulado} °C-dia
                   </div>
-                  <div className="text-[12px] text-slate-400 mt-0.5">Base térmica 10°C</div>
+                  <div className="text-xs text-slate-400 mt-0.5">Base térmica 10°C</div>
                 </div>
 
                 <div className="p-3 bg-white border border-slate-200 rounded-lg">
@@ -258,7 +258,7 @@ export const ProdutividadePreditivaModule: React.FC = () => {
                   <div className="text-lg font-bold text-emerald-700 mt-1">
                     {selecionada.ndviPicoR3}
                   </div>
-                  <div className="text-[12px] text-slate-400 mt-0.5">Dossel fechado vigoroso</div>
+                  <div className="text-xs text-slate-400 mt-0.5">Dossel fechado vigoroso</div>
                 </div>
 
                 <div className="p-3 bg-white border border-slate-200 rounded-lg">
@@ -266,7 +266,7 @@ export const ProdutividadePreditivaModule: React.FC = () => {
                   <div className="text-lg font-bold text-sky-700 mt-1">
                     {selecionada.deficitHidricoMm} mm
                   </div>
-                  <div className="text-[12px] text-slate-400 mt-0.5">Baixo estresse no enchimento</div>
+                  <div className="text-xs text-slate-400 mt-0.5">Baixo estresse no enchimento</div>
                 </div>
 
                 <div className="p-3 bg-white border border-slate-200 rounded-lg">
@@ -274,7 +274,7 @@ export const ProdutividadePreditivaModule: React.FC = () => {
                   <div className="text-lg font-bold text-emerald-700 mt-1">
                     {selecionada.statusLavoura}
                   </div>
-                  <div className="text-[12px] text-slate-400 mt-0.5">Zero foco de ferrugem</div>
+                  <div className="text-xs text-slate-400 mt-0.5">Zero foco de ferrugem</div>
                 </div>
               </div>
             </div>
@@ -315,7 +315,7 @@ export const ProdutividadePreditivaModule: React.FC = () => {
                   onChange={(e) => setFatorChuvaSimulado(Number(e.target.value))}
                   className="w-full accent-emerald-600 bg-slate-200 rounded-lg h-2 cursor-pointer"
                 />
-                <div className="flex justify-between text-[12px] text-slate-400">
+                <div className="flex justify-between text-xs text-slate-400">
                   <span>60% (Veranico Severo)</span>
                   <span>100% (Normal)</span>
                   <span>130% (Chuvoso)</span>
@@ -336,7 +336,7 @@ export const ProdutividadePreditivaModule: React.FC = () => {
                   onChange={(e) => setPercentualTravaBarter(Number(e.target.value))}
                   className="w-full accent-amber-600 bg-slate-200 rounded-lg h-2 cursor-pointer"
                 />
-                <div className="flex justify-between text-[12px] text-slate-400">
+                <div className="flex justify-between text-xs text-slate-400">
                   <span>30% (Conservador)</span>
                   <span>60% (Recomendado)</span>
                   <span>80% (Agressivo)</span>
@@ -366,7 +366,7 @@ export const ProdutividadePreditivaModule: React.FC = () => {
                   <div className="text-base font-bold text-emerald-700">
                     {travaSeguraRecomendadaSacas.toLocaleString('pt-BR')} sacas
                   </div>
-                  <div className="text-[12px] text-emerald-800">
+                  <div className="text-xs text-emerald-800">
                     {Number((travaSeguraRecomendadaSacas / volumeTotalAjustadoSacas * 100).toFixed(1))}% da safra total comprometida
                   </div>
                 </div>

@@ -351,19 +351,19 @@ export const BarterMultiCommodityCprModule: React.FC = () => {
             <div className="p-4 bg-slate-50/50 rounded-xl border border-slate-200">
               <span className="text-xs text-slate-600">Assinatura Eletrônica</span>
               <p className="text-lg font-bold text-emerald-700 mt-1">ICP-Brasil / gov.br</p>
-              <span className="text-[12px] text-slate-600">Validade jurídica sem reconhecimento em cartório</span>
+              <span className="text-xs text-slate-600">Validade jurídica sem reconhecimento em cartório</span>
             </div>
 
             <div className="p-4 bg-slate-50/50 rounded-xl border border-slate-200">
               <span className="text-xs text-slate-600">Garantia Imobiliária</span>
               <p className="text-lg font-bold text-amber-700 mt-1">Penhor de Safra</p>
-              <span className="text-[12px] text-slate-600">Vinculado às coordenadas do talhão CAR</span>
+              <span className="text-xs text-slate-600">Vinculado às coordenadas do talhão CAR</span>
             </div>
 
             <div className="p-4 bg-slate-50/50 rounded-xl border border-slate-200">
               <span className="text-xs text-slate-600">Integração Bancária</span>
               <p className="text-lg font-bold text-slate-900 mt-1">B3 Registradora</p>
-              <span className="text-[12px] text-slate-600">Custódia digital e consulta pública</span>
+              <span className="text-xs text-slate-600">Custódia digital e consulta pública</span>
             </div>
           </div>
         </div>

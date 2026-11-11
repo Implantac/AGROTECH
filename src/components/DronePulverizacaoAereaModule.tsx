@@ -101,10 +101,10 @@ export const DronePulverizacaoAereaModule: React.FC = () => {
             <div>
               <div className="flex items-center gap-2">
                 <h1 className="text-xl font-bold text-[#1D4B38]">Drones & Aplicação Aérea de Precisão</h1>
-                <span className="px-2 py-0.5 text-[12px] font-semibold bg-blue-500/20 text-blue-300 border border-blue-500/30 rounded-full">
+                <span className="px-2 py-0.5 text-xs font-semibold bg-blue-500/20 text-blue-300 border border-blue-500/30 rounded-full">
                   Telemetria ANAC / DECEA
                 </span>
-                <span className="px-2 py-0.5 text-[12px] font-semibold bg-emerald-500/20 text-emerald-800 border border-emerald-500/30 rounded-full">
+                <span className="px-2 py-0.5 text-xs font-semibold bg-emerald-500/20 text-emerald-800 border border-emerald-500/30 rounded-full">
                   Ultrabaixo Volume (UBV)
                 </span>
               </div>
@@ -118,7 +118,7 @@ export const DronePulverizacaoAereaModule: React.FC = () => {
         {/* Resumo da Operação */}
         <div className="flex items-center gap-3 bg-slate-50 p-2.5 rounded-xl border border-slate-200 text-xs">
           <div>
-            <span className="text-slate-600 block text-[12px] uppercase font-bold">Área Coberta Hoje:</span>
+            <span className="text-slate-600 block text-xs uppercase font-bold">Área Coberta Hoje:</span>
             <span className="text-emerald-700 font-bold font-mono">{totalHaHoje.toFixed(1)} hectares</span>
           </div>
         </div>
@@ -189,7 +189,7 @@ export const DronePulverizacaoAereaModule: React.FC = () => {
                         <Plane className="w-4 h-4 text-blue-700" />
                         {drone.modeloDrone}
                       </h3>
-                      <div className="text-[12px] text-slate-600">{drone.pilotoRemoto} • {drone.identificacaoAnac}</div>
+                      <div className="text-xs text-slate-600">{drone.pilotoRemoto} • {drone.identificacaoAnac}</div>
                     </div>
 
                     <div className="flex items-center gap-2">
@@ -198,7 +198,7 @@ export const DronePulverizacaoAereaModule: React.FC = () => {
                         {drone.bateriaPct}% Bateria
                       </span>
                       <span
-                        className={`text-[12px] font-bold px-2 py-0.5 rounded-full border ${
+                        className={`text-xs font-bold px-2 py-0.5 rounded-full border ${
                           drone.statusVoo === 'EM_VOO_APLICANDO'
                             ? 'bg-emerald-500/20 text-emerald-800 border-emerald-500/40 animate-pulse'
                             : 'bg-amber-500/20 text-amber-800 border-amber-500/40'
@@ -211,19 +211,19 @@ export const DronePulverizacaoAereaModule: React.FC = () => {
 
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
                     <div className="p-2 bg-slate-50 border border-slate-200/80 rounded-lg">
-                      <span className="text-slate-500 text-[12px] uppercase block font-semibold">Talhão Alvo:</span>
+                      <span className="text-slate-500 text-xs uppercase block font-semibold">Talhão Alvo:</span>
                       <span className="font-bold text-slate-800">{talhao ? talhao.codigo : drone.talhaoAlvoId}</span>
                     </div>
                     <div className="p-2 bg-slate-50 border border-slate-200/80 rounded-lg font-mono">
-                      <span className="text-slate-500 text-[12px] uppercase block font-semibold">Taxa de Aplicação:</span>
+                      <span className="text-slate-500 text-xs uppercase block font-semibold">Taxa de Aplicação:</span>
                       <span className="font-bold text-emerald-800">{drone.taxaAplicacaoLha} L/ha</span>
                     </div>
                     <div className="p-2 bg-slate-50 border border-slate-200/80 rounded-lg font-mono">
-                      <span className="text-slate-500 text-[12px] uppercase block font-semibold">Faixa de Voo:</span>
+                      <span className="text-slate-500 text-xs uppercase block font-semibold">Faixa de Voo:</span>
                       <span className="font-bold text-slate-800">{drone.larguraFaixaMetros} m ({drone.alturaVooMetros}m alt.)</span>
                     </div>
                     <div className="p-2 bg-slate-50 border border-slate-200/80 rounded-lg font-mono">
-                      <span className="text-slate-500 text-[12px] uppercase block font-semibold">Área Aplicada Hoje:</span>
+                      <span className="text-slate-500 text-xs uppercase block font-semibold">Área Aplicada Hoje:</span>
                       <span className="font-bold text-sky-800">{drone.haAplicadosHoje} ha</span>
                     </div>
                   </div>
@@ -298,7 +298,7 @@ export const DronePulverizacaoAereaModule: React.FC = () => {
             </div>
             <div className="border-t border-blue-900/50 pt-2 flex justify-between items-center">
               <span className="font-bold text-[#1D4B38]">Avaliação da Deposição:</span>
-              <span className="font-mono font-bold text-emerald-800 text-[12px]">
+              <span className="font-mono font-bold text-emerald-800 text-xs">
                 {statusCobertura}
               </span>
             </div>

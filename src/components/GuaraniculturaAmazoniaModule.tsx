@@ -116,14 +116,14 @@ export const GuaraniculturaAmazoniaModule: React.FC = () => {
 
           <div className="flex items-center gap-3">
             <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-center min-w-[130px] shadow-inner">
-              <span className="text-[12px] font-bold text-slate-600 uppercase tracking-wider block">Grão Torrado</span>
+              <span className="text-xs font-bold text-slate-600 uppercase tracking-wider block">Grão Torrado</span>
               <span className="text-xl font-black text-red-400">20.000 kg</span>
-              <span className="text-[12px] text-slate-600 block mt-0.5">25 ha Pomar</span>
+              <span className="text-xs text-slate-600 block mt-0.5">25 ha Pomar</span>
             </div>
             <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-center min-w-[145px] shadow-inner">
-              <span className="text-[12px] font-bold text-slate-600 uppercase tracking-wider block">Faturamento</span>
+              <span className="text-xs font-bold text-slate-600 uppercase tracking-wider block">Faturamento</span>
               <span className="text-xl font-black text-amber-700">R$ 900.000</span>
-              <span className="text-[12px] text-amber-700/80 block mt-0.5">59.7% Margem</span>
+              <span className="text-xs text-amber-700/80 block mt-0.5">59.7% Margem</span>
             </div>
           </div>
         </div>
@@ -137,7 +137,7 @@ export const GuaraniculturaAmazoniaModule: React.FC = () => {
             <Zap className="w-4 h-4 text-amber-700" />
           </div>
           <div className="text-2xl font-black text-slate-900">4.80% Natural</div>
-          <div className="text-[12px] text-amber-700 font-medium mt-1 flex items-center gap-1">
+          <div className="text-xs text-amber-700 font-medium mt-1 flex items-center gap-1">
             <CheckCircle2 className="w-3.5 h-3.5" />
             4x mais cafeína que o café
           </div>
@@ -149,7 +149,7 @@ export const GuaraniculturaAmazoniaModule: React.FC = () => {
             <Activity className="w-4 h-4 text-red-400" />
           </div>
           <div className="text-2xl font-black text-red-400">960.0 kg Puro</div>
-          <div className="text-[12px] text-slate-600 font-medium mt-1">
+          <div className="text-xs text-slate-600 font-medium mt-1">
             Indústria Farmacêutica e Bebidas
           </div>
         </div>
@@ -160,7 +160,7 @@ export const GuaraniculturaAmazoniaModule: React.FC = () => {
             <Award className="w-4 h-4 text-emerald-700" />
           </div>
           <div className="text-2xl font-black text-emerald-700">R$ 45,00 / kg</div>
-          <div className="text-[12px] text-slate-600 font-medium mt-1">
+          <div className="text-xs text-slate-600 font-medium mt-1">
             Selo de Origem Geográfica
           </div>
         </div>
@@ -171,7 +171,7 @@ export const GuaraniculturaAmazoniaModule: React.FC = () => {
             <DollarSign className="w-4 h-4 text-teal-700" />
           </div>
           <div className="text-2xl font-black text-teal-700">R$ 537.500,00</div>
-          <div className="text-[12px] text-slate-600 font-medium mt-1">
+          <div className="text-xs text-slate-600 font-medium mt-1">
             R$ 21.500,00 por hectare
           </div>
         </div>
@@ -258,7 +258,7 @@ export const GuaraniculturaAmazoniaModule: React.FC = () => {
                     <tr key={l.id} className="hover:bg-slate-50/80 transition-colors">
                       <td className="py-3.5 px-3">
                         <div className="font-bold text-slate-900">{l.identificacao}</div>
-                        <div className="text-[12px] text-slate-600 font-mono">{l.id}</div>
+                        <div className="text-xs text-slate-600 font-mono">{l.id}</div>
                       </td>
                       <td className="py-3.5 px-3 text-red-300 font-semibold">{l.clone}</td>
                       <td className="py-3.5 px-3 font-mono text-slate-800">{l.areaHa} ha</td>
@@ -266,7 +266,7 @@ export const GuaraniculturaAmazoniaModule: React.FC = () => {
                       <td className="py-3.5 px-3 font-mono text-emerald-700 font-bold">{l.teorCafeinaPct}%</td>
                       <td className="py-3.5 px-3 font-mono text-sky-800">{l.antocianinasTotaisMg} mg/kg</td>
                       <td className="py-3.5 px-3">
-                        <span className="px-2 py-0.5 rounded-full text-[12px] font-bold bg-emerald-500/20 text-emerald-800 border border-emerald-500/30">
+                        <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-800 border border-emerald-500/30">
                           {l.statusTorra}
                         </span>
                       </td>
@@ -294,13 +294,13 @@ export const GuaraniculturaAmazoniaModule: React.FC = () => {
             <div className="space-y-3 text-xs">
               <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                 <span className="font-bold text-slate-900 block">Fermentação de 3 Dias do Arilo Branco</span>
-                <span className="text-slate-600 text-[12px] block mt-0.5">
+                <span className="text-slate-600 text-xs block mt-0.5">
                   Facilita o despolpamento biológico mecânico e concentra precursores aromáticos voláteis no interior da amêndoa.
                 </span>
               </div>
               <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                 <span className="font-bold text-slate-900 block">Torra por 4 a 5 Horas a 140°C</span>
-                <span className="text-slate-600 text-[12px] block mt-0.5">
+                <span className="text-slate-600 text-xs block mt-0.5">
                   Seca a umidade para 8.5% e carameliza os carboidratos sem volatizar as moléculas bioativas de teobromina e cafeína.
                 </span>
               </div>
@@ -344,21 +344,21 @@ export const GuaraniculturaAmazoniaModule: React.FC = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Cafeína Natural</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Cafeína Natural</span>
                 <span className="text-2xl font-black text-slate-900 font-mono">4.8% a 5.2%</span>
-                <span className="text-[12px] text-amber-700 block">Contra 1.2% no café arábica</span>
+                <span className="text-xs text-amber-700 block">Contra 1.2% no café arábica</span>
               </div>
 
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Teofilina e Teobromina</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Teofilina e Teobromina</span>
                 <span className="text-2xl font-black text-emerald-700 font-mono">0.45%</span>
-                <span className="text-[12px] text-slate-600 block">Broncodilatador natural</span>
+                <span className="text-xs text-slate-600 block">Broncodilatador natural</span>
               </div>
 
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Destino Comercial</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Destino Comercial</span>
                 <span className="text-2xl font-black text-red-400 font-mono">Energy Drinks</span>
-                <span className="text-[12px] text-slate-600 block">Cosméticos e suplementos esportivos</span>
+                <span className="text-xs text-slate-600 block">Cosméticos e suplementos esportivos</span>
               </div>
             </div>
           </div>
@@ -447,35 +447,35 @@ export const GuaraniculturaAmazoniaModule: React.FC = () => {
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Grão Torrado</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Grão Torrado</span>
                 <span className="font-mono font-bold text-slate-900 text-base">
                   {(metricas.producaoTotalKg / 1000).toFixed(1)} ton
                 </span>
-                <span className="text-[12px] text-slate-600 block">{areaHa} ha colhidos</span>
+                <span className="text-xs text-slate-600 block">{areaHa} ha colhidos</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Cafeína Pura</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Cafeína Pura</span>
                 <span className="font-mono font-bold text-amber-700 text-base">
                   {metricas.cafeinaTotalKg.toFixed(0)} kg
                 </span>
-                <span className="text-[12px] text-amber-700/80 block">4.8% ativo puro</span>
+                <span className="text-xs text-amber-700/80 block">4.8% ativo puro</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Receita Bruta</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Receita Bruta</span>
                 <span className="font-mono font-bold text-slate-900 text-base">
                   R$ {(metricas.receitaBrutaReais / 1000).toFixed(0)}k
                 </span>
-                <span className="text-[12px] text-slate-600 block">Selo IG Maués</span>
+                <span className="text-xs text-slate-600 block">Selo IG Maués</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Lucro Líquido</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Lucro Líquido</span>
                 <span className="font-mono font-bold text-emerald-700 text-base">
                   R$ {(metricas.lucroLiquidoReais / 1000).toFixed(0)}k
                 </span>
-                <span className="text-[12px] text-emerald-700/80 block">{metricas.margemLiquidaPct}% margem</span>
+                <span className="text-xs text-emerald-700/80 block">{metricas.margemLiquidaPct}% margem</span>
               </div>
             </div>
 

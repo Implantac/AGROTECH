@@ -146,10 +146,10 @@ export const ESGConformidadeEUDRModule: React.FC = () => {
             <div>
               <div className="flex items-center gap-2 flex-wrap">
                 <h1 className="text-xl font-bold text-slate-900">ESG & Conformidade Regulatória EUDR</h1>
-                <span className="px-2.5 py-0.5 text-[12px] font-bold bg-emerald-100 text-emerald-900 border border-emerald-200 rounded-full">
+                <span className="px-2.5 py-0.5 text-xs font-bold bg-emerald-100 text-emerald-900 border border-emerald-200 rounded-full">
                   Marco 31/12/2020 PRODES
                 </span>
-                <span className="px-2.5 py-0.5 text-[12px] font-bold bg-sky-100 text-sky-900 border border-sky-200 rounded-full">
+                <span className="px-2.5 py-0.5 text-xs font-bold bg-sky-100 text-sky-900 border border-sky-200 rounded-full">
                   Due Diligence Statement (DDS)
                 </span>
               </div>
@@ -245,39 +245,39 @@ export const ESGConformidadeEUDRModule: React.FC = () => {
                 <tr key={t.talhaoId} className="hover:bg-slate-50/80 transition-colors">
                   <td className="px-4 py-3.5">
                     <div className="font-bold text-slate-900">{t.codigo} - {t.nome}</div>
-                    <div className="text-[12px] text-slate-500 font-mono">{t.carNumero}</div>
+                    <div className="text-xs text-slate-500 font-mono">{t.carNumero}</div>
                   </td>
 
                   <td className="px-4 py-3.5">
                     <div className="font-semibold text-slate-900 font-mono">{t.areaHa} ha</div>
-                    <div className="text-[12px] text-emerald-800 font-medium">{t.cultura}</div>
+                    <div className="text-xs text-emerald-800 font-medium">{t.cultura}</div>
                   </td>
 
                   <td className="px-4 py-3.5">
                     <div className="font-mono text-slate-800">{t.dataAberturaArea}</div>
-                    <span className="text-[12px] text-emerald-800 font-semibold">Anterior ao Marco 2020</span>
+                    <span className="text-xs text-emerald-800 font-semibold">Anterior ao Marco 2020</span>
                   </td>
 
                   <td className="px-4 py-3.5">
-                    <span className="px-2.5 py-1 rounded-full text-[12px] font-bold bg-emerald-100 text-emerald-900 border border-emerald-200 flex items-center gap-1 w-fit">
+                    <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-900 border border-emerald-200 flex items-center gap-1 w-fit">
                       <CheckCircle2 className="w-3 h-3 text-emerald-700" /> Zero Desmate
                     </span>
                   </td>
 
                   <td className="px-4 py-3.5">
                     <span className="text-slate-900 font-medium">100% Desimpedido</span>
-                    <div className="text-[12px] text-slate-500">Sem sobreposição FUNAI/IBAMA</div>
+                    <div className="text-xs text-slate-500">Sem sobreposição FUNAI/IBAMA</div>
                   </td>
 
                   <td className="px-4 py-3.5">
                     <div className="font-mono font-bold text-emerald-800">
                       {t.pegadaCarbonoKgCO2eSc} kg CO₂e/sc
                     </div>
-                    <div className="text-[12px] text-slate-500">Plantio Direto + Biológicos</div>
+                    <div className="text-xs text-slate-500">Plantio Direto + Biológicos</div>
                   </td>
 
                   <td className="px-4 py-3.5">
-                    <span className="px-2.5 py-1 rounded-full text-[12px] font-bold bg-emerald-100 text-emerald-900 border border-emerald-200 flex items-center gap-1 w-fit">
+                    <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-900 border border-emerald-200 flex items-center gap-1 w-fit">
                       <Globe className="w-3 h-3 text-emerald-700" /> Apto UE (EUDR Compliant)
                     </span>
                   </td>
@@ -288,7 +288,7 @@ export const ESGConformidadeEUDRModule: React.FC = () => {
                         setTalhaoSelecionado(t);
                         setMostrarModalDDS(true);
                       }}
-                      className="px-3 py-1.5 bg-slate-100 hover:bg-emerald-50 text-slate-800 hover:text-emerald-900 border border-slate-200 hover:border-emerald-300 rounded-lg text-[12px] font-bold flex items-center gap-1 cursor-pointer transition-colors shadow-2xs"
+                      className="px-3 py-1.5 bg-slate-100 hover:bg-emerald-50 text-slate-800 hover:text-emerald-900 border border-slate-200 hover:border-emerald-300 rounded-lg text-xs font-bold flex items-center gap-1 cursor-pointer transition-colors shadow-2xs"
                     >
                       <QrCode className="w-3.5 h-3.5 text-emerald-700" /> Passaporte
                     </button>
@@ -322,51 +322,51 @@ export const ESGConformidadeEUDRModule: React.FC = () => {
             <div className="mt-4 space-y-4 text-xs">
               <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-2xl flex items-center justify-between gap-4">
                 <div>
-                  <span className="text-[12px] text-emerald-800 font-bold uppercase tracking-wider block">
+                  <span className="text-xs text-emerald-800 font-bold uppercase tracking-wider block">
                     Certificação Socioambiental Conforme Regulamento EU 2023/1115
                   </span>
                   <h4 className="text-sm font-bold text-slate-900 mt-0.5">
                     Declaração de Diligência Prévia nº {talhaoSelecionado.ddsNumero}
                   </h4>
-                  <p className="text-[12px] text-slate-700 mt-1 leading-relaxed">
+                  <p className="text-xs text-slate-700 mt-1 leading-relaxed">
                     Este lote de {talhaoSelecionado.cultura} produzido no {talhaoSelecionado.codigo} cumpre integralmente os requisitos de ausência de desmatamento e legalidade fundiária.
                   </p>
                 </div>
                 <div className="p-3 bg-white rounded-xl shadow-xs border border-emerald-100 shrink-0 flex flex-col items-center justify-center">
                   <QrCode className="w-16 h-16 text-slate-900" />
-                  <span className="text-[12px] font-mono text-slate-500 mt-1 font-bold">SCAN PASSAPORTE</span>
+                  <span className="text-xs font-mono text-slate-500 mt-1 font-bold">SCAN PASSAPORTE</span>
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div className="p-3 bg-slate-50 rounded-xl border border-slate-200">
-                  <span className="text-slate-500 text-[12px] uppercase font-bold block">Propriedade &amp; CAR:</span>
+                  <span className="text-slate-500 text-xs uppercase font-bold block">Propriedade &amp; CAR:</span>
                   <span className="text-slate-900 font-medium">Fazenda Santa Helena</span>
-                  <span className="text-[12px] text-slate-500 block font-mono">{talhaoSelecionado.carNumero}</span>
+                  <span className="text-xs text-slate-500 block font-mono">{talhaoSelecionado.carNumero}</span>
                 </div>
 
                 <div className="p-3 bg-slate-50 rounded-xl border border-slate-200">
-                  <span className="text-slate-500 text-[12px] uppercase font-bold block">Marco Temporal (Corte EUDR):</span>
+                  <span className="text-slate-500 text-xs uppercase font-bold block">Marco Temporal (Corte EUDR):</span>
                   <span className="text-emerald-800 font-bold">31 de Dezembro de 2020</span>
-                  <span className="text-[12px] text-slate-500 block">Área consolidada em {talhaoSelecionado.dataAberturaArea}</span>
+                  <span className="text-xs text-slate-500 block">Área consolidada em {talhaoSelecionado.dataAberturaArea}</span>
                 </div>
 
                 <div className="p-3 bg-slate-50 rounded-xl border border-slate-200">
-                  <span className="text-slate-500 text-[12px] uppercase font-bold block">Emissão de Carbono:</span>
+                  <span className="text-slate-500 text-xs uppercase font-bold block">Emissão de Carbono:</span>
                   <span className="text-emerald-800 font-mono font-bold">{talhaoSelecionado.pegadaCarbonoKgCO2eSc} kg CO₂e / sc</span>
-                  <span className="text-[12px] text-slate-500 block">Metodologia GHG Protocol Agro</span>
+                  <span className="text-xs text-slate-500 block">Metodologia GHG Protocol Agro</span>
                 </div>
 
                 <div className="p-3 bg-slate-50 rounded-xl border border-slate-200">
-                  <span className="text-slate-500 text-[12px] uppercase font-bold block">Status de Exportação:</span>
+                  <span className="text-slate-500 text-xs uppercase font-bold block">Status de Exportação:</span>
                   <span className="text-emerald-800 font-bold flex items-center gap-1">
                     <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700" /> Liberado para Portos da UE
                   </span>
-                  <span className="text-[12px] text-slate-500 block">Roterdã, Hamburgo, Antuérpia</span>
+                  <span className="text-xs text-slate-500 block">Roterdã, Hamburgo, Antuérpia</span>
                 </div>
               </div>
 
-              <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 text-[12px] text-slate-600 leading-relaxed">
+              <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 text-xs text-slate-600 leading-relaxed">
                 Os metadados vetoriais do talhão foram validados via API do Sistema Nacional de Cadastro Ambiental Rural (SICAR) e Instituto Nacional de Pesquisas Espaciais (INPE/PRODES).
               </div>
             </div>

@@ -48,7 +48,7 @@ export const ToastNotification: React.FC<ToastNotificationProps> = ({
               <strong className="block font-bold text-slate-900 mb-0.5">
                 {toast.type === 'success' ? 'Sucesso' : toast.type === 'warning' ? 'Atenção' : 'Notificação'}
               </strong>
-              <p className="text-slate-600 leading-snug text-[12px] font-medium">{toast.message}</p>
+              <p className="text-slate-600 leading-snug text-xs font-medium">{toast.message}</p>
             </div>
           </div>
           <button

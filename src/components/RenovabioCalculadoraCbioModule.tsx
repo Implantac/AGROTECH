@@ -314,7 +314,7 @@ export const RenovabioCalculadoraCbioModule: React.FC = () => {
                   <tr key={c.id} className="hover:bg-slate-50/80">
                     <td className="px-4 py-3 font-semibold text-slate-900">
                       <span>{c.usinaEmissora}</span>
-                      <span className="text-[12px] block font-mono text-slate-600">{c.id}</span>
+                      <span className="text-xs block font-mono text-slate-600">{c.id}</span>
                     </td>
                     <td className="px-4 py-3 text-emerald-700 font-bold">{c.biocombustivel}</td>
                     <td className="px-4 py-3 font-mono">{c.volumeProduzidoM3.toLocaleString('pt-BR')} m³</td>
@@ -394,19 +394,19 @@ export const RenovabioCalculadoraCbioModule: React.FC = () => {
             <div className="p-4 bg-slate-50/50 rounded-xl border border-slate-200">
               <span className="text-xs text-slate-600">Cotação Atual B3</span>
               <p className="text-lg font-bold text-emerald-700 mt-1">R$ 95,00 / CBIO</p>
-              <span className="text-[12px] text-slate-600">Liquidez D+1 garantida</span>
+              <span className="text-xs text-slate-600">Liquidez D+1 garantida</span>
             </div>
 
             <div className="p-4 bg-slate-50/50 rounded-xl border border-slate-200">
               <span className="text-xs text-slate-600">Custódia Registrada</span>
               <p className="text-lg font-bold text-teal-700 mt-1">Banco Escriturador</p>
-              <span className="text-[12px] text-slate-600">Emissão 100% eletrônica</span>
+              <span className="text-xs text-slate-600">Emissão 100% eletrônica</span>
             </div>
 
             <div className="p-4 bg-slate-50/50 rounded-xl border border-slate-200">
               <span className="text-xs text-slate-600">Meta Anual Brasil</span>
               <p className="text-lg font-bold text-yellow-400 mt-1">42 Milhões de CBIOs</p>
-              <span className="text-[12px] text-slate-600">Meta compulsória estabelecida pelo CNPE</span>
+              <span className="text-xs text-slate-600">Meta compulsória estabelecida pelo CNPE</span>
             </div>
           </div>
         </div>
@@ -523,7 +523,7 @@ export const RenovabioCalculadoraCbioModule: React.FC = () => {
                 onChange={(e) => setAnoAberturaArea(Number(e.target.value))}
                 className="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-xs font-mono font-bold text-slate-900"
               />
-              <span className="text-[12px] text-slate-500 mt-0.5 block">Marco limite da ANP: 2018</span>
+              <span className="text-xs text-slate-500 mt-0.5 block">Marco limite da ANP: 2018</span>
             </div>
             <div>
               <label className="text-xs font-bold text-slate-700 block mb-1">Volume de Soja para Biodiesel (ton)</label>
@@ -545,7 +545,7 @@ export const RenovabioCalculadoraCbioModule: React.FC = () => {
                     <span className="text-xs font-black text-slate-900 block">
                       Status: {resultadoElegibilidade.statusElegibilidade}
                     </span>
-                    <span className="text-[12px] text-slate-600">
+                    <span className="text-xs text-slate-600">
                       Fator de Elegibilidade: {resultadoElegibilidade.fatorElegibilidadePercentual}% • Marco Temporal 2018 Atendido
                     </span>
                   </div>
@@ -558,27 +558,27 @@ export const RenovabioCalculadoraCbioModule: React.FC = () => {
               {resultadoEmissaoCbio && resultadoEmissaoCbio.sucesso && (
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
                   <div className="bg-white p-3.5 rounded-xl border border-slate-200">
-                    <span className="text-[12px] uppercase font-bold text-slate-600 block">NEEA da Cultura</span>
+                    <span className="text-xs uppercase font-bold text-slate-600 block">NEEA da Cultura</span>
                     <span className="text-base font-black text-emerald-800 font-mono block mt-1">
                       {resultadoEmissaoCbio.calculoNeea.neeaGCo2Mj} g CO₂eq/MJ
                     </span>
-                    <span className="text-[12px] text-slate-500">Eficiência vs fóssil (86,5 g/MJ)</span>
+                    <span className="text-xs text-slate-500">Eficiência vs fóssil (86,5 g/MJ)</span>
                   </div>
 
                   <div className="bg-white p-3.5 rounded-xl border border-slate-200">
-                    <span className="text-[12px] uppercase font-bold text-slate-600 block">CBIOs Gerados</span>
+                    <span className="text-xs uppercase font-bold text-slate-600 block">CBIOs Gerados</span>
                     <span className="text-base font-black text-emerald-800 font-mono block mt-1">
                       {resultadoEmissaoCbio.saldoCbios.totalCbiosEmitidos.toLocaleString('pt-BR')} Títulos
                     </span>
-                    <span className="text-[12px] text-slate-500">1 CBIO = 1 t CO₂ evitada</span>
+                    <span className="text-xs text-slate-500">1 CBIO = 1 t CO₂ evitada</span>
                   </div>
 
                   <div className="bg-white p-3.5 rounded-xl border border-slate-200">
-                    <span className="text-[12px] uppercase font-bold text-slate-600 block">Receita Líquida B3</span>
+                    <span className="text-xs uppercase font-bold text-slate-600 block">Receita Líquida B3</span>
                     <span className="text-base font-black text-emerald-700 font-mono block mt-1">
                       R$ {resultadoEmissaoCbio.saldoCbios.receitaLiquidaProdutorBrl.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
                     </span>
-                    <span className="text-[12px] text-slate-500">Cotação: R$ {resultadoEmissaoCbio.saldoCbios.cotacaoCbioBrl}/CBIO</span>
+                    <span className="text-xs text-slate-500">Cotação: R$ {resultadoEmissaoCbio.saldoCbios.cotacaoCbioBrl}/CBIO</span>
                   </div>
                 </div>
               )}

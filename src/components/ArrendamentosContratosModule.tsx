@@ -118,10 +118,10 @@ export const ArrendamentosContratosModule: React.FC = () => {
             <div>
               <div className="flex items-center gap-2">
                 <h1 className="text-xl font-bold text-[#1D4B38]">Arrendamentos Rurais & Parcerias Agrícolas</h1>
-                <span className="px-2 py-0.5 text-[12px] font-semibold bg-emerald-500/20 text-emerald-800 border border-emerald-500/30 rounded-full">
+                <span className="px-2 py-0.5 text-xs font-semibold bg-emerald-500/20 text-emerald-800 border border-emerald-500/30 rounded-full">
                   Estatuto da Terra (Lei 4.504)
                 </span>
-                <span className="px-2 py-0.5 text-[12px] font-semibold bg-amber-500/20 text-amber-800 border border-amber-500/30 rounded-full">
+                <span className="px-2 py-0.5 text-xs font-semibold bg-amber-500/20 text-amber-800 border border-amber-500/30 rounded-full">
                   Indexação em Sacas/ha
                 </span>
               </div>
@@ -245,20 +245,20 @@ export const ArrendamentosContratosModule: React.FC = () => {
                     <tr key={c.id} className="hover:bg-slate-50/80 transition-colors">
                       <td className="px-3.5 py-3.5">
                         <div className="font-bold text-slate-900">{c.arrendadorNome}</div>
-                        <div className="text-[12px] text-slate-500 font-mono">{c.numeroContrato}</div>
-                        <div className="text-[12px] text-slate-500 font-mono">{c.cpfCnpjArrendador}</div>
+                        <div className="text-xs text-slate-500 font-mono">{c.numeroContrato}</div>
+                        <div className="text-xs text-slate-500 font-mono">{c.cpfCnpjArrendador}</div>
                       </td>
 
                       <td className="px-3.5 py-3.5">
                         <div className="text-slate-900 font-medium">{c.nomeGleba}</div>
-                        <div className="text-[12px] text-emerald-700 font-mono">{c.areaHa} hectares</div>
+                        <div className="text-xs text-emerald-700 font-mono">{c.areaHa} hectares</div>
                       </td>
 
                       <td className="px-3.5 py-3.5">
                         <div className="font-mono font-bold text-amber-800">
                           {c.sacasPorHaPactuadas.toFixed(1)} sc/ha
                         </div>
-                        <span className="text-[12px] text-slate-600">{c.culturaReferencia}</span>
+                        <span className="text-xs text-slate-600">{c.culturaReferencia}</span>
                       </td>
 
                       <td className="px-3.5 py-3.5">
@@ -271,14 +271,14 @@ export const ArrendamentosContratosModule: React.FC = () => {
                         <div className="font-mono font-bold text-emerald-800">
                           R$ {valorFinanceiro.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
                         </div>
-                        <span className="text-[12px] text-slate-500">
+                        <span className="text-xs text-slate-500">
                           R$ {(valorFinanceiro / c.areaHa).toFixed(2)} / ha
                         </span>
                       </td>
 
                       <td className="px-3.5 py-3.5">
                         <div className="text-slate-900 font-medium">{c.mesVencimentoPagamento}</div>
-                        <span className="text-[12px] text-emerald-700 font-semibold">Vigente até 2028</span>
+                        <span className="text-xs text-emerald-700 font-semibold">Vigente até 2028</span>
                       </td>
                     </tr>
                   );

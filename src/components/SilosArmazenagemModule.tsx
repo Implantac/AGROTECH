@@ -199,13 +199,13 @@ export const SilosArmazenagemModule: React.FC = () => {
             <div>
               <div className="flex items-center gap-2">
                 <h1 className="text-xl font-bold text-slate-900">Armazenagem, Termometria &amp; Secadores</h1>
-                <span className="px-2 py-0.5 text-[12px] font-semibold bg-amber-100 text-amber-900 border border-amber-200 rounded-full">
+                <span className="px-2 py-0.5 text-xs font-semibold bg-amber-100 text-amber-900 border border-amber-200 rounded-full">
                   Termometria Digital
                 </span>
-                <span className="px-2 py-0.5 text-[12px] font-semibold bg-emerald-100 text-emerald-900 border border-emerald-200 rounded-full">
+                <span className="px-2 py-0.5 text-xs font-semibold bg-emerald-100 text-emerald-900 border border-emerald-200 rounded-full">
                   Aeração Forçada
                 </span>
-                <span className={`px-2 py-0.5 rounded-full text-[12px] font-bold flex items-center gap-1 border ${
+                <span className={`px-2 py-0.5 rounded-full text-xs font-bold flex items-center gap-1 border ${
                   iotTermometriaLive
                     ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
                     : 'bg-slate-100 text-slate-600 border-slate-200'
@@ -224,11 +224,11 @@ export const SilosArmazenagemModule: React.FC = () => {
         {/* Resumo da Capacidade Estática */}
         <div className="flex items-center gap-4 bg-slate-50 p-3 rounded-xl border border-slate-200 text-xs">
           <div>
-            <span className="text-slate-500 block text-[12px] uppercase font-bold">Capacidade Estática:</span>
+            <span className="text-slate-500 block text-xs uppercase font-bold">Capacidade Estática:</span>
             <span className="text-slate-900 font-mono font-bold text-sm">{totalCapacidadeSacas.toLocaleString('pt-BR')} sacas</span>
           </div>
           <div className="border-l border-slate-200 pl-4">
-            <span className="text-slate-500 block text-[12px] uppercase font-bold">Ocupação Atual:</span>
+            <span className="text-slate-500 block text-xs uppercase font-bold">Ocupação Atual:</span>
             <span className="text-amber-800 font-mono font-bold text-sm">{percentualOcupacaoGeral.toFixed(1)}%</span>
           </div>
         </div>
@@ -312,7 +312,7 @@ export const SilosArmazenagemModule: React.FC = () => {
                   <div className="flex justify-between items-center mb-1">
                     <span className="font-bold text-slate-900 text-xs">{silo.codigo}</span>
                     <span
-                      className={`text-[12px] font-bold px-2 py-0.5 rounded-full border ${
+                      className={`text-xs font-bold px-2 py-0.5 rounded-full border ${
                         temPontoQuente
                           ? 'bg-rose-100 text-rose-900 border-rose-300 animate-pulse'
                           : 'bg-emerald-50 text-emerald-800 border-emerald-200'
@@ -322,10 +322,10 @@ export const SilosArmazenagemModule: React.FC = () => {
                     </span>
                   </div>
 
-                  <div className="text-[12px] text-slate-600 truncate">{silo.cultura}</div>
+                  <div className="text-xs text-slate-600 truncate">{silo.cultura}</div>
 
                   <div className="mt-3">
-                    <div className="flex justify-between text-[12px] text-slate-900 mb-1 font-mono">
+                    <div className="flex justify-between text-xs text-slate-900 mb-1 font-mono">
                       <span>{silo.saldoAtualSacas.toLocaleString('pt-BR')} sc</span>
                       <span className="text-amber-800 font-bold">{ocupacaoPct.toFixed(0)}%</span>
                     </div>
@@ -334,7 +334,7 @@ export const SilosArmazenagemModule: React.FC = () => {
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between text-[12px] text-slate-500 mt-3 pt-2 border-t border-slate-100 font-medium">
+                  <div className="flex items-center justify-between text-xs text-slate-500 mt-3 pt-2 border-t border-slate-100 font-medium">
                     <span>Umidade: {silo.umidadeMediaPct}%</span>
                     <span>Temp: {silo.temperaturaMediaC}°C</span>
                   </div>
@@ -382,7 +382,7 @@ export const SilosArmazenagemModule: React.FC = () => {
                     <div key={sIdx} className="flex justify-between items-center py-1">
                       <span className="text-slate-600">{sensor.profundidade}:</span>
                       <span
-                        className={`font-mono font-bold px-2 py-0.5 rounded-lg text-[12px] border ${
+                        className={`font-mono font-bold px-2 py-0.5 rounded-lg text-xs border ${
                           sensor.status === 'AQUECIMENTO'
                             ? 'bg-rose-100 text-rose-900 border-rose-300'
                             : 'bg-slate-50 text-slate-900 border-slate-200'
@@ -409,7 +409,7 @@ export const SilosArmazenagemModule: React.FC = () => {
               Cálculo técnico de dessecação pela fórmula oficial de quebra de massa evaporada:
             </p>
 
-            <div className="p-2.5 bg-slate-50 rounded-xl border border-slate-200 text-[12px] font-mono text-center text-slate-800 font-bold mb-4">
+            <div className="p-2.5 bg-slate-50 rounded-xl border border-slate-200 text-xs font-mono text-center text-slate-800 font-bold mb-4">
               Q% = [(U₁ - U₂) / (100 - U₂)] × 100
             </div>
 
@@ -423,7 +423,7 @@ export const SilosArmazenagemModule: React.FC = () => {
                     onChange={(e) => setSecadorPesoInicialTon(Number(e.target.value))}
                     className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 font-mono font-bold focus:bg-white focus:border-emerald-600 focus:outline-none"
                   />
-                  <span className="text-slate-500 font-mono text-[12px]">toneladas</span>
+                  <span className="text-slate-500 font-mono text-xs">toneladas</span>
                 </div>
               </div>
 
@@ -437,7 +437,7 @@ export const SilosArmazenagemModule: React.FC = () => {
                     onChange={(e) => setSecadorUmidadeEntrada(Number(e.target.value))}
                     className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 font-mono font-bold focus:bg-white focus:border-emerald-600 focus:outline-none"
                   />
-                  <span className="text-slate-500 font-mono text-[12px]">%</span>
+                  <span className="text-slate-500 font-mono text-xs">%</span>
                 </div>
               </div>
 
@@ -451,7 +451,7 @@ export const SilosArmazenagemModule: React.FC = () => {
                     onChange={(e) => setSecadorUmidadeSaida(Number(e.target.value))}
                     className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 font-mono font-bold focus:bg-white focus:border-emerald-600 focus:outline-none"
                   />
-                  <span className="text-slate-500 font-mono text-[12px]">%</span>
+                  <span className="text-slate-500 font-mono text-xs">%</span>
                 </div>
               </div>
 
@@ -464,7 +464,7 @@ export const SilosArmazenagemModule: React.FC = () => {
                     onChange={(e) => setTempFornalha(Number(e.target.value))}
                     className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 font-mono font-bold focus:bg-white focus:border-emerald-600 focus:outline-none"
                   />
-                  <span className="text-slate-500 font-mono text-[12px]">°C</span>
+                  <span className="text-slate-500 font-mono text-xs">°C</span>
                 </div>
               </div>
             </div>

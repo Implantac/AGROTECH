@@ -59,9 +59,9 @@ export const ManualImplantacaoOperacionalModal: React.FC<ManualImplantacaoOperac
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/75 backdrop-blur-sm animate-in fade-in duration-200">
       <div className="relative w-full max-w-5xl bg-[#F8FAF6] rounded-2xl shadow-2xl border border-[#E2E8DF] overflow-hidden flex flex-col max-h-[92vh]">
         {/* Header Modal - Padrão 60-30-10 Enterprise Agro Moderno */}
-        <div className="px-6 py-4 bg-[#112319] text-white flex items-center justify-between border-b border-[#1C3626]">
+        <div className="px-6 py-4 bg-[#0B2B22] text-white flex items-center justify-between border-b border-[#1C3626]">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#1D6F42] flex items-center justify-center text-[#6EE7B7] border border-[#2D7A4F] shadow-inner">
+            <div className="w-10 h-10 rounded-xl bg-[#16A34A] flex items-center justify-center text-[#6EE7B7] border border-[#2D7A4F] shadow-inner">
               <BookOpen className="w-5 h-5" />
             </div>
             <div>
@@ -69,7 +69,7 @@ export const ManualImplantacaoOperacionalModal: React.FC<ManualImplantacaoOperac
                 <h2 className="text-base font-semibold tracking-tight text-white font-display">
                   Manual de Implantação & Instalação Telemática CAN Bus
                 </h2>
-                <span className="text-[12px] font-mono px-2 py-0.5 rounded-full bg-[#1D6F42]/30 text-[#6EE7B7] border border-[#2D7A4F] font-medium">
+                <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-[#1D6F42]/30 text-[#6EE7B7] border border-[#2D7A4F] font-medium">
                   Guia Oficial v2.6
                 </span>
               </div>
@@ -182,7 +182,7 @@ export const ManualImplantacaoOperacionalModal: React.FC<ManualImplantacaoOperac
                 <AlertTriangle className="w-5 h-5 text-amber-700 shrink-0 mt-0.5" />
                 <div>
                   <h4 className="font-bold text-amber-900 text-xs">Atenção Crítica de Segurança Elétrica</h4>
-                  <p className="text-amber-800 text-[12px] mt-0.5">
+                  <p className="text-amber-800 text-xs mt-0.5">
                     Antes de tocar em qualquer fiação da máquina, <strong>desligue a chave geral</strong> e desconecte o polo negativo da bateria. Nunca realize conexões diretas na rede CAN com a máquina ligada.
                   </p>
                 </div>
@@ -195,15 +195,15 @@ export const ManualImplantacaoOperacionalModal: React.FC<ManualImplantacaoOperac
                     <Cpu className="w-4 h-4 text-[#1D4B38]" />
                     <span>1. Pinagem do Conector Deutsch HD10 de 9 Pinos (SAE J1939-13)</span>
                   </h3>
-                  <span className="text-[12px] font-mono px-2 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200">
+                  <span className="text-xs font-mono px-2 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200">
                     250 kbps / 500 kbps
                   </span>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
                   {/* Diagrama Visual Deutsch */}
-                  <div className="bg-slate-950 p-4 rounded-xl border border-slate-800 text-emerald-400 font-mono text-[12px] leading-tight">
-                    <div className="text-slate-400 text-center pb-2 text-[12px] uppercase tracking-wider font-bold">
+                  <div className="bg-slate-950 p-4 rounded-xl border border-slate-800 text-emerald-400 font-mono text-xs leading-tight">
+                    <div className="text-slate-400 text-center pb-2 text-xs uppercase tracking-wider font-bold">
                       Vista Frontal do Conector Macho
                     </div>
                     <pre className="text-center font-bold text-emerald-300">
@@ -217,14 +217,14 @@ export const ManualImplantacaoOperacionalModal: React.FC<ManualImplantacaoOperac
                     /         \\
                  [ F: ISOBUS ]`}
                     </pre>
-                    <div className="text-[12px] text-slate-400 text-center pt-2">
+                    <div className="text-xs text-slate-400 text-center pt-2">
                       Conector Tipo 1 (Preto) ou Tipo 2 (Verde Flangeado)
                     </div>
                   </div>
 
                   {/* Tabela de Pinos */}
                   <div className="overflow-x-auto">
-                    <table className="w-full text-[12px] border border-slate-200 rounded-lg overflow-hidden">
+                    <table className="w-full text-xs border border-slate-200 rounded-lg overflow-hidden">
                       <thead className="bg-slate-100 text-slate-700 font-bold border-b border-slate-200">
                         <tr>
                           <th className="p-2 text-left">Pino</th>
@@ -283,7 +283,7 @@ export const ManualImplantacaoOperacionalModal: React.FC<ManualImplantacaoOperac
                     <Zap className="w-4 h-4" />
                     <span>Par Trançado (Twisted Pair)</span>
                   </div>
-                  <p className="text-slate-600 text-[12px]">
+                  <p className="text-slate-600 text-xs">
                     Os condutores CAN_H e CAN_L <strong>devem ter no mínimo 33 a 50 voltas por metro</strong>. Isso anula a indução de ruídos eletromagnéticos provenientes do alternador e solenoides hidráulicos.
                   </p>
                 </div>
@@ -293,7 +293,7 @@ export const ManualImplantacaoOperacionalModal: React.FC<ManualImplantacaoOperac
                     <Gauge className="w-4 h-4" />
                     <span>Terminação de 60 Ohms</span>
                   </div>
-                  <p className="text-slate-600 text-[12px]">
+                  <p className="text-slate-600 text-xs">
                     Com a máquina desligada, meça entre Pino C e D com multímetro: o valor <strong>deve ser exatamente ~60Ω</strong> (dois resistores de 120Ω em paralelo nas pontas do barramento).
                   </p>
                 </div>
@@ -303,7 +303,7 @@ export const ManualImplantacaoOperacionalModal: React.FC<ManualImplantacaoOperac
                     <Navigation className="w-4 h-4" />
                     <span>Antena GNSS / RTK no Teto</span>
                   </div>
-                  <p className="text-slate-600 text-[12px]">
+                  <p className="text-slate-600 text-xs">
                     Fixe a antena GNSS no centro do teto metálico da cabine para visada límpida de 360°. Mantenha distância de 1m das antenas de rádio VHF/UHF da fazenda.
                   </p>
                 </div>
@@ -320,7 +320,7 @@ export const ManualImplantacaoOperacionalModal: React.FC<ManualImplantacaoOperac
                   <span>Protocolo de Comissionamento em Campo (Checklist Operacional)</span>
                 </h3>
 
-                <p className="text-slate-600 text-[12px]">
+                <p className="text-slate-600 text-xs">
                   Marque cada item à medida que validar com o operador na cabine da máquina antes de liberar para o talhão:
                 </p>
 
@@ -369,7 +369,7 @@ export const ManualImplantacaoOperacionalModal: React.FC<ManualImplantacaoOperac
                       />
                       <div>
                         <p className="font-bold text-xs text-slate-900">{item.titulo}</p>
-                        <p className="text-[12px] text-slate-600 mt-0.5">{item.desc}</p>
+                        <p className="text-xs text-slate-600 mt-0.5">{item.desc}</p>
                       </div>
                     </div>
                   ))}
@@ -382,7 +382,7 @@ export const ManualImplantacaoOperacionalModal: React.FC<ManualImplantacaoOperac
                   Tabela de Parâmetros Operacionais & Limiares de Alerta Automático
                 </h4>
                 <div className="overflow-x-auto">
-                  <table className="w-full text-[12px] border border-slate-200 rounded-lg">
+                  <table className="w-full text-xs border border-slate-200 rounded-lg">
                     <thead className="bg-slate-100 font-bold text-slate-700">
                       <tr>
                         <th className="p-2 text-left">Métrica</th>
@@ -434,41 +434,41 @@ export const ManualImplantacaoOperacionalModal: React.FC<ManualImplantacaoOperac
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
-                    <span className="text-[12px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">
+                    <span className="text-xs font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">
                       FASE 1: CADASTRO INSTITUCIONAL
                     </span>
                     <h4 className="font-bold text-slate-900 text-xs">Propriedade & Inscrição Estadual</h4>
-                    <p className="text-slate-600 text-[12px]">
+                    <p className="text-slate-600 text-xs">
                       Cadastre a Razão Social da Fazenda, Inscrição Estadual (IE) vinculada à SEFAZ da respectiva UF, Matrículas no Cartório de Registro de Imóveis (CRI) e coordenadas geográficas da sede.
                     </p>
                   </div>
 
                   <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
-                    <span className="text-[12px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">
+                    <span className="text-xs font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">
                       FASE 2: GOVERNANÇA RBAC
                     </span>
                     <h4 className="font-bold text-slate-900 text-xs">Perfis & Delegação Estrita</h4>
-                    <p className="text-slate-600 text-[12px]">
+                    <p className="text-slate-600 text-xs">
                       Crie os usuários da equipe rural vinculando cada um rigorosamente ao seu papel: Superadmin (proprietário), Produtor, Agrônomo RT, Operadores de frota, Contador fiscal e Veterinário.
                     </p>
                   </div>
 
                   <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
-                    <span className="text-[12px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">
+                    <span className="text-xs font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">
                       FASE 3: IMPORTAÇÃO DO CAR
                     </span>
                     <h4 className="font-bold text-slate-900 text-xs">Geodésia WGS84 & Talhões</h4>
-                    <p className="text-slate-600 text-[12px]">
+                    <p className="text-slate-600 text-xs">
                       Faça o upload do arquivo GeoJSON ou Shapefile do Cadastro Ambiental Rural (SICAR). O sistema calcula a área agricultável, Reserva Legal e APPs, subdividindo em talhões com centróides georreferenciados.
                     </p>
                   </div>
 
                   <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
-                    <span className="text-[12px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">
+                    <span className="text-xs font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">
                       FASE 4: CERTIFICADO A1 & APIS
                     </span>
                     <h4 className="font-bold text-slate-900 text-xs">SEFAZ, PIX BACEN & WhatsApp</h4>
-                    <p className="text-slate-600 text-[12px]">
+                    <p className="text-slate-600 text-xs">
                       No painel de Credenciais, carregue o arquivo .pfx do Certificado Digital A1 com chave privada ICP-Brasil, teste o status SEFAZ MT/PR/GO e ative o telefone de plantão para envio de alertas via WhatsApp.
                     </p>
                   </div>
@@ -493,11 +493,11 @@ export const ManualImplantacaoOperacionalModal: React.FC<ManualImplantacaoOperac
                         <Droplet className="w-3.5 h-3.5 text-emerald-700" />
                         <span>Monitor Psicrométrico Delta T (ASABE S572)</span>
                       </h4>
-                      <span className="text-[12px] font-bold px-2 py-0.2 rounded bg-emerald-100 text-emerald-800">
+                      <span className="text-xs font-bold px-2 py-0.2 rounded bg-emerald-100 text-emerald-800">
                         2.0°C a 8.0°C IDEAL
                       </span>
                     </div>
-                    <p className="text-slate-600 text-[12px]">
+                    <p className="text-slate-600 text-xs">
                       Acompanhe o indicador no topo do sistema antes de qualquer pulverização. Evite aplicar com ΔT abaixo de 2.0°C (risco de inversão térmica e deriva) ou acima de 8.0°C (evaporação rápida da gota antes de absorver na folha).
                     </p>
                   </div>
@@ -508,11 +508,11 @@ export const ManualImplantacaoOperacionalModal: React.FC<ManualImplantacaoOperac
                         <ShieldCheck className="w-3.5 h-3.5 text-blue-700" />
                         <span>ESG & Due Diligence EUDR (Regulamento UE 2023/1115)</span>
                       </h4>
-                      <span className="text-[12px] font-bold px-2 py-0.2 rounded bg-blue-100 text-blue-800">
+                      <span className="text-xs font-bold px-2 py-0.2 rounded bg-blue-100 text-blue-800">
                         TRACES NT
                       </span>
                     </div>
-                    <p className="text-slate-600 text-[12px]">
+                    <p className="text-slate-600 text-xs">
                       Emita o dossiê de exportação de grãos e carne para a Europa. O motor geoespacial valida a ausência de desmatamento posterior a 31/12/2020 e gera hash SHA-256 aceito pelas tradings internacionais.
                     </p>
                   </div>
@@ -523,11 +523,11 @@ export const ManualImplantacaoOperacionalModal: React.FC<ManualImplantacaoOperac
                         <FileText className="w-3.5 h-3.5 text-purple-700" />
                         <span>Fiscal: NF-e SEFAZ XMLDSig & Contingência EPEC (Evento 110140)</span>
                       </h4>
-                      <span className="text-[12px] font-bold px-2 py-0.2 rounded bg-purple-100 text-purple-800">
+                      <span className="text-xs font-bold px-2 py-0.2 rounded bg-purple-100 text-purple-800">
                         ICP-Brasil & AN
                       </span>
                     </div>
-                    <p className="text-slate-600 text-[12px]">
+                    <p className="text-slate-600 text-xs">
                       Assinatura digital padrão ICP-Brasil (A1 PFX) com validação criptográfica RSA-SHA1 em tempo real. Se o webservice da SEFAZ estadual cair, a contingência EPEC transmite ao Ambiente Nacional da Receita Federal liberando o DANFE para trânsito de grãos com reconciliação automática em até 168 horas.
                     </p>
                   </div>
@@ -538,11 +538,11 @@ export const ManualImplantacaoOperacionalModal: React.FC<ManualImplantacaoOperac
                         <Zap className="w-3.5 h-3.5 text-amber-700" />
                         <span>Reforma Tributária EC 132/2023, Split Payment & Auditoria dos 7 Regimes</span>
                       </h4>
-                      <span className="text-[12px] font-bold px-2 py-0.2 rounded bg-amber-100 text-amber-800">
+                      <span className="text-xs font-bold px-2 py-0.2 rounded bg-amber-100 text-amber-800">
                         IBS 0,1% • CBS 0,9%
                       </span>
                     </div>
-                    <p className="text-slate-600 text-[12px]">
+                    <p className="text-slate-600 text-xs">
                       Simulação e conformidade com o novo sistema tributário: alíquota zero para a Cesta Básica Nacional (soja, milho, arroz, feijão), 60% de redução para insumos agropecuários e mecanismo de Split Payment que segrega o imposto retido na liquidação bancária. Auditoria completa para Pessoa Física (LCDPR), Simples Nacional, Lucro Presumido e Lucro Real com créditos não-cumulativos.
                     </p>
                   </div>
@@ -553,11 +553,11 @@ export const ManualImplantacaoOperacionalModal: React.FC<ManualImplantacaoOperac
                         <FileText className="w-3.5 h-3.5 text-emerald-700" />
                         <span>Conciliação Bancária OFX & Livro Caixa SPED LCDPR (Registro Q100)</span>
                       </h4>
-                      <span className="text-[12px] font-bold px-2 py-0.2 rounded bg-emerald-100 text-emerald-800">
+                      <span className="text-xs font-bold px-2 py-0.2 rounded bg-emerald-100 text-emerald-800">
                         Sicredi • BB • Sicoob
                       </span>
                     </div>
-                    <p className="text-slate-600 text-[12px]">
+                    <p className="text-slate-600 text-xs">
                       Importe extratos bancários .OFX de bancos tradicionais e cooperativas de crédito. O motor semântico autoclassifica créditos de safra e débitos de fertilizantes, sementes, diesel e salários, formatando instantaneamente os registros Q100 e 9999 do Livro Caixa Digital do Produtor Rural sem erros de digitação.
                     </p>
                   </div>
@@ -568,11 +568,11 @@ export const ManualImplantacaoOperacionalModal: React.FC<ManualImplantacaoOperac
                         <Navigation className="w-3.5 h-3.5 text-blue-700" />
                         <span>Prescrições VRA ISO-XML (ISO 11783-10) & Pen-Drive ISOBUS</span>
                       </h4>
-                      <span className="text-[12px] font-bold px-2 py-0.2 rounded bg-blue-100 text-blue-800">
+                      <span className="text-xs font-bold px-2 py-0.2 rounded bg-blue-100 text-blue-800">
                         JD • Trimble • Case IH
                       </span>
                     </div>
-                    <p className="text-slate-600 text-[12px]">
+                    <p className="text-slate-600 text-xs">
                       Geração de mapas de aplicação em taxa variável a partir de análises de solo e índices de satélite. O arquivo TASKDATA.XML padronizado é salvo na pasta TASKDATA/ de um pen-drive FAT32 e conectado diretamente aos monitores GreenStar 3/Gen 4, Trimble TMX-2050 e Case AFS Pro 700 para controle automático de esteiras e bicos.
                     </p>
                   </div>
@@ -583,11 +583,11 @@ export const ManualImplantacaoOperacionalModal: React.FC<ManualImplantacaoOperac
                         <Droplet className="w-3.5 h-3.5 text-cyan-700" />
                         <span>Copilot de Calda D.A.L.E. & Carência de Defensivos (LMR)</span>
                       </h4>
-                      <span className="text-[12px] font-bold px-2 py-0.2 rounded bg-cyan-100 text-cyan-800">
+                      <span className="text-xs font-bold px-2 py-0.2 rounded bg-cyan-100 text-cyan-800">
                         Ordem Científica
                       </span>
                     </div>
-                    <p className="text-slate-600 text-[12px]">
+                    <p className="text-slate-600 text-xs">
                       Prevenção contra talhamento de calda no tanque do pulverizador seguindo a sequência mandatória: Dispersão (WG/WP) ➔ Agitação (SC/SL) ➔ Líquidos Emulsionáveis (EC/OD) ➔ Emulsões e Nutrição Foliar. Auditoria automática do intervalo de segurança entre a última aplicação e a data da colheita para compliance com os limites máximos de resíduos (LMR).
                     </p>
                   </div>
@@ -598,11 +598,11 @@ export const ManualImplantacaoOperacionalModal: React.FC<ManualImplantacaoOperac
                         <Gauge className="w-3.5 h-3.5 text-orange-700" />
                         <span>OEE de Frotas & Gatilhos de Manutenção Preditiva CAN Bus</span>
                       </h4>
-                      <span className="text-[12px] font-bold px-2 py-0.2 rounded bg-orange-100 text-orange-800">
+                      <span className="text-xs font-bold px-2 py-0.2 rounded bg-orange-100 text-orange-800">
                         Disponibilidade • Ritmo • Qualidade
                       </span>
                     </div>
-                    <p className="text-slate-600 text-[12px]">
+                    <p className="text-slate-600 text-xs">
                       Cálculo em tempo real do Overall Equipment Effectiveness de tratores e colheitadeiras via PGNs J1939. Alarmes preditivos automáticos para troca de óleo do motor a cada 250h/500h, temperatura do líquido acima de 102°C e pressão de óleo abaixo de 1.5 bar para evitar fundição e paradas caras durante a janela da safra.
                     </p>
                   </div>
@@ -613,11 +613,11 @@ export const ManualImplantacaoOperacionalModal: React.FC<ManualImplantacaoOperac
                         <ShieldCheck className="w-3.5 h-3.5 text-emerald-800" />
                         <span>Defesa Sanitária: CFO Vegetal (IN MAPA 33/2016) & e-GTA Animal</span>
                       </h4>
-                      <span className="text-[12px] font-bold px-2 py-0.2 rounded bg-emerald-100 text-emerald-800">
+                      <span className="text-xs font-bold px-2 py-0.2 rounded bg-emerald-100 text-emerald-800">
                         MAPA • INDEA • SIF
                       </span>
                     </div>
-                    <p className="text-slate-600 text-[12px]">
+                    <p className="text-slate-600 text-xs">
                       Emissão do Certificado Fitossanitário de Origem (CFO) com laudo de ausência de pragas quarentenárias (Helicoverpa, ferrugem e caruru-gigante) assinado pelo Engenheiro Agrônomo RT. Emissão da e-GTA para trânsito de bovinos de corte com atestado de Área Livre de Febre Aftosa Sem Vacinação (Portaria MAPA 665/2024), Brucelose e Raiva.
                     </p>
                   </div>
@@ -628,11 +628,11 @@ export const ManualImplantacaoOperacionalModal: React.FC<ManualImplantacaoOperac
                         <FileText className="w-3.5 h-3.5 text-indigo-700" />
                         <span>Plano Safra (BACEN MCR) & Dossiê Bancário Padronizado SCR</span>
                       </h4>
-                      <span className="text-[12px] font-bold px-2 py-0.2 rounded bg-indigo-100 text-indigo-800">
+                      <span className="text-xs font-bold px-2 py-0.2 rounded bg-indigo-100 text-indigo-800">
                         Pronaf • Pronamp • Moderfrota
                       </span>
                     </div>
-                    <p className="text-slate-600 text-[12px]">
+                    <p className="text-slate-600 text-xs">
                       Simulador de linhas oficiais do Manual de Crédito Rural com enquadramento de taxas subsidiadas. Geração do Dossiê Bancário consolidado reunindo glebas do CAR, histórico de 5 safras, comprovação ZARC e fluxo de caixa do LCDPR para aprovação de crédito em até 5 dias úteis no Banco do Brasil, Sicredi e cooperativas.
                     </p>
                   </div>
@@ -643,11 +643,11 @@ export const ManualImplantacaoOperacionalModal: React.FC<ManualImplantacaoOperac
                         <ShieldCheck className="w-3.5 h-3.5 text-rose-700" />
                         <span>Segurança no Trabalho Rural (NR-31) & eSocial S-2240</span>
                       </h4>
-                      <span className="text-[12px] font-bold px-2 py-0.2 rounded bg-rose-100 text-rose-800">
+                      <span className="text-xs font-bold px-2 py-0.2 rounded bg-rose-100 text-rose-800">
                         Layout S-1.2 Oficial
                       </span>
                     </div>
-                    <p className="text-slate-600 text-[12px]">
+                    <p className="text-slate-600 text-xs">
                       Checklist de auditoria das instalações, alojamentos, áreas de vivência móveis nos talhões, capacitação de 40h de tratoristas e entrega de EPIs para defensivos. Geração do arquivo XML oficial do Evento S-2240 de Condições Ambientais de Trabalho para transmissão ao eSocial Rural.
                     </p>
                   </div>
@@ -658,11 +658,11 @@ export const ManualImplantacaoOperacionalModal: React.FC<ManualImplantacaoOperac
                         <Flame className="w-3.5 h-3.5 text-teal-700" />
                         <span>Rastreabilidade Digital de Grãos por Lote & Passaporte QR Code</span>
                       </h4>
-                      <span className="text-[12px] font-bold px-2 py-0.2 rounded bg-teal-100 text-teal-800">
+                      <span className="text-xs font-bold px-2 py-0.2 rounded bg-teal-100 text-teal-800">
                         GlobalG.A.P. • MAPA IN 02/2018
                       </span>
                     </div>
-                    <p className="text-slate-600 text-[12px]">
+                    <p className="text-slate-600 text-xs">
                       Controle de recebimento de grãos com análise de umidade (13% a 14%), impurezas (&lt;1%) e avarias (&lt;4%). Emissão de Passaporte Digital com QR Code auditável contendo centróide do talhão, histórico completo de aplicações fitossanitárias e hash SHA-256 aceito pelas tradings exportadoras.
                     </p>
                   </div>
@@ -680,7 +680,7 @@ export const ManualImplantacaoOperacionalModal: React.FC<ManualImplantacaoOperac
                     <ImageIcon className="w-4 h-4 text-[#1D4B38]" />
                     <span>Galeria Ilustrada de Telas do Sistema com Instruções Passo a Passo</span>
                   </h3>
-                  <span className="text-[12px] text-slate-500">
+                  <span className="text-xs text-slate-500">
                     Clique em qualquer tela para expandir
                   </span>
                 </div>
@@ -753,7 +753,7 @@ export const ManualImplantacaoOperacionalModal: React.FC<ManualImplantacaoOperac
                       </div>
                       <div className="p-3 bg-white">
                         <h4 className="font-bold text-xs text-slate-900">{tela.titulo}</h4>
-                        <p className="text-[12px] text-slate-500 mt-0.5 line-clamp-2">{tela.desc}</p>
+                        <p className="text-xs text-slate-500 mt-0.5 line-clamp-2">{tela.desc}</p>
                       </div>
                     </div>
                   ))}
@@ -794,17 +794,17 @@ export const ManualImplantacaoOperacionalModal: React.FC<ManualImplantacaoOperac
                     <Server className="w-4 h-4 text-[#1D4B38]" />
                     <span>1. Instalação Local (Servidor On-Premises na Sede da Fazenda)</span>
                   </h3>
-                  <span className="text-[12px] font-mono px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">
+                  <span className="text-xs font-mono px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">
                     Latência &lt; 2ms
                   </span>
                 </div>
 
-                <p className="text-slate-600 text-[12px]">
+                <p className="text-slate-600 text-xs">
                   Garanta autonomia operacional completa no escritório e balança rodoviária, operando mesmo sem conexão externa com a internet ou sob chuvas fortes.
                 </p>
 
-                <div className="bg-slate-950 p-4 rounded-xl text-emerald-400 font-mono text-[12px] space-y-1">
-                  <div className="text-slate-400 text-[12px]"># Passo 1: Instalação rápida via Docker Compose no Ubuntu Server</div>
+                <div className="bg-slate-950 p-4 rounded-xl text-emerald-400 font-mono text-xs space-y-1">
+                  <div className="text-slate-400 text-xs"># Passo 1: Instalação rápida via Docker Compose no Ubuntu Server</div>
                   <div>sudo apt update &amp;&amp; sudo apt install -y docker.io docker-compose git</div>
                   <div>cd /opt &amp;&amp; sudo git clone https://github.com/empresa-rural/agtech-platform.git</div>
                   <div>cd agtech-platform &amp;&amp; sudo docker compose up -d --build</div>
@@ -813,19 +813,19 @@ export const ManualImplantacaoOperacionalModal: React.FC<ManualImplantacaoOperac
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1">
                   <div className="p-3 bg-slate-50 rounded-xl border border-slate-200">
                     <h5 className="font-bold text-slate-900 text-xs">IP Estático da Sede</h5>
-                    <p className="text-[12px] text-slate-600 mt-1">
+                    <p className="text-xs text-slate-600 mt-1">
                       Configure IP fixo (ex: <code>192.168.1.100</code>) para acesso permanente via <code>http://192.168.1.100:5173</code>.
                     </p>
                   </div>
                   <div className="p-3 bg-slate-50 rounded-xl border border-slate-200">
                     <h5 className="font-bold text-slate-900 text-xs">Wi-Fi nos Barracões</h5>
-                    <p className="text-[12px] text-slate-600 mt-1">
+                    <p className="text-xs text-slate-600 mt-1">
                       Conecte antenas Ubiquiti / Mikrotik ou Starlink no mesmo switch para sincronização ao guardar os tratores.
                     </p>
                   </div>
                   <div className="p-3 bg-slate-50 rounded-xl border border-slate-200">
                     <h5 className="font-bold text-slate-900 text-xs">Backup Diário Automático</h5>
-                    <p className="text-[12px] text-slate-600 mt-1">
+                    <p className="text-xs text-slate-600 mt-1">
                       Cron job diário às 02:00 compacta o banco de dados e replica para pendrive ou storage NAS com 30 dias de retenção.
                     </p>
                   </div>
@@ -839,13 +839,13 @@ export const ManualImplantacaoOperacionalModal: React.FC<ManualImplantacaoOperac
                     <Globe className="w-4 h-4 text-[#1D4B38]" />
                     <span>2. Hospedagem em Nuvem Nacional (Data Centers no Brasil)</span>
                   </h3>
-                  <span className="text-[12px] font-mono px-2 py-0.5 rounded bg-blue-100 text-blue-800 font-bold">
+                  <span className="text-xs font-mono px-2 py-0.5 rounded bg-blue-100 text-blue-800 font-bold">
                     LGPD &amp; Baixa Latência
                   </span>
                 </div>
 
                 <div className="overflow-x-auto">
-                  <table className="w-full text-[12px] border border-slate-200 rounded-lg overflow-hidden">
+                  <table className="w-full text-xs border border-slate-200 rounded-lg overflow-hidden">
                     <thead className="bg-slate-100 text-slate-700 font-bold">
                       <tr>
                         <th className="p-2 text-left">Provedor</th>
@@ -897,10 +897,10 @@ export const ManualImplantacaoOperacionalModal: React.FC<ManualImplantacaoOperac
 
                 <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
                   <h4 className="font-bold text-slate-900 text-xs">Configuração de Domínio e SSL Let's Encrypt</h4>
-                  <p className="text-[12px] text-slate-600">
+                  <p className="text-xs text-slate-600">
                     1. Registre seu domínio no <strong>Registro.br</strong> (ex: <code>fazendasantaluzia.com.br</code>) apontando o DNS tipo <strong>A</strong> para o IP do VPS.<br />
                     2. Instale o Nginx reverso e ative o certificado gratuito com renovação automática executando:<br />
-                    <code className="px-1.5 py-0.5 bg-slate-200 text-slate-800 rounded font-mono text-[12px]">
+                    <code className="px-1.5 py-0.5 bg-slate-200 text-slate-800 rounded font-mono text-xs">
                       sudo certbot --nginx -d sistema.fazendasantaluzia.com.br
                     </code>
                   </p>
@@ -912,7 +912,7 @@ export const ManualImplantacaoOperacionalModal: React.FC<ManualImplantacaoOperac
 
         {/* Modal Footer */}
         <div className="px-6 py-3.5 bg-white border-t border-slate-200 flex items-center justify-between">
-          <span className="text-[12px] text-slate-500 font-mono">
+          <span className="text-xs text-slate-500 font-mono">
             Documento: MANUAL_IMPLANTACAO_E_USO_AGROTECH.md
           </span>
 

@@ -98,7 +98,7 @@ export const HeaderFintechBar: React.FC<HeaderFintechBarProps> = ({ onOpenDossie
     <div className="bg-slate-50 border-b border-slate-200 px-4 py-1.5 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-700">
       {/* Ticker Financeiro e Commodities em Rolagem Elegante */}
       <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5 flex-1 min-w-0">
-        <span className="text-[12px] font-bold uppercase text-emerald-800 flex items-center gap-1.5 shrink-0 bg-emerald-50 px-2.5 py-0.5 rounded-md border border-emerald-200">
+        <span className="text-xs font-bold uppercase text-emerald-800 flex items-center gap-1.5 shrink-0 bg-emerald-50 px-2.5 py-0.5 rounded-md border border-emerald-200">
           <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse"></span>
           B3 • CBOT • CEPEA
         </span>
@@ -107,13 +107,13 @@ export const HeaderFintechBar: React.FC<HeaderFintechBarProps> = ({ onOpenDossie
           {ticker.map((item) => (
             <div
               key={item.id}
-              className="flex items-center gap-1.5 bg-white px-2.5 py-0.5 rounded-md border border-slate-200 text-[12px] font-mono shrink-0 hover:border-emerald-500 transition-all shadow-2xs"
+              className="flex items-center gap-1.5 bg-white px-2.5 py-0.5 rounded-md border border-slate-200 text-xs font-mono shrink-0 hover:border-emerald-500 transition-all shadow-2xs"
             >
               <span className="text-slate-500 font-sans font-medium">{item.nome}:</span>
               <span className="text-slate-900 font-bold">{item.valor}</span>
-              <span className="text-[12px] text-slate-400">{item.unidade}</span>
+              <span className="text-xs text-slate-400">{item.unidade}</span>
               <span
-                className={`text-[12px] font-bold flex items-center ${
+                className={`text-xs font-bold flex items-center ${
                   item.variacaoPct > 0
                     ? 'text-emerald-700'
                     : item.variacaoPct < 0
@@ -134,7 +134,7 @@ export const HeaderFintechBar: React.FC<HeaderFintechBarProps> = ({ onOpenDossie
         {/* Widget de Delta T */}
         <button
           onClick={() => setModalDeltaTOpen(true)}
-          className={`flex items-center gap-2 px-2.5 py-1 rounded-lg border text-[12px] font-mono transition-all cursor-pointer shadow-2xs ${
+          className={`flex items-center gap-2 px-2.5 py-1 rounded-lg border text-xs font-mono transition-all cursor-pointer shadow-2xs ${
             deltaT.statusJanela === 'OPTIMAL'
               ? 'bg-white border-emerald-300 text-emerald-900 hover:bg-emerald-50/50'
               : 'bg-amber-50 border-amber-300 text-amber-900 hover:bg-amber-100/60'
@@ -146,16 +146,16 @@ export const HeaderFintechBar: React.FC<HeaderFintechBarProps> = ({ onOpenDossie
             <span>ΔT {deltaT.deltaTC}°C</span>
           </div>
           <span className="h-3 w-px bg-slate-300"></span>
-          <div className="flex items-center gap-1 text-[12px] font-sans text-slate-600">
+          <div className="flex items-center gap-1 text-xs font-sans text-slate-600">
             <Thermometer className="w-3 h-3 text-slate-400" />
             <span>{deltaT.tempArC}°C</span>
           </div>
-          <div className="flex items-center gap-1 text-[12px] font-sans text-slate-600">
+          <div className="flex items-center gap-1 text-xs font-sans text-slate-600">
             <Wind className="w-3 h-3 text-slate-400" />
             <span>{deltaT.ventoKmH} km/h</span>
           </div>
           <span
-            className={`px-1.5 py-0.5 rounded text-[12px] font-bold font-sans uppercase ${
+            className={`px-1.5 py-0.5 rounded text-xs font-bold font-sans uppercase ${
               deltaT.statusJanela === 'OPTIMAL'
                 ? 'bg-emerald-700 text-white shadow-2xs'
                 : 'bg-amber-500 text-slate-950 font-bold shadow-2xs'
@@ -168,7 +168,7 @@ export const HeaderFintechBar: React.FC<HeaderFintechBarProps> = ({ onOpenDossie
         {/* Botão de Dossiê Bancário Executivo */}
         <button
           onClick={onOpenDossie}
-          className="flex items-center gap-1.5 px-3 py-1 bg-emerald-700 hover:bg-emerald-800 text-white font-semibold rounded-lg text-[12px] shadow-2xs transition-all cursor-pointer"
+          className="flex items-center gap-1.5 px-3 py-1 bg-emerald-700 hover:bg-emerald-800 text-white font-semibold rounded-lg text-xs shadow-2xs transition-all cursor-pointer"
           title="Compilar Dossiê Executivo de Crédito Rural (Plano Safra / Bancos)"
         >
           <FileCheck className="w-3.5 h-3.5 text-white" />
@@ -210,7 +210,7 @@ export const HeaderFintechBar: React.FC<HeaderFintechBarProps> = ({ onOpenDossie
 
               {/* Barra de Faixas de Delta T */}
               <div className="space-y-1">
-                <div className="flex justify-between text-[12px] text-slate-600 font-mono">
+                <div className="flex justify-between text-xs text-slate-600 font-mono">
                   <span>0°C (Inversão)</span>
                   <span className="text-[#285943] font-bold">2°C a 8°C (Ideal)</span>
                   <span>12°C (Evaporação)</span>
@@ -229,28 +229,28 @@ export const HeaderFintechBar: React.FC<HeaderFintechBarProps> = ({ onOpenDossie
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs font-mono">
               <div className="p-2.5 bg-slate-50 border border-slate-200 rounded-lg">
-                <span className="text-[12px] text-slate-600 block">TEMP. SECO</span>
+                <span className="text-xs text-slate-600 block">TEMP. SECO</span>
                 <span className="font-bold text-[#1D4B38] text-sm">{deltaT.tempArC}°C</span>
               </div>
               <div className="p-2.5 bg-slate-50 border border-slate-200 rounded-lg">
-                <span className="text-[12px] text-slate-600 block">TEMP. ÚMIDO</span>
+                <span className="text-xs text-slate-600 block">TEMP. ÚMIDO</span>
                 <span className="font-bold text-[#7DA9C4] text-sm">{deltaT.tempBulboUmidoC}°C</span>
               </div>
               <div className="p-2.5 bg-slate-50 border border-slate-200 rounded-lg">
-                <span className="text-[12px] text-slate-600 block">UMIDADE REL.</span>
+                <span className="text-xs text-slate-600 block">UMIDADE REL.</span>
                 <span className="font-bold text-emerald-700 text-sm">{deltaT.umidadeRelativaPct}%</span>
               </div>
               <div className="p-2.5 bg-slate-50 border border-slate-200 rounded-lg">
-                <span className="text-[12px] text-slate-600 block">VELOC. VENTO</span>
+                <span className="text-xs text-slate-600 block">VELOC. VENTO</span>
                 <span className="font-bold text-[#92400E] text-sm">{deltaT.ventoKmH} km/h</span>
               </div>
             </div>
 
-            <div className="text-[12px] text-slate-600 pt-2 border-t border-slate-200 space-y-1">
+            <div className="text-xs text-slate-600 pt-2 border-t border-slate-200 space-y-1">
               <p>
                 <strong className="text-[#1D4B38]">Regra Agronômica Internacional (ASABE S572):</strong>
               </p>
-              <ul className="list-disc list-inside space-y-0.5 text-slate-600 text-[12px]">
+              <ul className="list-disc list-inside space-y-0.5 text-slate-600 text-xs">
                 <li><strong>Abaixo de 2°C:</strong> As gotas não assentam; risco severo de deriva por inversão térmica.</li>
                 <li><strong>Entre 2°C e 8°C:</strong> Janela de ouro. Deposição máxima da calda no alvo foliar.</li>
                 <li><strong>Acima de 8°C:</strong> A gota evapora antes de tocar na folha; ineficiência química severa.</li>

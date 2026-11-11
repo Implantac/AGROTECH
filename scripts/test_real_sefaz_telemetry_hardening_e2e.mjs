@@ -5,6 +5,16 @@ import crypto from 'crypto';
 const PORT = 3000;
 const BASE_URL = `http://127.0.0.1:${PORT}`;
 
+import { createRequire } from 'module';
+const requireAux = createRequire(import.meta.url);
+const { TEST_PASSWORD } = requireAux('./seed_test_db.cjs');
+
+async function loginAdmin() {
+  const r = await makeRequest('POST', '/api/v1/auth/login', { email: 'admin@agrotech.com.br', senha: TEST_PASSWORD });
+  if (r.status === 200 && r.data && r.data.token) return r.data.token;
+  throw new Error(`login admin falhou para tenant JWT: status ${r.status}`);
+}
+
 function makeRequest(method, path, body = null, headers = {}) {
   return new Promise((resolve, reject) => {
     const payload = body ? JSON.stringify(body) : null;
@@ -140,6 +150,7 @@ async function runTests() {
 
   // TEST 5: Motor de Ingestão de Telemetria IoT & Fila Store-and-Forward
   console.log('\n[5/5] Testando Ingestão de Telemetria IoT e Fila Store-and-Forward...');
+  const tokenAdminSefaz = await loginAdmin();
   const resTelemetria = await makeRequest('POST', '/api/v1/telemetria/iot/buffer', {
     frames: [
       {
@@ -163,7 +174,7 @@ async function runTests() {
         longitude: -55.712
       }
     ]
-  });
+  }, { Authorization: `Bearer ${tokenAdminSefaz}` });
 
   assert.strictEqual(resTelemetria.status, 200, 'Ingestão em lote deve retornar 200');
   assert.strictEqual(resTelemetria.data.totalProcessados, 2, 'Dois pacotes devem ser processados');
@@ -186,7 +197,7 @@ async function runTests() {
     justificativa: 'INDISPONIBILIDADE TRANSITORIA DE FIBRA SEFAZ REGIONAL',
     ambiente: 'HOMOLOGACAO',
     tenantId: 'tenant-fazenda-santa-helena'
-  });
+  }, { Authorization: `Bearer ${tokenAdminSefaz}` });
 
   assert.strictEqual(resEpec.status, 200, 'Ativação de contingência EPEC deve responder 200');
   assert.strictEqual(resEpec.data.sucesso, true, 'Ativação EPEC deve retornar sucesso');

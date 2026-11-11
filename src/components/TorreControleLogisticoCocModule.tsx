@@ -350,25 +350,25 @@ export const TorreControleLogisticoCocModule: React.FC = () => {
             <div className="p-4 bg-slate-50/50 rounded-xl border border-slate-200">
               <span className="text-xs text-slate-600">1. Taxa de Colheita</span>
               <p className="text-sm font-bold text-slate-900 mt-1">95 ton/h por frente</p>
-              <span className="text-[12px] text-sky-700">Leitura contínua CAN</span>
+              <span className="text-xs text-sky-700">Leitura contínua CAN</span>
             </div>
 
             <div className="p-4 bg-slate-50/50 rounded-xl border border-slate-200">
               <span className="text-xs text-slate-600">2. Previsão de Chegada</span>
               <p className="text-sm font-bold text-slate-900 mt-1">ETA Dinâmico</p>
-              <span className="text-[12px] text-sky-700">Algoritmo Dijkstra ponderado</span>
+              <span className="text-xs text-sky-700">Algoritmo Dijkstra ponderado</span>
             </div>
 
             <div className="p-4 bg-slate-50/50 rounded-xl border border-slate-200">
               <span className="text-xs text-slate-600">3. Moega Sincronizada</span>
               <p className="text-sm font-bold text-slate-900 mt-1">Capacidade 1.400 t/h</p>
-              <span className="text-[12px] text-sky-700">Slotting sem fila</span>
+              <span className="text-xs text-sky-700">Slotting sem fila</span>
             </div>
 
             <div className="p-4 bg-slate-50/50 rounded-xl border border-slate-200">
               <span className="text-xs text-slate-600">4. Retorno ao Talhão</span>
               <p className="text-sm font-bold text-slate-900 mt-1">Velocidade cruzeiro</p>
-              <span className="text-[12px] text-sky-700">Eficiência de fita máxima</span>
+              <span className="text-xs text-sky-700">Eficiência de fita máxima</span>
             </div>
           </div>
         </div>

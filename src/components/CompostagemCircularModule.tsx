@@ -140,7 +140,7 @@ export const CompostagemCircularModule: React.FC = () => {
               Laudo do Composto
             </button>
             <div className="text-right pl-4 border-l border-slate-200 hidden sm:block">
-              <div className="text-[12px] text-slate-500">Economia NPK</div>
+              <div className="text-xs text-slate-500">Economia NPK</div>
               <div className="text-lg font-bold text-emerald-700">R$ {lucroLiquidoHa.toFixed(2)}/ha</div>
             </div>
           </div>
@@ -282,7 +282,7 @@ export const CompostagemCircularModule: React.FC = () => {
                   <div className="text-lg font-bold text-amber-700 mt-1">
                     {leiraSelecionada.temperaturaC}°C
                   </div>
-                  <div className="text-[12px] text-slate-400 mt-0.5">&gt; 55°C elimina sementes de pragas</div>
+                  <div className="text-xs text-slate-400 mt-0.5">&gt; 55°C elimina sementes de pragas</div>
                 </div>
 
                 <div className="p-3 bg-white border border-slate-200 rounded-lg">
@@ -290,7 +290,7 @@ export const CompostagemCircularModule: React.FC = () => {
                   <div className="text-lg font-bold text-slate-900 mt-1">
                     {leiraSelecionada.umidadePct}%
                   </div>
-                  <div className="text-[12px] text-slate-400 mt-0.5">Faixa ideal: 50 a 60%</div>
+                  <div className="text-xs text-slate-400 mt-0.5">Faixa ideal: 50 a 60%</div>
                 </div>
 
                 <div className="p-3 bg-white border border-slate-200 rounded-lg">
@@ -298,7 +298,7 @@ export const CompostagemCircularModule: React.FC = () => {
                   <div className="text-lg font-bold text-emerald-700 mt-1">
                     {leiraSelecionada.relacaoCN}
                   </div>
-                  <div className="text-[12px] text-slate-400 mt-0.5">Sem volatilização de amônia</div>
+                  <div className="text-xs text-slate-400 mt-0.5">Sem volatilização de amônia</div>
                 </div>
 
                 <div className="p-3 bg-white border border-slate-200 rounded-lg">
@@ -306,7 +306,7 @@ export const CompostagemCircularModule: React.FC = () => {
                   <div className="text-lg font-bold text-slate-900 mt-1">
                     {leiraSelecionada.teorMateriaOrganicaPct}%
                   </div>
-                  <div className="text-[12px] text-slate-400 mt-0.5">Húmus e microbiota rica</div>
+                  <div className="text-xs text-slate-400 mt-0.5">Húmus e microbiota rica</div>
                 </div>
               </div>
 
@@ -420,7 +420,7 @@ export const CompostagemCircularModule: React.FC = () => {
                   <div className="text-base font-bold text-emerald-700">
                     R$ {economiaTotalTalhao.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
                   </div>
-                  <div className="text-[12px] text-emerald-700 font-medium">
+                  <div className="text-xs text-emerald-700 font-medium">
                     R$ {lucroLiquidoHa.toFixed(2)}/ha de economia direta
                   </div>
                 </div>

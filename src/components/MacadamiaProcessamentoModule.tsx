@@ -119,14 +119,14 @@ export const MacadamiaProcessamentoModule: React.FC = () => {
 
           <div className="flex items-center gap-3">
             <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-center min-w-[130px] shadow-inner">
-              <span className="text-[12px] font-bold text-slate-600 uppercase tracking-wider block">Noz NIS</span>
+              <span className="text-xs font-bold text-slate-600 uppercase tracking-wider block">Noz NIS</span>
               <span className="text-xl font-black text-amber-700">210.000 kg</span>
-              <span className="text-[12px] text-slate-600 block mt-0.5">60 ha Pomar</span>
+              <span className="text-xs text-slate-600 block mt-0.5">60 ha Pomar</span>
             </div>
             <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-center min-w-[145px] shadow-inner">
-              <span className="text-[12px] font-bold text-slate-600 uppercase tracking-wider block">Faturamento</span>
+              <span className="text-xs font-bold text-slate-600 uppercase tracking-wider block">Faturamento</span>
               <span className="text-xl font-black text-emerald-700">R$ 4,91M</span>
-              <span className="text-[12px] text-emerald-700/80 block mt-0.5">65.8% Margem</span>
+              <span className="text-xs text-emerald-700/80 block mt-0.5">65.8% Margem</span>
             </div>
           </div>
         </div>
@@ -140,7 +140,7 @@ export const MacadamiaProcessamentoModule: React.FC = () => {
             <Activity className="w-4 h-4 text-amber-700" />
           </div>
           <div className="text-2xl font-black text-slate-900">32.5% Amêndoa</div>
-          <div className="text-[12px] text-emerald-700 font-medium mt-1 flex items-center gap-1">
+          <div className="text-xs text-emerald-700 font-medium mt-1 flex items-center gap-1">
             <CheckCircle2 className="w-3.5 h-3.5" />
             68.250 kg Amêndoas Nobres
           </div>
@@ -152,7 +152,7 @@ export const MacadamiaProcessamentoModule: React.FC = () => {
             <Droplets className="w-4 h-4 text-sky-700" />
           </div>
           <div className="text-2xl font-black text-sky-700">1.5% Umidade</div>
-          <div className="text-[12px] text-slate-600 font-medium mt-1">
+          <div className="text-xs text-slate-600 font-medium mt-1">
             Amêndoa Solta Dentro da Casca
           </div>
         </div>
@@ -163,7 +163,7 @@ export const MacadamiaProcessamentoModule: React.FC = () => {
             <Award className="w-4 h-4 text-emerald-700" />
           </div>
           <div className="text-2xl font-black text-emerald-700">R$ 72,00 / kg</div>
-          <div className="text-[12px] text-slate-600 font-medium mt-1">
+          <div className="text-xs text-slate-600 font-medium mt-1">
             Exportação e Confeitaria Fina
           </div>
         </div>
@@ -174,7 +174,7 @@ export const MacadamiaProcessamentoModule: React.FC = () => {
             <DollarSign className="w-4 h-4 text-teal-700" />
           </div>
           <div className="text-2xl font-black text-teal-700">R$ 3.234.000,00</div>
-          <div className="text-[12px] text-slate-600 font-medium mt-1">
+          <div className="text-xs text-slate-600 font-medium mt-1">
             R$ 53.900,00 por hectare
           </div>
         </div>
@@ -262,7 +262,7 @@ export const MacadamiaProcessamentoModule: React.FC = () => {
                     <tr key={p.id} className="hover:bg-slate-50/80 transition-colors">
                       <td className="py-3.5 px-3">
                         <div className="font-bold text-slate-900">{p.identificacao}</div>
-                        <div className="text-[12px] text-slate-600 font-mono">{p.id}</div>
+                        <div className="text-xs text-slate-600 font-mono">{p.id}</div>
                       </td>
                       <td className="py-3.5 px-3 text-amber-800 font-semibold">{p.variedade}</td>
                       <td className="py-3.5 px-3 font-mono text-slate-800">{p.idadeAnos} anos</td>
@@ -271,7 +271,7 @@ export const MacadamiaProcessamentoModule: React.FC = () => {
                       <td className="py-3.5 px-3 font-mono text-sky-700 font-bold">{p.recuperacaoAmendoaPct}%</td>
                       <td className="py-3.5 px-3 font-mono text-slate-900">{p.umidadePosSecagemPct}%</td>
                       <td className="py-3.5 px-3">
-                        <span className="px-2 py-0.5 rounded-full text-[12px] font-bold bg-emerald-500/20 text-emerald-800 border border-emerald-500/30">
+                        <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-800 border border-emerald-500/30">
                           {p.statusIndustrial}
                         </span>
                       </td>
@@ -299,13 +299,13 @@ export const MacadamiaProcessamentoModule: React.FC = () => {
             <div className="space-y-3 text-xs">
               <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                 <span className="font-bold text-slate-900 block">Secagem em 3 Estágios de Temperatura</span>
-                <span className="text-slate-600 text-[12px] block mt-0.5">
+                <span className="text-slate-600 text-xs block mt-0.5">
                   Inicia com ar ambiente (25°C) por 3 dias, eleva para 32°C e finaliza a 38°C até a umidade cair de 10% para 1.5%.
                 </span>
               </div>
               <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                 <span className="font-bold text-slate-900 block">Encolhimento da Amêndoa (Shrinkage)</span>
-                <span className="text-slate-600 text-[12px] block mt-0.5">
+                <span className="text-slate-600 text-xs block mt-0.5">
                   Ao secar para 1.5%, a amêndoa retrai fisicamente e descola da parede interna da casca dura (endocarpo), permitindo que a quebra ocorra sem esmagar o miolo.
                 </span>
               </div>
@@ -349,21 +349,21 @@ export const MacadamiaProcessamentoModule: React.FC = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Estilo 0 (Super Wholes)</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Estilo 0 (Super Wholes)</span>
                 <span className="text-2xl font-black text-slate-900 font-mono">&gt; 20 mm</span>
-                <span className="text-[12px] text-emerald-700 block">Amêndoas inteiras gigantes</span>
+                <span className="text-xs text-emerald-700 block">Amêndoas inteiras gigantes</span>
               </div>
 
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Estilo 1 (Wholes)</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Estilo 1 (Wholes)</span>
                 <span className="text-2xl font-black text-sky-700 font-mono">16 a 20 mm</span>
-                <span className="text-[12px] text-slate-600 block">Inteiras comerciais premium</span>
+                <span className="text-xs text-slate-600 block">Inteiras comerciais premium</span>
               </div>
 
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Estilo 4 (Halves)</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Estilo 4 (Halves)</span>
                 <span className="text-2xl font-black text-amber-700 font-mono">12 a 16 mm</span>
-                <span className="text-[12px] text-slate-600 block">Metades para chocolates e snacks</span>
+                <span className="text-xs text-slate-600 block">Metades para chocolates e snacks</span>
               </div>
             </div>
           </div>
@@ -452,35 +452,35 @@ export const MacadamiaProcessamentoModule: React.FC = () => {
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Noz em Casca NIS</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Noz em Casca NIS</span>
                 <span className="font-mono font-bold text-slate-900 text-base">
                   {(metricas.producaoNisKg / 1000).toFixed(0)} ton
                 </span>
-                <span className="text-[12px] text-slate-600 block">{areaCultivoHa} ha colhidos</span>
+                <span className="text-xs text-slate-600 block">{areaCultivoHa} ha colhidos</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Amêndoas Recuperadas</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Amêndoas Recuperadas</span>
                 <span className="font-mono font-bold text-amber-700 text-base">
                   {(metricas.amendoasRecuperadasKg / 1000).toFixed(1)} ton
                 </span>
-                <span className="text-[12px] text-amber-700/80 block">32.5% rendimento</span>
+                <span className="text-xs text-amber-700/80 block">32.5% rendimento</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Receita Bruta</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Receita Bruta</span>
                 <span className="font-mono font-bold text-slate-900 text-base">
                   R$ {(metricas.receitaBrutaReais / 1000000).toFixed(2)}M
                 </span>
-                <span className="text-[12px] text-slate-600 block">Exportação</span>
+                <span className="text-xs text-slate-600 block">Exportação</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Lucro Líquido</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Lucro Líquido</span>
                 <span className="font-mono font-bold text-emerald-700 text-base">
                   R$ {(metricas.lucroLiquidoReais / 1000000).toFixed(2)}M
                 </span>
-                <span className="text-[12px] text-emerald-700/80 block">{metricas.margemLiquidaPct}% margem</span>
+                <span className="text-xs text-emerald-700/80 block">{metricas.margemLiquidaPct}% margem</span>
               </div>
             </div>
 

@@ -171,7 +171,7 @@ export const CitriculturaPrecisaoModule: React.FC = () => {
             {citrosMetrics.produtividadeMediaCxHa.toFixed(0)}{' '}
             <span className="text-xs font-normal text-slate-600">cx/ha (40.8 kg)</span>
           </div>
-          <p className="text-[12px] text-slate-500 mt-1">
+          <p className="text-xs text-slate-500 mt-1">
             Safra total: {citrosMetrics.producaoTotalCaixas.toLocaleString('pt-BR')} caixas em {citrosMetrics.areaTotalHa} ha.
           </p>
         </div>
@@ -186,7 +186,7 @@ export const CitriculturaPrecisaoModule: React.FC = () => {
             {citrosMetrics.ratioGeral.toFixed(2)}{' '}
             <span className="text-xs font-normal text-slate-600">Ratio</span>
           </div>
-          <p className="text-[12px] text-slate-500 mt-1">
+          <p className="text-xs text-slate-500 mt-1">
             Brix: {citrosMetrics.brixMedio.toFixed(1)}° • Acidez: {citrosMetrics.acidezMedia.toFixed(2)}% (Padrão Indústria).
           </p>
         </div>
@@ -200,7 +200,7 @@ export const CitriculturaPrecisaoModule: React.FC = () => {
           <div className="text-2xl font-black mt-2 font-mono text-emerald-700">
             R$ {citrosMetrics.faturamentoBrutoReais.toLocaleString('pt-BR', { maximumFractionDigits: 0 })}
           </div>
-          <p className="text-[12px] text-slate-500 mt-1">
+          <p className="text-xs text-slate-500 mt-1">
             Preço: R$ {precoCaixaIndustriaReais.toFixed(2)}/cx posta indústria.
           </p>
         </div>
@@ -215,7 +215,7 @@ export const CitriculturaPrecisaoModule: React.FC = () => {
             {citrosMetrics.arvoresErradicadasHLB}{' '}
             <span className="text-xs font-normal text-slate-600">árvores ({citrosMetrics.taxaGreeningGeralPct.toFixed(1)}%)</span>
           </div>
-          <p className="text-[12px] text-slate-500 mt-1">
+          <p className="text-xs text-slate-500 mt-1">
             Arranquio imediato para conter avanço do Candidatus Liberibacter.
           </p>
         </div>
@@ -257,14 +257,14 @@ export const CitriculturaPrecisaoModule: React.FC = () => {
                         {p.id}
                       </span>
                       <h4 className="text-xs font-bold text-slate-900">{p.variedade}</h4>
-                      <span className="text-[12px] text-slate-600 font-mono">({p.portaEnxerto})</span>
+                      <span className="text-xs text-slate-600 font-mono">({p.portaEnxerto})</span>
                     </div>
-                    <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-800 text-[12px] font-mono border border-emerald-500/30">
+                    <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-800 text-xs font-mono border border-emerald-500/30">
                       HLB: {p.taxaGreeningHlbPct}% • Psilídeo: {p.capturaPsilideoArmadilhaSemana}/armadilha
                     </span>
                   </div>
 
-                  <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-900 text-[12px] font-mono text-slate-600">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-900 text-xs font-mono text-slate-600">
                     <span>Área: <strong className="text-white">{p.areaHa} ha</strong> ({p.arvoresPorHa} pl/ha)</span>
                     <span>Carga: <strong className="text-orange-400">{p.caixasPorArvore} cx/árvore</strong></span>
                     <span>Ratio: <strong className="text-amber-700">{ratio}</strong> ({p.grauBrix}° Brix)</span>

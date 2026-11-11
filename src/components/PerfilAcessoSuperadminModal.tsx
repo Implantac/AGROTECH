@@ -232,7 +232,7 @@ export const PerfilAcessoSuperadminModal: React.FC<PerfilAcessoSuperadminModalPr
                 <h2 className="text-lg font-bold text-slate-900">
                   Governança &amp; Matriz de Perfis de Acesso (RBAC)
                 </h2>
-                <span className="px-2.5 py-0.5 rounded-full text-[12px] font-black bg-emerald-100 text-emerald-900 border border-emerald-300 tracking-wide">
+                <span className="px-2.5 py-0.5 rounded-full text-xs font-black bg-emerald-100 text-emerald-900 border border-emerald-300 tracking-wide">
                   EXCLUSIVO SUPERADMIN
                 </span>
               </div>
@@ -321,12 +321,12 @@ export const PerfilAcessoSuperadminModal: React.FC<PerfilAcessoSuperadminModalPr
                             {rDef.shortLabel}
                           </span>
                           {extrasCount > 0 && (
-                            <span className="px-1.5 py-0.5 rounded text-[12px] font-black bg-sky-100 text-sky-800 border border-sky-300">
+                            <span className="px-1.5 py-0.5 rounded text-xs font-black bg-sky-100 text-sky-800 border border-sky-300">
                               +{extrasCount}
                             </span>
                           )}
                         </div>
-                        <p className="text-[12px] text-slate-500 truncate mt-0.5">{rDef.badge}</p>
+                        <p className="text-xs text-slate-500 truncate mt-0.5">{rDef.badge}</p>
                       </button>
                     );
                   })}
@@ -340,16 +340,16 @@ export const PerfilAcessoSuperadminModal: React.FC<PerfilAcessoSuperadminModalPr
                     <span className="text-xs font-bold text-slate-900">
                       Perfil Ativo: {targetRoleDef.label}
                     </span>
-                    <span className="px-2 py-0.5 rounded-full text-[12px] font-semibold bg-emerald-100 text-emerald-900 border border-emerald-300">
+                    <span className="px-2 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-900 border border-emerald-300">
                       {targetRoleDef.defaultModuleIds.length} módulos padrão
                     </span>
                     {currentExtrasForRole.length > 0 && (
-                      <span className="px-2 py-0.5 rounded-full text-[12px] font-semibold bg-sky-100 text-sky-900 border border-sky-300">
+                      <span className="px-2 py-0.5 rounded-full text-xs font-semibold bg-sky-100 text-sky-900 border border-sky-300">
                         {currentExtrasForRole.length} extras liberados
                       </span>
                     )}
                   </div>
-                  <p className="text-[12px] text-slate-600">{targetRoleDef.description}</p>
+                  <p className="text-xs text-slate-600">{targetRoleDef.description}</p>
                 </div>
 
                 <div className="flex items-center gap-2 shrink-0">
@@ -396,7 +396,7 @@ export const PerfilAcessoSuperadminModal: React.FC<PerfilAcessoSuperadminModalPr
                     <button
                       key={cat}
                       onClick={() => setFilterCategory(cat)}
-                      className={`px-3 py-1.5 rounded-xl text-[12px] font-semibold transition cursor-pointer shrink-0 ${
+                      className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer shrink-0 ${
                         filterCategory === cat
                           ? 'bg-emerald-700 text-white font-bold'
                           : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
@@ -412,7 +412,7 @@ export const PerfilAcessoSuperadminModal: React.FC<PerfilAcessoSuperadminModalPr
               <div className="border border-slate-200 rounded-2xl overflow-hidden shadow-xs">
                 <div className="max-h-80 overflow-y-auto">
                   <table className="w-full text-left text-xs">
-                    <thead className="bg-slate-50 text-slate-600 uppercase text-[12px] font-bold border-b border-slate-200 sticky top-0 z-10">
+                    <thead className="bg-slate-50 text-slate-600 uppercase text-xs font-bold border-b border-slate-200 sticky top-0 z-10">
                       <tr>
                         <th className="px-4 py-2.5">Módulo da Plataforma</th>
                         <th className="px-4 py-2.5">Domínio</th>
@@ -437,7 +437,7 @@ export const PerfilAcessoSuperadminModal: React.FC<PerfilAcessoSuperadminModalPr
                                   <span className="font-bold text-slate-900 block leading-tight">
                                     {mod.name}
                                   </span>
-                                  <span className="text-[12px] text-slate-500 truncate block">
+                                  <span className="text-xs text-slate-500 truncate block">
                                     {mod.fullName}
                                   </span>
                                 </div>
@@ -445,24 +445,24 @@ export const PerfilAcessoSuperadminModal: React.FC<PerfilAcessoSuperadminModalPr
                             </td>
 
                             <td className="px-4 py-2.5">
-                              <span className="text-[12px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200">
+                              <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200">
                                 {mod.category}
                               </span>
                             </td>
 
                             <td className="px-4 py-2.5">
                               {isDefault ? (
-                                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[12px] font-bold bg-emerald-100 text-emerald-900 border border-emerald-300">
+                                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-900 border border-emerald-300">
                                   <CheckCircle2 className="w-3 h-3 text-emerald-700" />
                                   Nativo do Perfil
                                 </span>
                               ) : isExtra ? (
-                                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[12px] font-bold bg-sky-100 text-sky-900 border border-sky-300">
+                                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-100 text-sky-900 border border-sky-300">
                                   <Unlock className="w-3 h-3 text-sky-700" />
                                   Liberado pelo Superadmin
                                 </span>
                               ) : (
-                                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[12px] font-medium bg-slate-100 text-slate-500 border border-slate-200">
+                                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-500 border border-slate-200">
                                   <Lock className="w-3 h-3 text-slate-400" />
                                   Bloqueado
                                 </span>
@@ -471,13 +471,13 @@ export const PerfilAcessoSuperadminModal: React.FC<PerfilAcessoSuperadminModalPr
 
                             <td className="px-4 py-2.5 text-right">
                               {isDefault ? (
-                                <span className="text-[12px] text-slate-400 italic">
+                                <span className="text-xs text-slate-400 italic">
                                   Incluso por padrão
                                 </span>
                               ) : (
                                 <button
                                   onClick={() => handleToggleModuleGrant(mod.id)}
-                                  className={`px-3 py-1 rounded-lg text-[12px] font-bold transition cursor-pointer border ${
+                                  className={`px-3 py-1 rounded-lg text-xs font-bold transition cursor-pointer border ${
                                     isExtra
                                       ? 'bg-rose-50 hover:bg-rose-100 text-rose-800 border-rose-200'
                                       : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border-emerald-200'
@@ -504,7 +504,7 @@ export const PerfilAcessoSuperadminModal: React.FC<PerfilAcessoSuperadminModalPr
                   <h4 className="text-xs font-bold text-slate-900">
                     Contas e Atribuição de Funções Rurais
                   </h4>
-                  <p className="text-[12px] text-slate-600">
+                  <p className="text-xs text-slate-600">
                     Cada usuário acessa estritamente os recursos vinculados ao seu perfil.
                     Como Superadmin, você pode simular a visão de qualquer conta para validar a experiência.
                   </p>
@@ -513,7 +513,7 @@ export const PerfilAcessoSuperadminModal: React.FC<PerfilAcessoSuperadminModalPr
 
               <div className="border border-slate-200 rounded-2xl overflow-hidden shadow-xs">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-slate-50 text-slate-600 uppercase text-[12px] font-bold border-b border-slate-200">
+                  <thead className="bg-slate-50 text-slate-600 uppercase text-xs font-bold border-b border-slate-200">
                     <tr>
                       <th className="px-4 py-3">Usuário &amp; E-mail</th>
                       <th className="px-4 py-3">Papel Operacional</th>
@@ -531,24 +531,24 @@ export const PerfilAcessoSuperadminModal: React.FC<PerfilAcessoSuperadminModalPr
                         <tr key={usr.id} className="hover:bg-slate-50/80 transition-colors">
                           <td className="px-4 py-3">
                             <span className="font-bold text-slate-900 block">{usr.nome}</span>
-                            <span className="text-[12px] text-slate-500 font-mono">{usr.email}</span>
+                            <span className="text-xs text-slate-500 font-mono">{usr.email}</span>
                           </td>
                           <td className="px-4 py-3">
-                            <span className="px-2 py-0.5 rounded-full text-[12px] font-bold bg-slate-100 text-slate-800 border border-slate-200">
+                            <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-800 border border-slate-200">
                               {rDef?.shortLabel || usr.role}
                             </span>
-                            <span className="text-[12px] text-slate-500 block mt-0.5">{usr.cargo}</span>
+                            <span className="text-xs text-slate-500 block mt-0.5">{usr.cargo}</span>
                           </td>
                           <td className="px-4 py-3 text-slate-600">
                             {usr.fazenda}
                           </td>
                           <td className="px-4 py-3">
                             {extras.length > 0 ? (
-                              <span className="px-2 py-0.5 rounded text-[12px] font-bold bg-sky-100 text-sky-800 border border-sky-300">
+                              <span className="px-2 py-0.5 rounded text-xs font-bold bg-sky-100 text-sky-800 border border-sky-300">
                                 {extras.length} recursos extras
                               </span>
                             ) : (
-                              <span className="text-[12px] text-slate-400 italic">Padrão do perfil</span>
+                              <span className="text-xs text-slate-400 italic">Padrão do perfil</span>
                             )}
                           </td>
                           <td className="px-4 py-3 text-right">
@@ -559,13 +559,13 @@ export const PerfilAcessoSuperadminModal: React.FC<PerfilAcessoSuperadminModalPr
                                   onClose();
                                   addToast(`Simulando visão do perfil ${usr.role} (${usr.nome}).`, 'info');
                                 }}
-                                className="px-3 py-1 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-lg text-[12px] font-semibold border border-slate-200 transition cursor-pointer flex items-center gap-1.5 ml-auto"
+                                className="px-3 py-1 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-lg text-xs font-semibold border border-slate-200 transition cursor-pointer flex items-center gap-1.5 ml-auto"
                               >
                                 <Eye className="w-3.5 h-3.5 text-emerald-700" />
                                 Testar Visão
                               </button>
                             ) : (
-                              <span className="text-[12px] text-slate-400 font-mono">Conta Mestra</span>
+                              <span className="text-xs text-slate-400 font-mono">Conta Mestra</span>
                             )}
                           </td>
                         </tr>
@@ -583,7 +583,7 @@ export const PerfilAcessoSuperadminModal: React.FC<PerfilAcessoSuperadminModalPr
                 <h4 className="text-xs font-bold text-slate-900">
                   Registro Imutável de Concessão de Privilégios RBAC
                 </h4>
-                <p className="text-[12px] text-slate-600">
+                <p className="text-xs text-slate-600">
                   Histórico de recursos adicionais liberados exclusivamente pelo Superadmin da plataforma.
                 </p>
               </div>
@@ -601,12 +601,12 @@ export const PerfilAcessoSuperadminModal: React.FC<PerfilAcessoSuperadminModalPr
                           <UserCheck className="w-4 h-4 text-emerald-700" />
                           Perfil: {rDef.label}
                         </span>
-                        <span className="text-[12px] font-mono text-slate-400">
+                        <span className="text-xs font-mono text-slate-400">
                           {grantItem?.updatedAt ? new Date(grantItem.updatedAt).toLocaleString('pt-BR') : 'Sem alterações'}
                         </span>
                       </div>
 
-                      <div className="text-[12px] text-slate-600">
+                      <div className="text-xs text-slate-600">
                         {extras.length === 0 ? (
                           <span className="text-slate-400 italic">
                             Nenhum recurso extra liberado. Usuário opera apenas com permissões nativas de fábrica.
@@ -620,13 +620,13 @@ export const PerfilAcessoSuperadminModal: React.FC<PerfilAcessoSuperadminModalPr
                               {extras.map((id) => (
                                 <span
                                   key={id}
-                                  className="px-2 py-0.5 rounded text-[12px] font-mono font-bold bg-sky-50 text-sky-800 border border-sky-200"
+                                  className="px-2 py-0.5 rounded text-xs font-mono font-bold bg-sky-50 text-sky-800 border border-sky-200"
                                 >
                                   {id}
                                 </span>
                               ))}
                             </div>
-                            <p className="text-[12px] text-slate-500 pt-1 italic">
+                            <p className="text-xs text-slate-500 pt-1 italic">
                               Autorizado por: <strong>{grantItem.grantedBy}</strong> • Motivo: "{grantItem.notes || 'Sem observações'}"
                             </p>
                           </div>
@@ -642,7 +642,7 @@ export const PerfilAcessoSuperadminModal: React.FC<PerfilAcessoSuperadminModalPr
 
         {/* Rodapé */}
         <div className="p-4 bg-slate-50 border-t border-slate-200 flex justify-between items-center">
-          <span className="text-[12px] text-slate-500 font-mono">
+          <span className="text-xs text-slate-500 font-mono">
             SUPER AGTECH RBAC • ISO 27001 / LGPD Em Conformidade
           </span>
           <button

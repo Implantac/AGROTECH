@@ -345,19 +345,19 @@ export const VinhosFinosDuplaPodaModule: React.FC = () => {
             <div className="p-4 bg-slate-50/50 rounded-xl border border-slate-200">
               <span className="text-xs text-slate-600">Açúcares Naturais</span>
               <p className="text-lg font-bold text-yellow-400 mt-1">superior a 23.5° Brix</p>
-              <span className="text-[12px] text-slate-600">Graduação alcoólica natural de 14.0% v/v</span>
+              <span className="text-xs text-slate-600">Graduação alcoólica natural de 14.0% v/v</span>
             </div>
 
             <div className="p-4 bg-slate-50/50 rounded-xl border border-slate-200">
               <span className="text-xs text-slate-600">Estágio em Madeira</span>
               <p className="text-lg font-bold text-purple-700 mt-1">12 a 18 meses</p>
-              <span className="text-[12px] text-slate-600">Carvalho francês de primeiro uso</span>
+              <span className="text-xs text-slate-600">Carvalho francês de primeiro uso</span>
             </div>
 
             <div className="p-4 bg-slate-50/50 rounded-xl border border-slate-200">
               <span className="text-xs text-slate-600">Certificação D.O.</span>
               <p className="text-lg font-bold text-emerald-700 mt-1">Selo Vinhos de Inverno</p>
-              <span className="text-[12px] text-slate-600">Associação Nacional ANPROVIN</span>
+              <span className="text-xs text-slate-600">Associação Nacional ANPROVIN</span>
             </div>
           </div>
         </div>

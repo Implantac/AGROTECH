@@ -127,14 +127,14 @@ export const DendeiculturaRspoModule: React.FC = () => {
 
           <div className="flex items-center gap-3">
             <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-center min-w-[130px] shadow-inner">
-              <span className="text-[12px] font-bold text-slate-600 uppercase tracking-wider block">Óleo Bruto (CPO)</span>
+              <span className="text-xs font-bold text-slate-600 uppercase tracking-wider block">Óleo Bruto (CPO)</span>
               <span className="text-xl font-black text-amber-700">1.125 ton</span>
-              <span className="text-[12px] text-slate-600 block mt-0.5">22.5% OER</span>
+              <span className="text-xs text-slate-600 block mt-0.5">22.5% OER</span>
             </div>
             <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-center min-w-[145px] shadow-inner">
-              <span className="text-[12px] font-bold text-slate-600 uppercase tracking-wider block">Faturamento</span>
+              <span className="text-xs font-bold text-slate-600 uppercase tracking-wider block">Faturamento</span>
               <span className="text-xl font-black text-emerald-700">R$ 6,34M</span>
-              <span className="text-[12px] text-emerald-700/80 block mt-0.5">Prêmio RSPO Ativo</span>
+              <span className="text-xs text-emerald-700/80 block mt-0.5">Prêmio RSPO Ativo</span>
             </div>
           </div>
         </div>
@@ -148,7 +148,7 @@ export const DendeiculturaRspoModule: React.FC = () => {
             <Activity className="w-4 h-4 text-emerald-700" />
           </div>
           <div className="text-2xl font-black text-slate-900">25.0 t / ha / ano</div>
-          <div className="text-[12px] text-emerald-700 font-medium mt-1 flex items-center gap-1">
+          <div className="text-xs text-emerald-700 font-medium mt-1 flex items-center gap-1">
             <CheckCircle2 className="w-3.5 h-3.5" />
             143 plantas / ha (triângulo 9m)
           </div>
@@ -160,7 +160,7 @@ export const DendeiculturaRspoModule: React.FC = () => {
             <Droplets className="w-4 h-4 text-amber-700" />
           </div>
           <div className="text-2xl font-black text-amber-700">22.5% CPO</div>
-          <div className="text-[12px] text-slate-600 font-medium mt-1">
+          <div className="text-xs text-slate-600 font-medium mt-1">
             + 2.5% Óleo de Palmiste (PKO)
           </div>
         </div>
@@ -171,7 +171,7 @@ export const DendeiculturaRspoModule: React.FC = () => {
             <Award className="w-4 h-4 text-sky-700" />
           </div>
           <div className="text-2xl font-black text-sky-700">+ R$ 220 / ton</div>
-          <div className="text-[12px] text-slate-600 font-medium mt-1">
+          <div className="text-xs text-slate-600 font-medium mt-1">
             Bônus para Usinas Sustentáveis
           </div>
         </div>
@@ -182,7 +182,7 @@ export const DendeiculturaRspoModule: React.FC = () => {
             <DollarSign className="w-4 h-4 text-emerald-700" />
           </div>
           <div className="text-2xl font-black text-emerald-700">R$ 3.387.500,00</div>
-          <div className="text-[12px] text-slate-600 font-medium mt-1">
+          <div className="text-xs text-slate-600 font-medium mt-1">
             Margem Líquida de 53.4%
           </div>
         </div>
@@ -269,7 +269,7 @@ export const DendeiculturaRspoModule: React.FC = () => {
                     <tr key={l.id} className="hover:bg-slate-50/80 transition-colors">
                       <td className="py-3.5 px-3">
                         <div className="font-bold text-slate-900">{l.identificacao}</div>
-                        <div className="text-[12px] text-slate-600 font-mono">{l.id}</div>
+                        <div className="text-xs text-slate-600 font-mono">{l.id}</div>
                       </td>
                       <td className="py-3.5 px-3 font-mono text-slate-900">{l.anoPlantio}</td>
                       <td className="py-3.5 px-3 font-mono font-bold text-slate-900">{l.cffColhidoTon.toLocaleString()} ton</td>
@@ -277,7 +277,7 @@ export const DendeiculturaRspoModule: React.FC = () => {
                       <td className="py-3.5 px-3 font-mono text-emerald-700 font-bold">{l.oleoBrutoTon} ton</td>
                       <td className="py-3.5 px-3 font-mono text-sky-700">{l.oleoPalmisteTon} ton</td>
                       <td className="py-3.5 px-3">
-                        <span className="px-2 py-0.5 rounded-full text-[12px] font-bold bg-emerald-500/20 text-emerald-800 border border-emerald-500/30">
+                        <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-800 border border-emerald-500/30">
                           {l.statusRSPO}
                         </span>
                       </td>
@@ -305,13 +305,13 @@ export const DendeiculturaRspoModule: React.FC = () => {
             <div className="space-y-3 text-xs">
               <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                 <span className="font-bold text-slate-900 block">Esterilização & Debulha</span>
-                <span className="text-slate-600 text-[12px] block mt-0.5">
+                <span className="text-slate-600 text-xs block mt-0.5">
                   Separação mecânica dos frutos das ráquis (cachos vazios retornam como adubo orgânico ao campo).
                 </span>
               </div>
               <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                 <span className="font-bold text-slate-900 block">Digestão & Prensagem Contínua</span>
-                <span className="text-slate-600 text-[12px] block mt-0.5">
+                <span className="text-slate-600 text-xs block mt-0.5">
                   Prensas de rosca sem-fim extraem o óleo da polpa carnuda (mesocarpo) e liberam as nozes para quebra.
                 </span>
               </div>
@@ -355,21 +355,21 @@ export const DendeiculturaRspoModule: React.FC = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Auditoria Satelital</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Auditoria Satelital</span>
                 <span className="text-2xl font-black text-slate-900 font-mono">100% Conforme</span>
-                <span className="text-[12px] text-emerald-700 block">Marco temporal pré-2008</span>
+                <span className="text-xs text-emerald-700 block">Marco temporal pré-2008</span>
               </div>
 
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Balanço de Carbono</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Balanço de Carbono</span>
                 <span className="text-2xl font-black text-sky-700 font-mono">-68% CO₂eq</span>
-                <span className="text-[12px] text-slate-600 block">Captura de metano do efluente POME</span>
+                <span className="text-xs text-slate-600 block">Captura de metano do efluente POME</span>
               </div>
 
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Destino Comercial</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Destino Comercial</span>
                 <span className="text-2xl font-black text-amber-700 font-mono">Indústria de Alimentos</span>
-                <span className="text-[12px] text-slate-600 block">Cosméticos e Biocombustíveis</span>
+                <span className="text-xs text-slate-600 block">Cosméticos e Biocombustíveis</span>
               </div>
             </div>
           </div>
@@ -458,35 +458,35 @@ export const DendeiculturaRspoModule: React.FC = () => {
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Cachos CFF</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Cachos CFF</span>
                 <span className="font-mono font-bold text-slate-900 text-base">
                   {(metricas.producaoTotalCffTon / 1000).toFixed(1)}k ton
                 </span>
-                <span className="text-[12px] text-slate-600 block">{areaHa} ha plantados</span>
+                <span className="text-xs text-slate-600 block">{areaHa} ha plantados</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Óleo Bruto CPO</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Óleo Bruto CPO</span>
                 <span className="font-mono font-bold text-amber-700 text-base">
                   {metricas.oleoPalmaBrutoTon.toFixed(0)} ton
                 </span>
-                <span className="text-[12px] text-amber-700/80 block">{taxaExtracaoOerPct}% OER</span>
+                <span className="text-xs text-amber-700/80 block">{taxaExtracaoOerPct}% OER</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Receita Bruta</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Receita Bruta</span>
                 <span className="font-mono font-bold text-slate-900 text-base">
                   R$ {(metricas.receitaBrutaTotalReais / 1000000).toFixed(2)}M
                 </span>
-                <span className="text-[12px] text-slate-600 block">Com Bônus RSPO</span>
+                <span className="text-xs text-slate-600 block">Com Bônus RSPO</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Lucro Líquido</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Lucro Líquido</span>
                 <span className="font-mono font-bold text-emerald-700 text-base">
                   R$ {(metricas.lucroLiquidoReais / 1000000).toFixed(2)}M
                 </span>
-                <span className="text-[12px] text-emerald-700/80 block">{metricas.margemLiquidaPct}% margem</span>
+                <span className="text-xs text-emerald-700/80 block">{metricas.margemLiquidaPct}% margem</span>
               </div>
             </div>
 

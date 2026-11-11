@@ -240,7 +240,7 @@ export const ConfinamentoBovinoModule: React.FC = () => {
                       </div>
                       <div className="flex items-center gap-3">
                         <div className="text-right">
-                          <div className="text-[12px] text-slate-500 font-medium">GMD</div>
+                          <div className="text-xs text-slate-500 font-medium">GMD</div>
                           <div className="text-sm font-bold text-emerald-800">{lote.gmdProjetadoKg} kg/dia</div>
                         </div>
                         <span className="px-2.5 py-1 text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300 rounded-lg">
@@ -266,7 +266,7 @@ export const ConfinamentoBovinoModule: React.FC = () => {
                   <div className="text-lg font-black text-slate-900 mt-1">
                     {loteSelecionado.consumoMsKgDia} kg MS/dia
                   </div>
-                  <div className="text-[12px] text-slate-500 mt-0.5">2.2% do Peso Vivo</div>
+                  <div className="text-xs text-slate-500 mt-0.5">2.2% do Peso Vivo</div>
                 </div>
 
                 <div className="p-3 bg-white border border-slate-200 rounded-xl shadow-2xs">
@@ -274,7 +274,7 @@ export const ConfinamentoBovinoModule: React.FC = () => {
                   <div className="text-lg font-black text-emerald-800 mt-1">
                     {loteSelecionado.rendimentoCarcacaPct}%
                   </div>
-                  <div className="text-[12px] text-slate-500 mt-0.5">Acabamento gordura 3+</div>
+                  <div className="text-xs text-slate-500 mt-0.5">Acabamento gordura 3+</div>
                 </div>
 
                 <div className="p-3 bg-white border border-slate-200 rounded-xl shadow-2xs">
@@ -282,7 +282,7 @@ export const ConfinamentoBovinoModule: React.FC = () => {
                   <div className="text-lg font-black text-amber-800 mt-1">
                     R$ {(loteSelecionado.custoDietaDiaRs + loteSelecionado.custoOperacionalDiaRs).toFixed(2)}
                   </div>
-                  <div className="text-[12px] text-slate-500 mt-0.5">Dieta + Operacional</div>
+                  <div className="text-xs text-slate-500 mt-0.5">Dieta + Operacional</div>
                 </div>
 
                 <div className="p-3 bg-white border border-slate-200 rounded-xl shadow-2xs">
@@ -290,7 +290,7 @@ export const ConfinamentoBovinoModule: React.FC = () => {
                   <div className="text-lg font-black text-slate-900 mt-1">
                     {(loteSelecionado.consumoMsKgDia / loteSelecionado.gmdProjetadoKg).toFixed(1)} : 1
                   </div>
-                  <div className="text-[12px] text-slate-500 mt-0.5">kg MS por kg ganho</div>
+                  <div className="text-xs text-slate-500 mt-0.5">kg MS por kg ganho</div>
                 </div>
               </div>
 
@@ -374,7 +374,7 @@ export const ConfinamentoBovinoModule: React.FC = () => {
                   <div className="text-base font-black text-emerald-800">
                     R$ {lucroLiquidoPorBoi.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
                   </div>
-                  <div className="text-[12px] text-emerald-700 font-semibold">
+                  <div className="text-xs text-emerald-700 font-semibold">
                     Lucro no lote: R$ {lucroTotalLote.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
                   </div>
                 </div>

@@ -147,7 +147,7 @@ export const SuinoculturaPrecisaoModule: React.FC = () => {
             {suinoculturaMetrics.totalAnimaisAlojados.toLocaleString('pt-BR')}{' '}
             <span className="text-xs font-normal text-slate-600">cabeças</span>
           </div>
-          <p className="text-[12px] text-slate-500 mt-1">
+          <p className="text-xs text-slate-500 mt-1">
             {totalMatrizes.toLocaleString('pt-BR')} matrizes ativas em gestação/maternidade.
           </p>
         </div>
@@ -161,7 +161,7 @@ export const SuinoculturaPrecisaoModule: React.FC = () => {
           <div className="text-2xl font-black mt-2 font-mono text-amber-700">
             R$ {suinoculturaMetrics.faturamentoAnualReais.toLocaleString('pt-BR', { maximumFractionDigits: 0 })}
           </div>
-          <p className="text-[12px] text-slate-500 mt-1">
+          <p className="text-xs text-slate-500 mt-1">
             Preço: R$ {precoKgVivoReais.toFixed(2)}/kg vivo na terminação ({pesoAbateKg} kg abate).
           </p>
         </div>
@@ -175,7 +175,7 @@ export const SuinoculturaPrecisaoModule: React.FC = () => {
           <div className="text-2xl font-black mt-2 font-mono text-emerald-700">
             R$ {suinoculturaMetrics.margemNutricionalReais.toLocaleString('pt-BR', { maximumFractionDigits: 0 })}
           </div>
-          <p className="text-[12px] text-slate-500 mt-1">
+          <p className="text-xs text-slate-500 mt-1">
             R$ {suinoculturaMetrics.margemPorSuinoReais.toFixed(2)} de margem líquida por animal abatido.
           </p>
         </div>
@@ -190,7 +190,7 @@ export const SuinoculturaPrecisaoModule: React.FC = () => {
             {dfaLeitoesAno.toFixed(1)}{' '}
             <span className="text-xs font-normal text-slate-600">leitões/matriz</span>
           </div>
-          <p className="text-[12px] text-slate-500 mt-1">
+          <p className="text-xs text-slate-500 mt-1">
             Padrão internacional de alta prolificidade (Embrapa Suínos).
           </p>
         </div>
@@ -233,7 +233,7 @@ export const SuinoculturaPrecisaoModule: React.FC = () => {
                     </div>
 
                     <span
-                      className={`px-2 py-0.5 rounded text-[12px] font-mono border ${
+                      className={`px-2 py-0.5 rounded text-xs font-mono border ${
                         isConforto
                           ? 'bg-emerald-500/20 text-emerald-800 border-emerald-500/30'
                           : 'bg-rose-500/20 text-rose-300 border-rose-500/30'
@@ -243,7 +243,7 @@ export const SuinoculturaPrecisaoModule: React.FC = () => {
                     </span>
                   </div>
 
-                  <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-900 text-[12px] font-mono text-slate-600">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-900 text-xs font-mono text-slate-600">
                     <span>Alojados: <strong className="text-white">{l.totalAnimais.toLocaleString('pt-BR')} cab</strong></span>
                     <span>Peso Médio: <strong className="text-pink-400">{l.pesoMedioKg} kg</strong></span>
                     <span>GPD: <strong className="text-emerald-700">{l.gpdEsperadoGdia} g/dia</strong></span>

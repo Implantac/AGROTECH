@@ -329,19 +329,19 @@ export const ReguladoresCrescimentoModule: React.FC = () => {
             <div className="p-4 bg-slate-50/50 rounded-xl border border-slate-200">
               <span className="text-xs text-slate-600">Manga no São Francisco</span>
               <p className="text-lg font-bold text-teal-700 mt-1">Colheita em 120 dias</p>
-              <span className="text-[12px] text-slate-500">Programação precisa de embarques marítimos</span>
+              <span className="text-xs text-slate-500">Programação precisa de embarques marítimos</span>
             </div>
 
             <div className="p-4 bg-slate-50/50 rounded-xl border border-slate-200">
               <span className="text-xs text-slate-600">Uva de Mesa sem Semente</span>
               <p className="text-lg font-bold text-emerald-700 mt-1">Baga de 22 a 26 mm</p>
-              <span className="text-[12px] text-emerald-500/80">Atende ao mercado exigente da Europa</span>
+              <span className="text-xs text-emerald-500/80">Atende ao mercado exigente da Europa</span>
             </div>
 
             <div className="p-4 bg-slate-50/50 rounded-xl border border-slate-200">
               <span className="text-xs text-slate-600">Algodão Safra Cheia</span>
               <p className="text-lg font-bold text-slate-900 mt-1">Porte de 1.10 a 1.20 m</p>
-              <span className="text-[12px] text-slate-500">Evita acamamento e apodrecimento de maçãs</span>
+              <span className="text-xs text-slate-500">Evita acamamento e apodrecimento de maçãs</span>
             </div>
           </div>
         </div>

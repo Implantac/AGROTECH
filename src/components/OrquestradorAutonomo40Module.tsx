@@ -130,14 +130,14 @@ export const OrquestradorAutonomo40Module: React.FC = () => {
 
           <div className="flex items-center gap-3">
             <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-center min-w-[130px] shadow-inner">
-              <span className="text-[12px] font-bold text-slate-600 uppercase tracking-wider block">Área Coberta</span>
+              <span className="text-xs font-bold text-slate-600 uppercase tracking-wider block">Área Coberta</span>
               <span className="text-xl font-black text-sky-700">2.450 ha</span>
-              <span className="text-[12px] text-slate-600 block mt-0.5">Sem Operador Físico</span>
+              <span className="text-xs text-slate-600 block mt-0.5">Sem Operador Físico</span>
             </div>
             <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-center min-w-[145px] shadow-inner">
-              <span className="text-[12px] font-bold text-slate-600 uppercase tracking-wider block">Economia Anual</span>
+              <span className="text-xs font-bold text-slate-600 uppercase tracking-wider block">Economia Anual</span>
               <span className="text-xl font-black text-emerald-700">R$ 1,43M</span>
-              <span className="text-[12px] text-emerald-700/80 block mt-0.5">Diesel & Insumos</span>
+              <span className="text-xs text-emerald-700/80 block mt-0.5">Diesel & Insumos</span>
             </div>
           </div>
         </div>
@@ -151,7 +151,7 @@ export const OrquestradorAutonomo40Module: React.FC = () => {
             <Activity className="w-4 h-4 text-emerald-700" />
           </div>
           <div className="text-2xl font-black text-slate-900">Nível 4 (ISO 18497)</div>
-          <div className="text-[12px] text-emerald-700 font-medium mt-1 flex items-center gap-1">
+          <div className="text-xs text-emerald-700 font-medium mt-1 flex items-center gap-1">
             <CheckCircle2 className="w-3.5 h-3.5" />
             Parada de Emergência & LiDAR 3D
           </div>
@@ -163,7 +163,7 @@ export const OrquestradorAutonomo40Module: React.FC = () => {
             <Zap className="w-4 h-4 text-sky-700" />
           </div>
           <div className="text-2xl font-black text-sky-700">- 145.000 L / ano</div>
-          <div className="text-[12px] text-slate-600 font-medium mt-1">
+          <div className="text-xs text-slate-600 font-medium mt-1">
             Propulsão Elétrica Recarregável Solar
           </div>
         </div>
@@ -174,7 +174,7 @@ export const OrquestradorAutonomo40Module: React.FC = () => {
             <Leaf className="w-4 h-4 text-emerald-700" />
           </div>
           <div className="text-2xl font-black text-emerald-700">- 34.0% Insumos</div>
-          <div className="text-[12px] text-slate-600 font-medium mt-1">
+          <div className="text-xs text-slate-600 font-medium mt-1">
             Pulverização Milimétrica em Alvo
           </div>
         </div>
@@ -185,7 +185,7 @@ export const OrquestradorAutonomo40Module: React.FC = () => {
             <DollarSign className="w-4 h-4 text-teal-700" />
           </div>
           <div className="text-2xl font-black text-teal-700">R$ 1.431.000,00</div>
-          <div className="text-[12px] text-slate-600 font-medium mt-1">
+          <div className="text-xs text-slate-600 font-medium mt-1">
             R$ 584,00 por hectare de economia
           </div>
         </div>
@@ -272,7 +272,7 @@ export const OrquestradorAutonomo40Module: React.FC = () => {
                     <tr key={r.id} className="hover:bg-slate-50/80 transition-colors">
                       <td className="py-3.5 px-3">
                         <div className="font-bold text-slate-900">{r.nome}</div>
-                        <div className="text-[12px] text-slate-600 font-mono">{r.id}</div>
+                        <div className="text-xs text-slate-600 font-mono">{r.id}</div>
                       </td>
                       <td className="py-3.5 px-3 text-sky-800 font-semibold">{r.tipo}</td>
                       <td className="py-3.5 px-3 font-mono font-bold text-emerald-700">{r.bateriaPct}%</td>
@@ -280,7 +280,7 @@ export const OrquestradorAutonomo40Module: React.FC = () => {
                       <td className="py-3.5 px-3 font-mono text-slate-900">{r.posicaoGpsRtk}</td>
                       <td className="py-3.5 px-3 text-slate-900">{r.missaoAtual}</td>
                       <td className="py-3.5 px-3">
-                        <span className="px-2 py-0.5 rounded-full text-[12px] font-bold bg-emerald-500/20 text-emerald-800 border border-emerald-500/30">
+                        <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-800 border border-emerald-500/30">
                           {r.status}
                         </span>
                       </td>
@@ -308,13 +308,13 @@ export const OrquestradorAutonomo40Module: React.FC = () => {
             <div className="space-y-3 text-xs">
               <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                 <span className="font-bold text-slate-900 block">Gatilho: Anomalia de Vigor NDVI Detectada por Satélite</span>
-                <span className="text-slate-600 text-[12px] block mt-0.5">
+                <span className="text-slate-600 text-xs block mt-0.5">
                   Despacha automaticamente o Rover BioScout para o ponto georreferenciado para checagem in situ e envio de fotos macro.
                 </span>
               </div>
               <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                 <span className="font-bold text-slate-900 block">Gatilho: Umidade Relativa Favorável à Ferrugem Noturna</span>
-                <span className="text-slate-600 text-[12px] block mt-0.5">
+                <span className="text-slate-600 text-xs block mt-0.5">
                   Decolagem coordenada de 3 drones AeroSwarm para aplicação localizada entre 22h e 04h, sem vento térmico.
                 </span>
               </div>
@@ -358,21 +358,21 @@ export const OrquestradorAutonomo40Module: React.FC = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Latência 5G Borda</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Latência 5G Borda</span>
                 <span className="text-2xl font-black text-slate-900 font-mono">&lt; 8 ms</span>
-                <span className="text-[12px] text-emerald-700 block">Comunicação Máquina a Máquina (M2M)</span>
+                <span className="text-xs text-emerald-700 block">Comunicação Máquina a Máquina (M2M)</span>
               </div>
 
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Tráfego Controlado (CTF)</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Tráfego Controlado (CTF)</span>
                 <span className="text-2xl font-black text-sky-700 font-mono">100% Repetibilidade</span>
-                <span className="text-[12px] text-slate-600 block">Redução de 80% na compactação</span>
+                <span className="text-xs text-slate-600 block">Redução de 80% na compactação</span>
               </div>
 
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Disponibilidade Noturna</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Disponibilidade Noturna</span>
                 <span className="text-2xl font-black text-indigo-400 font-mono">24 Horas / Dia</span>
-                <span className="text-[12px] text-slate-600 block">Sem fadiga de operador</span>
+                <span className="text-xs text-slate-600 block">Sem fadiga de operador</span>
               </div>
             </div>
           </div>
@@ -461,35 +461,35 @@ export const OrquestradorAutonomo40Module: React.FC = () => {
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Diesel Poupado</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Diesel Poupado</span>
                 <span className="font-mono font-bold text-amber-700 text-base">
                   R$ {(metricas.economiaCombustivelReais / 1000).toFixed(0)}k
                 </span>
-                <span className="text-[12px] text-amber-700/80 block">Elétrico Solar</span>
+                <span className="text-xs text-amber-700/80 block">Elétrico Solar</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Insumos Menos</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Insumos Menos</span>
                 <span className="font-mono font-bold text-emerald-700 text-base">
                   R$ {(metricas.economiaDefensivosReais / 1000).toFixed(0)}k
                 </span>
-                <span className="text-[12px] text-emerald-700/80 block">Spot-Spray</span>
+                <span className="text-xs text-emerald-700/80 block">Spot-Spray</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Economia Líquida</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Economia Líquida</span>
                 <span className="font-mono font-bold text-sky-700 text-base">
                   R$ {(metricas.saldoLiquidoEconomiaReais / 1000000).toFixed(2)}M
                 </span>
-                <span className="text-[12px] text-sky-700/80 block">Livre de manutenção</span>
+                <span className="text-xs text-sky-700/80 block">Livre de manutenção</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Ganho por Ha</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Ganho por Ha</span>
                 <span className="font-mono font-bold text-slate-900 text-base">
                   R$ {metricas.economiaPorHaReais.toFixed(2)}
                 </span>
-                <span className="text-[12px] text-slate-600 block">Por Hectare/Ano</span>
+                <span className="text-xs text-slate-600 block">Por Hectare/Ano</span>
               </div>
             </div>
 

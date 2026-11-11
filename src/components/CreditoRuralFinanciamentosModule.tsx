@@ -314,10 +314,10 @@ export const CreditoRuralFinanciamentosModule: React.FC = () => {
             <div>
               <div className="flex flex-wrap items-center gap-2">
                 <h1 className="text-xl font-black text-slate-900">Crédito Rural, Financiamentos & CNAB 240</h1>
-                <span className="px-2 py-0.5 text-[12px] font-bold bg-emerald-50 text-[#285943] rounded-full">
+                <span className="px-2 py-0.5 text-xs font-bold bg-emerald-50 text-[#285943] rounded-full">
                   Plano Safra Equalizado
                 </span>
-                <span className="px-2 py-0.5 text-[12px] font-semibold bg-white/15 text-white border border-white/20 rounded-full">
+                <span className="px-2 py-0.5 text-xs font-semibold bg-white/15 text-white border border-white/20 rounded-full">
                   FEBRABAN v10.7
                 </span>
               </div>
@@ -445,34 +445,34 @@ export const CreditoRuralFinanciamentosModule: React.FC = () => {
                       <tr key={c.id} className="hover:bg-slate-50 transition-colors">
                         <td className="px-3.5 py-3.5">
                           <div className="font-bold text-[#285943]">{c.linhaCredito}</div>
-                          <div className="text-[12px] text-emerald-700 font-medium">{c.instituicaoFinanceira}</div>
-                          <div className="text-[12px] text-slate-600 font-mono mt-0.5">Op: {c.numeroOperacao}</div>
+                          <div className="text-xs text-emerald-700 font-medium">{c.instituicaoFinanceira}</div>
+                          <div className="text-xs text-slate-600 font-mono mt-0.5">Op: {c.numeroOperacao}</div>
                         </td>
 
                         <td className="px-3.5 py-3.5">
                           <div className="font-mono font-bold text-[#285943]">
                             R$ {c.valorPrincipal.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
                           </div>
-                          <div className="text-[12px] text-amber-700 font-mono mt-0.5">
+                          <div className="text-xs text-amber-700 font-mono mt-0.5">
                             Saldo: R$ {c.saldoDevedorAtual.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
                           </div>
                         </td>
 
                         <td className="px-3.5 py-3.5">
                           <div className="font-bold text-[#285943] font-mono">{c.taxaJurosAnualPct}% a.a.</div>
-                          <span className="text-[12px] text-slate-600 block uppercase">
+                          <span className="text-xs text-slate-600 block uppercase">
                             {c.tipoAmortizacao.replace(/_/g, ' ')}
                           </span>
                         </td>
 
                         <td className="px-3.5 py-3.5 font-mono text-slate-900">
                           <div>{c.dataVencimentoFinal}</div>
-                          <span className="text-[12px] text-emerald-700 font-semibold">Em Dia</span>
+                          <span className="text-xs text-emerald-700 font-semibold">Em Dia</span>
                         </td>
 
                         <td className="px-3.5 py-3.5 space-y-1">
                           {c.garantiasVinculadas.map((gar, idx) => (
-                            <div key={idx} className="text-[12px] text-slate-900 flex items-start gap-1">
+                            <div key={idx} className="text-xs text-slate-900 flex items-start gap-1">
                               <span className="w-1.5 h-1.5 rounded-full bg-[#5F8F52] mt-1 shrink-0"></span>
                               <span>{gar}</span>
                             </div>
@@ -544,7 +544,7 @@ export const CreditoRuralFinanciamentosModule: React.FC = () => {
                     R$ {simMontanteFinalBalao.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
                   </span>
                 </div>
-                <span className="text-[12px] text-slate-600 block">
+                <span className="text-xs text-slate-600 block">
                   Equivalente a {(simMontanteFinalBalao / 132).toFixed(0)} sacas de soja @ R$ 132/sc
                 </span>
               </div>
@@ -694,10 +694,10 @@ export const CreditoRuralFinanciamentosModule: React.FC = () => {
                 </div>
 
                 <div>
-                  <span className="text-[12px] text-slate-600 uppercase font-bold block mb-1">
+                  <span className="text-xs text-slate-600 uppercase font-bold block mb-1">
                     Visualização Hexadecimal / ASCII (Primeiras Linhas Formatadas):
                   </span>
-                  <pre className="p-3 bg-white border border-slate-200 rounded-lg font-mono text-[12px] text-[#285943] overflow-x-auto whitespace-pre leading-relaxed">
+                  <pre className="p-3 bg-white border border-slate-200 rounded-lg font-mono text-xs text-[#285943] overflow-x-auto whitespace-pre leading-relaxed">
                     {resultadoCnab.conteudoCnab240}
                   </pre>
                 </div>
@@ -723,10 +723,10 @@ export const CreditoRuralFinanciamentosModule: React.FC = () => {
               </div>
 
               <div className="flex items-center gap-2">
-                <span className="px-2.5 py-1 text-[12px] font-bold bg-emerald-50 text-emerald-800 rounded-full border border-emerald-200">
+                <span className="px-2.5 py-1 text-xs font-bold bg-emerald-50 text-emerald-800 rounded-full border border-emerald-200">
                   BACEN Res. 4.883
                 </span>
-                <span className="px-2.5 py-1 text-[12px] font-bold bg-blue-50 text-blue-800 rounded-full border border-blue-200">
+                <span className="px-2.5 py-1 text-xs font-bold bg-blue-50 text-blue-800 rounded-full border border-blue-200">
                   Equalização Tesouro Nacional
                 </span>
               </div>
@@ -744,7 +744,7 @@ export const CreditoRuralFinanciamentosModule: React.FC = () => {
                   onChange={(e) => setSafraReceitaBruta(Number(e.target.value))}
                   className="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-xs font-mono font-bold text-slate-900 focus:bg-white focus:outline-none focus:ring-1 focus:ring-emerald-500"
                 />
-                <span className="text-[12px] text-slate-600 mt-1 block">
+                <span className="text-xs text-slate-600 mt-1 block">
                   Define enquadramento: PRONAF (até 500k), PRONAMP (até 3M) ou Demais.
                 </span>
               </div>
@@ -759,7 +759,7 @@ export const CreditoRuralFinanciamentosModule: React.FC = () => {
                   onChange={(e) => setSafraValorDesejado(Number(e.target.value))}
                   className="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-xs font-mono font-bold text-slate-900 focus:bg-white focus:outline-none focus:ring-1 focus:ring-emerald-500"
                 />
-                <span className="text-[12px] text-slate-600 mt-1 block">
+                <span className="text-xs text-slate-600 mt-1 block">
                   Cálculo de parcelas e margem de garantia MCR.
                 </span>
               </div>
@@ -779,7 +779,7 @@ export const CreditoRuralFinanciamentosModule: React.FC = () => {
                   <option value="PCA_ARMAZENS">PCA (Construção de Silos & Armazenagem)</option>
                   <option value="INOVAGRO_SOFTWARE">INOVAGRO (Softwares, Drones & Telemetria)</option>
                 </select>
-                <span className="text-[12px] text-slate-600 mt-1 block">
+                <span className="text-xs text-slate-600 mt-1 block">
                   Linha oficial conforme Manual de Crédito Rural.
                 </span>
               </div>
@@ -801,39 +801,39 @@ export const CreditoRuralFinanciamentosModule: React.FC = () => {
               <div className="bg-slate-50 border border-emerald-300/60 rounded-xl p-5 space-y-4">
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
                   <div className="bg-white p-3 rounded-lg border border-slate-200">
-                    <span className="text-[12px] text-slate-600 font-bold uppercase block">Enquadramento Oficial</span>
+                    <span className="text-xs text-slate-600 font-bold uppercase block">Enquadramento Oficial</span>
                     <span className="text-sm font-black text-emerald-800 block mt-1">
                       {resultadoSafra.enquadramento.linhaNome}
                     </span>
-                    <span className="text-[12px] text-slate-600">{resultadoSafra.perfilProdutor.descricao}</span>
+                    <span className="text-xs text-slate-600">{resultadoSafra.perfilProdutor.descricao}</span>
                   </div>
 
                   <div className="bg-white p-3 rounded-lg border border-slate-200">
-                    <span className="text-[12px] text-slate-600 font-bold uppercase block">Taxa de Juros Subsidiada</span>
+                    <span className="text-xs text-slate-600 font-bold uppercase block">Taxa de Juros Subsidiada</span>
                     <span className="text-sm font-black text-[#285943] font-mono block mt-1">
                       {resultadoSafra.enquadramento.taxaJurosAnual}
                     </span>
-                    <span className="text-[12px] text-emerald-700 font-bold">
+                    <span className="text-xs text-emerald-700 font-bold">
                       Economia vs Mercado: -{resultadoSafra.economiaEstimadaMercado.diferencialPctAoAno}% a.a.
                     </span>
                   </div>
 
                   <div className="bg-white p-3 rounded-lg border border-slate-200">
-                    <span className="text-[12px] text-slate-600 font-bold uppercase block">Prazo & Carência</span>
+                    <span className="text-xs text-slate-600 font-bold uppercase block">Prazo & Carência</span>
                     <span className="text-sm font-black text-slate-800 block mt-1">
                       {resultadoSafra.enquadramento.prazoMaximoAnos} Anos
                     </span>
-                    <span className="text-[12px] text-slate-600">
+                    <span className="text-xs text-slate-600">
                       Carência de até {resultadoSafra.enquadramento.carenciaMaximaAnos} ano(s)
                     </span>
                   </div>
 
                   <div className="bg-white p-3 rounded-lg border border-slate-200">
-                    <span className="text-[12px] text-slate-600 font-bold uppercase block">Economia Anual de Juros</span>
+                    <span className="text-xs text-slate-600 font-bold uppercase block">Economia Anual de Juros</span>
                     <span className="text-sm font-black text-emerald-700 font-mono block mt-1">
                       R$ {resultadoSafra.economiaEstimadaMercado.economiaJurosAnualBrl.toLocaleString('pt-BR')}
                     </span>
-                    <span className="text-[12px] text-slate-600">Subsídio do Tesouro Nacional</span>
+                    <span className="text-xs text-slate-600">Subsídio do Tesouro Nacional</span>
                   </div>
                 </div>
 
@@ -844,7 +844,7 @@ export const CreditoRuralFinanciamentosModule: React.FC = () => {
                       <ShieldCheck className="w-4 h-4 text-emerald-700" />
                       Dossiê Bancário Padronizado (Bacen MCR)
                     </h3>
-                    <p className="text-[12px] text-slate-600">
+                    <p className="text-xs text-slate-600">
                       Inclui certidões negativas, CAR homologado, laudo ZARC e cronograma de desembolso para BB, Sicredi e Sicoob.
                     </p>
                   </div>
@@ -868,7 +868,7 @@ export const CreditoRuralFinanciamentosModule: React.FC = () => {
                         <span className="text-xs font-black text-slate-900">
                           Protocolo Oficial: {dossieGerado.protocoloDossie}
                         </span>
-                        <span className="px-2 py-0.5 text-[12px] font-bold bg-emerald-100 text-emerald-800 rounded">
+                        <span className="px-2 py-0.5 text-xs font-bold bg-emerald-100 text-emerald-800 rounded">
                           {dossieGerado.statusDossie}
                         </span>
                       </div>
@@ -883,15 +883,15 @@ export const CreditoRuralFinanciamentosModule: React.FC = () => {
 
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
                       <div>
-                        <span className="text-[12px] text-slate-600 block uppercase font-bold">Imóvel & CAR:</span>
+                        <span className="text-xs text-slate-600 block uppercase font-bold">Imóvel & CAR:</span>
                         <span className="font-mono text-slate-800 font-semibold">{dossieGerado.documentoFormatado.imovelRural.carNumero}</span>
                       </div>
                       <div>
-                        <span className="text-[12px] text-slate-600 block uppercase font-bold">Aptidão Agroclimática:</span>
+                        <span className="text-xs text-slate-600 block uppercase font-bold">Aptidão Agroclimática:</span>
                         <span className="text-emerald-700 font-semibold">{dossieGerado.documentoFormatado.analiseZarc.aptidao}</span>
                       </div>
                       <div>
-                        <span className="text-[12px] text-slate-600 block uppercase font-bold">Garantia Obrigatória:</span>
+                        <span className="text-xs text-slate-600 block uppercase font-bold">Garantia Obrigatória:</span>
                         <span className="text-slate-800 font-semibold">{dossieGerado.documentoFormatado.garantiasOferecidas.garantiaPrincipal}</span>
                       </div>
                     </div>

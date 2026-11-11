@@ -354,19 +354,19 @@ export const FloriculturaFloresNobresModule: React.FC = () => {
             <div className="p-4 bg-slate-50/50 rounded-xl border border-slate-200">
               <span className="text-xs text-slate-600">Classe A1 Extra Longa</span>
               <p className="text-lg font-bold text-emerald-700 mt-1">superior a 70 cm</p>
-              <span className="text-[12px] text-emerald-500/80">Botão superior a 4.5 cm de altura</span>
+              <span className="text-xs text-emerald-500/80">Botão superior a 4.5 cm de altura</span>
             </div>
 
             <div className="p-4 bg-slate-50/50 rounded-xl border border-slate-200">
               <span className="text-xs text-slate-600">Classe A2 Média</span>
               <p className="text-lg font-bold text-yellow-400 mt-1">50 a 69 cm</p>
-              <span className="text-[12px] text-slate-500">Uso para buquês comerciais</span>
+              <span className="text-xs text-slate-500">Uso para buquês comerciais</span>
             </div>
 
             <div className="p-4 bg-slate-50/50 rounded-xl border border-slate-200">
               <span className="text-xs text-slate-600">Classe B Curta</span>
               <p className="text-lg font-bold text-slate-900 mt-1">menor que 50 cm</p>
-              <span className="text-[12px] text-slate-500">Destinado a arranjos de mesa</span>
+              <span className="text-xs text-slate-500">Destinado a arranjos de mesa</span>
             </div>
           </div>
         </div>

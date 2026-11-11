@@ -137,14 +137,14 @@ export const HeliciculturaEscargotModule: React.FC = () => {
 
           <div className="flex items-center gap-3">
             <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-center min-w-[130px] shadow-inner">
-              <span className="text-[12px] font-bold text-slate-600 uppercase tracking-wider block">Escargot Limpo</span>
+              <span className="text-xs font-bold text-slate-600 uppercase tracking-wider block">Escargot Limpo</span>
               <span className="text-xl font-black text-amber-700">1.200 kg</span>
-              <span className="text-[12px] text-slate-600 block mt-0.5">40% Rendimento</span>
+              <span className="text-xs text-slate-600 block mt-0.5">40% Rendimento</span>
             </div>
             <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-center min-w-[145px] shadow-inner">
-              <span className="text-[12px] font-bold text-slate-600 uppercase tracking-wider block">Mucina Pura</span>
+              <span className="text-xs font-bold text-slate-600 uppercase tracking-wider block">Mucina Pura</span>
               <span className="text-xl font-black text-sky-700">1.760 L</span>
-              <span className="text-[12px] text-sky-700/80 block mt-0.5">Grau Cosmético</span>
+              <span className="text-xs text-sky-700/80 block mt-0.5">Grau Cosmético</span>
             </div>
           </div>
         </div>
@@ -158,7 +158,7 @@ export const HeliciculturaEscargotModule: React.FC = () => {
             <Activity className="w-4 h-4 text-emerald-700" />
           </div>
           <div className="text-2xl font-black text-slate-900">120.000 caracóis</div>
-          <div className="text-[12px] text-emerald-700 font-medium mt-1 flex items-center gap-1">
+          <div className="text-xs text-emerald-700 font-medium mt-1 flex items-center gap-1">
             <CheckCircle2 className="w-3.5 h-3.5" />
             150 caracóis / m²
           </div>
@@ -170,7 +170,7 @@ export const HeliciculturaEscargotModule: React.FC = () => {
             <Droplets className="w-4 h-4 text-sky-700" />
           </div>
           <div className="text-2xl font-black text-sky-700">1.760 Litros</div>
-          <div className="text-[12px] text-slate-600 font-medium mt-1">
+          <div className="text-xs text-slate-600 font-medium mt-1">
             R$ 320,00/L para Indústria Dermocosmética
           </div>
         </div>
@@ -181,7 +181,7 @@ export const HeliciculturaEscargotModule: React.FC = () => {
             <DollarSign className="w-4 h-4 text-emerald-700" />
           </div>
           <div className="text-2xl font-black text-emerald-700">R$ 695.200,00</div>
-          <div className="text-[12px] text-slate-600 font-medium mt-1">
+          <div className="text-xs text-slate-600 font-medium mt-1">
             Carne Gourmet + Cosméticos
           </div>
         </div>
@@ -192,7 +192,7 @@ export const HeliciculturaEscargotModule: React.FC = () => {
             <Award className="w-4 h-4 text-teal-700" />
           </div>
           <div className="text-2xl font-black text-teal-700">R$ 471.200,00</div>
-          <div className="text-[12px] text-slate-600 font-medium mt-1">
+          <div className="text-xs text-slate-600 font-medium mt-1">
             Margem Líquida de 67.8%
           </div>
         </div>
@@ -279,7 +279,7 @@ export const HeliciculturaEscargotModule: React.FC = () => {
                     <tr key={p.id} className="hover:bg-slate-50/80 transition-colors">
                       <td className="py-3.5 px-3">
                         <div className="font-bold text-slate-900">{p.identificacao}</div>
-                        <div className="text-[12px] text-slate-600 font-mono">{p.id}</div>
+                        <div className="text-xs text-slate-600 font-mono">{p.id}</div>
                       </td>
                       <td className="py-3.5 px-3 text-emerald-800 font-semibold">{p.especie}</td>
                       <td className="py-3.5 px-3 font-mono text-slate-800">{p.populacaoCaracois.toLocaleString()} cab</td>
@@ -287,7 +287,7 @@ export const HeliciculturaEscargotModule: React.FC = () => {
                       <td className="py-3.5 px-3 font-mono text-sky-700">{p.umidadeRelativaPct}% • {p.temperaturaC}°C</td>
                       <td className="py-3.5 px-3 font-mono font-bold text-teal-700">{p.extracaoMucinaLitrosMes} L/mês</td>
                       <td className="py-3.5 px-3">
-                        <span className="px-2 py-0.5 rounded-full text-[12px] font-bold bg-emerald-500/20 text-emerald-800 border border-emerald-500/30">
+                        <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-800 border border-emerald-500/30">
                           {p.status}
                         </span>
                       </td>
@@ -315,13 +315,13 @@ export const HeliciculturaEscargotModule: React.FC = () => {
             <div className="space-y-3 text-xs">
               <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                 <span className="font-bold text-slate-900 block">Alantoína Natural Purificada</span>
-                <span className="text-slate-600 text-[12px] block mt-0.5">
+                <span className="text-slate-600 text-xs block mt-0.5">
                   Promove regeneração tecidual acelerada e proliferação celular dérmica.
                 </span>
               </div>
               <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                 <span className="font-bold text-slate-900 block">Ácido Glicólico e Elastina</span>
-                <span className="text-slate-600 text-[12px] block mt-0.5">
+                <span className="text-slate-600 text-xs block mt-0.5">
                   Microesfoliação natural e atenuação de rugas de expressão com alta demanda internacional.
                 </span>
               </div>
@@ -365,21 +365,21 @@ export const HeliciculturaEscargotModule: React.FC = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Proteína Nobre</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Proteína Nobre</span>
                 <span className="text-2xl font-black text-slate-900 font-mono">16.3%</span>
-                <span className="text-[12px] text-amber-700 block">Alta digestibilidade</span>
+                <span className="text-xs text-amber-700 block">Alta digestibilidade</span>
               </div>
 
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Gordura Saturada</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Gordura Saturada</span>
                 <span className="text-2xl font-black text-emerald-700 font-mono">&lt; 1.0%</span>
-                <span className="text-[12px] text-slate-600 block">Carne magra saudável</span>
+                <span className="text-xs text-slate-600 block">Carne magra saudável</span>
               </div>
 
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Preço de Mercado</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Preço de Mercado</span>
                 <span className="text-2xl font-black text-sky-700 font-mono">R$ 110,00 / kg</span>
-                <span className="text-[12px] text-slate-600 block">Venda direta a bistrôs</span>
+                <span className="text-xs text-slate-600 block">Venda direta a bistrôs</span>
               </div>
             </div>
           </div>
@@ -468,35 +468,35 @@ export const HeliciculturaEscargotModule: React.FC = () => {
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Escargot Limpo</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Escargot Limpo</span>
                 <span className="font-mono font-bold text-slate-900 text-base">
                   {(metricas.carneEscargotProntaKg / 1000).toFixed(2)} ton
                 </span>
-                <span className="text-[12px] text-slate-600 block">{rendimentoCarneEscargotPct}% rendimento</span>
+                <span className="text-xs text-slate-600 block">{rendimentoCarneEscargotPct}% rendimento</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Mucina Pura</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Mucina Pura</span>
                 <span className="font-mono font-bold text-sky-700 text-base">
                   {metricas.totalMucinaLitrosAno.toFixed(0)} L
                 </span>
-                <span className="text-[12px] text-sky-700/80 block">Cosméticos</span>
+                <span className="text-xs text-sky-700/80 block">Cosméticos</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Receita Bruta</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Receita Bruta</span>
                 <span className="font-mono font-bold text-slate-900 text-base">
                   R$ {(metricas.receitaBrutaTotalReais / 1000).toFixed(0)}k
                 </span>
-                <span className="text-[12px] text-slate-600 block">Carne + Mucina</span>
+                <span className="text-xs text-slate-600 block">Carne + Mucina</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Lucro Líquido</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Lucro Líquido</span>
                 <span className="font-mono font-bold text-emerald-700 text-base">
                   R$ {(metricas.lucroLiquidoAnoReais / 1000).toFixed(0)}k
                 </span>
-                <span className="text-[12px] text-emerald-700/80 block">{metricas.margemLiquidaPct}% margem</span>
+                <span className="text-xs text-emerald-700/80 block">{metricas.margemLiquidaPct}% margem</span>
               </div>
             </div>
 

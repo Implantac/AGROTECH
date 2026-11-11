@@ -771,7 +771,7 @@ export const App: React.FC = () => {
           isMobileNavOpen
             ? 'flex fixed inset-y-0 left-0 z-50 w-64 shadow-2xl lg:hidden'
             : 'hidden lg:flex'
-        } bg-[#112319] text-[#CBD8CE] flex-col h-screen lg:sticky lg:top-0 border-r border-[#1C3626] shrink-0 select-none z-30 transition-all duration-200 print:hidden ${
+        } bg-[#0B2B22] text-[#CBD8CE] flex-col h-screen lg:sticky lg:top-0 border-r border-[#1C3626] shrink-0 select-none z-30 transition-all duration-200 print:hidden ${
           isSidebarCollapsed ? 'lg:w-16' : 'lg:w-64'
         }`}
       >
@@ -811,11 +811,11 @@ export const App: React.FC = () => {
                   </div>
                   <ChevronDown className="w-3.5 h-3.5 text-[#8DA697] group-hover:text-white shrink-0 transition-transform" />
                 </div>
-                <div className="flex items-center justify-between mt-1 text-[12px] text-[#8DA697]">
+                <div className="flex items-center justify-between mt-1 text-xs text-[#8DA697]">
                   <span className="truncate">
                     {selectedFarm.includes('(') ? selectedFarm.split('(')[1].replace(')', '').trim() : 'Sorriso - MT'} • 2.450 ha
                   </span>
-                  <span className="px-1.5 py-0.2 bg-[#0E2417] text-[#34D399] rounded text-[12px] font-mono border border-[#1E4D30] shrink-0 ml-1">
+                  <span className="px-1.5 py-0.2 bg-[#0E2417] text-[#34D399] rounded text-xs font-mono border border-[#1E4D30] shrink-0 ml-1">
                     PostGIS
                   </span>
                 </div>
@@ -823,7 +823,7 @@ export const App: React.FC = () => {
 
               {isFarmDropdownOpen && (
                 <div className="absolute left-3 right-3 top-full mt-1 bg-[#13281C] border border-[#264C37] rounded-xl shadow-2xl p-1.5 z-50 space-y-1 text-[#E2EBE5]">
-                  <span className="text-[12px] uppercase font-bold text-[#8DA697] px-2 py-0.5 block">
+                  <span className="text-xs uppercase font-bold text-[#8DA697] px-2 py-0.5 block">
                     Trocar Propriedade Agrícola:
                   </span>
                   {farmsList.map((f) => (
@@ -838,11 +838,11 @@ export const App: React.FC = () => {
                     >
                       <div className="flex items-center justify-between">
                         <span className="font-semibold text-white">{f.nome}</span>
-                        <span className="text-[12px] px-1.5 py-0.2 rounded bg-[#183123] text-[#CBD8CE] font-mono font-bold">
+                        <span className="text-xs px-1.5 py-0.2 rounded bg-[#183123] text-[#CBD8CE] font-mono font-bold">
                           {f.profileLabel}
                         </span>
                       </div>
-                      <span className="text-[12px] text-[#8DA697]">
+                      <span className="text-xs text-[#8DA697]">
                         {f.local} • {f.area}
                       </span>
                     </button>
@@ -855,20 +855,26 @@ export const App: React.FC = () => {
             <div className="px-3 py-2 border-b border-[#1C3626]">
               {isSuperAdminUser ? (
                 <div className="space-y-1.5">
-                  <div className="flex items-center justify-between text-[12px] font-bold text-[#8DA697] uppercase tracking-wider px-1">
+                  <div className="flex items-center justify-between text-xs font-bold text-[#8DA697] uppercase tracking-wider px-1">
                     <span className="flex items-center gap-1.5 text-[#34D399] font-bold">
                       <KeyRound className="w-3.5 h-3.5" /> Governança RBAC
                     </span>
                     <button
                       onClick={() => setIsSuperadminModalOpen(true)}
-                      className="px-2 py-0.5 rounded text-[12px] font-bold bg-[#1D6F42] text-white hover:bg-[#165A34] transition cursor-pointer shadow-2xs"
+                      className="px-2 py-0.5 rounded text-xs font-bold bg-[#16A34A] text-white hover:bg-[#165A34] transition cursor-pointer shadow-2xs"
                       title="Gerenciar Perfis de Acesso e Matriz de Recursos"
                     >
                       Matriz
                     </button>
                   </div>
-                  <div className="text-[12px] text-[#8DA697] px-1 font-medium">
-                    Simular visão operacional:
+                  <div className="flex items-center gap-1.5 text-xs text-[#8DA697] px-1 font-medium">
+                    <span
+                      className="bg-[#78350F] text-[#FEF3C7] text-xs font-bold uppercase tracking-wider px-1.5 py-0.5 rounded"
+                      title="Ambiente de demonstração: os perfis abaixo são simulação e não alteram permissões reais."
+                    >
+                      Demo
+                    </span>
+                    <span>Simular visão operacional:</span>
                   </div>
                   <div className="grid grid-cols-2 gap-1 bg-[#0E2417] p-1 rounded-xl border border-[#1C3626]">
                     {[
@@ -890,9 +896,9 @@ export const App: React.FC = () => {
                           });
                           addToast(`Simulação operacional ativa: ${def.label}`, 'info');
                         }}
-                        className={`flex items-center gap-1.5 px-2 py-1 rounded-lg text-[12px] font-semibold transition-all cursor-pointer ${
+                        className={`flex items-center gap-1.5 px-2 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                           activeUserRole === r.id
-                            ? 'bg-[#1D6F42] text-white font-bold shadow-2xs'
+                            ? 'bg-[#16A34A] text-white font-bold shadow-2xs'
                             : 'text-[#8DA697] hover:text-white hover:bg-[#183123]'
                         }`}
                       >
@@ -905,17 +911,17 @@ export const App: React.FC = () => {
               ) : (
                 <div className="bg-[#0E2417] p-2.5 rounded-xl border border-[#1C3626] space-y-1">
                   <div className="flex items-center justify-between">
-                    <span className="text-[12px] font-bold text-[#8DA697] uppercase tracking-wider">
+                    <span className="text-xs font-bold text-[#8DA697] uppercase tracking-wider">
                       Perfil de Acesso
                     </span>
-                    <span className="px-1.5 py-0.2 rounded text-[12px] font-bold bg-[#183123] text-[#34D399] border border-[#264C37]">
+                    <span className="px-1.5 py-0.2 rounded text-xs font-bold bg-[#183123] text-[#34D399] border border-[#264C37]">
                       {ROLE_DEFINITIONS[activeUserRole]?.shortLabel || activeUserRole}
                     </span>
                   </div>
                   <p className="text-xs font-bold text-white truncate">
                     {ROLE_DEFINITIONS[activeUserRole]?.label || currentUser.role}
                   </p>
-                  <p className="text-[12px] text-[#8DA697] leading-tight">
+                  <p className="text-xs text-[#8DA697] leading-tight">
                     Recursos restritos ao perfil cadastrado. Liberação de módulos extras exclusivamente pelo Superadmin.
                   </p>
                 </div>
@@ -926,7 +932,7 @@ export const App: React.FC = () => {
             <div className="flex-1 overflow-y-auto px-3 py-3 space-y-4 text-xs">
               {/* Central Executiva */}
               <div className="space-y-1">
-                <span className="text-[12px] font-bold text-[#8DA697] uppercase tracking-wider px-2">
+                <span className="text-xs font-bold text-[#8DA697] uppercase tracking-wider px-2">
                   Central Executiva
                 </span>
                 {effectiveModuleIds.has('BI') && (
@@ -937,7 +943,7 @@ export const App: React.FC = () => {
                     }}
                     className={`w-full flex items-center justify-between px-2.5 py-3 min-h-[44px] rounded-xl text-xs font-semibold transition-all cursor-pointer ${
                       activeTab === 'BI'
-                        ? 'bg-[#1D6F42] text-white font-bold shadow-xs'
+                        ? 'bg-[#16A34A] text-white font-bold shadow-xs'
                         : 'text-[#CBD8CE] hover:bg-[#183324] hover:text-white'
                     }`}
                   >
@@ -955,7 +961,7 @@ export const App: React.FC = () => {
                     }}
                     className={`w-full flex items-center justify-between px-2.5 py-3 min-h-[44px] rounded-xl text-xs font-semibold transition-all cursor-pointer ${
                       activeTab === 'SIG'
-                        ? 'bg-[#1D6F42] text-white font-bold shadow-xs'
+                        ? 'bg-[#16A34A] text-white font-bold shadow-xs'
                         : 'text-[#CBD8CE] hover:bg-[#183324] hover:text-white'
                     }`}
                   >
@@ -973,7 +979,7 @@ export const App: React.FC = () => {
                     }}
                     className={`w-full flex items-center justify-between px-2.5 py-3 min-h-[44px] rounded-xl text-xs font-semibold transition-all cursor-pointer ${
                       activeTab === 'COPILOT'
-                        ? 'bg-[#1D6F42] text-white font-bold shadow-xs'
+                        ? 'bg-[#16A34A] text-white font-bold shadow-xs'
                         : 'text-[#CBD8CE] hover:bg-[#183324] hover:text-white'
                     }`}
                   >
@@ -981,7 +987,7 @@ export const App: React.FC = () => {
                       <Sparkles className="w-4 h-4 text-[#FBBF24]" />
                       <span>Copilot IA Safra</span>
                     </div>
-                    <span className="px-1.5 py-0.2 rounded text-[12px] bg-[#D97706]/20 text-[#FCD34D] border border-[#D97706]/30 font-bold">
+                    <span className="px-1.5 py-0.2 rounded text-xs bg-[#D97706]/20 text-[#FCD34D] border border-[#D97706]/30 font-bold">
                       IA
                     </span>
                   </button>
@@ -994,7 +1000,7 @@ export const App: React.FC = () => {
                     }}
                     className={`w-full flex items-center justify-between px-2.5 py-3 min-h-[44px] rounded-xl text-xs font-semibold transition-all cursor-pointer ${
                       activeTab === 'MOBILE'
-                        ? 'bg-[#1D6F42] text-white font-bold shadow-xs'
+                        ? 'bg-[#16A34A] text-white font-bold shadow-xs'
                         : 'text-[#CBD8CE] hover:bg-[#183324] hover:text-white'
                     }`}
                   >
@@ -1010,10 +1016,10 @@ export const App: React.FC = () => {
               {/* Domínios Operacionais da Fazenda */}
               <div className="space-y-1">
                 <div className="flex items-center justify-between px-2">
-                  <span className="text-[12px] font-bold text-[#8DA697] uppercase tracking-wider">
+                  <span className="text-xs font-bold text-[#8DA697] uppercase tracking-wider">
                     Domínios da Fazenda
                   </span>
-                  <span className="text-[12px] text-[#769382] font-mono">{availableModules.length} mds</span>
+                  <span className="text-xs text-[#769382] font-mono">{availableModules.length} mds</span>
                 </div>
 
                 {[
@@ -1053,7 +1059,7 @@ export const App: React.FC = () => {
                           <IconComponent className={`w-4 h-4 ${dom.iconColor} shrink-0`} />
                           <span className="truncate">{dom.label}</span>
                         </div>
-                        <span className="text-[12px] font-mono px-1.5 py-0.2 rounded bg-[#0E2417] text-[#8DA697] shrink-0">
+                        <span className="text-xs font-mono px-1.5 py-0.2 rounded bg-[#0E2417] text-[#8DA697] shrink-0">
                           {dom.count}
                         </span>
                       </button>
@@ -1063,7 +1069,7 @@ export const App: React.FC = () => {
 
               {/* Sistema & Assinatura */}
               <div className="space-y-1">
-                <span className="text-[12px] font-bold text-[#8DA697] uppercase tracking-wider px-2">
+                <span className="text-xs font-bold text-[#8DA697] uppercase tracking-wider px-2">
                   Sistema & Gestão
                 </span>
                 {isSuperAdminUser && (
@@ -1075,7 +1081,7 @@ export const App: React.FC = () => {
                       <KeyRound className="w-4 h-4 text-[#34D399] shrink-0" />
                       <span className="truncate">Perfis &amp; Matriz RBAC</span>
                     </div>
-                    <span className="text-[12px] px-1.5 py-0.2 rounded bg-[#1D6F42] text-white font-mono shrink-0 font-bold">
+                    <span className="text-xs px-1.5 py-0.2 rounded bg-[#16A34A] text-white font-mono shrink-0 font-bold">
                       ADMIN
                     </span>
                   </button>
@@ -1089,7 +1095,7 @@ export const App: React.FC = () => {
                       <Sliders className="w-4 h-4 text-[#8DA697] shrink-0" />
                       <span className="truncate">Configurar Módulos</span>
                     </div>
-                    <span className="text-[12px] px-1.5 py-0.2 rounded bg-[#0E2417] text-[#CBD8CE] font-mono shrink-0 whitespace-nowrap">
+                    <span className="text-xs px-1.5 py-0.2 rounded bg-[#0E2417] text-[#CBD8CE] font-mono shrink-0 whitespace-nowrap">
                       {activeProfile.shortLabel.split(' ')[0]}
                     </span>
                   </button>
@@ -1102,7 +1108,7 @@ export const App: React.FC = () => {
                     <CreditCard className="w-4 h-4 text-[#34D399] shrink-0" />
                     <span className="truncate">Planos & Assinatura</span>
                   </div>
-                  <span className="text-[12px] px-1.5 py-0.2 rounded bg-[#0E2819] text-[#6EE7B7] font-bold border border-[#1E5232]">
+                  <span className="text-xs px-1.5 py-0.2 rounded bg-[#0E2819] text-[#6EE7B7] font-bold border border-[#1E5232]">
                     PRO
                   </span>
                 </button>
@@ -1114,7 +1120,7 @@ export const App: React.FC = () => {
                     <Key className="w-4 h-4 text-[#34D399] shrink-0" />
                     <span className="truncate">Certificado A1 & APIs</span>
                   </div>
-                  <span className="text-[12px] px-1.5 py-0.2 rounded bg-[#0E2417] text-[#CBD8CE] font-mono">
+                  <span className="text-xs px-1.5 py-0.2 rounded bg-[#0E2417] text-[#CBD8CE] font-mono">
                     SEFAZ
                   </span>
                 </button>
@@ -1130,11 +1136,11 @@ export const App: React.FC = () => {
               {/* Seção Própria da Sidebar: Manual & Implantação */}
               <div className="space-y-1 pt-2 border-t border-[#1C3626]">
                 <div className="flex items-center justify-between px-2 pb-1">
-                  <span className="text-[12px] font-bold text-[#34D399] uppercase tracking-wider flex items-center gap-1.5">
+                  <span className="text-xs font-bold text-[#34D399] uppercase tracking-wider flex items-center gap-1.5">
                     <BookOpen className="w-3.5 h-3.5 text-[#34D399]" />
                     <span>Manual &amp; Guias</span>
                   </span>
-                  <span className="text-[12px] px-1.5 py-0.2 rounded bg-[#0E2819] text-[#6EE7B7] font-mono border border-[#1E5232] font-bold">
+                  <span className="text-xs px-1.5 py-0.2 rounded bg-[#0E2819] text-[#6EE7B7] font-mono border border-[#1E5232] font-bold">
                     v2.6
                   </span>
                 </div>
@@ -1147,7 +1153,7 @@ export const App: React.FC = () => {
                     <BookOpen className="w-4 h-4 text-[#34D399] shrink-0 group-hover:scale-110 transition-transform" />
                     <span className="truncate">Manual do Usuário</span>
                   </div>
-                  <span className="text-[12px] px-1.5 py-0.2 rounded bg-[#155734] text-[#6EE7B7] font-bold border border-[#246B42]">
+                  <span className="text-xs px-1.5 py-0.2 rounded bg-[#155734] text-[#6EE7B7] font-bold border border-[#246B42]">
                     ILUSTRADO
                   </span>
                 </button>
@@ -1160,7 +1166,7 @@ export const App: React.FC = () => {
                     <Cpu className="w-3.5 h-3.5 text-[#8DA697] shrink-0" />
                     <span className="truncate">Chicote CAN Bus J1939</span>
                   </div>
-                  <span className="text-[12px] px-1.5 py-0.2 rounded bg-[#0E2417] text-[#8DA697] font-mono">
+                  <span className="text-xs px-1.5 py-0.2 rounded bg-[#0E2417] text-[#8DA697] font-mono">
                     DEUTSCH
                   </span>
                 </button>
@@ -1173,7 +1179,7 @@ export const App: React.FC = () => {
                     <Server className="w-3.5 h-3.5 text-[#8DA697] shrink-0" />
                     <span className="truncate">Instalação Local &amp; Nuvem</span>
                   </div>
-                  <span className="text-[12px] px-1.5 py-0.2 rounded bg-[#0E2417] text-[#8DA697] font-mono">
+                  <span className="text-xs px-1.5 py-0.2 rounded bg-[#0E2417] text-[#8DA697] font-mono">
                     DOCKER
                   </span>
                 </button>
@@ -1186,14 +1192,14 @@ export const App: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setIsDeltaTModalOpen(true)}
-                className="w-full flex items-center justify-between text-[12px] font-mono bg-[#13281C] hover:bg-[#183123] px-2.5 py-1.5 rounded-xl border border-[#1E3E2D] transition cursor-pointer text-left"
+                className="w-full flex items-center justify-between text-xs font-mono bg-[#13281C] hover:bg-[#183123] px-2.5 py-1.5 rounded-xl border border-[#1E3E2D] transition cursor-pointer text-left"
                 title="Ver Análise Psicrométrica ASABE S572 (ΔT Janela de Pulverização)"
               >
                 <div className="flex items-center gap-1.5 text-[#CBD8CE]">
                   <Droplet className="w-3.5 h-3.5 text-[#34D399]" />
                   <span>ΔT 5.2°C</span>
                 </div>
-                <span className="px-1.5 py-0.2 rounded bg-[#0E2819] text-[#34D399] text-[12px] font-sans font-bold border border-[#1E5232]">
+                <span className="px-1.5 py-0.2 rounded bg-[#0E2819] text-[#34D399] text-xs font-sans font-bold border border-[#1E5232]">
                   IDEAL
                 </span>
               </button>
@@ -1202,7 +1208,7 @@ export const App: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setIsTenantCredsModalOpen(true)}
-                className="w-full flex items-center justify-between text-[12px] text-[#8DA697] hover:text-[#34D399] px-1 font-mono transition-colors cursor-pointer text-left"
+                className="w-full flex items-center justify-between text-xs text-[#8DA697] hover:text-[#34D399] px-1 font-mono transition-colors cursor-pointer text-left"
                 title="Configurar Certificado Digital A1 e Chaves do Tenant"
               >
                 <span className="flex items-center gap-1.5">
@@ -1217,10 +1223,10 @@ export const App: React.FC = () => {
                 {isUserMenuOpen && (
                   <div className="absolute bottom-full left-0 mb-2 w-64 bg-[#13281C] border border-[#264C37] rounded-xl shadow-xl p-2 z-50 text-xs animate-fade-in space-y-2">
                     <div className="px-2 py-1 border-b border-[#1C3626]">
-                      <span className="text-[12px] font-bold text-[#8DA697] uppercase tracking-wider block">
+                      <span className="text-xs font-bold text-[#8DA697] uppercase tracking-wider block">
                         Usuário Autenticado
                       </span>
-                      <span className="text-[12px] text-[#34D399] font-semibold truncate block">
+                      <span className="text-xs text-[#34D399] font-semibold truncate block">
                         {currentUser.farm}
                       </span>
                     </div>
@@ -1237,7 +1243,7 @@ export const App: React.FC = () => {
                           <KeyRound className="w-3.5 h-3.5" />
                           <span>Gerenciar Matriz de Acesso</span>
                         </button>
-                        <span className="text-[12px] uppercase font-bold text-[#8DA697] px-1 block pt-1">
+                        <span className="text-xs uppercase font-bold text-[#8DA697] px-1 block pt-1">
                           Simular Perfil Operacional:
                         </span>
                         {[
@@ -1260,16 +1266,16 @@ export const App: React.FC = () => {
                             }}
                             className={`w-full flex items-center gap-2 px-2 py-1.5 rounded-lg text-left transition cursor-pointer ${
                               activeUserRole === perfil.role
-                                ? 'bg-[#1D6F42] text-white font-bold border border-[#2D7A4F]'
+                                ? 'bg-[#16A34A] text-white font-bold border border-[#2D7A4F]'
                                 : 'text-[#CBD8CE] hover:bg-[#183324] hover:text-white'
                             }`}
                           >
-                            <div className="w-5 h-5 rounded-full bg-[#183324] text-[#34D399] font-bold flex items-center justify-center text-[12px] shrink-0">
+                            <div className="w-5 h-5 rounded-full bg-[#183324] text-[#34D399] font-bold flex items-center justify-center text-xs shrink-0">
                               {perfil.sigla}
                             </div>
                             <div className="truncate min-w-0">
                               <p className="truncate font-semibold text-xs leading-tight">{perfil.nome}</p>
-                              <p className="text-[12px] text-[#8DA697] truncate">{perfil.label}</p>
+                              <p className="text-xs text-[#8DA697] truncate">{perfil.label}</p>
                             </div>
                           </button>
                         ))}
@@ -1280,10 +1286,10 @@ export const App: React.FC = () => {
                           <ShieldAlert className="w-3.5 h-3.5" />
                           <span>Acesso Restrito ao Perfil</span>
                         </div>
-                        <p className="text-[12px] text-[#CBD8CE]">
+                        <p className="text-xs text-[#CBD8CE]">
                           Seu perfil cadastrado ({ROLE_DEFINITIONS[activeUserRole]?.label || currentUser.role}) possui acesso exclusivo aos módulos autorizados.
                         </p>
-                        <p className="text-[12px] text-[#8DA697] italic">
+                        <p className="text-xs text-[#8DA697] italic">
                           Solicitações de recursos adicionais devem ser autorizadas pelo Superadmin.
                         </p>
                       </div>
@@ -1310,12 +1316,12 @@ export const App: React.FC = () => {
                     className="flex items-center gap-2 min-w-0 flex-1 text-left p-1 rounded-lg hover:bg-[#183324] transition cursor-pointer"
                     title={isSuperAdminUser ? 'Menu Superadmin Master' : 'Ver detalhes do perfil cadastrado'}
                   >
-                    <div className="w-7 h-7 rounded-full bg-[#1D6F42] text-white font-bold flex items-center justify-center text-xs shrink-0">
+                    <div className="w-7 h-7 rounded-full bg-[#16A34A] text-white font-bold flex items-center justify-center text-xs shrink-0">
                       {userInitials}
                     </div>
                     <div className="truncate min-w-0 flex-1">
                       <p className="text-xs font-bold text-white truncate">{currentUser.name}</p>
-                      <p className="text-[12px] text-[#34D399] truncate font-semibold">
+                      <p className="text-xs text-[#34D399] truncate font-semibold">
                         {ROLE_DEFINITIONS[activeUserRole]?.shortLabel || currentUser.role}
                       </p>
                     </div>
@@ -1341,7 +1347,7 @@ export const App: React.FC = () => {
               }}
               className={`p-2.5 rounded-xl transition cursor-pointer ${
                 activeTab === 'BI'
-                  ? 'bg-[#1D6F42] text-white'
+                  ? 'bg-[#16A34A] text-white'
                   : 'text-[#8DA697] hover:bg-[#183324] hover:text-white'
               }`}
               title="Painel Executivo BI"
@@ -1355,7 +1361,7 @@ export const App: React.FC = () => {
               }}
               className={`p-2.5 rounded-xl transition cursor-pointer ${
                 activeTab === 'SIG'
-                  ? 'bg-[#1D6F42] text-white'
+                  ? 'bg-[#16A34A] text-white'
                   : 'text-[#8DA697] hover:bg-[#183324] hover:text-white'
               }`}
               title="Mapas SIG & Satélite"
@@ -1369,7 +1375,7 @@ export const App: React.FC = () => {
               }}
               className={`p-2.5 rounded-xl transition cursor-pointer ${
                 activeTab === 'COPILOT'
-                  ? 'bg-[#1D6F42] text-white'
+                  ? 'bg-[#16A34A] text-white'
                   : 'text-[#8DA697] hover:bg-[#183324] hover:text-white'
               }`}
               title="Copilot IA Safra"
@@ -1383,7 +1389,7 @@ export const App: React.FC = () => {
               }}
               className={`p-2.5 rounded-xl transition cursor-pointer ${
                 activeTab === 'MOBILE'
-                  ? 'bg-[#1D6F42] text-white'
+                  ? 'bg-[#16A34A] text-white'
                   : 'text-[#8DA697] hover:bg-[#183324] hover:text-white'
               }`}
               title="PWA Mobile Offline"
@@ -1475,7 +1481,7 @@ export const App: React.FC = () => {
           >
             <Search className="w-3.5 h-3.5 text-[#8DA697] shrink-0" />
             <span className="truncate">Buscar módulo, talhão ou comando...</span>
-            <kbd className="ml-auto px-1.5 py-0.5 text-[12px] font-mono bg-white text-[#415446] rounded border border-[#E2E8DF] shrink-0">
+            <kbd className="ml-auto px-1.5 py-0.5 text-xs font-mono bg-white text-[#415446] rounded border border-[#E2E8DF] shrink-0">
               Ctrl K
             </kbd>
           </button>
@@ -1484,11 +1490,11 @@ export const App: React.FC = () => {
           <div className="flex items-center gap-2 sm:gap-3 shrink min-w-0 overflow-x-auto no-scrollbar">
             {/* Cotação B3/CBOT (também ao vivo na barra de ticker; só em telas largas) */}
             <div className="hidden min-[1850px]:flex items-center gap-2 text-xs font-mono bg-[#F8FAF6] px-2.5 py-1 rounded-xl border border-[#E2E8DF] text-[#122117]">
-              <span className="text-[12px] font-sans font-medium text-[#415446]">Soja B3:</span>
+              <span className="text-xs font-sans font-medium text-[#415446]">Soja B3:</span>
               <span className="font-bold text-[#122117]">R$ 130,00</span>
-              <span className="text-[#15803D] font-bold text-[12px]">▲ +1.2%</span>
+              <span className="text-[#15803D] font-bold text-xs">▲ +1.2%</span>
               <span className="text-[#CBD5C5]">|</span>
-              <span className="text-[12px] font-sans font-medium text-[#415446]">Dólar:</span>
+              <span className="text-xs font-sans font-medium text-[#415446]">Dólar:</span>
               <span className="font-bold text-[#122117]">R$ 5,42</span>
             </div>
 
@@ -1500,7 +1506,7 @@ export const App: React.FC = () => {
             >
               <Droplet className="w-3.5 h-3.5 text-[#15803D]" />
               <span>ΔT 5.2°C</span>
-              <span className="text-[12px] px-1.5 py-0.2 rounded bg-[#C3E8CC] text-[#114B2B] font-sans font-extrabold uppercase">
+              <span className="text-xs px-1.5 py-0.2 rounded bg-[#C3E8CC] text-[#114B2B] font-sans font-extrabold uppercase">
                 Janela Ideal
               </span>
             </button>
@@ -1511,8 +1517,8 @@ export const App: React.FC = () => {
               className="hidden xl:flex items-center gap-1.5 px-2.5 py-1.5 bg-[#F8FAF6] hover:bg-[#EFF3EB] text-[#415446] rounded-xl border border-[#E2E8DF] text-xs font-medium shadow-2xs transition-all cursor-pointer"
               title="Central de Sincronização Offline-First PWA (Outbox & Fila)"
             >
-              <span className="w-2 h-2 rounded-full bg-[#1D6F42] animate-pulse"></span>
-              <span className="font-mono text-[12px]">Sync Ativo</span>
+              <span className="w-2 h-2 rounded-full bg-[#16A34A] animate-pulse"></span>
+              <span className="font-mono text-xs">Sync Ativo</span>
             </button>
 
             {/* Dossiê Bancário Executivo (também na barra de ticker) */}
@@ -1533,7 +1539,7 @@ export const App: React.FC = () => {
             >
               <BookOpen className="w-3.5 h-3.5 text-[#15803D] shrink-0" />
               <span className="inline">Manual & Guias</span>
-              <span className="text-[12px] px-1.5 py-0.2 rounded bg-[#1D6F42] text-white font-mono hidden md:inline">v2.6</span>
+              <span className="text-xs px-1.5 py-0.2 rounded bg-[#16A34A] text-white font-mono hidden md:inline">v2.6</span>
             </button>
 
             {/* Central de Notificações */}
@@ -1543,7 +1549,7 @@ export const App: React.FC = () => {
               title="Central de Alertas e Notificações"
             >
               <Bell className="w-4 h-4" />
-              <span className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-[#DC2626] text-white text-[12px] font-bold flex items-center justify-center">
+              <span className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-[#DC2626] text-white text-xs font-bold flex items-center justify-center">
                 3
               </span>
             </button>
@@ -1552,7 +1558,7 @@ export const App: React.FC = () => {
             {isSuperAdminUser && (
               <button
                 onClick={() => setIsSuperadminModalOpen(true)}
-                className="flex items-center gap-1.5 px-3 py-1.5 bg-[#1D6F42] hover:bg-[#165A34] text-white font-bold rounded-xl text-xs shadow-2xs transition-all cursor-pointer border border-[#165A34]"
+                className="flex items-center gap-1.5 px-3 py-1.5 bg-[#16A34A] hover:bg-[#165A34] text-white font-bold rounded-xl text-xs shadow-2xs transition-all cursor-pointer border border-[#15803D]"
                 title="Governança RBAC: Gestão de Perfis & Liberação de Recursos"
               >
                 <KeyRound className="w-3.5 h-3.5 text-[#A7F3D0]" />
@@ -1563,7 +1569,7 @@ export const App: React.FC = () => {
             {/* Botão Novo Lançamento */}
             <button
               onClick={() => setIsQuickEntryOpen(true)}
-              className="flex items-center gap-1.5 px-3.5 py-1.5 bg-[#1D6F42] hover:bg-[#165A34] text-white font-bold rounded-xl text-xs shadow-xs transition-all cursor-pointer"
+              className="flex items-center gap-1.5 px-3.5 py-1.5 bg-[#16A34A] hover:bg-[#165A34] text-white font-bold rounded-xl text-xs shadow-xs transition-all cursor-pointer"
               title="Novo Lançamento Operacional (Tecla N)"
             >
               <Plus className="w-4 h-4 stroke-[3]" />
@@ -1589,7 +1595,7 @@ export const App: React.FC = () => {
           activeTab !== 'MOBILE' && (
             <div className="bg-white border-b border-[#E2E8DF] px-6 py-2 shadow-2xs flex items-center justify-between gap-3 overflow-x-auto text-xs shrink-0 print:hidden">
               <div className="flex items-center gap-1.5 overflow-x-auto">
-                <span className="text-[#415446] font-bold text-[12px] uppercase tracking-wider pr-1 shrink-0">
+                <span className="text-[#415446] font-bold text-xs uppercase tracking-wider pr-1 shrink-0">
                   Módulos de {selectedDomain}:
                 </span>
                 {ribbonModules.map((m: ModuleItem) => {
@@ -1600,7 +1606,7 @@ export const App: React.FC = () => {
                       onClick={() => handleSelectModule(m.id)}
                       className={`px-3 py-1 min-h-[44px] rounded-lg flex items-center gap-1.5 text-xs font-medium transition-all whitespace-nowrap cursor-pointer border ${
                         isActive
-                          ? 'bg-[#1D6F42] text-white font-bold border-[#1D6F42] shadow-2xs'
+                          ? 'bg-[#16A34A] text-white font-bold border-[#1D6F42] shadow-2xs'
                           : 'bg-[#F8FAF6] text-[#415446] border-[#E2E8DF] hover:bg-[#EFF3EB]'
                       }`}
                     >
@@ -1633,7 +1639,7 @@ export const App: React.FC = () => {
             </span>
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-[12px] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200">
+                <span className="text-xs uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200">
                   {activeModuleObj.category === 'CAMPO'
                     ? 'Agronomia & Manejo'
                     : activeModuleObj.category === 'FROTA'
@@ -1646,7 +1652,7 @@ export const App: React.FC = () => {
                 </span>
                 <h1 className="text-base font-bold text-[#122117]">{activeModuleObj.fullName}</h1>
                 {activeModuleObj.badge && (
-                  <span className="text-[12px] px-2 py-0.5 bg-[#EBF7EE] text-[#15803D] border border-[#B7E4C4] rounded-full font-bold">
+                  <span className="text-xs px-2 py-0.5 bg-[#EBF7EE] text-[#15803D] border border-[#B7E4C4] rounded-full font-bold">
                     {activeModuleObj.badge}
                   </span>
                 )}
@@ -1661,7 +1667,7 @@ export const App: React.FC = () => {
               {activeTab !== 'BI' && (
                 <button
                   onClick={() => handleSelectModule('BI')}
-                  className="px-2.5 py-1 text-[12px] font-semibold text-[#415446] hover:text-[#122117] hover:bg-white rounded-lg transition-all cursor-pointer"
+                  className="px-2.5 py-1 text-xs font-semibold text-[#415446] hover:text-[#122117] hover:bg-white rounded-lg transition-all cursor-pointer"
                   title="Painel Executivo BI"
                 >
                   Cockpit BI
@@ -1670,7 +1676,7 @@ export const App: React.FC = () => {
               {activeTab !== 'SIG' && (
                 <button
                   onClick={() => handleSelectModule('SIG')}
-                  className="px-2.5 py-1 text-[12px] font-semibold text-[#415446] hover:text-[#122117] hover:bg-white rounded-lg transition-all cursor-pointer"
+                  className="px-2.5 py-1 text-xs font-semibold text-[#415446] hover:text-[#122117] hover:bg-white rounded-lg transition-all cursor-pointer"
                   title="Central SIG de Mapas"
                 >
                   Mapa SIG
@@ -1679,7 +1685,7 @@ export const App: React.FC = () => {
               {activeTab !== 'COPILOT' && (
                 <button
                   onClick={() => handleSelectModule('COPILOT')}
-                  className="px-2.5 py-1 text-[12px] font-semibold text-[#15803D] hover:text-[#165A34] hover:bg-white rounded-lg transition-all flex items-center gap-1 cursor-pointer"
+                  className="px-2.5 py-1 text-xs font-semibold text-[#15803D] hover:text-[#165A34] hover:bg-white rounded-lg transition-all flex items-center gap-1 cursor-pointer"
                   title="Copilot IA Safra"
                 >
                   <Sparkles className="w-3 h-3 text-[#15803D]" /> Copilot IA
@@ -1688,7 +1694,7 @@ export const App: React.FC = () => {
               {activeTab !== 'MOBILE' && (
                 <button
                   onClick={() => handleSelectModule('MOBILE')}
-                  className="px-2.5 py-1 text-[12px] font-semibold text-[#415446] hover:text-[#122117] hover:bg-white rounded-lg transition-all flex items-center gap-1 cursor-pointer"
+                  className="px-2.5 py-1 text-xs font-semibold text-[#415446] hover:text-[#122117] hover:bg-white rounded-lg transition-all flex items-center gap-1 cursor-pointer"
                   title="Simulador de Aplicativo Mobile Offline"
                 >
                   <Smartphone className="w-3 h-3 text-[#8DA697]" /> Mobile
@@ -1798,21 +1804,21 @@ export const App: React.FC = () => {
 
                   <div className="flex flex-wrap items-center gap-4 text-xs">
                     <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
-                      <span className="text-slate-600 text-[12px] block uppercase font-bold">Custo ABC Acumulado</span>
+                      <span className="text-slate-600 text-xs block uppercase font-bold">Custo ABC Acumulado</span>
                       <span className="text-[#1D4B38] font-mono font-bold text-sm">
                         R$ {selectedTalhao.custoTotalABC.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
                       </span>
                     </div>
 
                     <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
-                      <span className="text-slate-600 text-[12px] block uppercase font-bold">Break-Even</span>
+                      <span className="text-slate-600 text-xs block uppercase font-bold">Break-Even</span>
                       <span className="text-[#92400E] font-mono font-bold text-sm">
                         {selectedTalhao.breakEvenScHa.toFixed(1)} sc/ha
                       </span>
                     </div>
 
                     <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
-                      <span className="text-slate-600 text-[12px] block uppercase font-bold">Vigor NDVI (Satélite)</span>
+                      <span className="text-slate-600 text-xs block uppercase font-bold">Vigor NDVI (Satélite)</span>
                       <span className="text-[#285943] font-mono font-bold text-sm">
                         {selectedTalhao.ndviMedio.toFixed(2)} (Alta biomassa)
                       </span>
@@ -2106,20 +2112,20 @@ export const App: React.FC = () => {
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
             <span className="font-semibold text-slate-700">AGROTECH Enterprise • Sistema Operacional Rural</span>
-            <span className="text-[12px] text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 font-mono">
+            <span className="text-xs text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 font-mono">
               PostGIS 3.4 Spatial • Safra 2026/27
             </span>
           </div>
-          <div className="flex items-center gap-3 text-[12px] text-slate-500">
+          <div className="flex items-center gap-3 text-xs text-slate-500">
             <span>Atalhos de Teclado:</span>
             <span className="flex items-center gap-1 font-mono">
-              <kbd className="px-1.5 py-0.5 text-[12px] bg-slate-100 text-slate-700 rounded border border-slate-200">
+              <kbd className="px-1.5 py-0.5 text-xs bg-slate-100 text-slate-700 rounded border border-slate-200">
                 Ctrl K
               </kbd>{' '}
               Busca
             </span>
             <span className="flex items-center gap-1 font-mono">
-              <kbd className="px-1.5 py-0.5 text-[12px] bg-slate-100 text-slate-700 rounded border border-slate-200">
+              <kbd className="px-1.5 py-0.5 text-xs bg-slate-100 text-slate-700 rounded border border-slate-200">
                 N
               </kbd>{' '}
               Novo Lançamento

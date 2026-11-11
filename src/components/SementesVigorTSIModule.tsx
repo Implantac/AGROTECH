@@ -125,10 +125,10 @@ export const SementesVigorTSIModule: React.FC = () => {
             <div>
               <div className="flex items-center gap-2">
                 <h1 className="text-xl font-bold text-[#1D4B38]">Sementes, Vigor Tetrazólio & TSI</h1>
-                <span className="px-2 py-0.5 text-[12px] font-semibold bg-emerald-500/20 text-emerald-800 border border-emerald-500/30 rounded-full">
+                <span className="px-2 py-0.5 text-xs font-semibold bg-emerald-500/20 text-emerald-800 border border-emerald-500/30 rounded-full">
                   Tetrazólio & Germinação
                 </span>
-                <span className="px-2 py-0.5 text-[12px] font-semibold bg-blue-500/20 text-blue-300 border border-blue-500/30 rounded-full">
+                <span className="px-2 py-0.5 text-xs font-semibold bg-blue-500/20 text-blue-300 border border-blue-500/30 rounded-full">
                   TSI Industrial
                 </span>
               </div>
@@ -142,11 +142,11 @@ export const SementesVigorTSIModule: React.FC = () => {
         {/* Resumo Rápido de Qualidade */}
         <div className="flex items-center gap-3 bg-slate-50 p-2.5 rounded-xl border border-slate-200 text-xs font-mono">
           <div>
-            <span className="text-slate-600 block text-[12px] uppercase font-bold">Germinação Média:</span>
+            <span className="text-slate-600 block text-xs uppercase font-bold">Germinação Média:</span>
             <span className="text-emerald-700 font-bold">{mediaGerminacao.toFixed(1)}%</span>
           </div>
           <div className="border-l border-slate-200 pl-3">
-            <span className="text-slate-600 block text-[12px] uppercase font-bold">Vigor Médio:</span>
+            <span className="text-slate-600 block text-xs uppercase font-bold">Vigor Médio:</span>
             <span className="text-sky-700 font-bold">{mediaVigor.toFixed(1)}%</span>
           </div>
         </div>
@@ -222,27 +222,27 @@ export const SementesVigorTSIModule: React.FC = () => {
                   <tr key={l.id} className="hover:bg-slate-50/80 transition-colors">
                     <td className="px-3.5 py-3.5">
                       <div className="font-bold text-slate-900">{l.culturaVariedade}</div>
-                      <div className="text-[12px] text-slate-600">{l.obtentorSemente}</div>
-                      <div className="text-[12px] text-emerald-700 font-mono mt-0.5">{l.numeroLote}</div>
+                      <div className="text-xs text-slate-600">{l.obtentorSemente}</div>
+                      <div className="text-xs text-emerald-700 font-mono mt-0.5">{l.numeroLote}</div>
                     </td>
 
                     <td className="px-3.5 py-3.5">
                       <div className="font-mono font-bold text-emerald-800">
                         Germ: {l.germinacaoPct.toFixed(1)}%
                       </div>
-                      <div className="text-[12px] text-sky-800 font-mono">
+                      <div className="text-xs text-sky-800 font-mono">
                         Vigor: {l.vigorTetrazolioPct.toFixed(1)}%
                       </div>
                     </td>
 
                     <td className="px-3.5 py-3.5 font-mono text-slate-900">
                       <div className="font-bold">{l.pmsGramas} g</div>
-                      <div className="text-[12px] text-slate-500">Pureza: {l.purezaFisicaPct}%</div>
+                      <div className="text-xs text-slate-500">Pureza: {l.purezaFisicaPct}%</div>
                     </td>
 
                     <td className="px-3.5 py-3.5 space-y-0.5 max-w-xs">
-                      <div className="text-slate-900 text-[12px] font-medium">{l.tratamentoIndustrialTSI}</div>
-                      <div className="text-[12px] text-sky-700">{l.inoculacaoBiologica}</div>
+                      <div className="text-slate-900 text-xs font-medium">{l.tratamentoIndustrialTSI}</div>
+                      <div className="text-xs text-sky-700">{l.inoculacaoBiologica}</div>
                     </td>
 
                     <td className="px-3.5 py-3.5 font-mono font-bold text-slate-900">
@@ -250,7 +250,7 @@ export const SementesVigorTSIModule: React.FC = () => {
                     </td>
 
                     <td className="px-3.5 py-3.5">
-                      <span className="px-2 py-0.5 rounded-full text-[12px] font-bold bg-emerald-500/20 text-emerald-800 border border-emerald-500/30 flex items-center gap-1 w-fit">
+                      <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-800 border border-emerald-500/30 flex items-center gap-1 w-fit">
                         <CheckCircle2 className="w-3 h-3" /> Aprovado
                       </span>
                     </td>

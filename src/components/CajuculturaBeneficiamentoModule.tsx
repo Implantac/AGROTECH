@@ -134,14 +134,14 @@ export const CajuculturaBeneficiamentoModule: React.FC = () => {
 
           <div className="flex items-center gap-3">
             <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-center min-w-[130px] shadow-inner">
-              <span className="text-[12px] font-bold text-slate-600 uppercase tracking-wider block">Amêndoa W1</span>
+              <span className="text-xs font-bold text-slate-600 uppercase tracking-wider block">Amêndoa W1</span>
               <span className="text-xl font-black text-amber-700">4.032 kg</span>
-              <span className="text-[12px] text-slate-600 block mt-0.5">24% Rendimento</span>
+              <span className="text-xs text-slate-600 block mt-0.5">24% Rendimento</span>
             </div>
             <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-center min-w-[145px] shadow-inner">
-              <span className="text-[12px] font-bold text-slate-600 uppercase tracking-wider block">Cajuína Clarificada</span>
+              <span className="text-xs font-bold text-slate-600 uppercase tracking-wider block">Cajuína Clarificada</span>
               <span className="text-xl font-black text-emerald-700">42.000 L</span>
-              <span className="text-[12px] text-emerald-700/80 block mt-0.5">Sem Conservantes</span>
+              <span className="text-xs text-emerald-700/80 block mt-0.5">Sem Conservantes</span>
             </div>
           </div>
         </div>
@@ -155,7 +155,7 @@ export const CajuculturaBeneficiamentoModule: React.FC = () => {
             <Activity className="w-4 h-4 text-emerald-700" />
           </div>
           <div className="text-2xl font-black text-slate-900">1.400 kg / ha</div>
-          <div className="text-[12px] text-emerald-700 font-medium mt-1 flex items-center gap-1">
+          <div className="text-xs text-emerald-700 font-medium mt-1 flex items-center gap-1">
             <CheckCircle2 className="w-3.5 h-3.5" />
             Clones CCP 76 & BRS 226
           </div>
@@ -167,7 +167,7 @@ export const CajuculturaBeneficiamentoModule: React.FC = () => {
             <Droplets className="w-4 h-4 text-amber-700" />
           </div>
           <div className="text-2xl font-black text-amber-700">10,0 t / ha</div>
-          <div className="text-[12px] text-slate-600 font-medium mt-1">
+          <div className="text-xs text-slate-600 font-medium mt-1">
             Gelatina Alimentícia para Clarificação
           </div>
         </div>
@@ -178,7 +178,7 @@ export const CajuculturaBeneficiamentoModule: React.FC = () => {
             <DollarSign className="w-4 h-4 text-emerald-700" />
           </div>
           <div className="text-2xl font-black text-emerald-700">R$ 862.176,00</div>
-          <div className="text-[12px] text-slate-600 font-medium mt-1">
+          <div className="text-xs text-slate-600 font-medium mt-1">
             Amêndoas Nobres + Cajuína
           </div>
         </div>
@@ -189,7 +189,7 @@ export const CajuculturaBeneficiamentoModule: React.FC = () => {
             <Award className="w-4 h-4 text-teal-700" />
           </div>
           <div className="text-2xl font-black text-teal-700">R$ 640.176,00</div>
-          <div className="text-[12px] text-slate-600 font-medium mt-1">
+          <div className="text-xs text-slate-600 font-medium mt-1">
             Margem Líquida de 74.2%
           </div>
         </div>
@@ -277,20 +277,20 @@ export const CajuculturaBeneficiamentoModule: React.FC = () => {
                     <tr key={l.id} className="hover:bg-slate-50/80 transition-colors">
                       <td className="py-3.5 px-3">
                         <div className="font-bold text-slate-900">{l.identificacao}</div>
-                        <div className="text-[12px] text-slate-600 font-mono">{l.id}</div>
+                        <div className="text-xs text-slate-600 font-mono">{l.id}</div>
                       </td>
                       <td className="py-3.5 px-3 text-amber-800 font-semibold">{l.clone}</td>
                       <td className="py-3.5 px-3 font-mono text-slate-800">{l.castanhaBrutaKg.toLocaleString()} kg</td>
                       <td className="py-3.5 px-3 font-mono text-emerald-700 font-bold">{l.rendimentoAmendoaPct}%</td>
                       <td className="py-3.5 px-3">
-                        <span className="px-2 py-0.5 rounded-full text-[12px] font-bold bg-amber-500/20 text-amber-800 border border-amber-500/30">
+                        <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-800 border border-amber-500/30">
                           {l.classificacaoW}
                         </span>
                       </td>
                       <td className="py-3.5 px-3 font-mono text-slate-900">{l.pedunculoTon} ton</td>
                       <td className="py-3.5 px-3 font-mono text-sky-700 font-bold">{l.cajuinaProduzidaLitros.toLocaleString()} L</td>
                       <td className="py-3.5 px-3">
-                        <span className="px-2 py-0.5 rounded-full text-[12px] font-bold bg-emerald-500/20 text-emerald-800 border border-emerald-500/30">
+                        <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-800 border border-emerald-500/30">
                           {l.status}
                         </span>
                       </td>
@@ -318,13 +318,13 @@ export const CajuculturaBeneficiamentoModule: React.FC = () => {
             <div className="space-y-3 text-xs">
               <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                 <span className="font-bold text-slate-900 block">Autoclavagem & Quebra Mecânica</span>
-                <span className="text-slate-600 text-[12px] block mt-0.5">
+                <span className="text-slate-600 text-xs block mt-0.5">
                   Cozimento sob vapor a 130°C para fragilizar a casca dura e facilitar a quebra sem romper a amêndoa.
                 </span>
               </div>
               <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                 <span className="font-bold text-slate-900 block">Estufagem & Despeliculagem Pneumática</span>
-                <span className="text-slate-600 text-[12px] block mt-0.5">
+                <span className="text-slate-600 text-xs block mt-0.5">
                   Secagem a 70°C para descolar a película protetora marrom, deixando a amêndoa branca intacta.
                 </span>
               </div>
@@ -368,21 +368,21 @@ export const CajuculturaBeneficiamentoModule: React.FC = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Teor de Vitamina C</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Teor de Vitamina C</span>
                 <span className="text-2xl font-black text-slate-900 font-mono">220 mg / 100g</span>
-                <span className="text-[12px] text-amber-700 block">5x superior à laranja</span>
+                <span className="text-xs text-amber-700 block">5x superior à laranja</span>
               </div>
 
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Grau °Brix Natural</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Grau °Brix Natural</span>
                 <span className="text-2xl font-black text-emerald-700 font-mono">11.5°</span>
-                <span className="text-[12px] text-slate-600 block">Frutose pura do clone CCP 76</span>
+                <span className="text-xs text-slate-600 block">Frutose pura do clone CCP 76</span>
               </div>
 
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Vida de Prateleira</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Vida de Prateleira</span>
                 <span className="text-2xl font-black text-sky-700 font-mono">24 meses</span>
-                <span className="text-[12px] text-slate-600 block">Pasteurizada em garrafa de vidro</span>
+                <span className="text-xs text-slate-600 block">Pasteurizada em garrafa de vidro</span>
               </div>
             </div>
           </div>
@@ -471,35 +471,35 @@ export const CajuculturaBeneficiamentoModule: React.FC = () => {
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Castanhas W1</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Castanhas W1</span>
                 <span className="font-mono font-bold text-slate-900 text-base">
                   {(metricas.amendoaW1ExportacaoKg / 1000).toFixed(1)} ton
                 </span>
-                <span className="text-[12px] text-slate-600 block">{rendimentoAmendoaPct}% rendimento</span>
+                <span className="text-xs text-slate-600 block">{rendimentoAmendoaPct}% rendimento</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Cajuína Nobre</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Cajuína Nobre</span>
                 <span className="font-mono font-bold text-amber-700 text-base">
                   {(metricas.cajuinaProduzidaLitros / 1000).toFixed(0)}k L
                 </span>
-                <span className="text-[12px] text-amber-700/80 block">Zero Açúcar Adicionado</span>
+                <span className="text-xs text-amber-700/80 block">Zero Açúcar Adicionado</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Receita Bruta</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Receita Bruta</span>
                 <span className="font-mono font-bold text-slate-900 text-base">
                   R$ {(metricas.receitaBrutaTotalReais / 1000).toFixed(0)}k
                 </span>
-                <span className="text-[12px] text-slate-600 block">Amêndoa + Suco</span>
+                <span className="text-xs text-slate-600 block">Amêndoa + Suco</span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[12px] text-slate-600 uppercase tracking-wider block">Lucro Líquido</span>
+                <span className="text-xs text-slate-600 uppercase tracking-wider block">Lucro Líquido</span>
                 <span className="font-mono font-bold text-emerald-700 text-base">
                   R$ {(metricas.lucroLiquidoReais / 1000).toFixed(0)}k
                 </span>
-                <span className="text-[12px] text-emerald-700/80 block">{metricas.margemLiquidaPct}% margem</span>
+                <span className="text-xs text-emerald-700/80 block">{metricas.margemLiquidaPct}% margem</span>
               </div>
             </div>
 

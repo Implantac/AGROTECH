@@ -175,7 +175,7 @@ export const PisciculturaAquiculturaModule: React.FC = () => {
             {aquaMetrics.biomassaTotalTon.toFixed(1)}{' '}
             <span className="text-xs font-normal text-slate-600">toneladas</span>
           </div>
-          <p className="text-[12px] text-slate-500 mt-1">
+          <p className="text-xs text-slate-500 mt-1">
             {tanqueAtivo.numeroPeixes.toLocaleString('pt-BR')} peixes • {tanqueAtivo.pesoMedioG}g médio.
           </p>
         </div>
@@ -190,7 +190,7 @@ export const PisciculturaAquiculturaModule: React.FC = () => {
             {aquaMetrics.densidadeEstocagemKgM3.toFixed(1)}{' '}
             <span className="text-xs font-normal text-slate-600">kg/m³</span>
           </div>
-          <p className="text-[12px] text-slate-500 mt-1">
+          <p className="text-xs text-slate-500 mt-1">
             Volume: {tanqueAtivo.volumeM3} m³ (Tanques-Rede 7x7m).
           </p>
         </div>
@@ -205,7 +205,7 @@ export const PisciculturaAquiculturaModule: React.FC = () => {
             {aquaMetrics.racaoDiariaKg.toFixed(0)}{' '}
             <span className="text-xs font-normal text-slate-600">kg/dia ({aquaMetrics.taxaArracoamentoPct}%)</span>
           </div>
-          <p className="text-[12px] text-slate-500 mt-1">
+          <p className="text-xs text-slate-500 mt-1">
             Custo: R$ {aquaMetrics.custoRacaoDiariaReais.toFixed(2)}/dia em ração 32% PB.
           </p>
         </div>
@@ -222,7 +222,7 @@ export const PisciculturaAquiculturaModule: React.FC = () => {
               (+R$ {aquaMetrics.margemLiquidaKgReais.toFixed(2)}/kg)
             </span>
           </div>
-          <p className="text-[12px] text-slate-500 mt-1">
+          <p className="text-xs text-slate-500 mt-1">
             Faturamento: R$ {aquaMetrics.faturamentoBrutoLoteReais.toLocaleString('pt-BR', { maximumFractionDigits: 0 })}.
           </p>
         </div>
@@ -268,7 +268,7 @@ export const PisciculturaAquiculturaModule: React.FC = () => {
                       <h4 className="text-xs font-bold text-slate-900">{t.nome}</h4>
                     </div>
                     <span
-                      className={`text-[12px] font-mono px-2 py-0.5 rounded border self-start sm:self-auto ${
+                      className={`text-xs font-mono px-2 py-0.5 rounded border self-start sm:self-auto ${
                         t.statusAerador === 'STANDBY_OK'
                           ? 'bg-slate-100 text-slate-700 border-slate-300'
                           : 'bg-amber-500/20 text-amber-800 border-amber-500/30 animate-pulse'
@@ -278,23 +278,23 @@ export const PisciculturaAquiculturaModule: React.FC = () => {
                     </span>
                   </div>
 
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-slate-900 text-[12px] font-mono">
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-slate-900 text-xs font-mono">
                     <div className="p-2 rounded bg-white border border-slate-200">
-                      <span className="text-slate-500 block text-[12px]">Oxigênio (O₂)</span>
+                      <span className="text-slate-500 block text-xs">Oxigênio (O₂)</span>
                       <span className={t.oxigenioMgL >= 4.5 ? 'text-emerald-700 font-bold' : 'text-rose-700 font-bold'}>
                         {t.oxigenioMgL.toFixed(1)} mg/L
                       </span>
                     </div>
                     <div className="p-2 rounded bg-white border border-slate-200">
-                      <span className="text-slate-500 block text-[12px]">pH da Água</span>
+                      <span className="text-slate-500 block text-xs">pH da Água</span>
                       <span className="text-sky-700 font-bold">{t.phAgua.toFixed(1)}</span>
                     </div>
                     <div className="p-2 rounded bg-white border border-slate-200">
-                      <span className="text-slate-500 block text-[12px]">Temperatura</span>
+                      <span className="text-slate-500 block text-xs">Temperatura</span>
                       <span className="text-amber-700 font-bold">{t.temperaturaAguaC}°C</span>
                     </div>
                     <div className="p-2 rounded bg-white border border-slate-200">
-                      <span className="text-slate-500 block text-[12px]">Biomassa Estimada</span>
+                      <span className="text-slate-500 block text-xs">Biomassa Estimada</span>
                       <span className="text-white font-bold">
                         {((t.numeroPeixes * t.pesoMedioG) / 1000).toLocaleString('pt-BR', { maximumFractionDigits: 0 })} kg
                       </span>

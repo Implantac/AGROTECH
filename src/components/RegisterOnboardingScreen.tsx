@@ -204,7 +204,7 @@ export const RegisterOnboardingScreen: React.FC<RegisterOnboardingProps> = ({
           <div className="space-y-3">
             <div className="flex justify-between items-center text-xs font-bold">
               <span className="text-slate-800 flex items-center gap-2">
-                <span className="w-6 h-6 rounded-full bg-emerald-700 text-white flex items-center justify-center text-[12px] font-black">
+                <span className="w-6 h-6 rounded-full bg-emerald-700 text-white flex items-center justify-center text-xs font-black">
                   {etapa}
                 </span>
                 <span>
@@ -503,7 +503,7 @@ export const RegisterOnboardingScreen: React.FC<RegisterOnboardingProps> = ({
                     <CheckCircle2 className="w-4 h-4 text-emerald-700" />
                     <span>Pronto para Ativação Completa:</span>
                   </div>
-                  <ul className="space-y-1 text-[12px] text-slate-700 font-medium pl-6 list-disc">
+                  <ul className="space-y-1 text-xs text-slate-700 font-medium pl-6 list-disc">
                     <li>Ambiente Multitenant com isolamento criptográfico</li>
                     <li>Camada PostGIS espacial para polígono e Sentinel-2 NDVI</li>
                     <li>Motor de Custeio ABC e Livro Caixa Digital (LCDPR) prontos</li>

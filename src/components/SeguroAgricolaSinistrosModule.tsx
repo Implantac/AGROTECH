@@ -264,7 +264,7 @@ export const SeguroAgricolaSinistrosModule: React.FC = () => {
                   <div className="text-lg font-bold text-slate-800 mt-1">
                     R$ {premioBruto.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
                   </div>
-                  <div className="text-[12px] text-slate-400 mt-0.5">Taxa de {apoliceSelecionada.taxaPremioPct}%</div>
+                  <div className="text-xs text-slate-400 mt-0.5">Taxa de {apoliceSelecionada.taxaPremioPct}%</div>
                 </div>
 
                 <div className="p-3 bg-white border border-slate-200 rounded-lg">
@@ -272,7 +272,7 @@ export const SeguroAgricolaSinistrosModule: React.FC = () => {
                   <div className="text-lg font-bold text-emerald-700 mt-1">
                     - R$ {subvencaoGov.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
                   </div>
-                  <div className="text-[12px] text-slate-400 mt-0.5">Subsídio de 40% a fundo perdido</div>
+                  <div className="text-xs text-slate-400 mt-0.5">Subsídio de 40% a fundo perdido</div>
                 </div>
 
                 <div className="p-3 bg-white border border-slate-200 rounded-lg">
@@ -280,7 +280,7 @@ export const SeguroAgricolaSinistrosModule: React.FC = () => {
                   <div className="text-lg font-bold text-sky-800 mt-1">
                     R$ {premioLiquidoProdutor.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
                   </div>
-                  <div className="text-[12px] text-slate-400 mt-0.5">
+                  <div className="text-xs text-slate-400 mt-0.5">
                     R$ {(premioLiquidoProdutor / apoliceSelecionada.areaSeguradaHa).toFixed(2)}/ha
                   </div>
                 </div>
@@ -335,7 +335,7 @@ export const SeguroAgricolaSinistrosModule: React.FC = () => {
                   onChange={(e) => setProdutividadeColhidaSinistro(Number(e.target.value))}
                   className="w-full accent-amber-600 bg-slate-200 rounded-lg h-2 cursor-pointer"
                 />
-                <div className="flex justify-between text-[12px] text-slate-400">
+                <div className="flex justify-between text-xs text-slate-400">
                   <span>20 sc/ha (Perda severa)</span>
                   <span>Garantia: {apoliceSelecionada.produtividadeGarantidaScHa} sc/ha</span>
                   <span>65 sc/ha (Sem perda)</span>
@@ -378,7 +378,7 @@ export const SeguroAgricolaSinistrosModule: React.FC = () => {
                   <div className={`text-base font-bold ${saldoLiquidoProdutor >= 0 ? 'text-emerald-700' : 'text-slate-600'}`}>
                     {saldoLiquidoProdutor >= 0 ? '+' : ''}R$ {saldoLiquidoProdutor.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
                   </div>
-                  <div className="text-[12px] text-slate-500">
+                  <div className="text-xs text-slate-500">
                     {sinistroProcedente ? 'Indenização cobre os custos operacionais' : 'Safra dentro da normalidade'}
                   </div>
                 </div>

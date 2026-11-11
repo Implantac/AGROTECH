@@ -94,7 +94,7 @@ export const DashboardBI: React.FC<DashboardBIProps> = ({
         />
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-[12px] font-bold mb-2">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-xs font-bold mb-2">
               <Sparkles className="w-3.5 h-3.5" />
               <span>Painel Descomplicado da Fazenda</span>
             </div>
@@ -141,7 +141,7 @@ export const DashboardBI: React.FC<DashboardBIProps> = ({
               </div>
               <div className="min-w-0">
                 <span className="text-xs font-bold block truncate text-slate-900">Registrar Operação</span>
-                <span className="text-[12px] text-slate-500 truncate block">Plantio, colheita ou calda</span>
+                <span className="text-xs text-slate-500 truncate block">Plantio, colheita ou calda</span>
               </div>
             </button>
 
@@ -155,7 +155,7 @@ export const DashboardBI: React.FC<DashboardBIProps> = ({
               </div>
               <div className="min-w-0">
                 <span className="text-xs font-bold block truncate text-slate-900">Anotar Abastecimento</span>
-                <span className="text-[12px] text-slate-500 truncate block">Diesel S10 no comboio</span>
+                <span className="text-xs text-slate-500 truncate block">Diesel S10 no comboio</span>
               </div>
             </button>
 
@@ -169,7 +169,7 @@ export const DashboardBI: React.FC<DashboardBIProps> = ({
               </div>
               <div className="min-w-0">
                 <span className="text-xs font-bold block truncate text-slate-900">Clima & Pulverização</span>
-                <span className="text-[12px] text-emerald-700 font-semibold truncate block">ΔT 5.2°C • Janela Ideal</span>
+                <span className="text-xs text-emerald-700 font-semibold truncate block">ΔT 5.2°C • Janela Ideal</span>
               </div>
             </button>
 
@@ -183,7 +183,7 @@ export const DashboardBI: React.FC<DashboardBIProps> = ({
               </div>
               <div className="min-w-0">
                 <span className="text-xs font-bold block truncate text-slate-900">Mapa & Talhões</span>
-                <span className="text-[12px] text-slate-500 truncate block">Ver limites por satélite</span>
+                <span className="text-xs text-slate-500 truncate block">Ver limites por satélite</span>
               </div>
             </button>
           </div>
@@ -197,7 +197,7 @@ export const DashboardBI: React.FC<DashboardBIProps> = ({
           <div className="bg-white border border-slate-200 p-5 rounded-2xl shadow-2xs relative overflow-hidden">
             <div className="flex justify-between items-start">
               <div>
-                <span className="text-[12px] font-bold text-slate-600 uppercase tracking-wider">
+                <span className="text-xs font-bold text-slate-600 uppercase tracking-wider">
                   Rebanho Total Ativo
                 </span>
                 <p className="text-2xl font-black text-slate-900 mt-1">12.450 cab</p>
@@ -217,7 +217,7 @@ export const DashboardBI: React.FC<DashboardBIProps> = ({
           <div className="bg-white border border-slate-200 p-5 rounded-2xl shadow-2xs relative overflow-hidden">
             <div className="flex justify-between items-start">
               <div>
-                <span className="text-[12px] font-bold text-slate-600 uppercase tracking-wider">
+                <span className="text-xs font-bold text-slate-600 uppercase tracking-wider">
                   Ganho Médio Diário (GMD)
                 </span>
                 <p className="text-2xl font-black text-slate-900 mt-1">
@@ -237,7 +237,7 @@ export const DashboardBI: React.FC<DashboardBIProps> = ({
           <div className="bg-white border border-slate-200 p-5 rounded-2xl shadow-2xs relative overflow-hidden">
             <div className="flex justify-between items-start">
               <div>
-                <span className="text-[12px] font-bold text-slate-600 uppercase tracking-wider">
+                <span className="text-xs font-bold text-slate-600 uppercase tracking-wider">
                   Custo por @ Produzida
                 </span>
                 <p className="text-2xl font-black text-slate-900 mt-1">
@@ -257,7 +257,7 @@ export const DashboardBI: React.FC<DashboardBIProps> = ({
           <div className="bg-white border border-slate-200 p-5 rounded-2xl shadow-2xs relative overflow-hidden">
             <div className="flex justify-between items-start">
               <div>
-                <span className="text-[12px] font-bold text-slate-600 uppercase tracking-wider">
+                <span className="text-xs font-bold text-slate-600 uppercase tracking-wider">
                   Taxa de Lotação em Pasto
                 </span>
                 <p className="text-2xl font-black text-slate-900 mt-1">
@@ -279,7 +279,7 @@ export const DashboardBI: React.FC<DashboardBIProps> = ({
           <div className="bg-white border border-slate-200 p-5 rounded-2xl shadow-2xs relative overflow-hidden">
             <div className="flex justify-between items-start">
               <div>
-                <span className="text-[12px] font-bold text-slate-600 uppercase tracking-wider">
+                <span className="text-xs font-bold text-slate-600 uppercase tracking-wider">
                   Produtividade Comercial Média
                 </span>
                 <p className="text-2xl font-black text-slate-900 mt-1">42.8 t/ha</p>
@@ -297,7 +297,7 @@ export const DashboardBI: React.FC<DashboardBIProps> = ({
           <div className="bg-white border border-slate-200 p-5 rounded-2xl shadow-2xs relative overflow-hidden">
             <div className="flex justify-between items-start">
               <div>
-                <span className="text-[12px] font-bold text-slate-600 uppercase tracking-wider">
+                <span className="text-xs font-bold text-slate-600 uppercase tracking-wider">
                   Teor de Açúcares (Grau Brix)
                 </span>
                 <p className="text-2xl font-black text-slate-900 mt-1">15.2 °Bx</p>
@@ -315,7 +315,7 @@ export const DashboardBI: React.FC<DashboardBIProps> = ({
           <div className="bg-white border border-slate-200 p-5 rounded-2xl shadow-2xs relative overflow-hidden">
             <div className="flex justify-between items-start">
               <div>
-                <span className="text-[12px] font-bold text-slate-600 uppercase tracking-wider">
+                <span className="text-xs font-bold text-slate-600 uppercase tracking-wider">
                   Preço Médio Realizado
                 </span>
                 <p className="text-2xl font-black text-slate-900 mt-1">R$ 74,50 / cx</p>
@@ -332,7 +332,7 @@ export const DashboardBI: React.FC<DashboardBIProps> = ({
           <div className="bg-white border border-slate-200 p-5 rounded-2xl shadow-2xs relative overflow-hidden">
             <div className="flex justify-between items-start">
               <div>
-                <span className="text-[12px] font-bold text-slate-600 uppercase tracking-wider">
+                <span className="text-xs font-bold text-slate-600 uppercase tracking-wider">
                   Eficiência Fertirrigação
                 </span>
                 <p className="text-2xl font-black text-slate-900 mt-1">CE 2.2 mS/cm</p>
@@ -352,7 +352,7 @@ export const DashboardBI: React.FC<DashboardBIProps> = ({
           <div className="bg-white border border-slate-200 p-5 rounded-2xl shadow-2xs relative overflow-hidden">
             <div className="flex justify-between items-start">
               <div>
-                <span className="text-[12px] font-bold text-slate-600 uppercase tracking-wider">
+                <span className="text-xs font-bold text-slate-600 uppercase tracking-wider">
                   Moagem Acumulada Safra
                 </span>
                 <p className="text-2xl font-black text-slate-900 mt-1">2.840.000 t</p>
@@ -369,7 +369,7 @@ export const DashboardBI: React.FC<DashboardBIProps> = ({
           <div className="bg-white border border-slate-200 p-5 rounded-2xl shadow-2xs relative overflow-hidden">
             <div className="flex justify-between items-start">
               <div>
-                <span className="text-[12px] font-bold text-slate-600 uppercase tracking-wider">
+                <span className="text-xs font-bold text-slate-600 uppercase tracking-wider">
                   ATR Médio Industrial
                 </span>
                 <p className="text-2xl font-black text-slate-900 mt-1">139.6 kg/t</p>
@@ -386,7 +386,7 @@ export const DashboardBI: React.FC<DashboardBIProps> = ({
           <div className="bg-white border border-slate-200 p-5 rounded-2xl shadow-2xs relative overflow-hidden">
             <div className="flex justify-between items-start">
               <div>
-                <span className="text-[12px] font-bold text-slate-600 uppercase tracking-wider">
+                <span className="text-xs font-bold text-slate-600 uppercase tracking-wider">
                   Créditos RenovaBio CBIO
                 </span>
                 <p className="text-2xl font-black text-slate-900 mt-1">94.500 CBIO</p>
@@ -404,7 +404,7 @@ export const DashboardBI: React.FC<DashboardBIProps> = ({
           <div className="bg-white border border-slate-200 p-5 rounded-2xl shadow-2xs relative overflow-hidden">
             <div className="flex justify-between items-start">
               <div>
-                <span className="text-[12px] font-bold text-slate-600 uppercase tracking-wider">
+                <span className="text-xs font-bold text-slate-600 uppercase tracking-wider">
                   Cogeração de Vapor & Energia
                 </span>
                 <p className="text-2xl font-black text-slate-900 mt-1">67 bar / 48 MW</p>
@@ -424,7 +424,7 @@ export const DashboardBI: React.FC<DashboardBIProps> = ({
           <div className="bg-white border border-slate-200 p-5 rounded-2xl shadow-2xs relative overflow-hidden">
             <div className="flex justify-between items-start">
               <div>
-                <span className="text-[12px] font-bold text-slate-600 uppercase tracking-wider block">
+                <span className="text-xs font-bold text-slate-600 uppercase tracking-wider block">
                   Desembolso Acumulado
                 </span>
                 <p className="text-2xl font-black text-slate-900 mt-1">
@@ -446,7 +446,7 @@ export const DashboardBI: React.FC<DashboardBIProps> = ({
           <div className="bg-white border border-slate-200 p-5 rounded-2xl shadow-2xs relative overflow-hidden">
             <div className="flex justify-between items-start">
               <div>
-                <span className="text-[12px] font-bold text-slate-600 uppercase tracking-wider block">
+                <span className="text-xs font-bold text-slate-600 uppercase tracking-wider block">
                   Custo Real Médio / Hectare
                 </span>
                 <p className="text-2xl font-black text-slate-900 mt-1">
@@ -465,7 +465,7 @@ export const DashboardBI: React.FC<DashboardBIProps> = ({
           <div className="bg-white border border-slate-200 p-5 rounded-2xl shadow-2xs relative overflow-hidden">
             <div className="flex justify-between items-start">
               <div>
-                <span className="text-[12px] font-bold text-slate-600 uppercase tracking-wider block">
+                <span className="text-xs font-bold text-slate-600 uppercase tracking-wider block">
                   Ponto de Equilíbrio
                 </span>
                 <p className="text-2xl font-black text-slate-900 mt-1">
@@ -485,7 +485,7 @@ export const DashboardBI: React.FC<DashboardBIProps> = ({
           <div className="bg-white border border-slate-200 p-5 rounded-2xl shadow-2xs relative overflow-hidden">
             <div className="flex justify-between items-start">
               <div>
-                <span className="text-[12px] font-bold text-slate-600 uppercase tracking-wider block">
+                <span className="text-xs font-bold text-slate-600 uppercase tracking-wider block">
                   Área Total Monitorada
                 </span>
                 <p className="text-2xl font-black text-slate-900 mt-1">
@@ -628,7 +628,7 @@ export const DashboardBI: React.FC<DashboardBIProps> = ({
       {/* Atalhos Rápidos Operacionais para Módulos Específicos */}
       {onNavigate && (
         <div className="bg-white border border-slate-200 p-4 rounded-2xl shadow-2xs flex flex-wrap items-center justify-between gap-3 text-xs">
-          <span className="text-slate-600 font-bold uppercase text-[12px] tracking-wider">
+          <span className="text-slate-600 font-bold uppercase text-xs tracking-wider">
             Atalhos Diretos da Atividade:
           </span>
           <div className="flex flex-wrap gap-2">
@@ -766,7 +766,7 @@ export const DashboardBI: React.FC<DashboardBIProps> = ({
 
         <div className="overflow-x-auto">
           <table className="w-full text-xs text-left text-slate-900">
-            <thead className="bg-slate-50 text-slate-600 uppercase text-[12px] tracking-wider">
+            <thead className="bg-slate-50 text-slate-600 uppercase text-xs tracking-wider">
               <tr>
                 <th className="px-4 py-3">
                   {isPecuaria ? 'Lote / Subdivisão' : 'Código / Nome'}
@@ -796,7 +796,7 @@ export const DashboardBI: React.FC<DashboardBIProps> = ({
                   <tr className="hover:bg-slate-50/60 transition-colors">
                     <td className="px-4 py-3">
                       <span className="font-bold text-slate-900">Curral A1 - Confinamento</span>
-                      <span className="text-[12px] text-slate-600 block">Terminação 90 Dias</span>
+                      <span className="text-xs text-slate-600 block">Terminação 90 Dias</span>
                     </td>
                     <td className="px-4 py-3 text-right font-mono font-bold text-slate-900">450 cab</td>
                     <td className="px-4 py-3 text-slate-900">Nelore Machos Inteiros</td>
@@ -804,14 +804,14 @@ export const DashboardBI: React.FC<DashboardBIProps> = ({
                     <td className="px-4 py-3 text-right font-mono font-bold text-emerald-800">R$ 162,40/@</td>
                     <td className="px-4 py-3 text-right font-mono font-bold text-slate-900">100% Cota Hilton</td>
                     <td className="px-4 py-3 text-center">
-                      <span className="px-2 py-0.5 rounded-full text-[12px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
+                      <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
                         ABATE EM 18 DIAS
                       </span>
                     </td>
                     <td className="px-4 py-3 text-center">
                       <button
                         onClick={() => onNavigate && onNavigate('CONFINAMENTO')}
-                        className="px-2.5 py-1 bg-white hover:bg-slate-50 text-slate-700 rounded text-[12px] font-bold border border-slate-200 shadow-2xs hover:border-slate-300 cursor-pointer"
+                        className="px-2.5 py-1 bg-white hover:bg-slate-50 text-slate-700 rounded text-xs font-bold border border-slate-200 shadow-2xs hover:border-slate-300 cursor-pointer"
                       >
                         Ver Cocho
                       </button>
@@ -821,7 +821,7 @@ export const DashboardBI: React.FC<DashboardBIProps> = ({
                   <tr className="hover:bg-slate-50/60 transition-colors">
                     <td className="px-4 py-3">
                       <span className="font-bold text-slate-900">Curral A2 - Confinamento</span>
-                      <span className="text-[12px] text-slate-600 block">Cruza Industrial Angus</span>
+                      <span className="text-xs text-slate-600 block">Cruza Industrial Angus</span>
                     </td>
                     <td className="px-4 py-3 text-right font-mono font-bold text-slate-900">380 cab</td>
                     <td className="px-4 py-3 text-slate-900">F1 Angus x Nelore</td>
@@ -829,14 +829,14 @@ export const DashboardBI: React.FC<DashboardBIProps> = ({
                     <td className="px-4 py-3 text-right font-mono font-bold text-emerald-800">R$ 168,90/@</td>
                     <td className="px-4 py-3 text-right font-mono font-bold text-slate-900">Carnes Nobres Gourmet</td>
                     <td className="px-4 py-3 text-center">
-                      <span className="px-2 py-0.5 rounded-full text-[12px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
+                      <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
                         EM TERMINAÇÃO
                       </span>
                     </td>
                     <td className="px-4 py-3 text-center">
                       <button
                         onClick={() => onNavigate && onNavigate('CONFINAMENTO')}
-                        className="px-2.5 py-1 bg-white hover:bg-slate-50 text-slate-700 rounded text-[12px] font-bold border border-slate-200 shadow-2xs hover:border-slate-300 cursor-pointer"
+                        className="px-2.5 py-1 bg-white hover:bg-slate-50 text-slate-700 rounded text-xs font-bold border border-slate-200 shadow-2xs hover:border-slate-300 cursor-pointer"
                       >
                         Ver Cocho
                       </button>
@@ -846,7 +846,7 @@ export const DashboardBI: React.FC<DashboardBIProps> = ({
                   <tr className="hover:bg-slate-50/60 transition-colors">
                     <td className="px-4 py-3">
                       <span className="font-bold text-slate-900">Pasto Rotacionado P04</span>
-                      <span className="text-[12px] text-slate-600 block">Mombaça Irrigado</span>
+                      <span className="text-xs text-slate-600 block">Mombaça Irrigado</span>
                     </td>
                     <td className="px-4 py-3 text-right font-mono font-bold text-slate-900">620 cab</td>
                     <td className="px-4 py-3 text-slate-900">Novilhas Nelore Recria</td>
@@ -854,14 +854,14 @@ export const DashboardBI: React.FC<DashboardBIProps> = ({
                     <td className="px-4 py-3 text-right font-mono font-bold text-emerald-800">R$ 138,50/@</td>
                     <td className="px-4 py-3 text-right font-mono font-bold text-slate-900">Reposição Fazenda</td>
                     <td className="px-4 py-3 text-center">
-                      <span className="px-2 py-0.5 rounded-full text-[12px] font-bold bg-blue-50 text-blue-800 border border-blue-200">
+                      <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-blue-50 text-blue-800 border border-blue-200">
                         PASTEJO ATIVO
                       </span>
                     </td>
                     <td className="px-4 py-3 text-center">
                       <button
                         onClick={() => onNavigate && onNavigate('ZOOTECNIA')}
-                        className="px-2.5 py-1 bg-white hover:bg-slate-50 text-slate-700 rounded text-[12px] font-bold border border-slate-200 shadow-2xs hover:border-slate-300 cursor-pointer"
+                        className="px-2.5 py-1 bg-white hover:bg-slate-50 text-slate-700 rounded text-xs font-bold border border-slate-200 shadow-2xs hover:border-slate-300 cursor-pointer"
                       >
                         Ver Manejo
                       </button>
@@ -879,7 +879,7 @@ export const DashboardBI: React.FC<DashboardBIProps> = ({
                     >
                       <td className="px-4 py-3">
                         <span className="font-bold text-slate-900">{talhao.codigo}</span>
-                        <span className="text-[12px] text-slate-600 block">{talhao.nome}</span>
+                        <span className="text-xs text-slate-600 block">{talhao.nome}</span>
                       </td>
                       <td className="px-4 py-3 text-right font-mono font-medium text-slate-700">
                         {talhao.areaHa.toFixed(1)} ha
@@ -896,7 +896,7 @@ export const DashboardBI: React.FC<DashboardBIProps> = ({
                       </td>
                       <td className="px-4 py-3 text-center">
                         <span
-                          className={`px-2 py-0.5 rounded-full text-[12px] font-bold ${
+                          className={`px-2 py-0.5 rounded-full text-xs font-bold ${
                             talhao.status === 'PULVERIZADO'
                               ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
                               : talhao.status === 'PLANTADO'
@@ -915,7 +915,7 @@ export const DashboardBI: React.FC<DashboardBIProps> = ({
                             e.stopPropagation();
                             onSelectTalhao(talhao);
                           }}
-                          className="px-2.5 py-1 bg-white hover:bg-slate-50 text-slate-700 rounded text-[12px] font-bold border border-slate-200 shadow-2xs hover:border-slate-300 cursor-pointer"
+                          className="px-2.5 py-1 bg-white hover:bg-slate-50 text-slate-700 rounded text-xs font-bold border border-slate-200 shadow-2xs hover:border-slate-300 cursor-pointer"
                         >
                           Ver no SIG
                         </button>

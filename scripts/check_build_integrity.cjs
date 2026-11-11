@@ -80,4 +80,57 @@ if (ausentes.size > 0) {
 }
 
 console.log(`✓ Integridade do build OK: ${referenciados.size} assets com hash referenciados, todos presentes em app_static/.`);
+
+// ============================================================================
+// GUARDAS DE REGRESSÃO DE DESIGN (pacote D1) — falham o CI se reaparecerem.
+// 1) Overrides de cor por baixo do JSX ([class~=] / [class*=] com !important)
+//    quebram o contrato "o que está no JSX é o que aparece na tela".
+// 2) Google Fonts CDN contradiz o PWA offline-first (fontes sao auto-hospedadas
+//    em public/fonts/ e referenciadas por /fonts/*.woff2).
+// 3) Texto de UI abaixo do piso de12px (micro-tipografia reprovada na auditoria).
+// 4) Todo url('/fonts/*.woff2') do CSS precisa existir em public/fonts/.
+// ============================================================================
+const falhasGuard = [];
+
+const caminhoCss = path.join(BASE_DIR, 'src', 'index.css');
+const cssSrc = fs.readFileSync(caminhoCss, 'utf8');
+if (/\[class[~*]=/.test(cssSrc)) {
+  falhasGuard.push('src/index.css contém regras de override [class~=]/[class*=] — faça o bake dos hex no JSX e remova a regra.');
+}
+
+const fontesCdn = [];
+for (const rel of ['index.html', 'src/index.css']) {
+  const txt = fs.readFileSync(path.join(BASE_DIR, rel), 'utf8');
+  if (/fonts\.googleapis\.com|fonts\.gstatic\.com/.test(txt)) fontesCdn.push(rel);
+}
+if (fontesCdn.length) {
+  falhasGuard.push(`Referência a Google Fonts CDN em: ${fontesCdn.join(', ')} — use as fontes auto-hospedadas em public/fonts/.`);
+}
+
+const tamanhosProibidos = /text-\[(8|9|10|11)px\]/;
+(function walkSrc(dir) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) walkSrc(full);
+    else if (/\.(tsx|ts|jsx|js)$/.test(entry.name)) {
+      const txt = fs.readFileSync(full, 'utf8');
+      if (tamanhosProibidos.test(txt)) {
+        falhasGuard.push(`Texto abaixo de12px em ${path.relative(BASE_DIR, full)} — piso tipográfico D0/D1.`);
+      }
+    }
+  }
+})(path.join(BASE_DIR, 'src'));
+
+for (const m of cssSrc.matchAll(/url\('\/fonts\/([^']+\.woff2)'\)/g)) {
+  if (!fs.existsSync(path.join(BASE_DIR, 'public', 'fonts', m[1]))) {
+    falhasGuard.push(`Fonte referenciada ausente: public/fonts/${m[1]}`);
+  }
+}
+
+if (falhasGuard.length) {
+  console.error('\n❌ GUARDAS DE DESIGN (D1) VIOLADAS:');
+  for (const f of falhasGuard) console.error(`   • ${f}`);
+  process.exit(1);
+}
+console.log('✓ Guardas D1 OK: sem overrides de cor, fontes auto-hospedadas, piso de12px, woff2 completos.');
 process.exit(0);

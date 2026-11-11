@@ -207,14 +207,14 @@ export const OEMTelematicsGatewayModule: React.FC = () => {
 
           <div className="flex items-center gap-3">
             <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-xl p-3.5 text-center min-w-[130px] shadow-sm">
-              <span className="text-[12px] font-bold text-[#EAF4E7] uppercase tracking-wider block">Máquinas Online</span>
+              <span className="text-xs font-bold text-[#EAF4E7] uppercase tracking-wider block">Máquinas Online</span>
               <span className="text-xl font-black text-white">38 Ativas</span>
-              <span className="text-[12px] text-[#EAF4E7]/80 block mt-0.5">3 Conectores OEM</span>
+              <span className="text-xs text-[#EAF4E7]/80 block mt-0.5">3 Conectores OEM</span>
             </div>
             <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-xl p-3.5 text-center min-w-[145px] shadow-sm">
-              <span className="text-[12px] font-bold text-[#EAF4E7] uppercase tracking-wider block">Fluxo Telemetria</span>
+              <span className="text-xs font-bold text-[#EAF4E7] uppercase tracking-wider block">Fluxo Telemetria</span>
               <span className="text-xl font-black text-amber-700">3.020 msg/min</span>
-              <span className="text-[12px] text-[#EAF4E7]/80 block mt-0.5">Latência Média 48ms</span>
+              <span className="text-xs text-[#EAF4E7]/80 block mt-0.5">Latência Média 48ms</span>
             </div>
           </div>
         </div>
@@ -228,7 +228,7 @@ export const OEMTelematicsGatewayModule: React.FC = () => {
             <Wifi className="w-4 h-4 text-emerald-700" />
           </div>
           <div className="text-2xl font-black text-[#285943]">Conectado</div>
-          <div className="text-[12px] text-emerald-700 font-semibold mt-1 flex items-center gap-1">
+          <div className="text-xs text-emerald-700 font-semibold mt-1 flex items-center gap-1">
             <CheckCircle2 className="w-3.5 h-3.5" />
             Tokens OAuth2 Válidos (23h)
           </div>
@@ -240,7 +240,7 @@ export const OEMTelematicsGatewayModule: React.FC = () => {
             <Scale className="w-4 h-4 text-[#285943]" />
           </div>
           <div className="text-2xl font-black text-[#285943]">Toledo 9091</div>
-          <div className="text-[12px] text-slate-600 font-medium mt-1">
+          <div className="text-xs text-slate-600 font-medium mt-1">
             Porta COM3 / MQTT Local Ativo
           </div>
         </div>
@@ -251,7 +251,7 @@ export const OEMTelematicsGatewayModule: React.FC = () => {
             <CloudRain className="w-4 h-4 text-amber-700" />
           </div>
           <div className="text-2xl font-black text-[#285943]">Telemetria 10s</div>
-          <div className="text-[12px] text-slate-600 font-medium mt-1">
+          <div className="text-xs text-slate-600 font-medium mt-1">
             Chuva, Vento, Delta T e Radiação
           </div>
         </div>
@@ -262,7 +262,7 @@ export const OEMTelematicsGatewayModule: React.FC = () => {
             <Cpu className="w-4 h-4 text-emerald-700" />
           </div>
           <div className="text-2xl font-black text-emerald-700">Zero Perdas</div>
-          <div className="text-[12px] text-slate-600 font-medium mt-1">
+          <div className="text-xs text-slate-600 font-medium mt-1">
             Persistência Local SQLite / DuckDB
           </div>
         </div>
@@ -348,11 +348,11 @@ export const OEMTelematicsGatewayModule: React.FC = () => {
                     <tr key={c.id} className="hover:bg-slate-50 transition-colors">
                       <td className="py-3.5 px-3">
                         <div className="font-bold text-[#285943]">{c.nomePlataforma}</div>
-                        <div className="text-[12px] text-slate-600 font-mono">{c.id}</div>
+                        <div className="text-xs text-slate-600 font-mono">{c.id}</div>
                       </td>
                       <td className="py-3.5 px-3 font-mono font-bold text-[#285943]">{c.maquinasConectadas} máquinas</td>
                       <td className="py-3.5 px-3">
-                        <span className="px-2 py-0.5 rounded-full text-[12px] font-bold bg-emerald-50 text-[#285943] border border-[#5F8F52]/40">
+                        <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-[#285943] border border-[#5F8F52]/40">
                           {c.statusAuth}
                         </span>
                       </td>
@@ -383,13 +383,13 @@ export const OEMTelematicsGatewayModule: React.FC = () => {
             <div className="space-y-3 text-xs">
               <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                 <span className="font-bold text-[#285943] block">Tópico MQTT: fazenda/balanca/peso_bruto</span>
-                <span className="text-slate-600 text-[12px] block mt-0.5 font-mono">
+                <span className="text-slate-600 text-xs block mt-0.5 font-mono">
                   Payload atual: &#123; "peso_kg": 48250, "estavel": true, "timestamp": "2026-10-02T19:25:00Z" &#125;
                 </span>
               </div>
               <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                 <span className="font-bold text-[#285943] block">Zero Intervenção Humana</span>
-                <span className="text-slate-600 text-[12px] block mt-0.5">
+                <span className="text-slate-600 text-xs block mt-0.5">
                   Quando o caminhão estabiliza na plataforma por mais de 3 segundos, o romaneio é gerado automaticamente com leitura de placa via OCR e peso capturado com precisão metrológica INMETRO.
                 </span>
               </div>
@@ -463,7 +463,7 @@ export const OEMTelematicsGatewayModule: React.FC = () => {
                     }`}
                   >
                     <span className="block font-semibold text-slate-900">{preset.nome}</span>
-                    <span className="font-mono text-[12px] text-emerald-700 mt-0.5 block">{preset.canId}</span>
+                    <span className="font-mono text-xs text-emerald-700 mt-0.5 block">{preset.canId}</span>
                   </button>
                 ))}
               </div>
@@ -520,24 +520,24 @@ export const OEMTelematicsGatewayModule: React.FC = () => {
                       {decodedResult.descricaoPgn}
                     </span>
                   </div>
-                  <span className="text-[12px] font-mono text-slate-600">
+                  <span className="text-xs font-mono text-slate-600">
                     Padrão: {decodedResult.normativa}
                   </span>
                 </div>
 
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
                   <div className="bg-white p-3 rounded-lg border border-slate-200">
-                    <span className="text-[12px] text-slate-600 uppercase font-bold block">CAN-ID 29b</span>
+                    <span className="text-xs text-slate-600 uppercase font-bold block">CAN-ID 29b</span>
                     <span className="text-sm font-black font-mono text-[#285943] mt-0.5 block">{decodedResult.canIdHex}</span>
                   </div>
 
                   <div className="bg-white p-3 rounded-lg border border-slate-200">
-                    <span className="text-[12px] text-slate-600 uppercase font-bold block">Bytes Hexadecimais</span>
+                    <span className="text-xs text-slate-600 uppercase font-bold block">Bytes Hexadecimais</span>
                     <span className="text-xs font-black font-mono text-emerald-700 mt-0.5 block truncate">{decodedResult.dadosBytesHex}</span>
                   </div>
 
                   <div className="bg-white p-3 rounded-lg border border-slate-200">
-                    <span className="text-[12px] text-slate-600 uppercase font-bold block">Métrica Extraída</span>
+                    <span className="text-xs text-slate-600 uppercase font-bold block">Métrica Extraída</span>
                     <span className="text-base font-black font-mono text-[#285943] mt-0.5 block">
                       {decodedResult.rpmMotor !== undefined && `${decodedResult.rpmMotor} RPM`}
                       {decodedResult.temperaturaLiquidoArrefecimentoC !== undefined && `${decodedResult.temperaturaLiquidoArrefecimentoC} °C`}
@@ -548,7 +548,7 @@ export const OEMTelematicsGatewayModule: React.FC = () => {
                   </div>
 
                   <div className="bg-white p-3 rounded-lg border border-slate-200">
-                    <span className="text-[12px] text-slate-600 uppercase font-bold block">Status do Barramento</span>
+                    <span className="text-xs text-slate-600 uppercase font-bold block">Status do Barramento</span>
                     <span className="text-xs font-bold text-emerald-700 mt-0.5 flex items-center justify-center gap-1">
                       <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700" /> Frame Válido
                     </span>

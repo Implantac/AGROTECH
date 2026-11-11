@@ -165,7 +165,7 @@ export const SilviculturaManejoFlorestalModule: React.FC = () => {
             {silviMetrics.imaM3HaAno.toFixed(1)}{' '}
             <span className="text-xs font-normal text-slate-600">m³/ha/ano</span>
           </div>
-          <p className="text-[12px] text-slate-500 mt-1">
+          <p className="text-xs text-slate-500 mt-1">
             Meta celulose: &gt; 42.0 m³/ha/ano aos 7 anos.
           </p>
         </div>
@@ -180,7 +180,7 @@ export const SilviculturaManejoFlorestalModule: React.FC = () => {
             {silviMetrics.volumePorHaM3.toFixed(1)}{' '}
             <span className="text-xs font-normal text-slate-600">m³/ha</span>
           </div>
-          <p className="text-[12px] text-slate-500 mt-1">
+          <p className="text-xs text-slate-500 mt-1">
             Total do talhão: {silviMetrics.volumeTotalTalhaoM3.toLocaleString('pt-BR', { maximumFractionDigits: 0 })} m³ ({talhaoAtivo.areaHa} ha).
           </p>
         </div>
@@ -195,7 +195,7 @@ export const SilviculturaManejoFlorestalModule: React.FC = () => {
             {silviMetrics.co2SequestradoHaTon.toFixed(0)}{' '}
             <span className="text-xs font-normal text-slate-600">t CO₂eq/ha</span>
           </div>
-          <p className="text-[12px] text-slate-500 mt-1">
+          <p className="text-xs text-slate-500 mt-1">
             Total sequestrado: {silviMetrics.co2SequestradoTotalTon.toLocaleString('pt-BR', { maximumFractionDigits: 0 })} t CO₂eq.
           </p>
         </div>
@@ -210,7 +210,7 @@ export const SilviculturaManejoFlorestalModule: React.FC = () => {
             R$ {silviMetrics.faturamentoPorHaReais.toLocaleString('pt-BR', { maximumFractionDigits: 0 })}{' '}
             <span className="text-xs font-normal text-emerald-700">/ ha</span>
           </div>
-          <p className="text-[12px] text-slate-500 mt-1">
+          <p className="text-xs text-slate-500 mt-1">
             Total talhão: R$ {silviMetrics.faturamentoTotalMadeiraReais.toLocaleString('pt-BR', { maximumFractionDigits: 0 })}.
           </p>
         </div>
@@ -255,7 +255,7 @@ export const SilviculturaManejoFlorestalModule: React.FC = () => {
                       </span>
                       <h4 className="text-xs font-bold text-slate-900">{t.nome}</h4>
                     </div>
-                    <span className="text-[12px] font-mono text-slate-600">
+                    <span className="text-xs font-mono text-slate-600">
                       {t.areaHa} ha • {t.idadeAnos} anos • {t.finalidade.replace(/_/g, ' ')}
                     </span>
                   </div>
@@ -264,21 +264,21 @@ export const SilviculturaManejoFlorestalModule: React.FC = () => {
                     Clone: {t.especieClone}
                   </p>
 
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-slate-900 text-[12px] font-mono">
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-slate-900 text-xs font-mono">
                     <div className="p-2 rounded bg-white border border-slate-200">
-                      <span className="text-slate-500 block text-[12px]">DAP Médio</span>
+                      <span className="text-slate-500 block text-xs">DAP Médio</span>
                       <span className="text-white font-bold">{t.dapCm.toFixed(1)} cm</span>
                     </div>
                     <div className="p-2 rounded bg-white border border-slate-200">
-                      <span className="text-slate-500 block text-[12px]">Altura Média</span>
+                      <span className="text-slate-500 block text-xs">Altura Média</span>
                       <span className="text-sky-700 font-bold">{t.alturaMediaM.toFixed(1)} m</span>
                     </div>
                     <div className="p-2 rounded bg-white border border-slate-200">
-                      <span className="text-slate-500 block text-[12px]">Densidade</span>
+                      <span className="text-slate-500 block text-xs">Densidade</span>
                       <span className="text-amber-700 font-bold">{t.arvoresPorHa} árv/ha</span>
                     </div>
                     <div className="p-2 rounded bg-white border border-slate-200">
-                      <span className="text-slate-500 block text-[12px]">Status de Corte</span>
+                      <span className="text-slate-500 block text-xs">Status de Corte</span>
                       <span className={t.idadeAnos >= 6.5 ? 'text-emerald-700 font-bold' : 'text-slate-600 font-bold'}>
                         {t.idadeAnos >= 6.5 ? 'Apto Corte Raso' : 'Em Crescimento'}
                       </span>

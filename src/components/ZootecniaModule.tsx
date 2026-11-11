@@ -43,13 +43,13 @@ export const ZootecniaModule: React.FC = () => {
         {/* Resumo Sanitário */}
         <div className="flex items-center gap-3">
           <div className="bg-slate-50 px-3.5 py-2 rounded-xl border border-slate-200 text-center">
-            <span className="text-[12px] text-slate-600 uppercase font-semibold">Liberados para Abate</span>
+            <span className="text-xs text-slate-600 uppercase font-semibold">Liberados para Abate</span>
             <p className="text-base font-bold text-emerald-700 flex items-center justify-center gap-1">
               <ShieldCheck className="w-4 h-4" /> {liberados} cab
             </p>
           </div>
           <div className="bg-slate-50 px-3.5 py-2 rounded-xl border border-slate-200 text-center">
-            <span className="text-[12px] text-slate-600 uppercase font-semibold">Em Carência Sanitária</span>
+            <span className="text-xs text-slate-600 uppercase font-semibold">Em Carência Sanitária</span>
             <p className="text-base font-bold text-red-400 flex items-center justify-center gap-1">
               <ShieldAlert className="w-4 h-4" /> {emCarencia} cab
             </p>
@@ -74,7 +74,7 @@ export const ZootecniaModule: React.FC = () => {
 
         <div className="overflow-x-auto">
           <table className="w-full text-xs text-left text-slate-900">
-            <thead className="bg-slate-50 text-slate-600 uppercase text-[12px] tracking-wider">
+            <thead className="bg-slate-50 text-slate-600 uppercase text-xs tracking-wider">
               <tr>
                 <th className="px-4 py-3">Brinco Visual</th>
                 <th className="px-4 py-3">Brinco RFID Eletrônico</th>
@@ -93,10 +93,10 @@ export const ZootecniaModule: React.FC = () => {
                 return (
                   <tr key={ani.id} className="hover:bg-slate-50/80">
                     <td className="px-4 py-3 font-bold text-slate-900 font-mono">{ani.brincoVisual}</td>
-                    <td className="px-4 py-3 font-mono text-slate-600 text-[12px]">{ani.rfid}</td>
+                    <td className="px-4 py-3 font-mono text-slate-600 text-xs">{ani.rfid}</td>
                     <td className="px-4 py-3">
                       <span className="font-semibold text-slate-900">{ani.raca}</span>
-                      <span className="text-[12px] text-slate-600 block">{ani.categoria}</span>
+                      <span className="text-xs text-slate-600 block">{ani.categoria}</span>
                     </td>
                     <td className="px-4 py-3 text-right font-mono font-bold text-slate-900">
                       {ani.pesoAtualKg.toFixed(1)} kg
@@ -108,15 +108,15 @@ export const ZootecniaModule: React.FC = () => {
                     <td className="px-4 py-3 text-center">
                       {emQuarentena ? (
                         <div className="inline-flex flex-col items-center">
-                          <span className="px-2.5 py-0.5 bg-red-950 text-red-400 border border-red-800 rounded-full text-[12px] font-bold flex items-center gap-1 animate-pulse">
+                          <span className="px-2.5 py-0.5 bg-red-950 text-red-400 border border-red-800 rounded-full text-xs font-bold flex items-center gap-1 animate-pulse">
                             <Lock className="w-3 h-3" /> Em Carência até {ani.carenciaAteData}
                           </span>
-                          <span className="text-[12px] text-red-300 mt-0.5 truncate max-w-[200px]" title={ani.medicamentoAplicado}>
+                          <span className="text-xs text-red-300 mt-0.5 truncate max-w-[200px]" title={ani.medicamentoAplicado}>
                             {ani.medicamentoAplicado}
                           </span>
                         </div>
                       ) : (
-                        <span className="px-2.5 py-0.5 bg-emerald-950 text-emerald-700 border border-emerald-800 rounded-full text-[12px] font-bold flex items-center justify-center gap-1">
+                        <span className="px-2.5 py-0.5 bg-emerald-950 text-emerald-700 border border-emerald-800 rounded-full text-xs font-bold flex items-center justify-center gap-1">
                           <Unlock className="w-3 h-3" /> Liberado p/ Abate
                         </span>
                       )}
@@ -127,7 +127,7 @@ export const ZootecniaModule: React.FC = () => {
                           e.stopPropagation();
                           setSelectedAnimal(ani);
                         }}
-                        className={`px-2.5 py-1 rounded text-[12px] font-bold transition-all cursor-pointer ${
+                        className={`px-2.5 py-1 rounded text-xs font-bold transition-all cursor-pointer ${
                           emQuarentena
                             ? 'bg-red-900/60 hover:bg-red-800 text-red-200 border border-red-700'
                             : 'bg-emerald-900/60 hover:bg-emerald-800 text-emerald-200 border border-emerald-700'
@@ -160,7 +160,7 @@ export const ZootecniaModule: React.FC = () => {
             <div>
               <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
                 Ficha Zootécnica & Histórico RFID: {selectedAnimal.rfid}
-                <span className={`text-[12px] px-2 py-0.5 rounded-full font-bold border ${
+                <span className={`text-xs px-2 py-0.5 rounded-full font-bold border ${
                   selectedAnimal.statusSanitario === 'EM_CARENCIA'
                     ? 'bg-rose-500/20 text-rose-300 border-rose-500/30'
                     : 'bg-emerald-500/20 text-emerald-800 border-emerald-500/30'
@@ -176,19 +176,19 @@ export const ZootecniaModule: React.FC = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-4 gap-3 pt-2 text-xs">
             <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
-              <span className="text-slate-600 text-[12px] block">Peso Atual</span>
+              <span className="text-slate-600 text-xs block">Peso Atual</span>
               <span className="text-white font-mono font-bold text-sm">{selectedAnimal.pesoAtualKg.toFixed(1)} kg</span>
             </div>
             <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
-              <span className="text-slate-600 text-[12px] block">Ganho Médio Diário</span>
+              <span className="text-slate-600 text-xs block">Ganho Médio Diário</span>
               <span className="text-emerald-700 font-mono font-bold text-sm">+{selectedAnimal.gmdDiarioKg.toFixed(2)} kg/dia</span>
             </div>
             <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
-              <span className="text-slate-600 text-[12px] block">Medicamento Aplicado</span>
+              <span className="text-slate-600 text-xs block">Medicamento Aplicado</span>
               <span className="text-amber-700 font-medium text-xs truncate block">{selectedAnimal.medicamentoAplicado || 'Nenhum ativo recente'}</span>
             </div>
             <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
-              <span className="text-slate-600 text-[12px] block">Carência até</span>
+              <span className="text-slate-600 text-xs block">Carência até</span>
               <span className="text-white font-mono font-bold text-sm">{selectedAnimal.carenciaAteData || 'Liberado'}</span>
             </div>
           </div>

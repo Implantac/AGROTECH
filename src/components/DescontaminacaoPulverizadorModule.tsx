@@ -145,7 +145,7 @@ export const DescontaminacaoPulverizadorModule: React.FC = () => {
               Certificado de Limpeza
             </button>
             <div className="text-right pl-4 border-l border-slate-200 hidden sm:block">
-              <div className="text-[12px] text-slate-500">Risco Evitado</div>
+              <div className="text-xs text-slate-500">Risco Evitado</div>
               <div className="text-lg font-bold text-emerald-700">R$ {prejuizoPotencialFitotoxicidade.toLocaleString('pt-BR')}</div>
             </div>
           </div>
@@ -323,7 +323,7 @@ export const DescontaminacaoPulverizadorModule: React.FC = () => {
               >
                 <div className="flex items-center justify-between text-xs">
                   <span className="font-semibold text-slate-900 flex items-center gap-2">
-                    <span className="w-5 h-5 rounded-full bg-sky-100 text-sky-800 flex items-center justify-center font-bold text-[12px]">
+                    <span className="w-5 h-5 rounded-full bg-sky-100 text-sky-800 flex items-center justify-center font-bold text-xs">
                       1
                     </span>
                     Enxágue Primário de Tanque
@@ -335,7 +335,7 @@ export const DescontaminacaoPulverizadorModule: React.FC = () => {
                     className="accent-emerald-600 w-4 h-4 cursor-pointer"
                   />
                 </div>
-                <p className="text-[12px] text-slate-500 mt-1 pl-7">
+                <p className="text-xs text-slate-500 mt-1 pl-7">
                   Drenar tanque e circular 500L de água limpa por 5 minutos via retorno.
                 </p>
               </div>
@@ -351,7 +351,7 @@ export const DescontaminacaoPulverizadorModule: React.FC = () => {
               >
                 <div className="flex items-center justify-between text-xs">
                   <span className="font-semibold text-slate-900 flex items-center gap-2">
-                    <span className="w-5 h-5 rounded-full bg-sky-100 text-sky-800 flex items-center justify-center font-bold text-[12px]">
+                    <span className="w-5 h-5 rounded-full bg-sky-100 text-sky-800 flex items-center justify-center font-bold text-xs">
                       2
                     </span>
                     Adição de Limp-Tanque Alcalino
@@ -363,7 +363,7 @@ export const DescontaminacaoPulverizadorModule: React.FC = () => {
                     className="accent-emerald-600 w-4 h-4 cursor-pointer"
                   />
                 </div>
-                <p className="text-[12px] text-slate-500 mt-1 pl-7">
+                <p className="text-xs text-slate-500 mt-1 pl-7">
                   Adicionar 2L de desincrustante alcalino (pH 10.5) com 1.000L de água e agitar 15 min.
                 </p>
               </div>
@@ -379,7 +379,7 @@ export const DescontaminacaoPulverizadorModule: React.FC = () => {
               >
                 <div className="flex items-center justify-between text-xs">
                   <span className="font-semibold text-slate-900 flex items-center gap-2">
-                    <span className="w-5 h-5 rounded-full bg-sky-100 text-sky-800 flex items-center justify-center font-bold text-[12px]">
+                    <span className="w-5 h-5 rounded-full bg-sky-100 text-sky-800 flex items-center justify-center font-bold text-xs">
                       3
                     </span>
                     Purga de Barra, Pontas e Filtros
@@ -391,7 +391,7 @@ export const DescontaminacaoPulverizadorModule: React.FC = () => {
                     className="accent-emerald-600 w-4 h-4 cursor-pointer"
                   />
                 </div>
-                <p className="text-[12px] text-slate-500 mt-1 pl-7">
+                <p className="text-xs text-slate-500 mt-1 pl-7">
                   Pulverizar a calda desincrustante pelas pontas e retirar malhas de bicos para lavagem manual.
                 </p>
               </div>
@@ -407,7 +407,7 @@ export const DescontaminacaoPulverizadorModule: React.FC = () => {
               >
                 <div className="flex items-center justify-between text-xs">
                   <span className="font-semibold text-slate-900 flex items-center gap-2">
-                    <span className="w-5 h-5 rounded-full bg-sky-100 text-sky-800 flex items-center justify-center font-bold text-[12px]">
+                    <span className="w-5 h-5 rounded-full bg-sky-100 text-sky-800 flex items-center justify-center font-bold text-xs">
                       4
                     </span>
                     Enxágue Final & Teste de PPM
@@ -419,7 +419,7 @@ export const DescontaminacaoPulverizadorModule: React.FC = () => {
                     className="accent-emerald-600 w-4 h-4 cursor-pointer"
                   />
                 </div>
-                <p className="text-[12px] text-slate-500 mt-1 pl-7">
+                <p className="text-xs text-slate-500 mt-1 pl-7">
                   Enxágue com água limpa e verificação com fita de detecção (ppm &le; 0.05).
                 </p>
               </div>
@@ -437,7 +437,7 @@ export const DescontaminacaoPulverizadorModule: React.FC = () => {
                   {isSeguro ? 'Sistema Desbloqueado com Sucesso' : 'Pulverizador Bloqueado por Segurança'}
                 </span>
               </div>
-              <p className="text-[12px] opacity-90">
+              <p className="text-xs opacity-90">
                 {isSeguro
                   ? 'A máquina está aprovada para operar em soja sensível. Certificado registrado na nuvem.'
                   : 'Conclua as etapas restantes do checklist para remover o bloqueio eletrônico no cockpit.'}

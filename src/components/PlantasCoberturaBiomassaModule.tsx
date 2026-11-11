@@ -129,7 +129,7 @@ export const PlantasCoberturaBiomassaModule: React.FC = () => {
               Plano de Cobertura
             </button>
             <div className="text-right pl-4 border-l border-slate-200 hidden sm:block">
-              <div className="text-[12px] text-slate-500">Nutrientes Ciclados</div>
+              <div className="text-xs text-slate-500">Nutrientes Ciclados</div>
               <div className="text-lg font-bold text-emerald-700">R$ {valorTotalCicladoHa.toFixed(2)}/ha</div>
             </div>
           </div>
@@ -253,7 +253,7 @@ export const PlantasCoberturaBiomassaModule: React.FC = () => {
                   <div className="text-lg font-bold text-emerald-700 mt-1">
                     {mixSelecionado.nFixadoBiologicoKgHa} kg/ha N
                   </div>
-                  <div className="text-[12px] text-slate-400 mt-0.5">Equivale a {eqUreia} kg/ha de Ureia</div>
+                  <div className="text-xs text-slate-400 mt-0.5">Equivale a {eqUreia} kg/ha de Ureia</div>
                 </div>
 
                 <div className="p-3 bg-white border border-slate-200 rounded-lg">
@@ -261,7 +261,7 @@ export const PlantasCoberturaBiomassaModule: React.FC = () => {
                   <div className="text-lg font-bold text-sky-700 mt-1">
                     {mixSelecionado.kCicladoProfundoKgHa} kg/ha K₂O
                   </div>
-                  <div className="text-[12px] text-slate-400 mt-0.5">Equivale a {eqKCl} kg/ha de KCl 60%</div>
+                  <div className="text-xs text-slate-400 mt-0.5">Equivale a {eqKCl} kg/ha de KCl 60%</div>
                 </div>
 
                 <div className="p-3 bg-white border border-slate-200 rounded-lg">
@@ -269,7 +269,7 @@ export const PlantasCoberturaBiomassaModule: React.FC = () => {
                   <div className="text-lg font-bold text-amber-700 mt-1">
                     {mixSelecionado.pMobilizadoRizosferaKgHa} kg/ha P₂O₅
                   </div>
-                  <div className="text-[12px] text-slate-400 mt-0.5">Equivale a {eqMAP} kg/ha de MAP 11-52</div>
+                  <div className="text-xs text-slate-400 mt-0.5">Equivale a {eqMAP} kg/ha de MAP 11-52</div>
                 </div>
               </div>
 
@@ -367,7 +367,7 @@ export const PlantasCoberturaBiomassaModule: React.FC = () => {
                   <div className="text-base font-bold text-emerald-700">
                     R$ {economiaTotalTalhao.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
                   </div>
-                  <div className="text-[12px] text-emerald-800">
+                  <div className="text-xs text-emerald-800">
                     R$ {beneficioLiquidoHa.toFixed(2)}/ha de retorno líquido
                   </div>
                 </div>

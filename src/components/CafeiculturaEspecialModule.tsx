@@ -166,7 +166,7 @@ export const CafeiculturaEspecialModule: React.FC = () => {
             {cafeMetrics.mediaPontuacaoSca.toFixed(1)}{' '}
             <span className="text-xs font-normal text-slate-600">pontos SCA</span>
           </div>
-          <p className="text-[12px] text-slate-500 mt-1">
+          <p className="text-xs text-slate-500 mt-1">
             Classificação: Bebida Especial (+{cafeMetrics.agioEspecialPct}% ágio).
           </p>
         </div>
@@ -181,7 +181,7 @@ export const CafeiculturaEspecialModule: React.FC = () => {
             R$ {cafeMetrics.precoFinalSacaEspecial.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}{' '}
             <span className="text-xs font-normal text-slate-600">/ sc 60kg</span>
           </div>
-          <p className="text-[12px] text-slate-500 mt-1">
+          <p className="text-xs text-slate-500 mt-1">
             Base comercial: R$ {precoCommoditySacaReais.toFixed(2)}/sc.
           </p>
         </div>
@@ -195,7 +195,7 @@ export const CafeiculturaEspecialModule: React.FC = () => {
           <div className="text-2xl font-black mt-2 font-mono text-sky-700">
             +R$ {cafeMetrics.valorAgregadoExtraReais.toLocaleString('pt-BR', { maximumFractionDigits: 0 })}
           </div>
-          <p className="text-[12px] text-slate-500 mt-1">
+          <p className="text-xs text-slate-500 mt-1">
             Ganho financeiro extra obtido pelo manejo de bebida.
           </p>
         </div>
@@ -210,7 +210,7 @@ export const CafeiculturaEspecialModule: React.FC = () => {
             R$ {cafeMetrics.faturamentoPorHaReais.toLocaleString('pt-BR', { maximumFractionDigits: 0 })}{' '}
             <span className="text-xs font-normal text-emerald-700">/ ha</span>
           </div>
-          <p className="text-[12px] text-slate-500 mt-1">
+          <p className="text-xs text-slate-500 mt-1">
             Total safra: {cafeMetrics.totalSacasProduzidas.toLocaleString('pt-BR')} sacas em {areaCafeHa} ha.
           </p>
         </div>
@@ -248,7 +248,7 @@ export const CafeiculturaEspecialModule: React.FC = () => {
                     </span>
                     <h4 className="text-xs font-bold text-slate-900">{l.glebaNome}</h4>
                   </div>
-                  <span className="text-[12px] font-mono text-slate-600">
+                  <span className="text-xs font-mono text-slate-600">
                     {l.sacasLote} sacas • {l.variedade} • {l.altitudeMetros}m altitude
                   </span>
                 </div>
@@ -257,7 +257,7 @@ export const CafeiculturaEspecialModule: React.FC = () => {
                   "{l.perfilSensorial}"
                 </p>
 
-                <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-[12px] font-mono text-slate-600">
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs font-mono text-slate-600">
                   <span>Processo: <strong className="text-slate-900">{l.processoPosColheita.replace(/_/g, ' ')}</strong></span>
                   <span>Secagem: <strong className="text-sky-700">{l.statusSecagem.replace(/_/g, ' ')}</strong></span>
                   <span>Ágio estimado: <strong className="text-emerald-700">+35% a +60%</strong></span>

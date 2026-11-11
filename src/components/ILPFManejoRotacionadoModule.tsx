@@ -237,7 +237,7 @@ export const ILPFManejoRotacionadoModule: React.FC = () => {
                       </div>
                       <div className="flex items-center gap-3">
                         <div className="text-right">
-                          <div className="text-[12px] text-slate-500 font-medium">Lotação</div>
+                          <div className="text-xs text-slate-500 font-medium">Lotação</div>
                           <div className="text-sm font-bold text-slate-900">{piq.taxaLotacaoUA} UA/ha</div>
                         </div>
                         <span className="px-2.5 py-1 text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-300 rounded-lg">
@@ -263,7 +263,7 @@ export const ILPFManejoRotacionadoModule: React.FC = () => {
                   <div className="text-lg font-black text-emerald-800 mt-1">
                     {selecionado.alturaEntradaCm} cm
                   </div>
-                  <div className="text-[12px] text-slate-500 mt-0.5">Proteína bruta ideal</div>
+                  <div className="text-xs text-slate-500 mt-0.5">Proteína bruta ideal</div>
                 </div>
 
                 <div className="p-3 bg-white border border-slate-200 rounded-xl shadow-2xs">
@@ -271,7 +271,7 @@ export const ILPFManejoRotacionadoModule: React.FC = () => {
                   <div className="text-lg font-black text-amber-800 mt-1">
                     {selecionado.alturaSaidaCm} cm
                   </div>
-                  <div className="text-[12px] text-slate-500 mt-0.5">Garante rebrota e palhada</div>
+                  <div className="text-xs text-slate-500 mt-0.5">Garante rebrota e palhada</div>
                 </div>
 
                 <div className="p-3 bg-white border border-slate-200 rounded-xl shadow-2xs">
@@ -279,7 +279,7 @@ export const ILPFManejoRotacionadoModule: React.FC = () => {
                   <div className="text-lg font-black text-sky-800 mt-1">
                     {selecionado.massaPalhadaKgHa} kg/ha
                   </div>
-                  <div className="text-[12px] text-slate-500 mt-0.5">Biomassa radicular</div>
+                  <div className="text-xs text-slate-500 mt-0.5">Biomassa radicular</div>
                 </div>
 
                 <div className="p-3 bg-white border border-slate-200 rounded-xl shadow-2xs">
@@ -287,7 +287,7 @@ export const ILPFManejoRotacionadoModule: React.FC = () => {
                   <div className="text-lg font-black text-slate-900 mt-1">
                     {selecionado.componenteFlorestal.includes('Eucalipto') ? 'ITH 68 (Ótimo)' : 'Pasto Aberto'}
                   </div>
-                  <div className="text-[12px] text-slate-500 mt-0.5">Sombra diminui estresse</div>
+                  <div className="text-xs text-slate-500 mt-0.5">Sombra diminui estresse</div>
                 </div>
               </div>
 
@@ -333,7 +333,7 @@ export const ILPFManejoRotacionadoModule: React.FC = () => {
                   onChange={(e) => setTaxaLotacaoSimulada(Number(e.target.value))}
                   className="w-full accent-emerald-700 bg-slate-200 rounded-lg h-2 cursor-pointer"
                 />
-                <div className="flex justify-between text-[12px] text-slate-500 font-medium">
+                <div className="flex justify-between text-xs text-slate-500 font-medium">
                   <span>1.0 UA</span>
                   <span>1.8 UA (Padrão)</span>
                   <span>3.0 UA</span>
@@ -355,7 +355,7 @@ export const ILPFManejoRotacionadoModule: React.FC = () => {
                   onChange={(e) => setDiasPastejoSimulados(Number(e.target.value))}
                   className="w-full accent-emerald-700 bg-slate-200 rounded-lg h-2 cursor-pointer"
                 />
-                <div className="flex justify-between text-[12px] text-slate-500 font-medium">
+                <div className="flex justify-between text-xs text-slate-500 font-medium">
                   <span>60 dias</span>
                   <span>100 dias</span>
                   <span>130 dias</span>
@@ -377,7 +377,7 @@ export const ILPFManejoRotacionadoModule: React.FC = () => {
                   onChange={(e) => setGmdSimulado(Number(e.target.value))}
                   className="w-full accent-emerald-700 bg-slate-200 rounded-lg h-2 cursor-pointer"
                 />
-                <div className="flex justify-between text-[12px] text-slate-500 font-medium">
+                <div className="flex justify-between text-xs text-slate-500 font-medium">
                   <span>0.60 kg</span>
                   <span>0.95 kg</span>
                   <span>1.30 kg</span>
@@ -420,7 +420,7 @@ export const ILPFManejoRotacionadoModule: React.FC = () => {
                   <div className="text-base font-black text-emerald-800">
                     R$ {faturamentoTotalBoi.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
                   </div>
-                  <div className="text-[12px] text-emerald-700 font-semibold">
+                  <div className="text-xs text-emerald-700 font-semibold">
                     R$ {faturamentoPorHa.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}/ha na entressafra
                   </div>
                 </div>

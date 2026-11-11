@@ -187,7 +187,7 @@ export const AlgodaoHVIQualidadeModule: React.FC = () => {
             {hviMetrics.totalFardos228Kg.toLocaleString('pt-BR')}{' '}
             <span className="text-xs font-normal text-slate-600">fardos (228 kg)</span>
           </div>
-          <p className="text-[12px] text-slate-500 mt-1">
+          <p className="text-xs text-slate-500 mt-1">
             Rendimento: {rendimentoPlumaBasePct}% de pluma limpa.
           </p>
         </div>
@@ -201,7 +201,7 @@ export const AlgodaoHVIQualidadeModule: React.FC = () => {
           <div className="text-2xl font-black mt-2 font-mono text-emerald-700">
             {hviMetrics.mediaUhm.toFixed(2)}" • {hviMetrics.mediaMicronaire.toFixed(2)}
           </div>
-          <p className="text-[12px] text-slate-500 mt-1">
+          <p className="text-xs text-slate-500 mt-1">
             Resistência: {hviMetrics.mediaResistencia.toFixed(1)} g/tex (Meta: &gt; 30.0).
           </p>
         </div>
@@ -216,7 +216,7 @@ export const AlgodaoHVIQualidadeModule: React.FC = () => {
             {hviMetrics.carocoTotalTon.toLocaleString('pt-BR', { maximumFractionDigits: 0 })}{' '}
             <span className="text-xs font-normal text-slate-600">ton</span>
           </div>
-          <p className="text-[12px] text-slate-500 mt-1">
+          <p className="text-xs text-slate-500 mt-1">
             Receita: R$ {hviMetrics.receitaCarocoReais.toLocaleString('pt-BR', { maximumFractionDigits: 0 })} (@ R$ {cotacaoCarocoTonReais}/t).
           </p>
         </div>
@@ -231,7 +231,7 @@ export const AlgodaoHVIQualidadeModule: React.FC = () => {
             R$ {hviMetrics.faturamentoPorHaReais.toLocaleString('pt-BR', { maximumFractionDigits: 0 })}{' '}
             <span className="text-xs font-normal text-emerald-700">/ ha</span>
           </div>
-          <p className="text-[12px] text-slate-500 mt-1">
+          <p className="text-xs text-slate-500 mt-1">
             Total: R$ {hviMetrics.receitaBrutaTotalReais.toLocaleString('pt-BR', { maximumFractionDigits: 0 })} ({areaAlgodaoHa} ha).
           </p>
         </div>
@@ -269,28 +269,28 @@ export const AlgodaoHVIQualidadeModule: React.FC = () => {
                     </span>
                     <h4 className="text-xs font-bold text-slate-900">{f.classificacaoComercial}</h4>
                   </div>
-                  <span className="text-[12px] font-mono text-slate-600">
+                  <span className="text-xs font-mono text-slate-600">
                     Carga: {f.pesoBrutoCarocoKg.toLocaleString('pt-BR')} kg caroço • {f.rendimentoPlumaPct}% pluma
                   </span>
                 </div>
 
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-slate-900 text-[12px] font-mono">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-slate-900 text-xs font-mono">
                   <div className="p-2 rounded bg-white border border-slate-200">
-                    <span className="text-slate-500 block text-[12px]">Comprimento (UHM)</span>
+                    <span className="text-slate-500 block text-xs">Comprimento (UHM)</span>
                     <span className="text-white font-bold">{f.uhmPolegadas}" ({(f.uhmPolegadas * 25.4).toFixed(1)} mm)</span>
                   </div>
                   <div className="p-2 rounded bg-white border border-slate-200">
-                    <span className="text-slate-500 block text-[12px]">Micronaire</span>
+                    <span className="text-slate-500 block text-xs">Micronaire</span>
                     <span className={f.micronaire >= 3.8 && f.micronaire <= 4.5 ? 'text-emerald-700 font-bold' : 'text-amber-700 font-bold'}>
                       {f.micronaire.toFixed(2)}
                     </span>
                   </div>
                   <div className="p-2 rounded bg-white border border-slate-200">
-                    <span className="text-slate-500 block text-[12px]">Resistência</span>
+                    <span className="text-slate-500 block text-xs">Resistência</span>
                     <span className="text-sky-700 font-bold">{f.resistenciaGtex} g/tex</span>
                   </div>
                   <div className="p-2 rounded bg-white border border-slate-200">
-                    <span className="text-slate-500 block text-[12px]">Uniformidade (UI)</span>
+                    <span className="text-slate-500 block text-xs">Uniformidade (UI)</span>
                     <span className="text-white font-bold">{f.uniformidadeUiPct}%</span>
                   </div>
                 </div>

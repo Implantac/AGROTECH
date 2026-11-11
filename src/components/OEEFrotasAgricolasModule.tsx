@@ -128,7 +128,7 @@ export const OEEFrotasAgricolasModule: React.FC = () => {
               Relatório de OEE
             </button>
             <div className="text-right pl-4 border-l border-slate-200 hidden sm:block">
-              <div className="text-[12px] text-slate-500">OEE Atual</div>
+              <div className="text-xs text-slate-500">OEE Atual</div>
               <div className={`text-lg font-bold ${
                 Number(oeePct) >= 80.0 ? 'text-emerald-700' : Number(oeePct) >= 65.0 ? 'text-amber-700' : 'text-rose-700'
               }`}>
@@ -223,11 +223,11 @@ export const OEEFrotasAgricolasModule: React.FC = () => {
                   >
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-bold text-slate-900 truncate">{m.nome.split(' (#')[0]}</span>
-                      <span className="text-[12px] px-1.5 py-0.5 rounded font-bold bg-sky-100 text-sky-800">
+                      <span className="text-xs px-1.5 py-0.5 rounded font-bold bg-sky-100 text-sky-800">
                         {mOee}%
                       </span>
                     </div>
-                    <div className="text-[12px] text-slate-500 mt-1 truncate">Op: {m.operador.split(' ')[0]}</div>
+                    <div className="text-xs text-slate-500 mt-1 truncate">Op: {m.operador.split(' ')[0]}</div>
                   </button>
                 );
               })}
@@ -248,7 +248,7 @@ export const OEEFrotasAgricolasModule: React.FC = () => {
                 </span>
               </div>
 
-              <div className="p-3 bg-sky-50/60 border border-sky-200/80 rounded-lg text-slate-600 leading-relaxed text-[12px]">
+              <div className="p-3 bg-sky-50/60 border border-sky-200/80 rounded-lg text-slate-600 leading-relaxed text-xs">
                 <strong className="text-sky-900 block mb-1">Ação Prescritiva de Gestão:</strong>
                 Otimizar a logística de transbordo/abastecimento no campo para manter a máquina operando em movimento. Reduzir as paradas em cabeceira de {maquinaAtiva.tempoParadoH}h para 1.0h elevará o OEE para <strong>82.4%</strong>, adicionando até <strong>{hectaresAdicionaisTurno} hectares</strong> colhidos/pulverizados por dia.
               </div>
@@ -322,7 +322,7 @@ export const OEEFrotasAgricolasModule: React.FC = () => {
 
               <div className="p-3 bg-sky-50 border border-sky-200 rounded-lg flex items-center justify-between">
                 <div>
-                  <div className="text-[12px] uppercase font-bold text-sky-800">Oportunidade de OEE</div>
+                  <div className="text-xs uppercase font-bold text-sky-800">Oportunidade de OEE</div>
                   <div className="text-xs text-slate-600 mt-0.5">
                     Eliminar {maquinaAtiva.tempoParadoH}h de paradas diárias economiza <strong>R$ {custoParadaSafra.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</strong> nesta máquina.
                   </div>

@@ -153,7 +153,7 @@ export const LupuliculturaCervejeiraModule: React.FC = () => {
             {lupuloMetrics.producaoPelletsT90Kg.toLocaleString('pt-BR')}{' '}
             <span className="text-xs font-normal text-slate-600">kg</span>
           </div>
-          <p className="text-[12px] text-slate-500 mt-1">
+          <p className="text-xs text-slate-500 mt-1">
             {lupuloMetrics.producaoTotalConesKg.toLocaleString('pt-BR')} kg de cones secos colhidos.
           </p>
         </div>
@@ -167,7 +167,7 @@ export const LupuliculturaCervejeiraModule: React.FC = () => {
           <div className="text-2xl font-black mt-2 font-mono text-amber-700">
             R$ {lupuloMetrics.faturamentoBrutoReais.toLocaleString('pt-BR', { maximumFractionDigits: 0 })}
           </div>
-          <p className="text-[12px] text-slate-500 mt-1">
+          <p className="text-xs text-slate-500 mt-1">
             Preço: R$ {precoKgPelletT90Reais.toFixed(2)}/kg para cervejarias artesanais.
           </p>
         </div>
@@ -181,7 +181,7 @@ export const LupuliculturaCervejeiraModule: React.FC = () => {
           <div className="text-2xl font-black mt-2 font-mono text-sky-700">
             R$ {lupuloMetrics.margemLiquidaReais.toLocaleString('pt-BR', { maximumFractionDigits: 0 })}
           </div>
-          <p className="text-[12px] text-slate-500 mt-1">
+          <p className="text-xs text-slate-500 mt-1">
             R$ {lupuloMetrics.margemLiquidaPorHaReais.toLocaleString('pt-BR', { maximumFractionDigits: 0 })} / ha líquido.
           </p>
         </div>
@@ -196,7 +196,7 @@ export const LupuliculturaCervejeiraModule: React.FC = () => {
             {lupuloMetrics.oleosMedios.toFixed(2)}{' '}
             <span className="text-xs font-normal text-slate-600">mL/100g</span>
           </div>
-          <p className="text-[12px] text-slate-500 mt-1">
+          <p className="text-xs text-slate-500 mt-1">
             Alto potencial para Dry Hopping (Mirceno, Humuleno, Cariofileno).
           </p>
         </div>
@@ -240,12 +240,12 @@ export const LupuliculturaCervejeiraModule: React.FC = () => {
                       <h4 className="text-xs font-bold text-slate-900">{p.cultivar}</h4>
                     </div>
 
-                    <span className="px-2 py-0.5 rounded bg-amber-500/20 text-amber-800 text-[12px] font-mono border border-amber-500/30">
+                    <span className="px-2 py-0.5 rounded bg-amber-500/20 text-amber-800 text-xs font-mono border border-amber-500/30">
                       {p.teorAlphaAcidosPct}% AA • {p.teorOleosTotaisMl100g} mL/100g Óleos
                     </span>
                   </div>
 
-                  <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-900 text-[12px] font-mono text-slate-600">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-900 text-xs font-mono text-slate-600">
                     <span>Área: <strong className="text-white">{p.areaHa} ha</strong></span>
                     <span>Espaldeira: <strong className="text-emerald-700">{p.alturaEspaldeiraMetros} m</strong></span>
                     <span>Fotoperíodo: <strong className="text-amber-700">{p.fotoperiodoHorasLuz}h luz/dia</strong></span>
