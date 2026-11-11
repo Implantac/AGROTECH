@@ -1800,6 +1800,16 @@ export const App: React.FC = () => {
                   setActiveTab(firstAllowed);
                 }}
               />
+            ) : !enabledModuleIds.has(activeTab) ? (
+              <section role="status" className="mx-auto max-w-lg rounded-2xl border border-amber-200 bg-white p-6 text-center shadow-sm">
+                <h2 className="text-lg font-bold text-slate-900">Módulo não habilitado</h2>
+                <p className="mt-2 text-sm text-slate-700">{activeModuleObj.name} não está habilitado na configuração atual de módulos. Consulte o administrador da conta.</p>
+                {availableModules.length > 0 && (
+                  <button type="button" onClick={() => handleSelectModule(availableModules[0].id)} className="mt-4 min-h-[44px] rounded-lg bg-emerald-800 px-4 py-2 text-sm font-bold text-white hover:bg-emerald-900">
+                    Voltar aos módulos disponíveis
+                  </button>
+                )}
+              </section>
             ) : (
               <>
                 {activeTab === 'BI' && (
