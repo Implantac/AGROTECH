@@ -7,6 +7,12 @@
 import fs from 'fs';
 import path from 'path';
 
+// Caminho base do repositorio, resolvido a partir deste arquivo.
+// (antes o caminho '/home/user/agtech-platform' estava fixo no codigo,
+//  o que impedia QUALQUER outra pessoa ou maquina de rodar a suite)
+const BASE_DIR = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+
+
 function assert(condition, message) {
   if (!condition) {
     console.error(`❌ FALHA: ${message}`);
@@ -20,7 +26,7 @@ async function runTests() {
 
   // 1. Verificação do Arquivo Físico do Manual Completo
   console.log('\n--- 1. Validação Estrutural do Documento do Manual Técnico ---');
-  const manualPath = '/home/user/MANUAL_IMPLANTACAO_E_USO_AGROTECH.md';
+  const manualPath = path.join(BASE_DIR, 'MANUAL_IMPLANTACAO_E_USO_AGROTECH.md');
   assert(fs.existsSync(manualPath), 'Arquivo MANUAL_IMPLANTACAO_E_USO_AGROTECH.md existe na raiz do workspace');
 
   const manualContent = fs.readFileSync(manualPath, 'utf8');
@@ -50,7 +56,7 @@ async function runTests() {
 
   // 2. Verificação do Componente In-App Interativo
   console.log('\n--- 2. Validação do Componente Interativo no Sistema ---');
-  const modalPath = '/home/user/agtech-platform/src/components/ManualImplantacaoOperacionalModal.tsx';
+  const modalPath = BASE_DIR + '/src/components/ManualImplantacaoOperacionalModal.tsx';
   assert(fs.existsSync(modalPath), 'Componente ManualImplantacaoOperacionalModal.tsx criado com sucesso');
 
   const modalContent = fs.readFileSync(modalPath, 'utf8');
@@ -61,7 +67,7 @@ async function runTests() {
 
   // 3. Verificação do Manual Ilustrado HTML
   console.log('\n--- 3. Validação do Manual Ilustrado HTML ---');
-  const htmlPath = '/home/user/MANUAL_ILUSTRADO_AGROTECH.html';
+  const htmlPath = path.join(BASE_DIR, 'MANUAL_ILUSTRADO_AGROTECH.html');
   assert(fs.existsSync(htmlPath), 'Arquivo MANUAL_ILUSTRADO_AGROTECH.html existe na raiz');
   const htmlContent = fs.readFileSync(htmlPath, 'utf8');
   assert(htmlContent.includes('Instalação Local (Fazenda)'), 'Manual HTML inclui guia de instalação local');
@@ -69,7 +75,7 @@ async function runTests() {
 
   // 4. Verificação da Integração no App.tsx
   console.log('\n--- 4. Validação de Integração no Layout Principal (App.tsx) ---');
-  const appPath = '/home/user/agtech-platform/src/App.tsx';
+  const appPath = BASE_DIR + '/src/App.tsx';
   const appContent = fs.readFileSync(appPath, 'utf8');
   assert(appContent.includes('ManualImplantacaoOperacionalModal'), 'Componente do Manual importado em App.tsx');
   assert(appContent.includes('isManualModalOpen'), 'Estado isManualModalOpen gerenciado em App.tsx');

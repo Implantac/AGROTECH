@@ -21,9 +21,12 @@ func main() {
 		port = "8080"
 	}
 
+	// Sem credencial embutida: a URL do broker vem do ambiente. Se faltar,
+	// o servico aborta com mensagem explicita em vez de tentar uma senha padrao
+	// publicada no repositorio.
 	rabbitURL := os.Getenv("RABBITMQ_URL")
 	if rabbitURL == "" {
-		rabbitURL = "amqp://agro_rabbit:agro_rabbit_pass_2026@localhost:5672/"
+		log.Fatal("[RABBITMQ] RABBITMQ_URL nao definida. Configure a variavel de ambiente (ver .env.example) antes de iniciar o Sync Gateway.")
 	}
 
 	log.Printf("[SUPER AGTECH - SYNC GATEWAY] Iniciando serviço na porta %s...", port)

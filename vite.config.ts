@@ -1,4 +1,5 @@
 import { defineConfig, type Plugin } from 'vite';
+import pkg from './package.json' with { type: 'json' };
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 
@@ -11,17 +12,18 @@ const apiMiddlewarePlugin = (): Plugin => ({
       if (req.url === '/api/v1/health') {
         res.setHeader('Content-Type', 'application/json');
         res.end(
+          // MOCK DE DESENVOLVIMENTO. Este endpoint NAO e a API real: o servidor
+          // de producao responde /api/v1/health em server.cjs.
+          // Antes da v0.1.0 este mock fabricava metricas de infraestrutura
+          // (TimescaleDB, Redis com 98.4% de hit rate, uptime de 144200s) que
+          // NAO correspondiam a nada rodando localmente - dado falso em tela de
+          // produto. Agora reporta honestamente que e um mock.
           JSON.stringify({
-            status: 'ONLINE',
-            versao: '4.3',
-            totalModulos: 76,
-            databases: {
-              postgresPostGIS: 'PostgreSQL 16.2 + PostGIS 3.4.1 (Conectado via pgxpool)',
-              timescaleDB: 'TimescaleDB 2.14 Hypertable (Partição Diária Ativa)',
-              rabbitMQ: 'RabbitMQ 3.12 AMQP (Cluster Ativo - 0 mensagens pendentes)',
-              redisCache: 'Redis 7.2 Alpine (Cache L1 Ativo - 98.4% Hit Rate)',
-            },
-            uptimeSegundos: 144200,
+            status: 'MOCK',
+            aviso: 'Resposta mock do servidor de desenvolvimento do Vite. Nao reflete o estado real da infraestrutura. Use o servidor Node (npm start) ou Docker Compose.',
+            versao: pkg.version,
+            totalModulos: 135,
+            infraestruturaReal: false,
             timestamp: new Date().toISOString(),
           })
         );

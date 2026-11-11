@@ -33,7 +33,12 @@ function makeRequest(method, path, body = null, headers = {}) {
   });
 }
 
-function generateMockJwt(payload, secret = process.env.JWT_SECRET || 'super_agro_jwt_secret_2026_xyz') {
+// Segredo do teste: vem do ambiente. Sem fallback fixo - um segredo padrao
+// publicado no repositorio permitiria forjar tokens em qualquer instalacao.
+function generateMockJwt(payload, secret = process.env.JWT_SECRET) {
+  if (!secret) {
+    throw new Error('JWT_SECRET nao definida: exporte JWT_SECRET=$(openssl rand -hex 32) antes de rodar os testes.');
+  }
   const header = Buffer.from(JSON.stringify({ alg: 'HS256', typ: 'JWT' })).toString('base64url');
   const exp = Math.floor(Date.now() / 1000) + 3600;
   const body = Buffer.from(JSON.stringify({ ...payload, exp })).toString('base64url');

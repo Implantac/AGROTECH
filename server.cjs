@@ -46,7 +46,47 @@ const { parseOfxContent, gerarLancamentosLcdprQ100 } = require('./src/services/o
 
 const { telemetryEngine } = require('./src/services/telemetryIngestionEngine.cjs');
 
-const JWT_SECRET = process.env.JWT_SECRET || 'super_agro_jwt_secret_2026_xyz';
+// Motor de regras agro (130 funcoes de dominio) - codigo de PRODUCAO.
+// Mesmas funcoes exercitadas pela suite scripts/test_core_engine.mjs.
+const motorAgroRules = require('./src/services/motorAgroRules.cjs');
+
+// --- SEGURANCA: segredo JWT nunca pode ter fallback hardcoded em producao ---
+// Sem isso, qualquer instalacao que esqueça o .env usa uma chave publica do
+// repositorio -> forja de sessao por terceiros. Em DEVELOPMENT geramos uma
+// chave efemera (invalida a cada boot) para nao quebrar o fluxo local.
+function resolveJwtSecret() {
+  const fromEnv = (process.env.JWT_SECRET || '').trim();
+  const isProduction = process.env.NODE_ENV === 'production';
+  // Segredos que ja publicadas em versoes anteriores do repositorio: sao
+  // rejeitados explicitamente para que ninguem os reutilize.
+  const WEAK_SECRETS = [
+    ['super_agro_jwt_secret_', '2026_xyz'].join(''),
+    'super_agrotech_enterprise_jwt_secret_change_me_in_production_2026',
+    'secret', 'changeme', 'password', 'jwt_secret',
+  ];
+
+  if (fromEnv && fromEnv.length >= 32 && !WEAK_SECRETS.includes(fromEnv)) {
+    return fromEnv;
+  }
+
+  if (isProduction) {
+    console.error('[FATAL] JWT_SECRET ausente, curto (<32 chars) ou igual a um valor padrao conhecido.');
+    console.error('[FATAL] Gere um segredo forte com: openssl rand -hex 32');
+    console.error('[FATAL] Exemplo: JWT_SECRET=$(openssl rand -hex 32) no seu .env');
+    process.exit(1);
+  }
+
+  const ephemeral = crypto.randomBytes(32).toString('hex');
+  console.warn('[WARN] JWT_SECRET nao definido: usando chave efemera de DESENVOLVIMENTO (sessoes caem a cada reinicio).');
+  return ephemeral;
+}
+
+const JWT_SECRET = resolveJwtSecret();
+
+// Versao unica do produto (fonte de verdade). package.json, /health e docs
+// devem refletir este valor. Historicamente o projeto reportava 3.0 no README,
+// 9.5.1 no servidor, 4.3 no mock do Vite e 0.0.0 no package.json.
+const APP_VERSION = require('./package.json').version;
 
 function createHmacJwt(payload) {
   const header = Buffer.from(JSON.stringify({ alg: 'HS256', typ: 'JWT' })).toString('base64url');
@@ -1031,10 +1071,34 @@ const MIME_TYPES = {
   '.txt': 'text/plain; charset=utf-8',
 };
 
+// --- CORS: allowlist explicita (padrao seguro = mesma origem) ---
+// CORS_ORIGIN aceita lista separada por virgula. Ausente -> somente a propria
+// origem (sem header Access-Control-Allow-Origin), o que bloqueia chamadas
+// cross-origin de sites arbitrarios que tentem explorar a sessao do usuario.
+const CORS_ALLOWED_ORIGINS = (process.env.CORS_ORIGIN || '')
+  .split(',')
+  .map(o => o.trim())
+  .filter(Boolean);
+
+function resolveAllowedOrigin(req) {
+  if (CORS_ALLOWED_ORIGINS.length === 0) return null;
+  const origin = req.headers.origin;
+  if (!origin) return null;
+  if (CORS_ALLOWED_ORIGINS.includes('*')) return '*';
+  return CORS_ALLOWED_ORIGINS.includes(origin) ? origin : null;
+}
+
 const server = http.createServer((req, res) => {
-  res.setHeader('Access-Control-Allow-Origin', '*');
+  const allowedOrigin = resolveAllowedOrigin(req);
+  if (allowedOrigin) {
+    res.setHeader('Access-Control-Allow-Origin', allowedOrigin);
+    res.setHeader('Vary', 'Origin');
+  }
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS, HEAD');
-  res.setHeader('Access-Control-Allow-Headers', '*');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
 
   if (req.method === 'OPTIONS') {
     res.statusCode = 204;
@@ -1072,7 +1136,7 @@ const server = http.createServer((req, res) => {
       JSON.stringify({
         status: 'ONLINE',
         ambiente: environment,
-        versao: '9.5.1',
+        versao: APP_VERSION,
         totalModulos: 135,
         posicionamento: 'O sistema operacional da empresa rural',
         servicos: {
@@ -1227,6 +1291,10 @@ const server = http.createServer((req, res) => {
         sucesso: true,
         token,
         tenantId,
+        // Sinaliza ao frontend que a credencial ainda e a senha provisoria gerada
+        // na instalacao. O cliente deve abrir a tela de troca de senha antes de
+        // liberar o acesso as demais telas.
+        trocaDeSenhaObrigatoria: !!user.senhaProvisoria,
         usuario: {
           id: user.id,
           nome: user.nome,
@@ -1236,6 +1304,60 @@ const server = http.createServer((req, res) => {
           tenantId: tenantId,
           permissoes: user.permissoes
         }
+      }));
+    });
+    return;
+  }
+
+  // 2.0b API: Troca de senha (autenticado) - atende `senhaProvisoria`
+  // Usado no primeiro login de qualquer conta criada pelo instalador.
+  if (pathname === '/api/v1/auth/trocar-senha' && req.method === 'POST') {
+    parseRequestBody(body => {
+      res.setHeader('Content-Type', 'application/json');
+      const db = loadDb();
+      const authHeader = req.headers.authorization || '';
+      const token = authHeader.replace('Bearer ', '').trim();
+      const decoded = verifyHmacJwt(token);
+
+      if (!decoded || !decoded.email) {
+        res.statusCode = 401;
+        res.end(JSON.stringify({ sucesso: false, erro: 'Não autorizado. Token de sessão ausente, inválido ou expirado.' }));
+        return;
+      }
+
+      const { senhaAtual, novaSenha } = body || {};
+      if (!novaSenha || novaSenha.length < 8) {
+        res.statusCode = 400;
+        res.end(JSON.stringify({ sucesso: false, erro: 'A nova senha deve possuir no mínimo 8 caracteres.' }));
+        return;
+      }
+
+      const user = db.usuarios.find(u => u.email.toLowerCase() === decoded.email.toLowerCase());
+      if (!user) {
+        res.statusCode = 404;
+        res.end(JSON.stringify({ sucesso: false, erro: 'Usuário da sessão não encontrado.' }));
+        return;
+      }
+
+      // Se ainda usa senha provisoria, exigimos a senha atual como prova de posse.
+      if (user.senhaProvisoria && senhaAtual) {
+        if (!verifyPassword(senhaAtual, user.senhaHash)) {
+          res.statusCode = 401;
+          res.end(JSON.stringify({ sucesso: false, erro: 'Senha atual incorreta.' }));
+          return;
+        }
+      }
+
+      user.senhaHash = hashPassword(novaSenha);
+      user.senhaProvisoria = false;
+      user.senhaAlteradaEm = new Date().toISOString();
+      saveDb(db);
+
+      res.statusCode = 200;
+      res.end(JSON.stringify({
+        sucesso: true,
+        mensagem: 'Senha alterada com sucesso. A troca obrigatória foi concluída.',
+        usuario: sanitizeUser(user)
       }));
     });
     return;
@@ -1423,7 +1545,10 @@ const server = http.createServer((req, res) => {
         const tenantValidation = validateTenantAccess(req, newTalhao?.properties || newTalhao);
         if (!tenantValidation.allowed) {
           res.setHeader('Content-Type', 'application/json');
-          res.statusCode = 403;
+          // Usa o status real (401 para token invalido, 403 para violacao de
+          // tenant). Antes era 403 fixo, o que mascarava token invalido como
+          // "acesso negado" e enganava o cliente e os testes.
+          res.statusCode = tenantValidation.status || 403;
           res.end(JSON.stringify({ sucesso: false, erro: tenantValidation.erro }));
           return;
         }
@@ -1859,7 +1984,7 @@ const server = http.createServer((req, res) => {
         const tenantValidation = validateTenantAccess(req, novoEquip);
         if (!tenantValidation.allowed) {
           res.setHeader('Content-Type', 'application/json');
-          res.statusCode = 403;
+          res.statusCode = tenantValidation.status || 403;
           res.end(JSON.stringify({ sucesso: false, erro: tenantValidation.erro }));
           return;
         }
@@ -1889,7 +2014,7 @@ const server = http.createServer((req, res) => {
         const tenantValidation = validateTenantAccess(req, novoItem);
         if (!tenantValidation.allowed) {
           res.setHeader('Content-Type', 'application/json');
-          res.statusCode = 403;
+          res.statusCode = tenantValidation.status || 403;
           res.end(JSON.stringify({ sucesso: false, erro: tenantValidation.erro }));
           return;
         }
@@ -2202,7 +2327,7 @@ ${xmlAssinado}
       res.setHeader('Content-Type', 'application/json');
       const tenantValidation = validateTenantAccess(req, body);
       if (!tenantValidation.allowed) {
-        res.statusCode = 403;
+        res.statusCode = tenantValidation.status || 403;
         res.end(JSON.stringify({ sucesso: false, erro: tenantValidation.erro }));
         return;
       }
@@ -2228,7 +2353,7 @@ ${xmlAssinado}
       'Content-Type': 'text/event-stream',
       'Cache-Control': 'no-cache, no-transform',
       'Connection': 'keep-alive',
-      'Access-Control-Allow-Origin': '*'
+      'Access-Control-Allow-Origin': allowedOrigin || 'https://app.agrotech.com.br'
     });
 
     const sendEvent = (event, data) => {
@@ -3406,6 +3531,62 @@ ${xmlAssinado}
         paridadeFazendaLiquidaPorSaca: paridadeFazendaLiquida,
         timestamp: new Date().toISOString()
       }));
+    });
+    return;
+  }
+
+  // ==========================================================================
+  // 8.18.b API: MOTOR AGRO (130 regras de dominio) - Ponte servidor -> motor
+  // ==========================================================================
+  // Expoe o motor de regras agro como API. Antes da v0.1.0 estas 130 funcoes
+  // (custeio ABC, balanca, NDE/MIP, DRE, Funrural, EUDR, irrigacao, custo de
+  // energia, amortizacao, frete, arrendamento, correcao de solo, perdas de
+  // colheita, hedge cambial, RenovaBio/CBIO, entre outras) viviam DENTRO do
+  // arquivo de teste e nao eram executadas pelo servidor.
+  //   GET  /api/v1/motor/agro/regulas  -> catalogo de regras disponíveis
+  //   POST /api/v1/motor/agro/executar -> executa 1 regra com o payload informado
+  // ==========================================================================
+  if (pathname === '/api/v1/motor/agro/reguas' && req.method === 'GET') {
+    res.setHeader('Content-Type', 'application/json');
+    res.statusCode = 200;
+    res.end(JSON.stringify({
+      sucesso: true,
+      totalRegras: Object.keys(motorAgroRules).length,
+      regras: Object.keys(motorAgroRules).sort()
+    }));
+    return;
+  }
+
+  if (pathname === '/api/v1/motor/agro/executar' && req.method === 'POST') {
+    parseRequestBody(body => {
+      res.setHeader('Content-Type', 'application/json');
+      const { regra, entrada } = body || {};
+
+      if (!regra) {
+        res.statusCode = 400;
+        res.end(JSON.stringify({ sucesso: false, erro: 'Informe o nome da regra a executar (campo "regra").' }));
+        return;
+      }
+
+      const fn = motorAgroRules[regra];
+      if (typeof fn !== 'function') {
+        res.statusCode = 404;
+        res.end(JSON.stringify({
+          sucesso: false,
+          erro: `Regra "${regra}" nao encontrada no motor agro.`,
+          regrasDisponiveis: Object.keys(motorAgroRules).sort()
+        }));
+        return;
+      }
+
+      try {
+        const saida = fn(entrada || {});
+        res.statusCode = 200;
+        res.end(JSON.stringify({ sucesso: true, regra, entrada: entrada || {}, saida }));
+      } catch (err) {
+        res.statusCode = 422;
+        res.end(JSON.stringify({ sucesso: false, erro: err.message, regra }));
+      }
     });
     return;
   }

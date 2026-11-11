@@ -36,13 +36,24 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
   onGoToRegister,
   onOpenManual,
 }) => {
-  const [emailOrCpf, setEmailOrCpf] = useState('produtor@superagtech.com.br');
-  const [password, setPassword] = useState('produtor123');
+  // Sem credenciais pre-preenchidas: o campo comeca vazio. ate a v0.0.0 o
+  // form ja abria com e-mail e senha do perfil demo embutidos no bundle.
+  const [emailOrCpf, setEmailOrCpf] = useState('');
+  const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [lembrarDispositivo, setLembrarDispositivo] = useState(true);
   const [loading, setLoading] = useState(false);
   const [autenticandoBiometria, setAutenticandoBiometria] = useState(false);
   const [erroLogin, setErroLogin] = useState<string | null>(null);
+
+  // --- MODO DEMONSTRACAO (DESLIGADO POR PADRAO) ---
+  // O modo demo permite pular a autenticacao para apresentacoes e treinamentos.
+  // ate a v0.0.0 ele estava SEMPRE ativo e permitia entrar como SUPERADMIN
+  // com um clique, sem nenhuma credencial - um bypass de autenticacao total.
+  // Agora exige VITE_DEMO_MODE=true na build e o botao fica visivel apenas
+  // nesse caso. Em producao (VITE_DEMO_MODE ausente ou 'false') o caminho de
+  // demo e fisicamente inexistente no bundle.
+  const DEMO_MODE = import.meta.env.VITE_DEMO_MODE === 'true';
 
   // Perfis Rápidos de Demonstração (1 Clique)
   const perfisDemo = [
@@ -128,35 +139,24 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
         setErroLogin(data.erro || 'Credenciais inválidas.');
       }
     } catch {
-      // Fallback gracioso local em modo de desenvolvimento
-      onLoginSuccess({
-        name: 'Carlos Eduardo Silva',
-        role: 'Produtor Titular',
-        farm: 'Fazenda Santa Maria (Sorriso/MT)'
-      });
+      // NUNCA autenticar em fallback. ate a v0.0.0, qualquer erro de rede
+      // (servidor fora do ar, DNS, CORS) resultava em "login bem-sucedido"
+      // com o usuario demo - ou seja, falha de rede virava acesso concedido.
+      setErroLogin('Não foi possível conectar ao servidor AGROTECH. Verifique sua conexão e tente novamente.');
     } finally {
       setLoading(false);
     }
   };
 
   const handleSelectDemoProfile = (p: typeof perfisDemo[0]) => {
-    const demoPwMap: Record<string, string> = {
-      'etcsuporte889@gmail.com': 'use1235use',
-      'admin@agrotech.com.br': 'admin123',
-      'admin@superagtech.com.br': 'admin123',
-      'produtor@agrotech.com.br': 'produtor123',
-      'produtor@superagtech.com.br': 'produtor123',
-      'agronomo@agrotech.com.br': 'agro123',
-      'agronoma@superagtech.com.br': 'agro123',
-      'operador@agrotech.com.br': 'op123',
-      'operador@superagtech.com.br': 'op123',
-      'contador@agrotech.com.br': 'fiscal123',
-      'contadora@superagtech.com.br': 'fiscal123',
-      'veterinario@agrotech.com.br': 'vet123',
-      'veterinario@superagtech.com.br': 'vet123',
-    };
+    // Bloqueio defensivo: mesmo que o botao seja renderizado por engano, o
+    // handler nao concede sessao fora do modo demo explicitamente habilitado.
+    if (!DEMO_MODE) {
+      setErroLogin('O modo demonstração não está habilitado nesta instalação.');
+      return;
+    }
     setEmailOrCpf(p.email);
-    setPassword(demoPwMap[p.email] || 'agro123');
+    setPassword('');
     setLoading(true);
     setTimeout(() => {
       setLoading(false);
@@ -169,6 +169,12 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
   };
 
   const handleSimularFaceId = () => {
+    // Biometria facial e apenas simulacao visual. Sem o modo demo habilitado
+    // ela nao pode conceder sessao.
+    if (!DEMO_MODE) {
+      setErroLogin('A autenticação biométrica não está habilitada nesta instalação. Use e-mail e senha.');
+      return;
+    }
     setAutenticandoBiometria(true);
     setTimeout(() => {
       setAutenticandoBiometria(false);
@@ -305,7 +311,8 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                 </div>
               )}
 
-              {/* Perfis Rápidos de Demonstração */}
+              {/* Perfis Rápidos de Demonstração - somente com VITE_DEMO_MODE=true */}
+              {DEMO_MODE && (
               <div className="space-y-2.5">
                 <div className="flex items-center justify-between">
                   <span className="text-[11px] uppercase tracking-wider font-extrabold text-slate-700 font-mono">
@@ -338,6 +345,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                   ))}
                 </div>
               </div>
+              )}
 
               {/* Formulário Tradicional */}
               <form onSubmit={handleSubmit} className="space-y-4 pt-4 border-t border-slate-300">

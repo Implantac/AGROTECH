@@ -40,12 +40,33 @@ docker compose up -d --build
 Acesse no navegador: **`http://localhost:3000`** ou **`http://localhost:5173`** (Dual-binding ativo).
 
 ### 🔐 Credenciais do Usuário Administrador Inicial (Acesso Total)
+
+> **v0.1.0 — credenciais não são mais fixas nem publicadas.**
+> A cada instalação o sistema gera **senhas provisórias aleatórias**, exibidas
+> **apenas no console do instalador** (nunca neste repositório). A troca de
+> senha é **obrigatória no primeiro login**.
+
 Após a instalação automatizada, o sistema já estará configurado com banco de dados ACID limpo de fábrica e um usuário Administrador Mestre pronto para o primeiro login e parametrizações da fazenda:
-- **E-mail**: `etcsuporte889@gmail.com`
-- **Senha Inicial**: `use1235use`
-- **Perfil de Acesso**: `SUPERADMIN` (Acesso irrestrito a todos os 135 módulos do sistema)
-- **Administrador de Sistema (Backup)**: `admin@agrotech.com.br` (Senha: `admin123`)
+
+- **E-mail do Administrador Mestre**: `etcsuporte889@gmail.com`
+- **Senha**: exibida no final da saída do instalador — **anote imediatamente**
+- **Perfil de Acesso**: `SUPERADMIN` (Acesso irrestrito a todos os módulos do sistema)
+- **Administrador de Sistema (Backup)**: `admin@agrotech.com.br` (senha likewise exibida no instalador)
+- **Troca obrigatória**: no 1º login o sistema retorna `trocaDeSenhaObrigatoria: true` e exige a troca via `POST /api/v1/auth/trocar-senha`
 - **Status do Banco**: 100% limpo (0 talhões de teste, 0 frotas fictícias, 0 notas mockadas)
+
+**Instalação manual (sem console do instalador)?** Gere e defina as senhas
+com o script auxiliar, que imprime as credenciais uma única vez:
+
+```bash
+node scripts/init_clean_db.cjs
+```
+
+⚠️ **Se você está atualizando de uma versão anterior à v0.1.0:** as senhas
+antigas (`use1235use` / `admin123`) estavam publicadas em um repositório
+público. Considere-as **comprometidas** e troque-as imediatamente, além de
+rotacionar `JWT_SECRET` e as senhas do Postgres, RabbitMQ e Redis.
+Consulte `SECURITY.md`.
 
 ---
 

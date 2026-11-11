@@ -1,12 +1,19 @@
 import { createServer } from 'vite';
 import React from 'react';
 import ReactDOMServer from 'react-dom/server';
+import path from 'path';
+
+// Caminho base do repositorio, resolvido a partir deste arquivo.
+// (antes o caminho '/home/user/agtech-platform' estava fixo no codigo,
+//  o que impedia QUALQUER outra pessoa ou maquina de rodar a suite)
+const BASE_DIR = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+
 
 async function verifyAllModules() {
   console.log('Iniciando verificação de renderização de todos os módulos...');
   const server = await createServer({
-    root: '/home/user/agtech-platform',
-    configFile: '/home/user/agtech-platform/vite.config.ts',
+    root: BASE_DIR + '',
+    configFile: BASE_DIR + '/vite.config.ts',
     server: { middlewareMode: true },
     appType: 'custom',
   });
@@ -23,7 +30,7 @@ async function verifyAllModules() {
   // Lista de arquivos de componentes para testar
   const fs = await import('fs');
   const path = await import('path');
-  const files = fs.readdirSync('/home/user/agtech-platform/src/components')
+  const files = fs.readdirSync(BASE_DIR + '/src/components')
     .filter(f => f.endsWith('.tsx') && !f.includes('QuickAccessModal') && !f.includes('AgroMap'));
 
   for (const file of files) {

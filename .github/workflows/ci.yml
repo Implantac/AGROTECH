@@ -1,0 +1,118 @@
+name: CI — AGROTECH Enterprise
+
+# Pipeline de integracao continua. Antes da v0.1.0 o diretorio .github/ estava
+# no .gitignore e nao havia gate de merge: "18/18 testes aprovados" era uma
+# afirmacao manual, nao verificavel por terceiros.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-e-teste:
+    name: Build, Lint e Testes
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci || npm install
+
+      - name: Lint (oxlint)
+        run: npm run lint
+        continue-on-error: true
+
+      - name: Typecheck (tsc)
+        run: npx tsc -b --pretty false
+
+      - name: Testes unitarios do Motor Agro (codigo de producao)
+        run: npm run test:core
+
+      - name: Testes E2E (servidor real em HTTP)
+        run: npm test
+        env:
+          JWT_SECRET: ${{ secrets.CI_JWT_SECRET || 'ci_ephemeral_secret_for_github_actions_0123456789' }}
+          NODE_ENV: test
+
+      - name: Build de producao
+        run: npm run build
+
+      - name: Guardar artefato do build
+        uses: actions/upload-artifact@v4
+        with:
+          name: agtech-build
+          path: app_static
+          retention-days: 7
+
+  seguranca-basica:
+    name: Varredura de Segredos
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout (historico completo)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Procurar credenciais fixas no codigo-fonte
+        run: |
+          echo "Verificando credenciais fixas em codigo executavel..."
+          # Segredos que estavam fixos no codigo ate a v0.1.0.
+          # Escopo: apenas codigo executavel e infraestrutura. A documentacao
+          # (README/SECURITY.md) pode MENCIONAR as senhas antigas apenas para
+          # instruir o cliente a rotaciona-las - por isso o padrao de publicacao
+          # de credencial e verificado separadamente abaixo.
+          # O proprio arquivo de CI contem os padroes pesquisados, por isso e
+          # excluido da varredura.
+          if grep -rn --exclude-dir=node_modules --exclude-dir=app_static \
+               --exclude-dir=.git --exclude="*.md" --exclude="ci.yml" \
+               -E "use1235use|agro_secure_password_2026|super_agro_jwt_secret_2026_xyz|agro_rabbit_pass_2026|agro_redis_pass_2026" . ; then
+            echo "::error::Credencial fixa encontrada em codigo executavel. Execute o checklist de seguranca."
+            exit 1
+          fi
+          echo "OK: nenhuma credencial fixa em codigo executavel."
+
+      - name: Verificar que a documentacao nao publica credenciais
+        run: |
+          echo "Verificando publicacao de credenciais na documentacao..."
+          # Padrao de publicacao de credencial: rotulo + senha literal.
+          if grep -rn --include="*.md" --include="*.html" \
+               -E "(Senha Inicial|Senha:|Password:|senha inicial)[^a-zA-Z0-9]{0,4}\\?[\`\"']?[A-Za-z0-9!@#$%^&*]{6,20}[\`\"']?" \
+               README.md GUIA_DO_COMPRADOR_E_INSTALACAO_UNIVERSAL.md MANUAL_IMPLANTACAO_E_USO_AGROTECH.md 2>/dev/null \
+               | grep -v "troca" | grep -v "Troca" | grep -v "Senha exibida" | grep -v "senha likewise" \
+               | grep -v "anote imediatamente" | grep -v "estavam publicadas"; then
+            echo "::error::Documentacao publica credencial em texto claro. Remova ou substitua."
+            exit 1
+          fi
+          echo "OK: documentacao nao publica credenciais em texto claro."
+
+      - name: Verificar que o servidor falha sem JWT_SECRET em producao
+        run: |
+          set +e
+          NODE_ENV=production node server.cjs > /tmp/ci_prod.log 2>&1
+          if [ $? -eq 0 ]; then
+            echo "::error::O servidor subiu em producao sem JWT_SECRET."
+            exit 1
+          fi
+          if ! grep -q "JWT_SECRET" /tmp/ci_prod.log; then
+            echo "::error::Falha nao foi explicada. Verifique /tmp/ci_prod.log."
+            cat /tmp/ci_prod.log
+            exit 1
+          fi
+          echo "OK: servidor aborta em producao sem JWT_SECRET valido."

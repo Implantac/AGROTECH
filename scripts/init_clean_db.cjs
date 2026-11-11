@@ -19,6 +19,20 @@ const DB_FILE = path.join(DATA_DIR, 'agtech_db.json');
 const DB_BACKUP = path.join(DATA_DIR, 'agtech_db.backup.json');
 const TEMPLATE_FILE = path.join(DATA_DIR, 'agtech_db.clean.template.json');
 
+/**
+ * Gera uma senha provisoria aleatoria e forte (sem caracteres ambíguos).
+ * Usada apenas no momento da instalação; o sistema exige troca no 1o login.
+ */
+function gerarSenhaProvisoria(tamanho = 16) {
+  const alfabeto = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$%&*';
+  const bytes = crypto.randomBytes(tamanho);
+  let senha = '';
+  for (let i = 0; i < tamanho; i++) {
+    senha += alfabeto[bytes[i] % alfabeto.length];
+  }
+  return senha;
+}
+
 // Gera hash criptográfico padrão PBKDF2-SHA512 (100.000 iterações)
 function generatePbkdf2Hash(password, customSalt) {
   const salt = customSalt || crypto.randomBytes(16).toString('hex');
@@ -27,9 +41,25 @@ function generatePbkdf2Hash(password, customSalt) {
   return `pbkdf2$sha512$${iterations}$${salt}$${hash}`;
 }
 
-const adminSalt = '7e23c8010015360836c711ce96e1efe3';
-const adminHash = generatePbkdf2Hash('admin123', adminSalt);
-const superadminHash = generatePbkdf2Hash('use1235use');
+// --- HARDENING v0.1.0: credenciais nunca mais fixas no codigo ---
+// Antes: as senhas de SUPERADMIN estavam fixas no
+// codigo e publicadas no README de um repositorio publico. Qualquer pessoa
+// com o link acessava a instalacao como administrador master.
+// Agora: cada instalacao gera senhas aleatorias unicas. A senha em texto
+// claro e exibida APENAS no console do instalador (nunca no repositorio) e o
+// usuario e marcado com `senhaProvisoria: true`, forcando a troca no 1o login.
+const SENHAS_PROVISORIAS = {
+  superadmin: gerarSenhaProvisoria(16),
+  admin: gerarSenhaProvisoria(16),
+  produtor: gerarSenhaProvisoria(12),
+  agronomo: gerarSenhaProvisoria(12),
+  operador: gerarSenhaProvisoria(12),
+  contador: gerarSenhaProvisoria(12),
+  veterinario: gerarSenhaProvisoria(12),
+};
+
+const adminHash = generatePbkdf2Hash(SENHAS_PROVISORIAS.admin);
+const superadminHash = generatePbkdf2Hash(SENHAS_PROVISORIAS.superadmin);
 
 const cleanDatabase = {
   usuarios: [
@@ -42,6 +72,7 @@ const cleanDatabase = {
       cargo: 'Superadministrador (Acesso Total & Governança)',
       fazenda: 'Sede Administrativa Matriz',
       permissoes: ['ALL', 'ADMIN', 'GOVERNANCA', 'FINANCEIRO', 'AGRONOMICO', 'FROTA', 'FISCAL', 'PRODUCAO', 'ZOOTECNIA'],
+      senhaProvisoria: true,
       status: 'ATIVO',
       criadoEm: '2026-10-16T00:00:00.000Z'
     },
@@ -55,6 +86,7 @@ const cleanDatabase = {
       cargo: 'Superadministrador do Sistema',
       fazenda: 'Sede Administrativa Matriz',
       permissoes: ['ALL'],
+      senhaProvisoria: true,
       status: 'ATIVO',
       criadoEm: '2026-10-14T00:00:00.000Z'
     },
@@ -63,11 +95,12 @@ const cleanDatabase = {
       nome: 'Produtor Titular',
       email: 'produtor@agrotech.com.br',
       aliases: ['produtor@superagtech.com.br'],
-      senhaHash: generatePbkdf2Hash('produtor123'),
+      senhaHash: generatePbkdf2Hash(SENHAS_PROVISORIAS.produtor),
       perfil: 'PRODUTOR',
       cargo: 'Produtor Titular & Gestor da Fazenda',
       fazenda: 'Sede Administrativa Matriz',
       permissoes: ['PRODUCAO', 'FINANCEIRO', 'BARTER', 'COMERCIALIZACAO', 'RELATORIOS'],
+      senhaProvisoria: true,
       status: 'ATIVO',
       criadoEm: '2026-10-14T00:00:00.000Z'
     },
@@ -76,11 +109,12 @@ const cleanDatabase = {
       nome: 'Engenheiro Agrônomo',
       email: 'agronomo@agrotech.com.br',
       aliases: ['agronoma@superagtech.com.br'],
-      senhaHash: generatePbkdf2Hash('agro123'),
+      senhaHash: generatePbkdf2Hash(SENHAS_PROVISORIAS.agronomo),
       perfil: 'AGRONOMO',
       cargo: 'Responsável Técnico Agrícola (CREA/BR)',
       fazenda: 'Sede Administrativa Matriz',
       permissoes: ['LAVOURA', 'DEFENSIVOS', 'MANEJO', 'PRESCRIÇÃO', 'SOLOS'],
+      senhaProvisoria: true,
       status: 'ATIVO',
       criadoEm: '2026-10-14T00:00:00.000Z'
     },
@@ -89,11 +123,12 @@ const cleanDatabase = {
       nome: 'Operador de Maquinário',
       email: 'operador@agrotech.com.br',
       aliases: ['operador@superagtech.com.br'],
-      senhaHash: generatePbkdf2Hash('op123'),
+      senhaHash: generatePbkdf2Hash(SENHAS_PROVISORIAS.operador),
       perfil: 'OPERADOR',
       cargo: 'Operador de Máquinas e Telemetria',
       fazenda: 'Sede Administrativa Matriz',
       permissoes: ['TELEMETRIA', 'APONTAMENTO', 'OFICINA', 'FROTA'],
+      senhaProvisoria: true,
       status: 'ATIVO',
       criadoEm: '2026-10-14T00:00:00.000Z'
     },
@@ -102,11 +137,12 @@ const cleanDatabase = {
       nome: 'Contador Responsável',
       email: 'contador@agrotech.com.br',
       aliases: ['contadora@superagtech.com.br'],
-      senhaHash: generatePbkdf2Hash('fiscal123'),
+      senhaHash: generatePbkdf2Hash(SENHAS_PROVISORIAS.contador),
       perfil: 'CONTADOR',
       cargo: 'Responsável Contábil e Fiscal (CRC/BR)',
       fazenda: 'Sede Administrativa Matriz',
       permissoes: ['FISCAL', 'LCDPR', 'NFE', 'REFORMA_TRIBUTARIA', 'FINANCEIRO'],
+      senhaProvisoria: true,
       status: 'ATIVO',
       criadoEm: '2026-10-14T00:00:00.000Z'
     },
@@ -115,11 +151,12 @@ const cleanDatabase = {
       nome: 'Médico Veterinário',
       email: 'veterinario@agrotech.com.br',
       aliases: ['veterinario@superagtech.com.br'],
-      senhaHash: generatePbkdf2Hash('vet123'),
+      senhaHash: generatePbkdf2Hash(SENHAS_PROVISORIAS.veterinario),
       perfil: 'VETERINARIO',
       cargo: 'Responsável Sanitário Pecuário (CRMV/BR)',
       fazenda: 'Sede Administrativa Matriz',
       permissoes: ['ZOOTECNIA', 'SANIDADE', 'SISBOV', 'DEFESA_SANITARIA'],
+      senhaProvisoria: true,
       status: 'ATIVO',
       criadoEm: '2026-10-14T00:00:00.000Z'
     }
@@ -250,20 +287,23 @@ function main() {
   console.log(`✓ Backup atômico sincronizado: ${path.relative(BASE_DIR, DB_BACKUP)}`);
 
   console.log('\n----------------------------------------------------------------');
-  console.log('🔐 CREDENCIAIS DO USUÁRIO ADMINISTRADOR MESTRE (SUPERADMIN):');
+  console.log('🔐 CREDENCIAIS GERADAS NESTA INSTALAÇÃO (exibidas apenas aqui):');
   console.log('----------------------------------------------------------------');
   console.log('  Nome  : Superadministrador Mestre');
   console.log('  E-mail: etcsuporte889@gmail.com');
-  console.log('  Senha : use1235use');
+  console.log('  Senha : ' + SENHAS_PROVISORIAS.superadmin);
   console.log('  Perfil: SUPERADMIN (Acesso irrestrito a todas as telas e recursos)');
   console.log('----------------------------------------------------------------');
   console.log('👥 PERFIS OPERACIONAIS PADRÃO PRONTOS PARA DELEGAÇÃO:');
-  console.log('  Produtor    : produtor@agrotech.com.br    (Senha: produtor123)');
-  console.log('  Agrônomo    : agronomo@agrotech.com.br    (Senha: agro123)');
-  console.log('  Operador    : operador@agrotech.com.br    (Senha: op123)');
-  console.log('  Contador    : contador@agrotech.com.br    (Senha: fiscal123)');
-  console.log('  Veterinário : veterinario@agrotech.com.br (Senha: vet123)');
-  console.log('  Sys Admin   : admin@agrotech.com.br       (Senha: admin123)');
+  console.log('  Produtor    : produtor@agrotech.com.br    (Senha: ' + SENHAS_PROVISORIAS.produtor + ')');
+  console.log('  Agrônomo    : agronomo@agrotech.com.br    (Senha: ' + SENHAS_PROVISORIAS.agronomo + ')');
+  console.log('  Operador    : operador@agrotech.com.br    (Senha: ' + SENHAS_PROVISORIAS.operador + ')');
+  console.log('  Contador    : contador@agrotech.com.br    (Senha: ' + SENHAS_PROVISORIAS.contador + ')');
+  console.log('  Veterinário : veterinario@agrotech.com.br (Senha: ' + SENHAS_PROVISORIAS.veterinario + ')');
+  console.log('  Sys Admin   : admin@agrotech.com.br       (Senha: ' + SENHAS_PROVISORIAS.admin + ')');
+  console.log('----------------------------------------------------------------');
+  console.log('  ⚠️  SENHAS PROVISÓRIAS — anote AGORA. Troca obrigatória no 1º login.');
+  console.log('  ⚠️  Credenciais NÃO são fixas: cada instalação gera senhas únicas.');
   console.log('----------------------------------------------------------------');
   console.log('🧹 RESUMO DA LIMPEZA DE DADOS:');
   console.log('  • Talhões de teste          : 0 (Pronto para importar CAR/KML/SHP)');
