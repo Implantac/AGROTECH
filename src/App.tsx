@@ -1505,7 +1505,7 @@ export const App: React.FC = () => {
 
           {/* Breadcrumb Executivo */}
           <div className="flex items-center gap-2 text-xs shrink min-w-0">
-            <span className="font-bold text-white shrink-0">
+            <span className="font-bold text-white truncate max-w-[100px] sm:max-w-[180px] shrink">
               {selectedFarm.split('(')[0].trim()}
             </span>
             <ChevronRight className="w-3.5 h-3.5 text-emerald-200/70 shrink-0" />
@@ -1522,8 +1522,8 @@ export const App: React.FC = () => {
             </span>
             {activeTab !== 'BI' && (
               <>
-                <ChevronRight className="w-3.5 h-3.5 text-[#8DA697] shrink-0" />
-                <span className="text-[#15803D] font-bold bg-[#EBF7EE] px-2 py-0.5 rounded-md border border-[#B7E4C4] shrink-0">
+                <ChevronRight className="hidden sm:block w-3.5 h-3.5 text-[#8DA697] shrink-0" />
+                <span className="hidden sm:block text-[#15803D] font-bold bg-[#EBF7EE] px-2 py-0.5 rounded-md border border-[#B7E4C4] truncate min-w-0">
                   {activeModuleObj.fullName}
                 </span>
               </>

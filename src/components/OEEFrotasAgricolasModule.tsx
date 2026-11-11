@@ -92,11 +92,14 @@ export const OEEFrotasAgricolasModule: React.FC = () => {
 
   // Potencial de ganho com elevação para meta Classe Mundial (85% OEE)
   const hectaresAdicionaisTurno = Number(
-    ((0.85 - oeeConsolidado) * (maquinaAtiva.tempoProgramadoH * maquinaAtiva.capacidadeTeoricaHaH)).toFixed(1)
+    (Math.max(0, 0.85 - oeeConsolidado) * (maquinaAtiva.tempoProgramadoH * maquinaAtiva.capacidadeTeoricaHaH)).toFixed(1)
   );
 
   return (
     <div className="space-y-6">
+      <div role="note" className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950">
+        <strong>Simulação de OEE.</strong> Os equipamentos e indicadores são exemplos locais, não dados medidos da frota. Os resultados são estimativas, não uma auditoria ou economia comprovada.
+      </div>
       {/* Top Header Card */}
       <div className="bg-white border border-slate-200/80 rounded-2xl p-6 shadow-2xs">
         <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4">
@@ -121,11 +124,11 @@ export const OEEFrotasAgricolasModule: React.FC = () => {
 
           <div className="flex items-center gap-3">
             <button
-              onClick={() => alert('Relatório Executivo de OEE e Redução de Tempos Ociosos gerado!')}
-              className="flex items-center gap-2 px-4 py-2 bg-sky-700 hover:bg-sky-800 text-white rounded-xl text-xs font-semibold transition cursor-pointer shadow-2xs"
+              type="button" disabled
+              className="flex items-center gap-2 px-4 py-2 bg-slate-100 border border-slate-300 text-slate-600 rounded-xl text-xs font-semibold cursor-not-allowed"
             >
               <Download className="w-4 h-4" />
-              Relatório de OEE
+              Relatório indisponível
             </button>
             <div className="text-right pl-4 border-l border-slate-200 hidden sm:block">
               <div className="text-xs text-slate-500">OEE Atual</div>
@@ -194,7 +197,7 @@ export const OEEFrotasAgricolasModule: React.FC = () => {
               <div className="flex items-center gap-2">
                 <Tractor className="w-5 h-5 text-sky-700" />
                 <h2 className="text-base font-bold text-slate-900">
-                  Auditoria de OEE por Equipamento
+                  Exemplo de OEE por Equipamento
                 </h2>
               </div>
               <span className="text-xs text-slate-500 font-mono">Turno de 12h</span>
@@ -249,8 +252,8 @@ export const OEEFrotasAgricolasModule: React.FC = () => {
               </div>
 
               <div className="p-3 bg-sky-50/60 border border-sky-200/80 rounded-lg text-slate-600 leading-relaxed text-xs">
-                <strong className="text-sky-900 block mb-1">Ação Prescritiva de Gestão:</strong>
-                Otimizar a logística de transbordo/abastecimento no campo para manter a máquina operando em movimento. Reduzir as paradas em cabeceira de {maquinaAtiva.tempoParadoH}h para 1.0h elevará o OEE para <strong>82.4%</strong>, adicionando até <strong>{hectaresAdicionaisTurno} hectares</strong> colhidos/pulverizados por dia.
+                <strong className="text-sky-900 block mb-1">Cenário ilustrativo:</strong>
+                A diferença até a meta hipotética de 85% corresponde a <strong>{hectaresAdicionaisTurno} hectares por turno</strong> nesta fórmula simplificada. Não é uma previsão de ganho nem uma recomendação operacional.
               </div>
             </div>
           </div>
@@ -267,7 +270,7 @@ export const OEEFrotasAgricolasModule: React.FC = () => {
                 </h2>
               </div>
               <span className="text-xs bg-sky-50 text-sky-800 border border-sky-200 px-2 py-0.5 rounded font-semibold">
-                Economia Real
+                Estimativa
               </span>
             </div>
 
