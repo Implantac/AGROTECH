@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import {
   LayoutDashboard,
   Map,
@@ -523,6 +523,29 @@ export const App: React.FC = () => {
   // Drawer de navegação mobile (< lg): a sidebar fixa era impossível de usar
   // em390px (invadia a tela); agora ela vira gaveta sobreposta com backdrop.
   const [isMobileNavOpen, setIsMobileNavOpen] = useState<boolean>(false);
+  const mobileMenuButtonRef = useRef<HTMLButtonElement>(null);
+  const mobileSidebarRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (!isMobileNavOpen) return;
+    mobileSidebarRef.current?.focus();
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        setIsMobileNavOpen(false);
+        mobileMenuButtonRef.current?.focus();
+      }
+    };
+    const onResize = () => {
+      if (window.matchMedia('(min-width: 1024px)').matches) setIsMobileNavOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('resize', onResize);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('resize', onResize);
+    };
+  }, [isMobileNavOpen]);
 
   // Atalho de Teclado Global: Ctrl + K (Busca) e N (Novo Lançamento Rápido)
   useEffect(() => {
@@ -762,6 +785,10 @@ export const App: React.FC = () => {
       <div className="flex">
       {/* 1. SIDEBAR CORPORATIVA ENTERPRISE (Verde Floresta Noturno #112319) */}
       <aside
+        id="menu-modulos"
+        ref={mobileSidebarRef}
+        tabIndex={-1}
+        aria-label="Navegação de módulos"
         onClick={() => {
           // Qualquer navegação dentro da gaveta fecha o drawer (comportamento
           // padrão de menu mobile); no desktop isMobileNavOpen é sempre false.
@@ -1438,6 +1465,9 @@ export const App: React.FC = () => {
           {/* Botão de menu mobile (drawer de módulos) */}
           <button
             type="button"
+            ref={mobileMenuButtonRef}
+            aria-expanded={isMobileNavOpen}
+            aria-controls="menu-modulos"
             onClick={() => setIsMobileNavOpen((v) => !v)}
             className="lg:hidden p-2.5 -ml-1 mr-1 text-white/90 hover:text-white hover:bg-white/10 rounded-lg transition-colors cursor-pointer shrink-0"
             aria-label={isMobileNavOpen ? 'Fechar menu de módulos' : 'Abrir menu de módulos'}
