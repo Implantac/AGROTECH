@@ -1,0 +1,41 @@
+const { chromium } = require('playwright');
+const assert = require('node:assert/strict');
+const { TEST_PASSWORD } = require('./seed_test_db.cjs');
+const base = process.env.BASE_URL || 'http://127.0.0.1:3000';
+(async () => {
+  const browser = await chromium.launch();
+  try {
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    await page.goto(base);
+    await page.locator('header').getByRole('button', { name: 'Entrar', exact: true }).click();
+    await page.fill('input[placeholder="produtor@superagtech.com.br"]', 'admin@superagtech.com.br');
+    await page.fill('input[placeholder="Sua senha segura"]', TEST_PASSWORD);
+    await page.click('button[type=submit]');
+    await page.getByRole('button', { name: 'Abrir Fiscal / LCDPR' }).click();
+    await page.getByText('Ambiente demonstrativo.', { exact: false }).waitFor();
+    await page.getByRole('button', { name: /Demonstração NF-e Produtor/ }).click();
+    const transmit = page.getByRole('button', { name: 'Transmissão indisponível' });
+    assert.equal(await transmit.isDisabled(), true);
+    await page.getByRole('button', { name: 'Modelo produção' }).click();
+    assert.equal(await transmit.isDisabled(), true);
+    assert.equal(await page.getByText('AUTORIZADA PRODUÇÃO').count(), 0);
+    await page.getByRole('button', { name: /Certificado A1 — indisponível/ }).click();
+    await page.getByText('Nenhum certificado é validado nesta demonstração.', { exact: false }).waitFor();
+    await page.getByRole('button', { name: 'Confirmar', exact: true }).click();
+    await page.getByRole('button', { name: 'Ver XML de exemplo' }).click();
+    await page.getByText('XML de exemplo — não assinado nem autorizado').waitFor();
+    assert.equal(await page.getByRole('button', { name: /Baixar XML/ }).count(), 0);
+    await page.getByRole('button', { name: 'Fechar', exact: true }).last().click();
+    await page.getByRole('button', { name: 'Visualizar DANFE' }).click();
+    await page.getByText('DEMONSTRAÇÃO — SEM VALOR FISCAL').waitFor();
+    await page.getByRole('button', { name: 'Fechar', exact: true }).last().click();
+    await page.getByRole('button', { name: /Escrituração Fiscal LCDPR/ }).click();
+    await page.getByRole('button', { name: 'Gerar prévia LCDPR' }).click();
+    await page.getByText('Prévia de LCDPR — não validada para envio').waitFor();
+    assert.equal(await page.getByRole('button', {name: /Baixar Arquivo/}).count(), 0);
+    assert.deepEqual(errors, []);
+    console.log('PASS: aviso fiscal, transmissão bloqueada nos dois modelos, certificado, DANFE, XML e prévia LCDPR');
+  } finally { await browser.close(); }
+})().catch(error => { console.error(error); process.exit(1); });

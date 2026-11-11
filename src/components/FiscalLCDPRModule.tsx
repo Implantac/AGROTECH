@@ -1,7 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import {
   FileText,
-  Download,
   Users,
   AlertCircle,
   TrendingUp,
@@ -35,22 +34,10 @@ import {
   RegimeTributarioAgroCodigo
 } from '../services/reformaTributariaService';
 
-interface CertificadoA1Info {
-  instalado: boolean;
-  arquivoNome: string;
-  titular: string;
-  cnpjCpf: string;
-  emissor: string;
-  validade: string;
-  diasRestantes: number;
-  status: 'VALIDO' | 'EXPIRADO' | 'PENDENTE';
-}
-
 export const FiscalLCDPRModule: React.FC = () => {
   const [selectedCondomino, setSelectedCondomino] = useState<CondominoData>(CONDOMINOS_FAZENDA[0]);
   const [lancamentos, setLancamentos] = useState<LancamentoFiscalData[]>(LANCAMENTOS_FISCAIS_SAFRA);
   const [generatedTxt, setGeneratedTxt] = useState<string | null>(null);
-  const [nfeEmitida, setNfeEmitida] = useState<boolean>(false);
   const [mostrarModalDanfe, setMostrarModalDanfe] = useState<boolean>(false);
   const [mostrarModalXml, setMostrarModalXml] = useState<boolean>(false);
   const [modalNovoLancamento, setModalNovoLancamento] = useState<boolean>(false);
@@ -160,17 +147,6 @@ SECURITY:NONE
 
   // Ambiente e Certificado A1
   const [ambienteFiscal, setAmbienteFiscal] = useState<'HOMOLOGACAO' | 'PRODUCAO'>('HOMOLOGACAO');
-  const [certificadoA1, setCertificadoA1] = useState<CertificadoA1Info>({
-    instalado: true,
-    arquivoNome: 'fazenda_santa_helena_a1.pfx',
-    titular: 'FAZENDA SANTA HELENA AGROPECUARIA LTDA',
-    cnpjCpf: '18.491.029/0001-88',
-    emissor: 'AC SERPRO RFB v5 (ICP-Brasil)',
-    validade: '2027-05-18',
-    diasRestantes: 284,
-    status: 'VALIDO',
-  });
-
   // Form para novo lançamento LCDPR
   const [novoData, setNovoData] = useState<string>('2026-09-28');
   const [novoDoc, setNovoDoc] = useState<string>('NF-e 89.210');
@@ -258,7 +234,7 @@ SECURITY:NONE
   const despesaCotista = totalDespesas * (selectedCondomino.percentual / 100);
   const saldoCotista = saldoLiquidoSafra * (selectedCondomino.percentual / 100);
 
-  // Gerador Oficial LCDPR (Layout v0013 - Instrução Normativa RFB nº 1.903/2019)
+  // Prévia demonstrativa de registros LCDPR; não validada para entrega.
   const handleGerarLCDPR = () => {
     const lines: string[] = [];
     const cpfLimpo = selectedCondomino.cpf.replace(/\D/g, '');
@@ -323,18 +299,7 @@ SECURITY:NONE
     setGeneratedTxt(conteudoTxt);
   };
 
-  const handleDownloadTxt = () => {
-    if (!generatedTxt) return;
-    const blob = new Blob([generatedTxt], { type: 'text/plain;charset=iso-8859-1' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = `LCDPR_${selectedCondomino.cpf.replace(/\D/g, '')}_2025.txt`;
-    link.click();
-    URL.revokeObjectURL(url);
-  };
-
-  // Mock de XML assinado conforme NT 2024.002 com os grupos oficiais <IBSCBS> e <IBSCBSTot>
+  // XML de exemplo com assinatura fictícia; não é um documento fiscal.
   const xmlSefazSample = `<?xml version="1.0" encoding="UTF-8"?>
 <NFe xmlns="http://www.portalfiscal.inf.br/nfe">
   <infNFe Id="NFe${chaveAcessoSefaz}" versao="4.00">
@@ -488,52 +453,11 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
   </Signature>
 </NFe>`;
 
-  const handleDownloadXml = () => {
-    const blob = new Blob([xmlSefazSample], { type: 'application/xml;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = `NFe_${chaveAcessoSefaz}.xml`;
-    link.click();
-    URL.revokeObjectURL(url);
-  };
-
-  const handleTransmitirSefaz = () => {
-    if (ambienteFiscal === 'PRODUCAO') {
-      if (!certificadoA1.instalado || certificadoA1.status !== 'VALIDO') {
-        alert(
-          '❌ ERRO SEFAZ 280 (Certificado Inválido):\n\n' +
-          'A transmissão em PRODUÇÃO exige um Certificado Digital A1 ICP-Brasil válido e instalado.\n' +
-          'Clique em "Certificado A1" para carregar o arquivo .pfx e autenticar com sua senha antes de transmitir.'
-        );
-        return;
-      }
-      setNfeEmitida(true);
-      setTimeout(() => {
-        alert(
-          `✓ NF-e nº 4128 AUTORIZADA PELA SEFAZ-MT (PRODUÇÃO)!\n\n` +
-          `Chave: ${chaveAcessoSefaz}\n` +
-          `Protocolo: 151260029103981\n` +
-          `Certificado ICP-Brasil: ${certificadoA1.emissor}\n` +
-          `Status: Autorizado o uso da NF-e (cStat 100)`
-        );
-      }, 400);
-    } else {
-      setNfeEmitida(true);
-      setTimeout(() => {
-        alert(
-          `ℹ️ NF-e nº 4128 AUTORIZADA EM AMBIENTE DE HOMOLOGAÇÃO (SEFAZ SVRS)\n\n` +
-          `ATENÇÃO: DOCUMENTO DE TESTE SEM VALOR JURÍDICO-FISCAL.\n` +
-          `Chave: ${chaveAcessoSefaz}\n` +
-          `Protocolo de Teste: 151250918491029\n` +
-          `Status: Autorizado em Homologação (cStat 100)`
-        );
-      }, 400);
-    }
-  };
-
   return (
     <div className="space-y-6">
+      <div role="note" className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950">
+        <strong>Ambiente demonstrativo.</strong> Os dados fiscais iniciais são exemplos. Esta tela não transmite NF-e à SEFAZ nem valida arquivos LCDPR. Não use os documentos apresentados para fins fiscais.
+      </div>
       {/* Top Banner de Condomínio Rural */}
       <div className="bg-white border border-slate-200/80 p-6 rounded-2xl shadow-2xs flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div>
@@ -547,7 +471,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
             <Users className="w-5 h-5 text-emerald-700" /> Escrituração Fiscal LCDPR & NF-e Produtor (Mod. 55)
           </h2>
           <p className="text-xs text-slate-500 mt-1">
-            Emissão de NFP-e com cálculo de Funrural/Senar e geração do arquivo digital validado pela Receita Federal (IN RFB 1.903).
+            Demonstração de cálculos fiscais e prévia de arquivo LCDPR, sem validação pela Receita Federal.
           </p>
         </div>
 
@@ -642,7 +566,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
           }`}
         >
           <FileCheck2 className="w-4 h-4" />
-          <span>Emissão NF-e Produtor (Mod. 55) & SEFAZ</span>
+          <span>Demonstração NF-e Produtor (Mod. 55)</span>
         </button>
         <button
           type="button"
@@ -996,7 +920,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
                     ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
                     : 'bg-amber-50 text-amber-800 border-amber-200'
                 }`}>
-                  {ambienteFiscal === 'PRODUCAO' ? 'PRODUÇÃO SEFAZ-MT' : 'HOMOLOGAÇÃO (TESTES)'}
+                  {ambienteFiscal === 'PRODUCAO' ? 'MODELO DE PRODUÇÃO — SEM CONEXÃO' : 'MODELO DE HOMOLOGAÇÃO — SEM CONEXÃO'}
                 </span>
                 <span className="px-2.5 py-0.5 bg-slate-50 text-slate-700 border border-slate-200 rounded text-xs font-bold">
                   NF-e Modelo 55
@@ -1012,7 +936,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
                 <FileCheck2 className="w-5 h-5 text-emerald-700" /> Emissor Eletrônico de Nota Fiscal de Produtor Rural
               </h3>
               <p className="text-xs text-slate-500 mt-0.5">
-                Geração de XML Schema v4.00 com cálculo de ICMS Diferido, Funrural e grupos oficiais &lt;IBSCBS&gt; / &lt;IBSCBSTot&gt; da Reforma Tributária (LC 214/2025).
+                Prévia ilustrativa de cálculos e XML. Nenhuma transmissão ou autorização é realizada.
               </p>
             </div>
 
@@ -1028,7 +952,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
                       : 'text-slate-500 hover:text-slate-900'
                   }`}
                 >
-                  Homologação
+                  Modelo homologação
                 </button>
                 <button
                   type="button"
@@ -1039,7 +963,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
                       : 'text-slate-500 hover:text-slate-900'
                   }`}
                 >
-                  Produção
+                  Modelo produção
                 </button>
               </div>
 
@@ -1049,7 +973,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
                 className="px-3.5 py-2 bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer"
               >
                 <KeyRound className="w-4 h-4 text-emerald-700" />
-                Certificado A1 {certificadoA1.status === 'VALIDO' ? '✓' : '!'}
+                Certificado A1 — indisponível
               </button>
 
               <button
@@ -1063,19 +987,11 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
                 onClick={() => setMostrarModalXml(true)}
                 className="px-3.5 py-2 bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer"
               >
-                <FileCode className="w-4 h-4 text-emerald-700" /> Ver XML SEFAZ
+                <FileCode className="w-4 h-4 text-emerald-700" /> Ver XML de exemplo
               </button>
 
-              <button
-                onClick={handleTransmitirSefaz}
-                className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 shadow-2xs transition cursor-pointer ${
-                  ambienteFiscal === 'PRODUCAO'
-                    ? 'bg-emerald-700 hover:bg-emerald-800 text-white'
-                    : 'bg-amber-600 hover:bg-amber-700 text-white'
-                }`}
-              >
-                <Send className="w-4 h-4" />
-                {nfeEmitida ? 'Reenviar NF-e' : `Transmitir (${ambienteFiscal === 'PRODUCAO' ? 'Produção' : 'Homologação'})`}
+              <button type="button" disabled className="px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 bg-slate-100 text-slate-600 border border-slate-300 cursor-not-allowed">
+                <Send className="w-4 h-4" /> Transmissão indisponível
               </button>
             </div>
           </div>
@@ -1332,7 +1248,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
                   onClick={handleGerarLCDPR}
                   className="px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-xs font-bold flex items-center gap-2 shadow-2xs transition cursor-pointer"
                 >
-                  <FileText className="w-4 h-4" /> Gerar Arquivo Oficial LCDPR (.txt)
+                  <FileText className="w-4 h-4" /> Gerar prévia LCDPR
                 </button>
               </div>
             </div>
@@ -1401,15 +1317,10 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-5 h-5 text-emerald-700" />
                   <h3 className="text-sm font-bold text-slate-900">
-                    Arquivo Digital do LCDPR Validado (Instrução Normativa RFB nº 1.903/2019)
+                    Prévia de LCDPR — não validada para envio
                   </h3>
                 </div>
-                <button
-                  onClick={handleDownloadTxt}
-                  className="px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs rounded-xl flex items-center gap-2 shadow-2xs transition cursor-pointer"
-                >
-                  <Download className="w-4 h-4" /> Baixar Arquivo .txt
-                </button>
+
               </div>
 
               <pre className="p-4 bg-slate-50 border border-slate-200 rounded-xl text-xs font-mono text-slate-800 overflow-x-auto max-h-64 leading-relaxed">
@@ -1570,15 +1481,15 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
                       <CheckCircle2 className="w-5 h-5 text-emerald-700" />
                       <div>
                         <span className="text-xs font-bold text-emerald-950 block">
-                          {lancamentosOfxLcdpr.length} Lançamentos Gerados e Integrados com Sucesso!
+                          {lancamentosOfxLcdpr.length} lançamentos sugeridos para revisão
                         </span>
                         <span className="text-xs text-emerald-800">
-                          Registros formatados no padrão Q100 do SPED para a Fazenda Santa Helena.
+                          Os resultados não foram integrados ao livro caixa desta tela nem validados para entrega.
                         </span>
                       </div>
                     </div>
                     <span className="px-3 py-1 bg-emerald-200 text-emerald-900 rounded-lg text-xs font-mono font-bold">
-                      STATUS: PRONTO_SPED
+                      STATUS: REVISÃO NECESSÁRIA
                     </span>
                   </div>
                 )}
@@ -1599,7 +1510,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
                 </span>
                 <div>
                   <h3 className="text-base font-bold text-slate-900">Certificado Digital A1 (ICP-Brasil)</h3>
-                  <p className="text-xs text-slate-500">Assinatura digital padrão SEFAZ e Receita Federal</p>
+                  <p className="text-xs text-slate-500">Esta tela não instala nem valida certificado digital.</p>
                 </div>
               </div>
               <button
@@ -1611,32 +1522,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
               </button>
             </div>
 
-            <div className="space-y-3 text-xs">
-              <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
-                <div className="flex justify-between items-center">
-                  <span className="text-slate-600">Status do Certificado:</span>
-                  <span className="px-2 py-0.5 rounded text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 flex items-center gap-1">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700" /> VÁLIDO E ATIVO
-                  </span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-slate-600">Titular:</span>
-                  <span className="font-semibold text-slate-900">{certificadoA1.titular}</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-slate-600">CNPJ / CPF:</span>
-                  <span className="font-mono text-slate-900">{certificadoA1.cnpjCpf}</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-slate-600">Autoridade Certificadora:</span>
-                  <span className="text-slate-700">{certificadoA1.emissor}</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-slate-600">Validade:</span>
-                  <span className="font-mono font-semibold text-slate-900">{certificadoA1.validade} ({certificadoA1.diasRestantes} dias restantes)</span>
-                </div>
-              </div>
-            </div>
+            <p className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-950">Nenhum certificado é validado nesta demonstração. Não envie certificados ou senhas nesta tela.</p>
 
             <div className="flex justify-end gap-3 pt-3 border-t border-slate-100">
               <button
@@ -1762,7 +1648,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
                 <FileCheck2 className="w-6 h-6 text-emerald-700" />
                 <div>
                   <h3 className="text-base font-bold text-slate-900">
-                    DANFE - Documento Auxiliar da Nota Fiscal Eletrônica (Modelo 55)
+                    Exemplo de DANFE — sem valor fiscal
                   </h3>
                   <span className="text-xs text-slate-500 font-mono">
                     Chave: {chaveAcessoSefaz} • Ambiente: {ambienteFiscal}
@@ -1790,7 +1676,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
                   <span className="text-xs font-bold block uppercase tracking-wider text-slate-500">DANFE NF-e</span>
                   <div className="text-base font-bold font-mono">Nº 000.004.128</div>
                   <div className="text-xs font-mono">Série: 1</div>
-                  <div className="text-xs text-slate-500">{ambienteFiscal === 'PRODUCAO' ? 'AUTORIZADA PRODUÇÃO' : 'HOMOLOGAÇÃO TESTE'}</div>
+                  <div className="text-xs text-slate-500">DEMONSTRAÇÃO — SEM VALOR FISCAL</div>
                 </div>
               </div>
 
@@ -1896,7 +1782,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
                 onClick={() => window.print()}
                 className="px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white font-bold rounded-xl flex items-center gap-2 cursor-pointer shadow-2xs text-xs"
               >
-                <Printer className="w-4 h-4" /> Imprimir DANFE
+                <Printer className="w-4 h-4" /> Imprimir exemplo
               </button>
             </div>
           </div>
@@ -1911,10 +1797,10 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
               <div>
                 <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
                   <FileCode className="w-5 h-5 text-emerald-700" />
-                  XML Assinado da NF-e (Schema v4.00 com Assinatura Digital ICP-Brasil)
+                  XML de exemplo — não assinado nem autorizado
                 </h3>
                 <span className="text-xs text-slate-500">
-                  Ambiente: {ambienteFiscal === 'PRODUCAO' ? '1 (Produção SEFAZ)' : '2 (Homologação SVRS)'}
+                  Conteúdo demonstrativo, não utilizável como documento fiscal.
                 </span>
               </div>
               <button
@@ -1938,13 +1824,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
               >
                 Fechar
               </button>
-              <button
-                type="button"
-                onClick={handleDownloadXml}
-                className="px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white font-bold rounded-xl text-xs flex items-center gap-2 cursor-pointer shadow-2xs"
-              >
-                <Download className="w-4 h-4" /> Baixar XML Assinado
-              </button>
+
             </div>
           </div>
         </div>
