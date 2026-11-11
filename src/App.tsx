@@ -729,8 +729,34 @@ export const App: React.FC = () => {
     );
   }
 
+  // MODO DEMONSTRAÇÃO / SESSÃO LOCAL: cockpit aberto sem token de sessão
+  // (entrada pela landing via "Acessar Cockpit" ou ?view=platform).
+  // Sinaliza ao usuário que a visualização não está vinculada a uma conta
+  // autenticada — antes o bypass era silencioso e indistinguível de sessão real.
+  const semSessaoAutenticada =
+    typeof window !== 'undefined' && !sessionStorage.getItem('agtech_token');
+
   return (
-    <div className="min-h-screen bg-[#F8FAF6] text-[#122117] flex font-sans antialiased selection:bg-[#1D6F42] selection:text-white">
+    <div className="min-h-screen bg-[#F8FAF6] text-[#122117] font-sans antialiased selection:bg-[#1D6F42] selection:text-white">
+      {semSessaoAutenticada && (
+        <div
+          className="sticky top-0 z-[60] flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2 bg-[#FEF3C7] border-b-2 border-[#F59E0B] text-[#78350F] text-xs font-bold shadow-sm"
+          data-testid="banner-sessao-local"
+        >
+          <span aria-hidden="true">⚠️</span>
+          <span>
+            Sessão local sem login — modo demonstração com dados fictícios. Entre com sua conta para operar de verdade.
+          </span>
+          <button
+            type="button"
+            onClick={() => handleNavigateView('LOGIN')}
+            className="ml-auto px-3 py-1 rounded-lg bg-[#78350F] hover:bg-[#451A03] text-[#FEF3C7] text-xs font-black uppercase tracking-wide transition-colors cursor-pointer"
+          >
+            Entrar
+          </button>
+        </div>
+      )}
+      <div className="flex">
       {/* 1. SIDEBAR CORPORATIVA ENTERPRISE (Verde Floresta Noturno #112319) */}
       <aside
         className={`bg-[#112319] text-[#CBD8CE] flex flex-col h-screen sticky top-0 border-r border-[#1C3626] shrink-0 select-none z-30 transition-all duration-200 print:hidden ${
@@ -1460,7 +1486,7 @@ export const App: React.FC = () => {
             {/* Dossiê Bancário Executivo (também na barra de ticker) */}
             <button
               onClick={() => setIsDossieBancarioOpen(true)}
-              className="hidden min-[1850px]:flex items-center gap-1.5 px-3 py-1.5 bg-[#F8FAF6] hover:bg-[#EFF3EB] text-[#415446] rounded-xl border border-[#E2E8DF] text-xs font-semibold shadow-2xs transition-all cursor-pointer"
+              className="hidden xl:flex items-center gap-1.5 px-3 py-1.5 bg-[#F8FAF6] hover:bg-[#EFF3EB] text-[#415446] rounded-xl border border-[#E2E8DF] text-xs font-semibold shadow-2xs transition-all cursor-pointer"
               title="Dossiê Executivo de Crédito Rural (Plano Safra / Bancos)"
             >
               <FileCheck className="w-3.5 h-3.5 text-[#1D6F42]" />
@@ -2189,7 +2215,7 @@ export const App: React.FC = () => {
         addToast={addToast}
       />
 
-      
+      </div>
     </div>
   );
 };

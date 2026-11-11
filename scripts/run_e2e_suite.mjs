@@ -32,6 +32,7 @@ const SUITES = [
   'test_billing_webhook_e2e.mjs',
   'test_telemetry_gis_e2e.mjs',
   'test_rbac_governance.mjs',
+  'test_rbac_auth_e2e.mjs',
   'test_offline_outbox_e2e.mjs',
   'test_esg_lcdpr_e2e.mjs',
   'test_zarc_renovabio_e2e.mjs',

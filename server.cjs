@@ -6,7 +6,7 @@ const crypto = require('crypto');
 process.on('uncaughtException', (err) => {
   console.error('[Uncaught Exception]:', err);
 });
-process.on('unhandledRejection', (reason, promise) => {
+process.on('unhandledRejection', (reason, _promise) => {
   console.error('[Unhandled Rejection]:', reason);
 });
 
@@ -27,21 +27,20 @@ const {
   assinarXmlNfe,
   validarAssinaturaXmlNfe,
   montarEnvelopeSoapNfe,
-  transmitirParaSefaz,
   gerarEventoEpecNfe
 } = require('./src/services/sefazSignatureService.cjs');
 
 const { gerarIsoXmlTaskData } = require('./src/services/isoXmlTaskService.cjs');
-const { processarSensoriamentoTalhao, calcularNdvi, calcularNdre, classificarVigorNdvi } = require('./src/services/remoteSensingIndicesService.cjs');
+const { processarSensoriamentoTalhao } = require('./src/services/remoteSensingIndicesService.cjs');
 const { CATALOGO_AGROFIT, calcularOrdemTanque, validarCarenciaColheita } = require('./src/services/agrofitCaldaService.cjs');
-const { calcularOeeAgricola, avaliarManutencaoPreditivaFrota, PLANO_MANUTENCAO_PREVENTIVA } = require('./src/services/oeeManutencaoPreditivaService.cjs');
+const { calcularOeeAgricola, avaliarManutencaoPreditivaFrota } = require('./src/services/oeeManutencaoPreditivaService.cjs');
 const { gerarPassaporteLoteGrao } = require('./src/services/rastreabilidadeGraoService.cjs');
 const { MERCADO_COMMODITIES, calcularRelacaoTroca, emitirCprDigital } = require('./src/services/cprBarterService.cjs');
 const { emitirCfoDigital, emitirGtaDigital } = require('./src/services/defesaSanitariaService.cjs');
-const { calcularEtoPenmanMonteith, processarBalancoHidricoTalhao, gerarJanelaPulverizacao15Dias } = require('./src/services/balancoHidricoPreditivoService.cjs');
-const { LINHAS_PLANO_SAFRA, simularCreditoRural, gerarDossieBancario } = require('./src/services/planoSafraCreditoService.cjs');
-const { CHECKLIST_NR31, auditarConformidadeNr31, gerarEventoS2240eSocial } = require('./src/services/nr31EsocialService.cjs');
-const { FOSSIL_REFERENCIA, auditarElegibilidadeRenovabio, calcularEmissaoCbios } = require('./src/services/renovabioCbioAvancadoService.cjs');
+const { processarBalancoHidricoTalhao, gerarJanelaPulverizacao15Dias } = require('./src/services/balancoHidricoPreditivoService.cjs');
+const { simularCreditoRural, gerarDossieBancario } = require('./src/services/planoSafraCreditoService.cjs');
+const { auditarConformidadeNr31, gerarEventoS2240eSocial } = require('./src/services/nr31EsocialService.cjs');
+const { auditarElegibilidadeRenovabio, calcularEmissaoCbios } = require('./src/services/renovabioCbioAvancadoService.cjs');
 const { parseOfxContent, gerarLancamentosLcdprQ100 } = require('./src/services/ofxConciliacaoService.cjs');
 
 const { telemetryEngine } = require('./src/services/telemetryIngestionEngine.cjs');
@@ -345,7 +344,7 @@ function clearFailedLogin(key) {
 
 function sanitizeUser(user) {
   if (!user) return null;
-  const { senhaHash, senha, ...safeUser } = user;
+  const { senhaHash: _senhaHash, senha: _senha, ...safeUser } = user;
   return safeUser;
 }
 
@@ -915,7 +914,7 @@ function decodeJ1939Frame(canIdInput, dataInput) {
   // Extrai PGN a partir do CAN-ID de 29 bits (SAE J1939-21)
   const dpAndPfAndPs = (canId >> 8) & 0x3ffff;
   const pf = (dpAndPfAndPs >> 8) & 0xff;
-  const ps = dpAndPfAndPs & 0xff;
+  const _ps = dpAndPfAndPs & 0xff;
   const pgn = pf < 240 ? ((dpAndPfAndPs & 0x010000) | (pf << 8)) : dpAndPfAndPs;
   const sourceAddress = canId & 0xff;
 
@@ -1117,7 +1116,7 @@ const server = http.createServer((req, res) => {
       try {
         const json = body ? JSON.parse(body) : {};
         callback(json);
-      } catch (e) {
+      } catch {
         callback({});
       }
     });
@@ -1368,7 +1367,7 @@ const server = http.createServer((req, res) => {
     parseRequestBody(body => {
       res.setHeader('Content-Type', 'application/json');
       const db = loadDb();
-      const { nome, email, senha, fazendaNome, tipoOperacao, cultura } = body;
+      const { nome, email, senha, fazendaNome, tipoOperacao: _tipoOperacao, cultura } = body;
       if (!email || !nome) {
         res.statusCode = 400;
         res.end(JSON.stringify({ sucesso: false, erro: 'Nome e e-mail são obrigatórios.' }));
@@ -1487,25 +1486,52 @@ const server = http.createServer((req, res) => {
   }
 
   // 2.2 API: RBAC & Concessão de Recursos Extras pelo Superadmin
+  // SEGURANÇA: exige sessão autenticada. O GET também expunha a lista de
+  // usuarios (PII) sem token; agora ela so e devolvida para SUPERADMIN.
   if (pathname === '/api/v1/rbac/grants' && req.method === 'GET') {
-    const db = loadDb();
+    const authHeader = req.headers.authorization || '';
+    const decodedGrant = verifyHmacJwt(authHeader.replace('Bearer ', '').trim());
     res.setHeader('Content-Type', 'application/json');
-    res.statusCode = 200;
-    res.end(JSON.stringify({
+    if (!decodedGrant || !decodedGrant.email) {
+      res.statusCode = 401;
+      res.end(JSON.stringify({ sucesso: false, erro: 'Não autorizado. Token de sessão ausente, inválido ou expirado.' }));
+      return;
+    }
+    const db = loadDb();
+    const payload = {
       sucesso: true,
-      grants: db.rbac_grants || {},
-      usuarios: (db.usuarios || []).map(u => ({
+      grants: db.rbac_grants || {}
+    };
+    if (decodedGrant.perfil === 'SUPERADMIN') {
+      payload.usuarios = (db.usuarios || []).map(u => ({
         id: u.id,
         nome: u.nome,
         email: u.email,
         perfil: u.perfil,
         fazenda: u.fazenda
-      }))
-    }));
+      }));
+    }
+    res.statusCode = 200;
+    res.end(JSON.stringify(payload));
     return;
   }
 
   if (pathname === '/api/v1/rbac/grant' && req.method === 'POST') {
+    // SEGURANÇA: apenas SUPERADMIN autenticado pode conceder módulos.
+    // Antes qualquer visitante anônimo gravava permissões (escalação de privilégio).
+    const grantAuthHeader = req.headers.authorization || '';
+    const decodedGrantPost = verifyHmacJwt(grantAuthHeader.replace('Bearer ', '').trim());
+    res.setHeader('Content-Type', 'application/json');
+    if (!decodedGrantPost || !decodedGrantPost.email) {
+      res.statusCode = 401;
+      res.end(JSON.stringify({ sucesso: false, erro: 'Não autorizado. Token de sessão ausente, inválido ou expirado.' }));
+      return;
+    }
+    if (decodedGrantPost.perfil !== 'SUPERADMIN') {
+      res.statusCode = 403;
+      res.end(JSON.stringify({ sucesso: false, erro: 'Acesso negado: concessão de permissões exige perfil SUPERADMIN.' }));
+      return;
+    }
     parseRequestBody(body => {
       const db = loadDb();
       const { role, extraModuleIds, grantedBy, notes } = body;
@@ -2062,7 +2088,7 @@ const server = http.createServer((req, res) => {
       const cDV = String(calcularModulo11(chave43));
       const chaveAcesso44 = `${chave43}${cDV}`;
 
-      const digestValue = crypto.createHash('sha256').update(chaveAcesso44).digest('base64');
+      const _digestValue = crypto.createHash('sha256').update(chaveAcesso44).digest('base64');
       const protocoloAutorizacao = `1512600${Math.floor(100000000 + Math.random() * 900000000)}`;
 
       const db = loadDb();
@@ -4638,6 +4664,16 @@ ${xmlAssinado}
   }
 
   // 9. Servir Arquivos Estáticos SPA
+  // SEGURANÇA/HIGIENE: rotas /api/* sem handler devolvem 404 JSON claro.
+  // Antes o fallback do SPA respondia 200 com index.html, fazendo clientes
+  // automatizados interpretarem rota inexistente como sucesso.
+  if (pathname.startsWith('/api/')) {
+    res.setHeader('Content-Type', 'application/json');
+    res.statusCode = 404;
+    res.end(JSON.stringify({ sucesso: false, erro: `Rota de API não encontrada: ${req.method} ${pathname}` }));
+    return;
+  }
+
   let filePath = path.join(STATIC_DIR, pathname === '/' ? 'index.html' : pathname);
 
   fs.stat(filePath, (err, stats) => {

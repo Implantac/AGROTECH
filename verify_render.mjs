@@ -2,7 +2,6 @@ import { createServer } from 'vite';
 import React from 'react';
 import ReactDOMServer from 'react-dom/server';
 import fs from 'fs';
-import path from 'path';
 
 async function verifyAllModules() {
   console.log('Iniciando verificação de renderização de todos os módulos...');

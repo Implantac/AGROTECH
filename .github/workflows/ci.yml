@@ -43,6 +43,11 @@ jobs:
       - name: Build de producao
         run: npm run build
 
+      # Protecao contra a falha real da v0.1.1: build com chunks referenciados
+      # e ausentes (mistura de builds) quebrou o modulo Fiscal/LCDPR em producao.
+      - name: Verificar integridade dos assets do build
+        run: node scripts/check_build_integrity.cjs
+
       - name: Testes unitarios do Motor Agro (codigo de producao)
         run: npm run test:core
 

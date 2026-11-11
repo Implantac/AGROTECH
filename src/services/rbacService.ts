@@ -306,11 +306,30 @@ export function saveRoleGrants(grants: RoleGrantsMap): void {
 }
 
 /**
+ * Token de sessão atual (guardado pelo LoginScreen no login).
+ */
+function getSessionToken(): string {
+  try {
+    return (typeof window !== 'undefined' && sessionStorage) ? (sessionStorage.getItem('agtech_token') || '') : '';
+  } catch {
+    return '';
+  }
+}
+
+/**
  * Sincroniza a matriz de concessões com o backend persistente
  */
 export async function syncGrantsWithBackend(): Promise<RoleGrantsMap> {
   try {
-    const res = await fetch('/api/v1/rbac/grants');
+    // Sem sessão autenticada não há o que sincronizar: vai direto ao cache
+    // local (evita um 401 ruidoso no console na landing/demo).
+    const token = getSessionToken();
+    if (!token) return loadSavedRoleGrants();
+    // Envia o Bearer da sessão: o backend exige autenticação (401 sem token)
+    // e em caso de falha caímos no cache local como antes.
+    const res = await fetch('/api/v1/rbac/grants', {
+      headers: { Authorization: `Bearer ${token}` }
+    });
     if (res.ok) {
       const json = await res.json();
       if (json.grants && Object.keys(json.grants).length > 0) {
@@ -342,9 +361,17 @@ export async function updateRoleGrantsBySuperadmin(
   saveRoleGrants(currentGrants);
 
   try {
-    await fetch('/api/v1/rbac/grant', {
+    const token = getSessionToken();
+    if (!token) {
+      console.warn('[RBAC] Sem sessão autenticada: concessão mantida apenas no cache local.');
+      return currentGrants;
+    }
+    const resp = await fetch('/api/v1/rbac/grant', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${token}`
+      },
       body: JSON.stringify({
         role: targetRole,
         extraModuleIds,
@@ -352,6 +379,9 @@ export async function updateRoleGrantsBySuperadmin(
         notes
       })
     });
+    if (!resp.ok) {
+      console.warn(`[RBAC] Sincronização recusada pelo backend (HTTP ${resp.status}). Concessão mantida no cache local.`);
+    }
   } catch (err) {
     console.warn('[RBAC] Falha ao sincronizar concessão com API remota:', err);
   }
