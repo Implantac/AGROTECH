@@ -10,6 +10,7 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "test": "node scripts/run_e2e_suite.mjs",
+    "test:ui": "bash scripts/run_ui_regressions.sh",
     "test:ofx": "node scripts/test_ofx_e_cockpit_e2e.mjs",
     "test:safra_nr31_cbio": "node scripts/test_plano_safra_nr31_renovabio_e2e.mjs",
     "test:sefaz": "node scripts/test_real_sefaz_telemetry_hardening_e2e.mjs",
