@@ -1,3 +1,7 @@
+> **Atualização de produção:** após autorização expressa, as três estruturas preliminares foram aplicadas ao projeto Supabase de produção `qymsqhalzyeppamtvtjz`. O histórico remoto registra `20261112200130 agrotech_tenants_base`, `20261112200142 agrotech_lcdpr_base` e `20261112200148 agrotech_admin_global_preparacao`; esses identificadores diferem dos arquivos locais. Não reaplique os arquivos locais automaticamente: primeiro reconcilie o histórico de migrações. Esta nota prevalece sobre referências antigas abaixo a migrações não aplicadas. Backup e recuperação não foram confirmados.
+>
+> RLS foi observada como habilitada nas quatro tabelas, mas Auth/JWT, isolamento real entre tenants e fluxos de usuário não foram testados. Embora a rota serverless de escrita esteja bloqueada, o PostgREST concede INSERT e UPDATE em colunas fiscais a usuários autenticados que satisfaçam as políticas de proprietário/gestor. Não provisionar vínculos nem dados reais antes de validar acesso e auditoria. A integração continua incompleta.
+
 # Preparação de implantação: Vercel e Supabase
 
 ## Situação

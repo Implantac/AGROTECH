@@ -2,7 +2,7 @@
 
 ## Estado
 
-O administrador global solicitado ainda **não existe**. A migração `20261111000200_admin_global_preparacao.sql` é experimental e não foi aplicada remotamente. Ela só cria um registro privado, inicialmente vazio, com novos registros inativos por padrão. Mesmo se um registro for ativado manualmente, ele **não concede acesso algum**: não altera políticas dos tenants, não cria contas, nem oferece funções de leitura, autenticação ou administração. Não há auditoria implementada para esse registro.
+O administrador global solicitado ainda **não existe**. A estrutura equivalente à migração experimental `20261111000200_admin_global_preparacao.sql` foi aplicada em produção após autorização expressa; no histórico remoto está registrada como `20261112200148 agrotech_admin_global_preparacao`. Não reaplicar o arquivo local sem reconciliar os históricos. Ela só cria um registro privado, inicialmente vazio, com novos registros inativos por padrão. Mesmo se um registro for ativado manualmente, ele **não concede acesso algum**: não altera políticas dos tenants, não cria contas, nem oferece funções de leitura, autenticação ou administração. Não há auditoria implementada para esse registro.
 
 ## Acesso previsto e limites
 
