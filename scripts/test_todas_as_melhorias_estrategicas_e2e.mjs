@@ -103,10 +103,10 @@ async function runTests() {
   assert.strictEqual(resOee.data.metricasOperacionais.consumoDieselLitrosPorHa, 3.0, 'Consumo deve ser 3.00 L/ha');
 
   const resManut = await makeRequest('GET', '/api/v1/frota/manutencao/gatilhos-preditivos');
-  assert.strictEqual(resManut.status, 200);
-  assert.ok(typeof resManut.data.totalMaquinasAvaliadas === 'number');
+  assert.strictEqual(resManut.status, 503);
+  assert.strictEqual(resManut.data.sucesso, false);
   console.log('  ✅ OEE Global calculado:', resOee.data.oeeGlobalPercentual, '% | Diesel:', resOee.data.metricasOperacionais.consumoDieselLitrosPorHa, 'L/ha');
-  console.log('  ✅ Sistema de Manutenção Preditiva CAN Bus verificado.');
+  console.log('  ✅ Manutenção preditiva indisponível durante revisão de segurança.');
 
   // 4. MELHORIA 4: Passaporte Digital do Grão & Rastreabilidade de Lote com QR Code
   console.log('\n[4/4] Testando Rastreabilidade Digital de Lote e Emissão de Passaporte EUDR...');

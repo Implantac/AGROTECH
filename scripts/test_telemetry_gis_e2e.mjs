@@ -101,11 +101,7 @@ async function runTests() {
     }
   });
 
-  assert(resIngest.status === 200, 'Ingestão de telemetria retornou HTTP 200');
-  assert(resIngest.body.maquina.rpmMotor === 2012, 'RPM da máquina persistido');
-  assert(resIngest.body.maquina.temperaturaC === 108, 'Temperatura do líquido persistida (108°C)');
-  assert(resIngest.body.maquina.consumoLh === 29.6, 'Consumo instantâneo persistido (29.6 L/h)');
-  assert(resIngest.body.alertasGerados.length >= 2, `Alertas gerados com sucesso: ${resIngest.body.alertasGerados.map(a => a.codigo).join(', ')}`);
+  assert(resIngest.status === 503 && resIngest.body.sucesso === false, 'Ingestão global bloqueada preventivamente');
 
   // TESTE 3: Ingestão de CAR e Geometria PostGIS
   console.log('\n--- 3. Ingestão de CAR (Cadastro Ambiental Rural) ---');
@@ -141,12 +137,9 @@ async function runTests() {
   // TESTE 4: Consulta Espacial PostGIS por Raio e Proximidade de Frota
   console.log('\n--- 4. Consulta Espacial PostGIS & Proximidade ---');
   const resSpatial = await makeRequest('GET', '/api/v1/gis/spatial-query?lat=-12.5512&lng=-55.7098&radiusKm=20');
-  assert(resSpatial.status === 200, 'Consulta espacial retornou HTTP 200');
-  assert(resSpatial.body.resumoEspacial.totalTalhoesNoRaio >= 1, `Talhões encontrados no raio de 20 km: ${resSpatial.body.resumoEspacial.totalTalhoesNoRaio}`);
-  assert(resSpatial.body.resumoEspacial.maquinasNoRaio >= 1, `Máquinas conectadas na zona de operação: ${resSpatial.body.resumoEspacial.maquinasNoRaio}`);
-  assert(resSpatial.body.frota[0].distanciaKm >= 0, `Distância calculada da máquina mais próxima: ${resSpatial.body.frota[0].distanciaKm} km`);
+  assert(resSpatial.status === 503 && resSpatial.body.sucesso === false, 'Consulta espacial global bloqueada preventivamente');
 
-  console.log('\n🌟 TODOS OS TESTES DE TELEMETRIA CAN BUS E GIS ESPACIAL PASSARAM COM 100% DE SUCESSO!\n');
+  console.log('\n🌟 DECODIFICAÇÃO CAN, CAR E BLOQUEIOS PREVENTIVOS VERIFICADOS.\n');
 }
 
 runTests().catch(err => {

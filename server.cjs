@@ -1114,6 +1114,23 @@ const server = http.createServer((req, res) => {
   const parsedUrl = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
   const pathname = parsedUrl.pathname;
 
+  // Contenção temporária: essas rotas usam dados ou buffer globais sem isolamento
+  // confiável por tenant. Negar para todos os usuários e métodos até revisão completa.
+  const rotasFrotaBloqueadas = new Set([
+    '/api/v1/frota',
+    '/api/v1/frota/manutencao/gatilhos-preditivos',
+    '/api/v1/erp/telemetria/ingest',
+    '/api/v1/gis/spatial-query',
+    '/api/v1/telemetria/iot/buffer',
+    '/api/v1/telemetria/iot/status',
+    '/api/v1/telemetria/stream'
+  ]);
+  if (rotasFrotaBloqueadas.has(pathname)) {
+    res.writeHead(503, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+    res.end(JSON.stringify({ sucesso: false, erro: 'Serviço temporariamente indisponível por revisão de segurança.' }));
+    return;
+  }
+
   // Helper para ler corpo da requisição POST
   function parseRequestBody(callback) {
     let body = '';
@@ -2377,14 +2394,6 @@ ${xmlAssinado}
     res.setHeader('Content-Type', 'application/json');
     res.statusCode = 200;
     res.end(JSON.stringify(telemetryEngine.getStatus()));
-    return;
-  }
-
-  // Bloqueio preventivo: o modelo de frota atual não garante isolamento por tenant.
-  // Não abrir SSE nem consultar o banco até autenticação, autorização e isolamento serem implementados e testados.
-  if (pathname === '/api/v1/telemetria/stream') {
-    res.writeHead(503, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
-    res.end(JSON.stringify({ sucesso: false, erro: 'Streaming de telemetria temporariamente indisponível.' }));
     return;
   }
 

@@ -10,7 +10,7 @@ Na conexão Supabase disponível não havia projeto identificado como AGROTECH. 
 
 1. `server.cjs` inicia processos HTTP e abre portas, com segundo listener; isso não é automaticamente uma função Vercel. Requer adaptação para handler serverless ou serviço externo apropriado, sem portas persistentes, com rotas testadas.
 2. `loadDb` e `saveDb` em `server.cjs` leem e gravam JSON local síncrono. O filesystem de funções é efêmero e não serve como banco compartilhado e durável. Configurar `DATABASE_URL` não converte essas operações para PostgreSQL: o `dbAdapter` inicializa separadamente.
-3. O bloqueio 503 do stream é apenas uma contenção. Outras rotas como `GET /api/v1/frota` não estão prontas para exposição com dados reais. A visibilidade dos módulos na interface não é autorização de backend.
+3. Os bloqueios 503 do stream e de outras rotas de frota são apenas contenção; outras rotas não foram auditadas e não estão prontas para exposição com dados reais. A visibilidade dos módulos na interface não é autorização de backend.
 4. As migrações existentes devem ser auditadas: a existência dos arquivos não prova aplicação no Supabase, compatibilidade, isolamento nem políticas RLS. Não aplicá-las automaticamente em um banco existente.
 5. O produto possui fluxos demonstrativos. Fiscal, crédito e telemetria não estão homologados para uso real ou conformidade apenas por estarem na nuvem.
 

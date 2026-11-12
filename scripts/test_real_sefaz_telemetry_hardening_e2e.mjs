@@ -1,6 +1,7 @@
 import http from 'http';
 import assert from 'assert';
 import crypto from 'crypto';
+import fs from 'fs';
 
 const PORT = 3000;
 const BASE_URL = `http://127.0.0.1:${PORT}`;
@@ -135,8 +136,8 @@ async function runTests() {
     modelo: 'Trator Invasor'
   }, { Authorization: `Bearer ${tokenTenantA}` });
 
-  assert.strictEqual(resIdorFrota.status, 403, 'Acesso cruzado a frota de outro tenant deve retornar 403');
-  assert.ok(resIdorFrota.data.erro.includes('IDOR interceptado'), 'Resposta deve indicar bloqueio de IDOR');
+  assert.strictEqual(resIdorFrota.status, 503, 'Rota de frota está bloqueada para todos');
+  assert.strictEqual(resIdorFrota.data.sucesso, false);
 
   const resIdorEstoque = await makeRequest('POST', '/api/v1/estoque', {
     codigo: 'INSUMO-B-99',
@@ -146,47 +147,17 @@ async function runTests() {
 
   assert.strictEqual(resIdorEstoque.status, 403, 'Acesso cruzado a estoque de outro tenant deve retornar 403');
   assert.ok(resIdorEstoque.data.erro.includes('IDOR interceptado'), 'Resposta deve indicar bloqueio de IDOR');
-  console.log('  ✅ Todas as tentativas de IDOR foram interceptadas e bloqueadas com HTTP 403.');
+  console.log('  ✅ Talhão e estoque rejeitados com 403; rota de frota bloqueada com 503.');
 
-  // TEST 5: Motor de Ingestão de Telemetria IoT & Fila Store-and-Forward
-  console.log('\n[5/5] Testando Ingestão de Telemetria IoT e Fila Store-and-Forward...');
+  // Ingestão global e status ficam bloqueados, inclusive para administrador.
+  console.log('\n[5/8] Testando bloqueio do buffer de telemetria...');
   const tokenAdminSefaz = await loginAdmin();
   const resTelemetria = await makeRequest('POST', '/api/v1/telemetria/iot/buffer', {
-    frames: [
-      {
-        machineId: 'COLH-CASE-9250',
-        rpm: 2100,
-        coolantTempC: 89,
-        oilPressureBar: 3.6,
-        fuelRateLh: 32.1,
-        horimeterHours: 1420.5,
-        latitude: -12.551,
-        longitude: -55.709
-      },
-      {
-        machineId: 'TRAT-JD-8400R',
-        rpm: 2450, // RPM acima do limite
-        coolantTempC: 109, // Superaquecimento
-        oilPressureBar: 1.4, // Pressão crítica
-        fuelRateLh: 45.0,
-        horimeterHours: 890.2,
-        latitude: -12.553,
-        longitude: -55.712
-      }
-    ]
+    frames: [{machineId: 'TRAT-TESTE', tenantId: 'tenant-fazenda-b'}]
   }, { Authorization: `Bearer ${tokenAdminSefaz}` });
-
-  assert.strictEqual(resTelemetria.status, 200, 'Ingestão em lote deve retornar 200');
-  assert.strictEqual(resTelemetria.data.totalProcessados, 2, 'Dois pacotes devem ser processados');
-  assert.strictEqual(resTelemetria.data.alertasGerados.length, 1, 'Trator 2 deve gerar alertas');
-  assert.ok(resTelemetria.data.alertasGerados[0].alerts.includes('ALERTA_SUPERAQUECIMENTO_MOTOR'), 'Deve alertar superaquecimento');
-
-  const resStatus = await makeRequest('GET', '/api/v1/telemetria/iot/status');
-  assert.strictEqual(resStatus.status, 200, 'Status deve retornar 200');
-  assert.strictEqual(resStatus.data.status, 'OPERACIONAL');
-  assert.strictEqual(resStatus.data.modo, 'STORE_AND_FORWARD_IOT_GATEWAY');
-  assert.ok(resStatus.data.bufferTamanho >= 2, 'Buffer ativo deve conter os pacotes ingeridos');
-  console.log('  ✅ Telemetria IoT ingerida com sucesso, alertas de motor disparados e buffer operacional.');
+  assert.strictEqual(resTelemetria.status, 503);
+  assert.strictEqual((await makeRequest('GET', '/api/v1/telemetria/iot/status')).status, 503);
+  console.log('  ✅ Buffer e status indisponíveis durante revisão de segurança.');
 
   // TEST 6: Emissão em Contingência Fiscal EPEC (tpEvento 110140)
   console.log('\n[6/8] Testando contingência fiscal EPEC (SEFAZ Nacional)...');
@@ -226,19 +197,31 @@ async function runTests() {
   assert.ok(linhasBlocoK.some(l => l.startsWith('|K990|')), 'Deve conter encerramento do bloco (|K990|)');
   console.log('  ✅ SPED Bloco K gerado e em conformidade com o Guia Prático da EFD-ICMS/IPI.');
 
-  // Bloqueio preventivo se aplica mesmo a credenciais válidas e a todos os tenants.
-  console.log('\n[8/8] Testando bloqueio preventivo do streaming...');
+  // Teste de contenção, não de isolamento implementado: nenhum acesso é liberado.
+  console.log('\n[8/8] Testando bloqueio das rotas globais de frota...');
   const token = await loginAdmin();
-  for (const headers of [{}, {Authorization: 'Bearer invalido'}, {Authorization: `Bearer ${token}`}]) {
-    for (const path of ['/api/v1/telemetria/stream', '/api/v1/telemetria/stream?tenantId=outra-fazenda']) {
-      const response = await makeRequest('GET', path, null, headers);
-      assert.strictEqual(response.status, 503);
-      assert.strictEqual(response.data.sucesso, false);
-      assert.ok(!response.raw.includes('frotaAtiva') && !response.raw.includes('posicaoGps'));
-      assert.match(response.headers['cache-control'], /no-store/);
+  const tokenTenantB = generateMockJwt({id:'user-b', perfil:'PRODUTOR', tenantId:'tenant-fazenda-b'});
+  const files = ['data/agtech_db.json', 'data/telemetry_buffer.json'];
+  const digest = file => fs.existsSync(file) ? crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex') : null;
+  const before = files.map(digest);
+  const paths = ['/api/v1/frota', '/api/v1/frota/manutencao/gatilhos-preditivos',
+    '/api/v1/erp/telemetria/ingest', '/api/v1/gis/spatial-query',
+    '/api/v1/telemetria/iot/buffer', '/api/v1/telemetria/iot/status', '/api/v1/telemetria/stream'];
+  for (const headers of [{}, {Authorization:'Bearer invalido'}, {Authorization:`Bearer ${token}`},
+    {Authorization:`Bearer ${tokenTenantA}`}, {Authorization:`Bearer ${tokenTenantB}`}]) {
+    for (const endpoint of paths) {
+      for (const method of ['GET','POST','PUT','DELETE']) {
+        const body = method === 'GET' ? null : {tenantId:'tenant-fazenda-b',tag:'TRAT-B-01',frames:[{tenantId:'tenant-fazenda-b',machineId:'TRAT-B-01'}]};
+        const response = await makeRequest(method, `${endpoint}?tenantId=tenant-fazenda-b`, body, headers);
+        assert.strictEqual(response.status, 503, `${method} ${endpoint}`);
+        assert.strictEqual(response.data.sucesso, false);
+        assert.match(response.headers['cache-control'], /no-store/);
+        assert.ok(!response.raw.includes('frotaAtiva') && !response.raw.includes('posicaoGps') && !response.raw.includes('TRAT-B-01'));
+      }
     }
   }
-  console.log('  ✅ Stream bloqueado sem dados de frota, inclusive com token válido.');
+  assert.deepStrictEqual(files.map(digest), before, 'Requisições bloqueadas não podem modificar banco ou buffer');
+  console.log('  ✅ Rotas indisponíveis para anônimos, tokens inválidos, admin e tenants A/B, sem alteração dos arquivos.');
 
   console.log('\n🎉 ========================================================');
   console.log('🎉 TODOS OS TESTES DE REFORÇO FISCAL, IDOR E IoT PASSARAM!');
