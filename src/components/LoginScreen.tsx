@@ -45,6 +45,10 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
   const [loading, setLoading] = useState(false);
   const [autenticandoBiometria, setAutenticandoBiometria] = useState(false);
   const [erroLogin, setErroLogin] = useState<string | null>(null);
+  const [tokenTroca, setTokenTroca] = useState<string | null>(null);
+  const [novaSenha, setNovaSenha] = useState('');
+  const [confirmacaoSenha, setConfirmacaoSenha] = useState('');
+  const [avisoTroca, setAvisoTroca] = useState<string | null>(null);
 
   // --- MODO DEMONSTRACAO (DESLIGADO POR PADRAO) ---
   // O modo demo permite pular a autenticacao para apresentacoes e treinamentos.
@@ -126,7 +130,13 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
       });
       const data = await resp.json();
 
-      if (resp.ok && data.sucesso) {
+      if (resp.ok && data.sucesso && data.trocaDeSenhaObrigatoria && typeof data.token === 'string' && data.token) {
+        sessionStorage.removeItem('agtech_token');
+        setTokenTroca(data.token);
+        setAvisoTroca(null);
+        return;
+      }
+      if (resp.ok && data.sucesso && typeof data.token === 'string' && data.token) {
         if (data.token) {
           sessionStorage.setItem('agtech_token', data.token);
         }
@@ -146,6 +156,29 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
     } finally {
       setLoading(false);
     }
+  };
+
+  const handleTrocaSenha = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setErroLogin(null);
+    if (novaSenha.length < 8 || !novaSenha.trim()) { setErroLogin('A nova senha deve ter pelo menos 8 caracteres.'); return; }
+    if (novaSenha !== confirmacaoSenha) { setErroLogin('As senhas não coincidem.'); return; }
+    setLoading(true);
+    try {
+      const res = await fetch('/api/v1/auth/trocar-senha', {
+        method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tokenTroca}` },
+        body: JSON.stringify({ senhaAtual: password, novaSenha })
+      });
+      const data = await res.json();
+      if (!res.ok || !data.sucesso) { setErroLogin(data.erro || 'Não foi possível alterar a senha.'); return; }
+      setTokenTroca(null);
+      setPassword('');
+      setNovaSenha('');
+      setConfirmacaoSenha('');
+      setAvisoTroca('Senha alterada. Entre novamente com a nova senha.');
+    } catch {
+      setErroLogin('Não foi possível conectar ao servidor. A troca não foi confirmada.');
+    } finally { setLoading(false); }
   };
 
   const handleSelectDemoProfile = (p: typeof perfisDemo[0]) => {
@@ -300,7 +333,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
               <div>
                 <h3 className="text-2xl font-black text-slate-900 tracking-tight">Acessar Cockpit da Fazenda</h3>
                 <p className="text-xs text-slate-600 mt-1.5 font-medium">
-                  Digite suas credenciais de acesso ou selecione um perfil de demonstração instantâneo.
+                  Digite seu e-mail e senha para acessar.
                 </p>
               </div>
 
@@ -311,8 +344,10 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                 </div>
               )}
 
+              {avisoTroca && <p role="status" className="p-3 rounded-xl bg-emerald-50 text-emerald-900 text-sm">{avisoTroca}</p>}
+
               {/* Perfis Rápidos de Demonstração - somente com VITE_DEMO_MODE=true */}
-              {DEMO_MODE && (
+              {DEMO_MODE && !tokenTroca && (
               <div className="space-y-2.5">
                 <div className="flex items-center justify-between">
                   <span className="text-xs uppercase tracking-wider font-extrabold text-slate-700 font-mono">
@@ -348,7 +383,17 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
               )}
 
               {/* Formulário Tradicional */}
-              <form onSubmit={handleSubmit} className="space-y-4 pt-4 border-t border-slate-300">
+              {tokenTroca ? (
+                <form onSubmit={handleTrocaSenha} className="space-y-4 pt-4 border-t border-slate-300">
+                  <p role="status" className="text-sm font-bold text-slate-800">Troca obrigatória: defina uma nova senha para continuar.</p>
+                  <div><label htmlFor="nova-senha" className="text-sm font-bold block">Nova senha</label>
+                    <input id="nova-senha" type="password" autoComplete="new-password" minLength={8} required value={novaSenha} onChange={e => setNovaSenha(e.target.value)} className="w-full rounded-xl border border-slate-300 p-3 text-sm" /></div>
+                  <div><label htmlFor="confirmar-senha" className="text-sm font-bold block">Confirme a nova senha</label>
+                    <input id="confirmar-senha" type="password" autoComplete="new-password" minLength={8} required value={confirmacaoSenha} onChange={e => setConfirmacaoSenha(e.target.value)} className="w-full rounded-xl border border-slate-300 p-3 text-sm" /></div>
+                  <button type="submit" disabled={loading} className="w-full rounded-xl bg-emerald-700 p-3 text-sm font-bold text-white disabled:opacity-60">Alterar senha</button>
+                  <button type="button" onClick={() => { setTokenTroca(null); setPassword(''); setNovaSenha(''); setConfirmacaoSenha(''); setErroLogin(null); }} className="text-sm font-bold text-slate-700 underline">Cancelar e voltar ao login</button>
+                </form>
+              ) : <form onSubmit={handleSubmit} className="space-y-4 pt-4 border-t border-slate-300">
                 <div>
                   <label className="text-xs text-slate-800 font-bold block mb-1.5">
                     E-mail Institucional ou CPF do Produtor
@@ -423,7 +468,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                   className="w-full py-3.5 bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold rounded-xl text-xs shadow-md transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
                 >
                   {loading ? (
-                    <span>Autenticando na SEFAZ e Banco...</span>
+                    <span>Autenticando...</span>
                   ) : (
                     <>
                       <span>Entrar no Cockpit da Fazenda</span>
@@ -431,7 +476,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                     </>
                   )}
                 </button>
-              </form>
+              </form>}
             </div>
 
             <div className="pt-4 text-center text-xs text-slate-600 font-medium border-t border-slate-200">

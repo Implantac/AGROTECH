@@ -87,15 +87,15 @@ const JWT_SECRET = resolveJwtSecret();
 // 9.5.1 no servidor, 4.3 no mock do Vite e 0.0.0 no package.json.
 const APP_VERSION = require('./package.json').version;
 
-function createHmacJwt(payload) {
+function createHmacJwt(payload, durationSeconds = 7 * 24 * 3600) {
   const header = Buffer.from(JSON.stringify({ alg: 'HS256', typ: 'JWT' })).toString('base64url');
-  const exp = Math.floor(Date.now() / 1000) + (7 * 24 * 3600); // 7 dias
+  const exp = Math.floor(Date.now() / 1000) + durationSeconds;
   const body = Buffer.from(JSON.stringify({ ...payload, exp, iat: Math.floor(Date.now() / 1000) })).toString('base64url');
   const signature = crypto.createHmac('sha256', JWT_SECRET).update(`${header}.${body}`).digest('base64url');
   return `${header}.${body}.${signature}`;
 }
 
-function verifyHmacJwt(token) {
+function verifyHmacJwt(token, allowPasswordChange = false) {
   try {
     if (!token || !token.includes('.')) return null;
     const parts = token.split('.');
@@ -111,7 +111,8 @@ function verifyHmacJwt(token) {
     }
     
     const data = JSON.parse(Buffer.from(body, 'base64url').toString('utf8'));
-    if (data.exp && data.exp < Math.floor(Date.now() / 1000)) return null;
+    if (data.exp && data.exp <= Math.floor(Date.now() / 1000)) return null;
+    if (data.purpose && !(allowPasswordChange && data.purpose === 'troca_senha')) return null;
     return data;
   } catch {
     return null;
@@ -1305,12 +1306,9 @@ const server = http.createServer((req, res) => {
 
 
       const tenantId = user.tenantId || (db.fazendas[0] ? db.fazendas[0].id : 'tenant-default');
-      const token = createHmacJwt({
-        id: user.id,
-        email: user.email,
-        perfil: user.perfil,
-        tenantId
-      });
+      const token = user.senhaProvisoria
+        ? createHmacJwt({ id: user.id, email: user.email, purpose: 'troca_senha' }, 10 * 60)
+        : createHmacJwt({ id: user.id, email: user.email, perfil: user.perfil, tenantId });
 
       res.statusCode = 200;
       res.end(JSON.stringify({
@@ -1343,7 +1341,7 @@ const server = http.createServer((req, res) => {
       const db = loadDb();
       const authHeader = req.headers.authorization || '';
       const token = authHeader.replace('Bearer ', '').trim();
-      const decoded = verifyHmacJwt(token);
+      const decoded = verifyHmacJwt(token, true);
 
       if (!decoded || !decoded.email) {
         res.statusCode = 401;
@@ -1352,7 +1350,7 @@ const server = http.createServer((req, res) => {
       }
 
       const { senhaAtual, novaSenha } = body || {};
-      if (typeof novaSenha !== 'string' || novaSenha.length < 8) {
+      if (typeof novaSenha !== 'string' || novaSenha.length < 8 || !novaSenha.trim()) {
         res.statusCode = 400;
         res.end(JSON.stringify({ sucesso: false, erro: 'A nova senha deve possuir no mínimo 8 caracteres.' }));
         return;
@@ -1365,16 +1363,31 @@ const server = http.createServer((req, res) => {
         return;
       }
 
+      if (decoded.purpose === 'troca_senha' && !user.senhaProvisoria) {
+        res.statusCode = 401;
+        res.end(JSON.stringify({ sucesso: false, erro: 'Token de troca já utilizado.' }));
+        return;
+      }
+
       if (typeof senhaAtual !== 'string' || !verifyPassword(senhaAtual, user.senhaHash)) {
         res.statusCode = 401;
         res.end(JSON.stringify({ sucesso: false, erro: 'Senha atual incorreta ou ausente.' }));
         return;
       }
 
+      if (verifyPassword(novaSenha, user.senhaHash)) {
+        res.statusCode = 400;
+        res.end(JSON.stringify({ sucesso: false, erro: 'A nova senha deve ser diferente da atual.' }));
+        return;
+      }
       user.senhaHash = hashPassword(novaSenha);
       user.senhaProvisoria = false;
       user.senhaAlteradaEm = new Date().toISOString();
-      saveDb(db);
+      if (!saveDb(db)) {
+        res.statusCode = 500;
+        res.end(JSON.stringify({ sucesso: false, erro: 'Não foi possível salvar a nova senha.' }));
+        return;
+      }
 
       res.statusCode = 200;
       res.end(JSON.stringify({
