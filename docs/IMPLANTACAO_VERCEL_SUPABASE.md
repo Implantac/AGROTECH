@@ -39,7 +39,7 @@ O adaptador lista arquivos locais, mas não consulta o histórico de migrações
 
 ## Fronteira provisória da API na Vercel
 
-`vercel.json` encaminha `/api` e subcaminhos ao handler `api/indisponivel.js`, que responde 503 JSON sem cache para todos os métodos. Esse bloqueio é temporário e não usa `server.cjs`, banco, autenticação ou dados reais. A configuração afeta a implantação Vercel; o servidor Node local continua independente. O teste `node scripts/test_vercel_api_guard.mjs` verifica o handler e a configuração, mas não prova o roteamento nem a proteção em infraestrutura Vercel: testar uma prévia antes de considerar a fronteira efetiva. Não liberar rotas até implementar autenticação, persistência e isolamento testados. A aplicação continua incompleta e não está pronta para produção.
+`vercel.json` encaminha `/api` e subcaminhos ao handler `api/indisponivel.js`, exceto a rota experimental fiscal detalhada abaixo; ela também está desativada por padrão. O bloqueio genérico responde 503 JSON sem cache para todos os métodos. Esse bloqueio é temporário e não usa `server.cjs`, banco, autenticação ou dados reais. A configuração afeta a implantação Vercel; o servidor Node local continua independente. O teste `node scripts/test_vercel_api_guard.mjs` verifica o handler e a configuração, mas não prova o roteamento nem a proteção em infraestrutura Vercel: testar uma prévia antes de considerar a fronteira efetiva. Não liberar rotas até implementar autenticação, persistência e isolamento testados. A aplicação continua incompleta e não está pronta para produção.
 
 ## Fundação de tenants — preparada, não aplicada
 
@@ -64,3 +64,9 @@ O teste `node scripts/test_supabase_fiscal_rls.cjs` exercita a migração em PGl
 ## Serviço fiscal preparado — ainda sem rota
 
 `src/services/supabaseFiscal.mjs` implementa listagem limitada a 100 registros e criação de lançamentos para integração futura, usando somente token do usuário e chave publicável; valida vínculo, papel, dados e resposta, e conserva RLS na chamada PostgREST. `haMais` indica resultado truncado: paginação ainda não foi implementada. Falhas de rede após envio de escrita podem deixar resultado indeterminado; não repetir automaticamente: falta idempotência e reconciliação. Não há ligação a interface, rota, Supabase real ou geração fiscal. Testes `node scripts/test_supabase_fiscal_service.mjs` usam respostas simuladas, sem comprovar RLS real. APIs permanecem bloqueadas e dados reais não devem ser enviados.
+
+## Integração HTTP fiscal experimental
+
+A rota serverless `GET /api/v1/fiscal/lancamentos?tenant_id=...` foi ligada ao serviço de leitura fiscal e valida token, vínculo e papel por meio do serviço preparado. Por desenho, ela retorna 503 em produção, mesmo se a flag for ativada; em preview também permanece desativada por padrão. A ativação excepcional exige `VERCEL_ENV=preview`, `AGROTECH_FISCAL_PREVIEW=1`, `SUPABASE_URL` e `SUPABASE_PUBLISHABLE_KEY` e somente deve ocorrer com Supabase de desenvolvimento validado, RLS testada com JWT real e sem dados reais. Não foi configurada nenhuma variável nem ativada nenhuma rota. Escritas HTTP são bloqueadas; ainda faltam idempotência, auditoria, paginação e integração da interface.
+
+`node scripts/test_fiscal_preview_http.mjs` verifica a cadeia HTTP local com Supabase simulado, proteção por padrão inclusive em produção, sanitização e POST negado. Não comprova o roteamento ou proteção de prévia na Vercel, nem autenticação e RLS com Supabase remoto. Não libera produção.

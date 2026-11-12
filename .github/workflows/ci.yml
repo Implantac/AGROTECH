@@ -63,6 +63,9 @@ jobs:
       - name: Verificar isolamento RLS em PostgreSQL de teste
         run: node scripts/test_supabase_tenant_rls.cjs
 
+      - name: Verificar integracao HTTP fiscal protegida
+        run: node scripts/test_fiscal_preview_http.mjs
+
       - name: Verificar servico fiscal Supabase simulado
         run: node scripts/test_supabase_fiscal_service.mjs
 

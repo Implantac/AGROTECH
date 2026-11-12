@@ -1,5 +1,6 @@
 {
   "rewrites": [
+    { "source": "/api/v1/fiscal/lancamentos", "destination": "/api/fiscal-preview" },
     { "source": "/api/:path*", "destination": "/api/indisponivel" }
   ]
 }

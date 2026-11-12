@@ -1,4 +1,4 @@
-// Camada preparatória, ainda sem ligação a rotas ou interface de produção.
+// Camada preparatória; integrada somente a rota de prévia desativada por padrão.
 // O token do próprio usuário é usado no PostgREST para manter a RLS ativa.
 import { createSupabaseIdentity, IdentityError } from './supabaseIdentity.mjs';
 const READ_ROLES = ['proprietario', 'gestor', 'contador'];
