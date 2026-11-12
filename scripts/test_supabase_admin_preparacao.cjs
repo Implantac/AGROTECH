@@ -11,7 +11,7 @@ async function main() {
   await db.exec(`CREATE ROLE anon NOLOGIN; CREATE ROLE authenticated NOLOGIN; CREATE SCHEMA auth; CREATE TABLE auth.users(id uuid PRIMARY KEY);
   CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $$ SELECT NULLIF(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
   GRANT USAGE ON SCHEMA auth TO authenticated, anon; GRANT EXECUTE ON FUNCTION auth.uid() TO authenticated, anon;`);
-  for (const file of ['20261111000000_tenants_base.sql','20261111000200_admin_global_preparacao.sql'])
+  for (const file of ['20261112200130_agrotech_tenants_base.sql','20261112200148_agrotech_admin_global_preparacao.sql'])
    await db.exec(fs.readFileSync(path.join(__dirname,'../supabase/migrations',file),'utf8'));
   assert.equal((await db.query('SELECT user_id FROM agrotech_privado.administradores_globais')).rows.length,0);
   await db.query('INSERT INTO auth.users(id) VALUES ($1),($2)',[user,other]);

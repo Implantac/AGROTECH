@@ -21,8 +21,8 @@ async function main() {
       $$ SELECT NULLIF(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
       GRANT USAGE ON SCHEMA auth TO authenticated, anon;
       GRANT EXECUTE ON FUNCTION auth.uid() TO authenticated, anon;`);
-    await db.exec(migration('20261111000000_tenants_base.sql'));
-    await db.exec(migration('20261111000100_lcdpr_lancamentos_base.sql'));
+    await db.exec(migration('20261112200130_agrotech_tenants_base.sql'));
+    await db.exec(migration('20261112200142_agrotech_lcdpr_base.sql'));
     for (const id of [gestorA, contadorA, gestorB, operadorA, estranho]) await db.query('INSERT INTO auth.users (id) VALUES ($1)', [id]);
     await db.query('INSERT INTO public.agrotech_tenants(id,nome) VALUES ($1,$2),($3,$4)', [a,'A',b,'B']);
     for (const [tenant,user,role] of [[a,gestorA,'gestor'],[a,contadorA,'contador'],[a,operadorA,'operador'],[b,gestorB,'gestor']])

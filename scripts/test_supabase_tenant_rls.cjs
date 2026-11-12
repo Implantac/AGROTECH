@@ -20,7 +20,7 @@ async function main() {
       $$ SELECT NULLIF(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
       GRANT USAGE ON SCHEMA auth TO authenticated, anon;
       GRANT EXECUTE ON FUNCTION auth.uid() TO authenticated, anon;`);
-    const migration = fs.readFileSync(path.join(__dirname, '../supabase/migrations/20261111000000_tenants_base.sql'), 'utf8');
+    const migration = fs.readFileSync(path.join(__dirname, '../supabase/migrations/20261112200130_agrotech_tenants_base.sql'), 'utf8');
     await db.exec(migration);
     await db.query('INSERT INTO auth.users(id) VALUES ($1), ($2), ($3)', [userA, userB, userC]);
     await db.query('INSERT INTO public.agrotech_tenants(id,nome) VALUES ($1,$2),($3,$4)', [tenantA,'Fazenda A',tenantB,'Fazenda B']);
