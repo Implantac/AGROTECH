@@ -87,6 +87,9 @@ jobs:
       - name: Instalar Chromium para testes de interface
         run: npx playwright install --with-deps chromium
 
+      - name: Testar consulta fiscal experimental na interface
+        run: node scripts/test_fiscal_consulta_ui.mjs
+
       - name: Regressoes de interface dos modulos prioritarios
         run: npm run test:ui
 
