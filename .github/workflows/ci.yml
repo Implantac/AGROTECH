@@ -60,6 +60,9 @@ jobs:
       - name: Verificar identidade Supabase e autorizacao simuladas
         run: node scripts/test_supabase_identity.mjs
 
+      - name: Verificar preparacao isolada de administrador global
+        run: node scripts/test_supabase_admin_preparacao.cjs
+
       - name: Verificar isolamento RLS em PostgreSQL de teste
         run: node scripts/test_supabase_tenant_rls.cjs
 
