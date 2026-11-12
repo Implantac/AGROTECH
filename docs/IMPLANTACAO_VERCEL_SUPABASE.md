@@ -50,3 +50,9 @@ O teste `node scripts/test_supabase_tenant_rls.cjs` executa a migração em PGli
 ## Dependências e CI
 
 O lockfile atualiza `body-parser` 2.3.0 para 2.4.0 e `qs` 6.16.0 para 6.17.1, corrigindo alertas GHSA-27r3-jxmh-p828 e GHSA-6pq8-jhm2-2vcw conhecidos à data da análise. `npm audit` é uma fotografia da base de avisos e não comprova ausência de falhas. O CI usa `npm ci` sem fallback para `npm install` e falha para alertas de severidade alta ou crítica; moderados devem ser triados separadamente. Atualizações futuras exigem testes e revisão.
+
+## Estrutura fiscal inicial — preparada, não integrada
+
+A migração `20261111000100_lcdpr_lancamentos_base.sql` cria lançamentos preliminares com vínculo a tenant e autor, data, descrição, tipo e valores inteiros em centavos. A leitura é limitada a proprietário, gestor ou contador da fazenda; criação e edição a proprietário ou gestor. O autor e a fazenda não podem ser alterados pelo cliente, e não é concedida exclusão. Essas permissões são uma proposta técnica para teste, não uma política de negócio aprovada. Ainda não há trilha de auditoria, fluxo de correção, fechamento, conciliação OFX, validação fiscal ou geração de LCDPR. Não gravar dados reais.
+
+O teste `node scripts/test_supabase_fiscal_rls.cjs` exercita a migração em PGlite e identidades simuladas, incluindo isolamento, papéis, autoria e validações. Ele não prova a segurança em Supabase hospedado, autenticação real, APIs existentes ou aplicação das migrações. Os papéis privilegiados que ignoram RLS requerem proteção no backend. Nenhuma migração foi aplicada remotamente.
