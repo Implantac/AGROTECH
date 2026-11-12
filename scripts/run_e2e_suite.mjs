@@ -21,6 +21,7 @@
 
 import { spawn, spawnSync } from 'child_process';
 import crypto from 'crypto';
+import net from 'node:net';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -60,7 +61,9 @@ const portIdx = args.indexOf('--port');
 const PORT = portIdx !== -1 ? args[portIdx + 1] : '3000';
 
 // Segredo efemero forte - nunca fixo no codigo, nunca commitado.
-const JWT_SECRET = process.env.JWT_SECRET || crypto.randomBytes(32).toString('hex');
+const JWT_SECRET = crypto.randomBytes(32).toString('hex');
+// Não herdar URLs, tokens ou configuração de banco do ambiente do usuário.
+const safeEnv = { PATH: process.env.PATH, HOME: process.env.HOME, ...(process.env.TMPDIR ? { TMPDIR: process.env.TMPDIR } : {}) };
 
 function waitForHealth(timeoutMs = 30000) {
   const started = Date.now();
@@ -93,7 +96,7 @@ function runSuite(file) {
     const child = spawn(process.execPath, [path.join(BASE_DIR, 'scripts', file)], {
       cwd: BASE_DIR,
       env: {
-        ...process.env,
+        ...safeEnv,
         JWT_SECRET,
         NODE_ENV: 'test',
         PORT,
@@ -116,6 +119,14 @@ function runSuite(file) {
   console.log('JWT_SECRET: efemero, gerado para esta execucao');
   console.log('----------------------------------------------------------------\n');
 
+  if (!/^\d+$/.test(PORT) || Number(PORT) < 1 || Number(PORT) > 65535) throw new Error('Porta de teste inválida');
+  // Falhar antes do seed se a porta estiver ocupada; não usar outro servidor.
+  await new Promise((resolve, reject) => {
+    const probe = net.createServer();
+    probe.once('error', () => reject(new Error('Porta de teste ocupada; não execute contra um servidor existente.')));
+    probe.listen(Number(PORT), '127.0.0.1', () => probe.close(resolve));
+  });
+
   // Snapshot do banco para nao sujar a base do repositorio.
   const dbFile = path.join(BASE_DIR, 'data', 'agtech_db.json');
   const dbBackup = fs.existsSync(dbFile) ? fs.readFileSync(dbFile) : null;
@@ -126,12 +137,11 @@ function runSuite(file) {
   console.log('▶ Semeando banco de teste...');
   const seed = spawnSync(process.execPath, [path.join(BASE_DIR, 'scripts', 'seed_test_db.cjs')], {
     cwd: BASE_DIR,
-    env: { ...process.env, NODE_ENV: 'test' },
+    env: { ...safeEnv, NODE_ENV: 'test' },
     stdio: 'inherit',
   });
   if (seed.status !== 0) {
     console.error('✗ Falha ao semear o banco de teste.');
-    cleanup();
     process.exit(1);
   }
 
@@ -139,7 +149,7 @@ function runSuite(file) {
   const server = spawn(process.execPath, [path.join(BASE_DIR, 'server.cjs')], {
     cwd: BASE_DIR,
     env: {
-      ...process.env,
+      ...safeEnv,
       JWT_SECRET,
       NODE_ENV: 'production',
       PORT,
@@ -155,6 +165,8 @@ function runSuite(file) {
     try { server.kill('SIGTERM'); } catch {}
     if (dbBackup) {
       try { fs.writeFileSync(dbFile, dbBackup); } catch {}
+    } else {
+      try { fs.unlinkSync(dbFile); } catch {}
     }
   };
   process.on('exit', cleanup);

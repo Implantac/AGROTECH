@@ -15,7 +15,7 @@
 import http from 'http';
 import assert from 'assert';
 
-const BASE_URL = process.env.TEST_BASE_URL || 'http://127.0.0.1:5173';
+const BASE_URL = process.env.AGROTECH_BASE_URL || process.env.TEST_BASE_URL || 'http://127.0.0.1:5173';
 
 function request(method, path, body = null) {
   return new Promise((resolve, reject) => {

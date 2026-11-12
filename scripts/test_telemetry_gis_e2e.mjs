@@ -12,7 +12,7 @@ function makeRequest(method, path, body = null) {
     const dataString = body ? JSON.stringify(body) : null;
     const options = {
       hostname: '127.0.0.1',
-      port: 5173,
+      port: process.env.PORT || 5173,
       path,
       method,
       headers: {

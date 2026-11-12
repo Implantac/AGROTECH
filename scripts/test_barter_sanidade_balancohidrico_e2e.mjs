@@ -1,7 +1,7 @@
 import http from 'http';
 import assert from 'assert';
 
-const BASE_URL = 'http://127.0.0.1:5173';
+const BASE_URL = process.env.AGROTECH_BASE_URL || 'http://127.0.0.1:5173';
 
 import { createRequire } from 'module';
 const requireAux = createRequire(import.meta.url);

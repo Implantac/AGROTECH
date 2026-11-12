@@ -4,7 +4,7 @@
  * Princípios 10 (Multi-tenant), 13 (Segurança & Chaves), 15 (Fiscal Explícito) e 16 (Testes Obrigatórios)
  */
 
-const BASE_URL = 'http://127.0.0.1:5173';
+const BASE_URL = process.env.AGROTECH_BASE_URL || 'http://127.0.0.1:5173';
 
 function assert(condition, message) {
   if (!condition) {

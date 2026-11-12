@@ -5,7 +5,7 @@ async function testBillingFlow() {
   console.log('💳 TESTE DE INTEGRAÇÃO REAL: SAAS BILLING, BACEN PIX & WEBHOOK');
   console.log('================================================================');
 
-  const BASE_URL = 'http://127.0.0.1:5173';
+  const BASE_URL = process.env.AGROTECH_BASE_URL || 'http://127.0.0.1:5173';
 
   // 1. Criar Checkout de Assinatura via API Real
   console.log('1. Executando checkout para o plano PRO Enterprise (Anual)...');

@@ -6,7 +6,7 @@ console.log('================================================================');
 console.log('🐘 TESTE E2E: PERSISTÊNCIA RELACIONAL, POSTGIS & MIGRATIONS');
 console.log('================================================================');
 
-const BASE_URL = 'http://127.0.0.1:5173';
+const BASE_URL = process.env.AGROTECH_BASE_URL || 'http://127.0.0.1:5173';
 
 function request(method, pathUrl, data = null, headers = {}) {
   return new Promise((resolve, reject) => {

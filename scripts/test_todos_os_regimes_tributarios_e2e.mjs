@@ -12,7 +12,7 @@
 
 import assert from 'node:assert';
 
-const BASE_URL = process.env.AGTECH_API_URL || 'http://127.0.0.1:3000';
+const BASE_URL = process.env.AGROTECH_BASE_URL || process.env.AGTECH_API_URL || 'http://127.0.0.1:3000';
 
 async function testAuditoriaTodosRegimes() {
   console.log('🌾 =========================================================================');

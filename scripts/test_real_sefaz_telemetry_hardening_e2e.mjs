@@ -3,7 +3,7 @@ import assert from 'assert';
 import crypto from 'crypto';
 import fs from 'fs';
 
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 const BASE_URL = `http://127.0.0.1:${PORT}`;
 
 import { createRequire } from 'module';

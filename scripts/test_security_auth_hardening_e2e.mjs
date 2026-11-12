@@ -19,7 +19,7 @@ console.log('================================================================');
 console.log('🛡️ TESTE E2E: AUDITORIA DE SEGURANÇA, CRIPTOGRAFIA & AUTENTICAÇÃO (SECOPS)');
 console.log('================================================================');
 
-const BASE_URL = 'http://127.0.0.1:5173';
+const BASE_URL = process.env.AGROTECH_BASE_URL || 'http://127.0.0.1:5173';
 const DB_PATH = path.join(BASE_DIR, 'data/agtech_db.json');
 const BACKUP_PATH = path.join(BASE_DIR, 'data/agtech_db.backup.json');
 
