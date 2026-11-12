@@ -57,6 +57,9 @@ jobs:
       - name: Verificar bloqueio da API serverless em preparacao
         run: node scripts/test_vercel_api_guard.mjs
 
+      - name: Verificar identidade Supabase e autorizacao simuladas
+        run: node scripts/test_supabase_identity.mjs
+
       - name: Verificar isolamento RLS em PostgreSQL de teste
         run: node scripts/test_supabase_tenant_rls.cjs
 
