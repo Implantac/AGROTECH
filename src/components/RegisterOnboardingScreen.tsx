@@ -70,6 +70,10 @@ export const RegisterOnboardingScreen: React.FC<RegisterOnboardingProps> = ({
       setErro('Por favor, preencha todos os campos obrigatórios.');
       return;
     }
+    if (senha.length < 8) {
+      setErro('A senha deve ter no mínimo 8 caracteres.');
+      return;
+    }
     setEtapa(2);
   };
 
@@ -130,12 +134,7 @@ export const RegisterOnboardingScreen: React.FC<RegisterOnboardingProps> = ({
         setErro(data.erro || 'Não foi possível concluir o cadastro.');
       }
     } catch {
-      // Fallback gracioso local em modo de desenvolvimento
-      onRegisterSuccess({
-        user: { id: `usr-${Date.now()}`, nome, email },
-        farm: { id: `faz-${Date.now()}`, nome: fazendaNome, areaTotalHa },
-        token: `agtech-jwt-local-${Date.now()}`
-      });
+      setErro('Não foi possível conectar ao servidor. O cadastro não foi concluído; tente novamente.');
     } finally {
       setLoading(false);
     }
@@ -281,10 +280,11 @@ export const RegisterOnboardingScreen: React.FC<RegisterOnboardingProps> = ({
                     <Lock className="w-4 h-4 text-slate-500 absolute left-3 top-3.5" />
                     <input
                       type="password"
+                      minLength={8}
                       required
                       value={senha}
                       onChange={(e) => setSenha(e.target.value)}
-                      placeholder="Mínimo 8 dígitos"
+                      placeholder="Mínimo 8 caracteres"
                       className="w-full bg-white border border-slate-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 rounded-xl pl-9 pr-3 py-2.5 text-xs text-slate-900 font-medium placeholder-slate-400 outline-none shadow-2xs"
                     />
                   </div>

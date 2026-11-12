@@ -49,6 +49,7 @@ const SUITES = [
   'test_plano_safra_nr31_renovabio_e2e.mjs',
   'test_ofx_e_cockpit_e2e.mjs',
   'test_limite_corpo_e2e.mjs',
+  'test_auth_perfil_e_cadastro_e2e.mjs',
 ];
 
 const args = process.argv.slice(2);

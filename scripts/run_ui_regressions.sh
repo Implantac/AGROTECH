@@ -53,8 +53,8 @@ then
   cat "$TMP/server.log" >&2
   exit 1
 fi
-for test in test_d2_teclado.cjs test_prioridades_piloto.cjs test_modulos_habilitados.cjs test_fiscal_demonstracao.cjs test_frota_demonstracao.cjs test_credito_demonstracao.cjs; do
+for test in test_d2_teclado.cjs test_prioridades_piloto.cjs test_modulos_habilitados.cjs test_fiscal_demonstracao.cjs test_frota_demonstracao.cjs test_credito_demonstracao.cjs test_cadastro_falha.cjs; do
   echo "▶ $test"
   node "scripts/$test"
 done
-echo '✓ 6/6 testes de navegador passaram em ambiente isolado.'
+echo '✓ 7/7 testes de navegador passaram em ambiente isolado.'

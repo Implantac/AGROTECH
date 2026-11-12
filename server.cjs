@@ -1262,9 +1262,14 @@ const server = http.createServer((req, res) => {
     parseRequestBody(body => {
       res.setHeader('Content-Type', 'application/json');
       const db = loadDb();
-      const { email, senha, perfil } = body;
+      const { email, senha } = body || {};
+      if (typeof email !== 'string' || !email.trim() || typeof senha !== 'string' || !senha) {
+        res.statusCode = 400;
+        res.end(JSON.stringify({ sucesso: false, erro: 'Informe o e-mail e senha para autenticar.' }));
+        return;
+      }
       const clientIp = (req.headers['x-forwarded-for'] || '').split(',')[0].trim() || req.socket?.remoteAddress || '127.0.0.1';
-      const rateLimitKey = (email || perfil || clientIp).toLowerCase();
+      const rateLimitKey = email.toLowerCase();
 
       // Verificar bloqueio por brute-force
       const rateLimit = checkRateLimit(rateLimitKey);
@@ -1317,18 +1322,8 @@ const server = http.createServer((req, res) => {
           user.senhaHash = hashPassword(senha);
           saveDb(db);
         }
-      } else if (perfil) {
-        user = db.usuarios.find(u => u.perfil === perfil);
-        if (!user) {
-          res.statusCode = 404;
-          res.end(JSON.stringify({ sucesso: false, erro: `Perfil de acesso "${perfil}" não encontrado no sistema.` }));
-          return;
-        }
-      } else {
-        res.statusCode = 400;
-        res.end(JSON.stringify({ sucesso: false, erro: 'Informe o e-mail e senha para autenticar.' }));
-        return;
       }
+
 
       const tenantId = user.tenantId || (db.fazendas[0] ? db.fazendas[0].id : 'tenant-default');
       const token = createHmacJwt({
@@ -1378,7 +1373,7 @@ const server = http.createServer((req, res) => {
       }
 
       const { senhaAtual, novaSenha } = body || {};
-      if (!novaSenha || novaSenha.length < 8) {
+      if (typeof novaSenha !== 'string' || novaSenha.length < 8) {
         res.statusCode = 400;
         res.end(JSON.stringify({ sucesso: false, erro: 'A nova senha deve possuir no mínimo 8 caracteres.' }));
         return;
@@ -1391,13 +1386,10 @@ const server = http.createServer((req, res) => {
         return;
       }
 
-      // Se ainda usa senha provisoria, exigimos a senha atual como prova de posse.
-      if (user.senhaProvisoria && senhaAtual) {
-        if (!verifyPassword(senhaAtual, user.senhaHash)) {
-          res.statusCode = 401;
-          res.end(JSON.stringify({ sucesso: false, erro: 'Senha atual incorreta.' }));
-          return;
-        }
+      if (typeof senhaAtual !== 'string' || !verifyPassword(senhaAtual, user.senhaHash)) {
+        res.statusCode = 401;
+        res.end(JSON.stringify({ sucesso: false, erro: 'Senha atual incorreta ou ausente.' }));
+        return;
       }
 
       user.senhaHash = hashPassword(novaSenha);
@@ -1420,20 +1412,22 @@ const server = http.createServer((req, res) => {
     parseRequestBody(body => {
       res.setHeader('Content-Type', 'application/json');
       const db = loadDb();
-      const { nome, email, senha, fazendaNome, tipoOperacao: _tipoOperacao, cultura } = body;
-      if (!email || !nome) {
+      const { nome, email, senha, fazendaNome, tipoOperacao: _tipoOperacao, cultura } = body || {};
+      if (typeof email !== 'string' || !email.trim() || typeof nome !== 'string' || !nome.trim()) {
         res.statusCode = 400;
         res.end(JSON.stringify({ sucesso: false, erro: 'Nome e e-mail são obrigatórios.' }));
         return;
       }
 
-      if (senha && senha.length < 6) {
+      if (typeof senha !== 'string' || senha.length < 8 || !senha.trim()) {
         res.statusCode = 400;
-        res.end(JSON.stringify({ sucesso: false, erro: 'A senha de acesso deve possuir no mínimo 6 caracteres.' }));
+        res.end(JSON.stringify({ sucesso: false, erro: 'A senha de acesso deve possuir no mínimo 8 caracteres.' }));
         return;
       }
 
-      const existing = db.usuarios.find(u => u.email.toLowerCase() === email.toLowerCase());
+      const emailNormalizado = email.trim().toLowerCase();
+      const existing = db.usuarios.find(u => (u.email || '').toLowerCase() === emailNormalizado ||
+        (Array.isArray(u.aliases) && u.aliases.some(alias => typeof alias === 'string' && alias.toLowerCase() === emailNormalizado)));
       if (existing) {
         res.statusCode = 409;
         res.end(JSON.stringify({ sucesso: false, erro: 'E-mail já cadastrado na plataforma.' }));
@@ -1461,8 +1455,8 @@ const server = http.createServer((req, res) => {
         id: `usr-${Date.now()}`,
         tenantId: tenantId,
         nome,
-        email: email.toLowerCase(),
-        senhaHash: hashPassword(senha || 'Agro@2026'),
+        email: emailNormalizado,
+        senhaHash: hashPassword(senha),
         perfil: 'PRODUTOR',
         fazenda: newFarm.nome,
         permissoes: ['ALL', 'FINANCEIRO', 'AGRONOMICO', 'FROTA', 'FISCAL'],

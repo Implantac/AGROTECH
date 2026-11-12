@@ -240,9 +240,8 @@ class AgroApiService {
       console.error('[AgroApiService.login] Falha de autenticação remota:', err);
     }
     return {
-      sucesso: true,
-      token: `local-token-${perfil}`,
-      usuario: { perfil, nome: `Usuário ${perfil}`, fazenda: 'Fazenda Santa Maria' },
+      sucesso: false,
+      erro: 'Seleção de perfil não autentica. Faça login com e-mail e senha.',
     };
   }
 
