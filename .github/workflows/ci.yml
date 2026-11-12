@@ -90,6 +90,9 @@ jobs:
       - name: Testar preparacao de sessao Supabase
         run: node scripts/test_supabase_sessao_preview.mjs
 
+      - name: Testar fluxo experimental de acesso fiscal
+        run: node scripts/test_fiscal_acesso_ui.mjs
+
       - name: Testar consulta fiscal experimental na interface
         run: node scripts/test_fiscal_consulta_ui.mjs
 
