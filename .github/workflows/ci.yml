@@ -6,7 +6,7 @@ name: CI — AGROTECH Enterprise
 
 on:
   push:
-    branches: [main]
+    branches: [main, feature/preparacao-supabase-segura]
   pull_request:
     branches: [main]
 
@@ -50,6 +50,9 @@ jobs:
 
       - name: Testes unitarios do Motor Agro (codigo de producao)
         run: npm run test:core
+
+      - name: Verificar bloqueio da API serverless em preparacao
+        run: node scripts/test_vercel_api_guard.mjs
 
       - name: Verificar transparencia do status de migracoes
         run: node scripts/test_migrations_status.cjs

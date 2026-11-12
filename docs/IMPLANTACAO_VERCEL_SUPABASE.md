@@ -36,3 +36,7 @@ O usuário autorizou o projeto Supabase dedicado `AGROTECH` (região São Paulo)
 ## Correção do diagnóstico de migração
 
 O adaptador lista arquivos locais, mas não consulta o histórico de migrações no banco. O status de cada arquivo é `NAO_VERIFICADO`, inclusive quando há conexão PostgreSQL. Não interpretar presença de arquivos, número de tabelas declarado pelo código ou status do adaptador como prova de persistência, isolamento ou aplicação das migrações. Teste: `node scripts/test_migrations_status.cjs`. O restante do diagnóstico legado também requer revisão.
+
+## Fronteira provisória da API na Vercel
+
+`vercel.json` encaminha `/api` e subcaminhos ao handler `api/indisponivel.js`, que responde 503 JSON sem cache para todos os métodos. Esse bloqueio é temporário e não usa `server.cjs`, banco, autenticação ou dados reais. A configuração afeta a implantação Vercel; o servidor Node local continua independente. O teste `node scripts/test_vercel_api_guard.mjs` verifica o handler e a configuração, mas não prova o roteamento nem a proteção em infraestrutura Vercel: testar uma prévia antes de considerar a fronteira efetiva. Não liberar rotas até implementar autenticação, persistência e isolamento testados. A aplicação continua incompleta e não está pronta para produção.
