@@ -30,8 +30,11 @@ jobs:
           node-version: '20'
           cache: npm
 
-      - name: Instalar dependencias
-        run: npm ci || npm install
+      - name: Instalar dependencias com lockfile
+        run: npm ci
+
+      - name: Auditoria de dependencias (alto e critico)
+        run: npm audit --audit-level=high
 
       - name: Lint (oxlint)
         run: npm run lint
