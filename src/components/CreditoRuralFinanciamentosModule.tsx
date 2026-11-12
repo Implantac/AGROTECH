@@ -9,11 +9,9 @@ import {
   TrendingUp,
   DollarSign,
   FileText,
-  ShieldCheck,
   Plus,
   Percent,
   Sparkles,
-  Download,
   Building,
   FileSpreadsheet,
   Check
@@ -142,7 +140,7 @@ export const CreditoRuralFinanciamentosModule: React.FC = () => {
   // Estado do Emissor CNAB 240
   const [bancoCnab, setBancoCnab] = useState<string>('001'); // 001=BB, 748=Sicredi, 756=Sicoob
   const [cnpjEmitente, setCnpjEmitente] = useState<string>('18.491.029/0001-88');
-  const [razaoSocial, setRazaoSocial] = useState<string>('AGROPECUARIA SANTA HELENA LTDA');
+  const [razaoSocial] = useState<string>('AGROPECUARIA SANTA HELENA LTDA');
   const [agencia, setAgencia] = useState<string>('1234');
   const [conta, setConta] = useState<string>('56789');
   const [gerandoCnab, setGerandoCnab] = useState<boolean>(false);
@@ -152,64 +150,33 @@ export const CreditoRuralFinanciamentosModule: React.FC = () => {
   const [safraReceitaBruta, setSafraReceitaBruta] = useState<number>(2400000.0);
   const [safraValorDesejado, setSafraValorDesejado] = useState<number>(1000000.0);
   const [safraFinalidade, setSafraFinalidade] = useState<string>('CUSTEIO_LAVOURA');
-  const [safraCar, setSafraCar] = useState<string>('MT-5107909-E8192841029');
-  const [safraAreaHa, setSafraAreaHa] = useState<number>(420.5);
   const [simulandoSafra, setSimulandoSafra] = useState<boolean>(false);
   const [resultadoSafra, setResultadoSafra] = useState<any>(null);
-  const [dossieGerado, setDossieGerado] = useState<any>(null);
+  const [erroSimulacao, setErroSimulacao] = useState<string | null>(null);
 
   const handleSimularPlanoSafra = async () => {
+    setResultadoSafra(null);
+    setErroSimulacao(null);
+    if (!Number.isFinite(safraReceitaBruta) || safraReceitaBruta < 0 || !Number.isFinite(safraValorDesejado) || safraValorDesejado <= 0) {
+      setErroSimulacao('Informe receita não negativa e valor solicitado maior que zero.');
+      return;
+    }
     setSimulandoSafra(true);
     try {
       const res = await fetch('/api/v1/credito/plano-safra/simular', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          receitaBrutaAnualBrl: safraReceitaBruta,
-          valorDesejadoBrl: safraValorDesejado,
-          finalidadeSolicitada: safraFinalidade
-        })
+        body: JSON.stringify({ receitaBrutaAnualBrl: safraReceitaBruta, valorDesejadoBrl: safraValorDesejado, finalidadeSolicitada: safraFinalidade })
       });
+      if (!res.ok) throw new Error('Falha na resposta');
       const data = await res.json();
+      if (!data?.sucesso || !data.enquadramento || !data.simulacaoValores) throw new Error('Resposta inválida');
       setResultadoSafra(data);
-    } catch (err) {
-      console.error('Erro ao simular plano safra:', err);
+    } catch {
+      setErroSimulacao('Não foi possível calcular a simulação. Tente novamente.');
     } finally {
       setSimulandoSafra(false);
     }
-  };
-
-  const handleGerarDossieMcr = async () => {
-    setSimulandoSafra(true);
-    try {
-      const res = await fetch('/api/v1/credito/dossie/gerar', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          produtorNome: razaoSocial,
-          carNumero: safraCar,
-          areaCultivadaHa: safraAreaHa,
-          valorSolicitadoBrl: safraValorDesejado
-        })
-      });
-      const data = await res.json();
-      setDossieGerado(data);
-    } catch (err) {
-      console.error('Erro ao gerar dossie:', err);
-    } finally {
-      setSimulandoSafra(false);
-    }
-  };
-
-  const handleDownloadDossie = () => {
-    if (!dossieGerado) return;
-    const blob = new Blob([JSON.stringify(dossieGerado, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `DOSSIE_BACEN_MCR_${dossieGerado.protocoloDossie || 'PROPOSTA'}.json`;
-    a.click();
-    URL.revokeObjectURL(url);
   };
 
   const [itensPagamento] = useState<ItemPagamentoCnab[]>([
@@ -251,6 +218,7 @@ export const CreditoRuralFinanciamentosModule: React.FC = () => {
     contratos.reduce((acc, curr) => acc + curr.taxaJurosAnualPct * curr.valorPrincipal, 0) / totalTomado;
 
   const handleGerarRemessaCnab = async () => {
+    setResultadoCnab(null);
     setGerandoCnab(true);
     try {
       const resp = await fetch('/api/v1/erp/bancario/cnab240', {
@@ -289,21 +257,11 @@ export const CreditoRuralFinanciamentosModule: React.FC = () => {
     }
   };
 
-  const handleDownloadCnab = () => {
-    if (!resultadoCnab) return;
-    const blob = new Blob([resultadoCnab.conteudoCnab240], { type: 'text/plain;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = resultadoCnab.nomeArquivo;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    URL.revokeObjectURL(url);
-  };
-
   return (
     <div className="space-y-6">
+      <div role="note" className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950">
+        <strong>Ambiente demonstrativo.</strong> Carteira e pagamentos são exemplos. As simulações usam parâmetros fixos que podem estar desatualizados; não representam aprovação, oferta bancária ou análise de elegibilidade. Consulte a instituição financeira.
+      </div>
       {/* Cabeçalho do Módulo - Paleta Verde Floresta */}
       <div className="bg-gradient-to-r from-[#1D4B38] via-[#285943] to-[#3A6B4F] text-white border border-[#5F8F52]/40 p-6 rounded-2xl shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
@@ -313,16 +271,16 @@ export const CreditoRuralFinanciamentosModule: React.FC = () => {
             </div>
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <h1 className="text-xl font-black text-slate-900">Crédito Rural, Financiamentos & CNAB 240</h1>
+                <h1 className="text-xl font-black text-white">Crédito Rural, Financiamentos & CNAB 240</h1>
                 <span className="px-2 py-0.5 text-xs font-bold bg-emerald-50 text-[#285943] rounded-full">
-                  Plano Safra Equalizado
+                  Simulação com parâmetros de exemplo
                 </span>
                 <span className="px-2 py-0.5 text-xs font-semibold bg-white/15 text-white border border-white/20 rounded-full">
-                  FEBRABAN v10.7
+                  CNAB ilustrativo
                 </span>
               </div>
               <p className="text-xs sm:text-sm text-[#EAF4E7] mt-0.5">
-                Gestão de Custeio Agrícola, Moderfrota, PCA Armazenagem, CPRs Financeiras e Remessas Bancárias CNAB 240.
+                Exemplos de carteira, financiamento e prévia de remessa bancária.
               </p>
             </div>
           </div>
@@ -561,10 +519,10 @@ export const CreditoRuralFinanciamentosModule: React.FC = () => {
               <div>
                 <h3 className="text-base font-bold text-[#285943] flex items-center gap-2">
                   <FileSpreadsheet className="w-5 h-5 text-emerald-700" />
-                  Gerador de Remessa CNAB 240 (Padrão FEBRABAN v10.7)
+                  Gerador de Remessa CNAB 240 (Padrão CNAB ilustrativo)
                 </h3>
                 <p className="text-xs text-slate-600 mt-0.5">
-                  Geração em lote de pagamentos a fornecedores de defensivos, adubos e diesel com linhas estritas de 240 posições.
+                  Dados de exemplo. Esta prévia não foi homologada por banco e não deve ser enviada para pagamento.
                 </p>
               </div>
 
@@ -581,7 +539,8 @@ export const CreditoRuralFinanciamentosModule: React.FC = () => {
                 <label className="text-xs font-semibold text-slate-600 block mb-1">Banco Conveniado:</label>
                 <select
                   value={bancoCnab}
-                  onChange={(e) => setBancoCnab(e.target.value)}
+                  disabled={gerandoCnab}
+                  onChange={(e) => { setBancoCnab(e.target.value); setResultadoCnab(null); }}
                   className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-[#285943] focus:outline-none focus:border-[#285943]"
                 >
                   <option value="001">001 - Banco do Brasil</option>
@@ -595,7 +554,8 @@ export const CreditoRuralFinanciamentosModule: React.FC = () => {
                 <input
                   type="text"
                   value={cnpjEmitente}
-                  onChange={(e) => setCnpjEmitente(e.target.value)}
+                  disabled={gerandoCnab}
+                  onChange={(e) => { setCnpjEmitente(e.target.value); setResultadoCnab(null); }}
                   className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-mono text-[#285943] focus:outline-none focus:border-[#285943]"
                 />
               </div>
@@ -605,7 +565,8 @@ export const CreditoRuralFinanciamentosModule: React.FC = () => {
                 <input
                   type="text"
                   value={agencia}
-                  onChange={(e) => setAgencia(e.target.value)}
+                  disabled={gerandoCnab}
+                  onChange={(e) => { setAgencia(e.target.value); setResultadoCnab(null); }}
                   className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-mono text-[#285943] focus:outline-none focus:border-[#285943]"
                 />
               </div>
@@ -615,7 +576,8 @@ export const CreditoRuralFinanciamentosModule: React.FC = () => {
                 <input
                   type="text"
                   value={conta}
-                  onChange={(e) => setConta(e.target.value)}
+                  disabled={gerandoCnab}
+                  onChange={(e) => { setConta(e.target.value); setResultadoCnab(null); }}
                   className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-mono text-[#285943] focus:outline-none focus:border-[#285943]"
                 />
               </div>
@@ -667,7 +629,7 @@ export const CreditoRuralFinanciamentosModule: React.FC = () => {
                 className="px-5 py-2.5 bg-[#285943] hover:bg-[#1D4B38] text-white rounded-xl text-xs font-bold flex items-center gap-2 shadow-sm transition-all cursor-pointer disabled:opacity-50"
               >
                 <FileSpreadsheet className="w-4 h-4" />
-                {gerandoCnab ? 'Compilando CNAB 240...' : 'Gerar Remessa CNAB 240'}
+                {gerandoCnab ? 'Compilando CNAB 240...' : 'Gerar prévia CNAB 240'}
               </button>
             </div>
 
@@ -678,19 +640,14 @@ export const CreditoRuralFinanciamentosModule: React.FC = () => {
                   <div>
                     <span className="font-bold text-[#285943] text-sm block flex items-center gap-1.5">
                       <Check className="w-4 h-4 text-emerald-700" />
-                      Arquivo de Remessa Homologado: {resultadoCnab.nomeArquivo}
+                      Prévia não homologada: {resultadoCnab.nomeArquivo}
                     </span>
                     <span className="text-xs text-slate-600">
                       {resultadoCnab.banco} • {resultadoCnab.padrao} • {resultadoCnab.totalLinhas} Linhas de 240 caracteres
                     </span>
                   </div>
 
-                  <button
-                    onClick={handleDownloadCnab}
-                    className="px-4 py-2 bg-[#5F8F52] hover:bg-[#285943] text-white text-xs font-bold rounded-xl flex items-center gap-2 shadow-sm transition-all cursor-pointer"
-                  >
-                    <Download className="w-4 h-4" /> Baixar Arquivo .REM
-                  </button>
+
                 </div>
 
                 <div>
@@ -715,19 +672,19 @@ export const CreditoRuralFinanciamentosModule: React.FC = () => {
               <div>
                 <h2 className="text-base font-black text-slate-900 flex items-center gap-2">
                   <Building className="w-5 h-5 text-emerald-700" />
-                  Simulador de Enquadramento do Plano Safra (BACEN MCR 2025/2026)
+                  Simulação ilustrativa de financiamento
                 </h2>
                 <p className="text-xs text-slate-600 mt-0.5">
-                  Auditoria de teto, taxas subsidiadas de custeio/investimento e geração de dossiê completo para bancos credenciados.
+                  Valores e regras são exemplos fixos, sem validação de condições vigentes ou elegibilidade.
                 </p>
               </div>
 
               <div className="flex items-center gap-2">
                 <span className="px-2.5 py-1 text-xs font-bold bg-emerald-50 text-emerald-800 rounded-full border border-emerald-200">
-                  BACEN Res. 4.883
+                  Parâmetros fixos
                 </span>
                 <span className="px-2.5 py-1 text-xs font-bold bg-blue-50 text-blue-800 rounded-full border border-blue-200">
-                  Equalização Tesouro Nacional
+                  Não é proposta bancária
                 </span>
               </div>
             </div>
@@ -741,11 +698,12 @@ export const CreditoRuralFinanciamentosModule: React.FC = () => {
                 <input
                   type="number"
                   value={safraReceitaBruta}
-                  onChange={(e) => setSafraReceitaBruta(Number(e.target.value))}
+                  disabled={simulandoSafra}
+                  onChange={(e) => { setSafraReceitaBruta(Number(e.target.value)); setResultadoSafra(null); setErroSimulacao(null); }}
                   className="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-xs font-mono font-bold text-slate-900 focus:bg-white focus:outline-none focus:ring-1 focus:ring-emerald-500"
                 />
                 <span className="text-xs text-slate-600 mt-1 block">
-                  Define enquadramento: PRONAF (até 500k), PRONAMP (até 3M) ou Demais.
+                  Regra simplificada da demonstração, não confirmação de elegibilidade.
                 </span>
               </div>
 
@@ -756,7 +714,8 @@ export const CreditoRuralFinanciamentosModule: React.FC = () => {
                 <input
                   type="number"
                   value={safraValorDesejado}
-                  onChange={(e) => setSafraValorDesejado(Number(e.target.value))}
+                  disabled={simulandoSafra}
+                  onChange={(e) => { setSafraValorDesejado(Number(e.target.value)); setResultadoSafra(null); setErroSimulacao(null); }}
                   className="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-xs font-mono font-bold text-slate-900 focus:bg-white focus:outline-none focus:ring-1 focus:ring-emerald-500"
                 />
                 <span className="text-xs text-slate-600 mt-1 block">
@@ -770,17 +729,18 @@ export const CreditoRuralFinanciamentosModule: React.FC = () => {
                 </label>
                 <select
                   value={safraFinalidade}
-                  onChange={(e) => setSafraFinalidade(e.target.value)}
+                  disabled={simulandoSafra}
+                  onChange={(e) => { setSafraFinalidade(e.target.value); setResultadoSafra(null); setErroSimulacao(null); }}
                   className="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-xs font-bold text-slate-900 focus:bg-white focus:outline-none focus:ring-1 focus:ring-emerald-500"
                 >
                   <option value="CUSTEIO_LAVOURA">Custeio Agrícola (Sementes, Insumos & Adubo)</option>
-                  <option value="MODERFROTA_TRATORES">MODERFROTA (Tratores & Colheitadeiras)</option>
-                  <option value="PROIRRIGA_PIVO">PROIRRIGA (Pivôs & Irrigação de Precisão)</option>
-                  <option value="PCA_ARMAZENS">PCA (Construção de Silos & Armazenagem)</option>
-                  <option value="INOVAGRO_SOFTWARE">INOVAGRO (Softwares, Drones & Telemetria)</option>
+                  <option value="MAQUINARIO">MODERFROTA (Tratores & Colheitadeiras)</option>
+                  <option value="IRRIGACAO">PROIRRIGA (Pivôs & Irrigação de Precisão)</option>
+                  <option value="ARMAZENAGEM">PCA (Construção de Silos & Armazenagem)</option>
+                  <option value="TECNOLOGIA">INOVAGRO (Softwares, Drones & Telemetria)</option>
                 </select>
                 <span className="text-xs text-slate-600 mt-1 block">
-                  Linha oficial conforme Manual de Crédito Rural.
+                  As linhas e taxas apresentadas podem estar desatualizadas.
                 </span>
               </div>
             </div>
@@ -792,113 +752,23 @@ export const CreditoRuralFinanciamentosModule: React.FC = () => {
                 className="px-5 py-2.5 bg-[#285943] hover:bg-[#1D4B38] text-white rounded-xl text-xs font-bold flex items-center gap-2 shadow-sm transition-all cursor-pointer disabled:opacity-50"
               >
                 <Sparkles className="w-4 h-4" />
-                {simulandoSafra ? 'Calculando MCR...' : 'Simular Linhas Oficiais'}
+                {simulandoSafra ? 'Calculando MCR...' : 'Calcular simulação'}
               </button>
             </div>
 
-            {/* Painel do Resultado da Simulação */}
-            {resultadoSafra && resultadoSafra.sucesso && (
-              <div className="bg-slate-50 border border-emerald-300/60 rounded-xl p-5 space-y-4">
-                <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-                  <div className="bg-white p-3 rounded-lg border border-slate-200">
-                    <span className="text-xs text-slate-600 font-bold uppercase block">Enquadramento Oficial</span>
-                    <span className="text-sm font-black text-emerald-800 block mt-1">
-                      {resultadoSafra.enquadramento.linhaNome}
-                    </span>
-                    <span className="text-xs text-slate-600">{resultadoSafra.perfilProdutor.descricao}</span>
-                  </div>
-
-                  <div className="bg-white p-3 rounded-lg border border-slate-200">
-                    <span className="text-xs text-slate-600 font-bold uppercase block">Taxa de Juros Subsidiada</span>
-                    <span className="text-sm font-black text-[#285943] font-mono block mt-1">
-                      {resultadoSafra.enquadramento.taxaJurosAnual}
-                    </span>
-                    <span className="text-xs text-emerald-700 font-bold">
-                      Economia vs Mercado: -{resultadoSafra.economiaEstimadaMercado.diferencialPctAoAno}% a.a.
-                    </span>
-                  </div>
-
-                  <div className="bg-white p-3 rounded-lg border border-slate-200">
-                    <span className="text-xs text-slate-600 font-bold uppercase block">Prazo & Carência</span>
-                    <span className="text-sm font-black text-slate-800 block mt-1">
-                      {resultadoSafra.enquadramento.prazoMaximoAnos} Anos
-                    </span>
-                    <span className="text-xs text-slate-600">
-                      Carência de até {resultadoSafra.enquadramento.carenciaMaximaAnos} ano(s)
-                    </span>
-                  </div>
-
-                  <div className="bg-white p-3 rounded-lg border border-slate-200">
-                    <span className="text-xs text-slate-600 font-bold uppercase block">Economia Anual de Juros</span>
-                    <span className="text-sm font-black text-emerald-700 font-mono block mt-1">
-                      R$ {resultadoSafra.economiaEstimadaMercado.economiaJurosAnualBrl.toLocaleString('pt-BR')}
-                    </span>
-                    <span className="text-xs text-slate-600">Subsídio do Tesouro Nacional</span>
-                  </div>
-                </div>
-
-                {/* Bloco de Emissão do Dossiê */}
-                <div className="pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4">
-                  <div>
-                    <h3 className="text-xs font-black text-slate-900 flex items-center gap-1.5">
-                      <ShieldCheck className="w-4 h-4 text-emerald-700" />
-                      Dossiê Bancário Padronizado (Bacen MCR)
-                    </h3>
-                    <p className="text-xs text-slate-600">
-                      Inclui certidões negativas, CAR homologado, laudo ZARC e cronograma de desembolso para BB, Sicredi e Sicoob.
-                    </p>
-                  </div>
-
-                  <button
-                    onClick={handleGerarDossieMcr}
-                    disabled={simulandoSafra}
-                    className="px-4 py-2 bg-[#5F8F52] hover:bg-[#285943] text-white text-xs font-bold rounded-xl flex items-center gap-2 shadow-sm transition-all cursor-pointer"
-                  >
-                    <FileText className="w-4 h-4" />
-                    Gerar Dossiê da Proposta
-                  </button>
-                </div>
-
-                {/* Exibição do Dossiê Gerado */}
-                {dossieGerado && (
-                  <div className="bg-white border border-slate-200 rounded-lg p-4 space-y-3">
-                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2">
-                      <div className="flex items-center gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-emerald-700" />
-                        <span className="text-xs font-black text-slate-900">
-                          Protocolo Oficial: {dossieGerado.protocoloDossie}
-                        </span>
-                        <span className="px-2 py-0.5 text-xs font-bold bg-emerald-100 text-emerald-800 rounded">
-                          {dossieGerado.statusDossie}
-                        </span>
-                      </div>
-
-                      <button
-                        onClick={handleDownloadDossie}
-                        className="px-3 py-1.5 bg-slate-900 hover:bg-slate-800 text-white rounded text-xs font-bold flex items-center gap-1.5 cursor-pointer"
-                      >
-                        <Download className="w-3.5 h-3.5" /> Baixar Dossiê Completo (.JSON)
-                      </button>
-                    </div>
-
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-                      <div>
-                        <span className="text-xs text-slate-600 block uppercase font-bold">Imóvel & CAR:</span>
-                        <span className="font-mono text-slate-800 font-semibold">{dossieGerado.documentoFormatado.imovelRural.carNumero}</span>
-                      </div>
-                      <div>
-                        <span className="text-xs text-slate-600 block uppercase font-bold">Aptidão Agroclimática:</span>
-                        <span className="text-emerald-700 font-semibold">{dossieGerado.documentoFormatado.analiseZarc.aptidao}</span>
-                      </div>
-                      <div>
-                        <span className="text-xs text-slate-600 block uppercase font-bold">Garantia Obrigatória:</span>
-                        <span className="text-slate-800 font-semibold">{dossieGerado.documentoFormatado.garantiasOferecidas.garantiaPrincipal}</span>
-                      </div>
-                    </div>
-                  </div>
-                )}
-              </div>
+            {erroSimulacao && <p role="alert" className="text-sm text-red-800">{erroSimulacao}</p>}
+            {resultadoSafra && (
+              <section aria-label="Resultado da simulação" className="bg-slate-50 border border-emerald-300/60 rounded-xl p-5 space-y-3">
+                <h3 className="text-sm font-bold text-slate-900">Resultado ilustrativo — não é aprovação</h3>
+                <p className="text-sm text-slate-700">Linha no modelo: <strong>{resultadoSafra.enquadramento.linhaNome}</strong></p>
+                <p className="text-sm text-slate-700">Taxa usada no exemplo: <strong>{resultadoSafra.enquadramento.taxaJurosAnual}</strong></p>
+                <p className="text-sm text-slate-700">Prazo: {resultadoSafra.enquadramento.prazoMeses} meses • Carência: {resultadoSafra.enquadramento.carenciaMeses} meses</p>
+                <p className="text-sm text-slate-700">Valor considerado no cálculo: R$ {resultadoSafra.simulacaoValores.valorAprovavelBrl.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</p>
+                <p className="text-sm text-slate-700">Juros estimados pelo modelo simplificado: R$ {resultadoSafra.simulacaoValores.custoTotalJurosBrl.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</p>
+                <p className="text-xs text-slate-600">O cálculo usa juros simples e não inclui taxas, encargos, regras completas ou aprovação da instituição.</p>
+              </section>
             )}
+            <p className="text-sm text-slate-700">Dossiê para protocolo bancário indisponível nesta demonstração; documentos e certidões não são verificados aqui.</p>
           </div>
         </div>
       )}
