@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect, useRef } from 'react';
 import {
   FileText,
   Users,
@@ -41,6 +41,38 @@ export const FiscalLCDPRModule: React.FC = () => {
   const [mostrarModalDanfe, setMostrarModalDanfe] = useState<boolean>(false);
   const [mostrarModalXml, setMostrarModalXml] = useState<boolean>(false);
   const [modalNovoLancamento, setModalNovoLancamento] = useState<boolean>(false);
+  const [erroLancamento, setErroLancamento] = useState<string | null>(null);
+  const dialogLancamentoRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!modalNovoLancamento) return;
+    const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const dialog = dialogLancamentoRef.current;
+    dialog?.querySelector<HTMLElement>('input')?.focus();
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        setModalNovoLancamento(false);
+        return;
+      }
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        return;
+      }
+      if (event.key !== 'Tab' || !dialog) return;
+      const focusable = Array.from(dialog.querySelectorAll<HTMLElement>('button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])'))
+        .filter((el) => el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden');
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (!first || !last) { event.preventDefault(); dialog.focus(); }
+      else if (event.shiftKey && (document.activeElement === first || !dialog.contains(document.activeElement))) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && (document.activeElement === last || !dialog.contains(document.activeElement))) { event.preventDefault(); first.focus(); }
+    };
+    window.addEventListener('keydown', onKeyDown, true);
+    return () => { window.removeEventListener('keydown', onKeyDown, true); if (previous?.isConnected) previous.focus(); };
+  }, [modalNovoLancamento]);
   const [modalCertificadoA1, setModalCertificadoA1] = useState<boolean>(false);
   const [regimeDetalheModal, setRegimeDetalheModal] = useState<DetalheRegimeTributario | null>(null);
 
@@ -153,7 +185,7 @@ SECURITY:NONE
   const [novoHistorico, setNovoHistorico] = useState<string>('Aquisição de Adjuvante e Óleo Mineral');
   const [novoTipo, setNovoTipo] = useState<'RECEITA' | 'DESPESA_CUSTEIO'>('DESPESA_CUSTEIO');
   const [novoCategoria, setNovoCategoria] = useState<string>('Defensivos Agrícolas');
-  const [novoValor, setNovoValor] = useState<number>(24500.0);
+  const [novoValor, setNovoValor] = useState<string>('24500');
 
   // Parâmetros da NF-e e Reforma Tributária (IBS & CBS)
   const [cfop, setCfop] = useState<'5101' | '5905'>('5101'); // 5101 Venda, 5905 Remessa Depósito
@@ -200,22 +232,31 @@ SECURITY:NONE
 
   // Handler para adicionar novo lançamento
   const handleAdicionarLancamento = () => {
-    if (!novoDoc || novoValor <= 0) return;
+    const valor = Number(novoValor);
+    const data = new Date(`${novoData}T00:00:00.000Z`);
+    const dataValida = /^\d{4}-\d{2}-\d{2}$/.test(novoData) && !Number.isNaN(data.getTime()) && data.toISOString().slice(0, 10) === novoData;
+    if (!dataValida || !novoDoc.trim() || !novoCategoria.trim() || !novoHistorico.trim() || !novoValor.trim() || !Number.isFinite(valor) || valor <= 0) {
+      setErroLancamento('Preencha data válida, documento, categoria, histórico e valor maior que zero.');
+      return;
+    }
     const novo: LancamentoFiscalData = {
-      id: `lanc-${Date.now()}`,
+      id: `lanc-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
       data: novoData,
       tipoLancamento: novoTipo,
-      documento: novoDoc,
-      historico: novoHistorico,
-      categoria: novoCategoria,
-      valorTotal: novoValor,
+      documento: novoDoc.trim(),
+      historico: novoHistorico.trim(),
+      categoria: novoCategoria.trim(),
+      valorTotal: valor,
     };
-    setLancamentos([novo, ...lancamentos]);
+    setLancamentos((prev) => [novo, ...prev]);
+    setGeneratedTxt(null);
+    setErroLancamento(null);
     setModalNovoLancamento(false);
   };
 
   const handleExcluirLancamento = (id: string) => {
-    setLancamentos(lancamentos.filter((l) => l.id !== id));
+    setLancamentos((prev) => prev.filter((l) => l.id !== id));
+    setGeneratedTxt(null);
   };
 
   // Totais da safra recalculados dinamicamente
@@ -1239,7 +1280,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
               </div>
               <div className="flex items-center gap-2">
                 <button
-                  onClick={() => setModalNovoLancamento(true)}
+                  onClick={() => { setErroLancamento(null); setModalNovoLancamento(true); }}
                   className="px-3 py-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 rounded-xl text-xs font-bold flex items-center gap-1.5 transition cursor-pointer"
                 >
                   <Plus className="w-4 h-4 text-emerald-700" /> Novo Lançamento LCDPR
@@ -1297,6 +1338,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
                           <button
                             onClick={() => handleExcluirLancamento(lanc.id)}
                             className="p-1 text-slate-400 hover:text-rose-600 rounded transition cursor-pointer"
+                            aria-label={`Excluir lançamento ${lanc.documento}`}
                             title="Excluir Lançamento"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
@@ -1540,25 +1582,28 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
       {/* Modal Novo Lançamento LCDPR */}
       {modalNovoLancamento && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white border border-slate-200 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
+          <div ref={dialogLancamentoRef} role="dialog" aria-modal="true" aria-labelledby="titulo-novo-lancamento" tabIndex={-1} className="bg-white border border-slate-200 rounded-3xl max-w-md w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-              <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
+              <h3 id="titulo-novo-lancamento" className="text-base font-bold text-slate-900 flex items-center gap-2">
                 <Plus className="w-5 h-5 text-emerald-700" />
                 Novo Lançamento no Livro Caixa (LCDPR)
               </h3>
               <button
                 type="button"
                 onClick={() => setModalNovoLancamento(false)}
+                aria-label="Fechar novo lançamento"
                 className="text-slate-400 hover:text-slate-700 text-sm font-bold cursor-pointer"
               >
                 ✕
               </button>
             </div>
 
+            <p className="text-sm text-amber-900">Lançamento de demonstração: fica apenas nesta sessão e não é salvo no livro fiscal.</p>
+            {erroLancamento && <p id="erro-novo-lancamento" role="alert" className="rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-950">{erroLancamento}</p>}
             <div className="space-y-3 text-xs">
               <div>
-                <label className="text-slate-600 block mb-1 font-medium">Data do Lançamento:</label>
-                <input
+                <label htmlFor="fiscal-data" className="text-slate-600 block mb-1 font-medium">Data do Lançamento:</label>
+                <input id="fiscal-data"
                   type="date"
                   value={novoData}
                   onChange={(e) => setNovoData(e.target.value)}
@@ -1567,8 +1612,8 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
               </div>
 
               <div>
-                <label className="text-slate-600 block mb-1 font-medium">Tipo de Movimentação:</label>
-                <select
+                <label htmlFor="fiscal-tipo" className="text-slate-600 block mb-1 font-medium">Tipo de Movimentação:</label>
+                <select id="fiscal-tipo"
                   value={novoTipo}
                   onChange={(e) => setNovoTipo(e.target.value as 'RECEITA' | 'DESPESA_CUSTEIO')}
                   className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:ring-1 focus:ring-emerald-500 font-medium"
@@ -1579,8 +1624,8 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
               </div>
 
               <div>
-                <label className="text-slate-600 block mb-1 font-medium">Nº do Documento / Nota Fiscal:</label>
-                <input
+                <label htmlFor="fiscal-documento" className="text-slate-600 block mb-1 font-medium">Nº do Documento / Nota Fiscal:</label>
+                <input id="fiscal-documento"
                   type="text"
                   value={novoDoc}
                   onChange={(e) => setNovoDoc(e.target.value)}
@@ -1589,8 +1634,8 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
               </div>
 
               <div>
-                <label className="text-slate-600 block mb-1 font-medium">Categoria Contábil:</label>
-                <input
+                <label htmlFor="fiscal-categoria" className="text-slate-600 block mb-1 font-medium">Categoria Contábil:</label>
+                <input id="fiscal-categoria"
                   type="text"
                   value={novoCategoria}
                   onChange={(e) => setNovoCategoria(e.target.value)}
@@ -1599,8 +1644,8 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
               </div>
 
               <div>
-                <label className="text-slate-600 block mb-1 font-medium">Histórico Oficial (Descrição):</label>
-                <input
+                <label htmlFor="fiscal-historico" className="text-slate-600 block mb-1 font-medium">Histórico Oficial (Descrição):</label>
+                <input id="fiscal-historico"
                   type="text"
                   value={novoHistorico}
                   onChange={(e) => setNovoHistorico(e.target.value)}
@@ -1609,11 +1654,11 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
               </div>
 
               <div>
-                <label className="text-slate-600 block mb-1 font-medium">Valor Total da Fazenda (R$):</label>
-                <input
+                <label htmlFor="fiscal-valor" className="text-slate-600 block mb-1 font-medium">Valor Total da Fazenda (R$):</label>
+                <input id="fiscal-valor"
                   type="number"
                   value={novoValor}
-                  onChange={(e) => setNovoValor(Number(e.target.value))}
+                  onChange={(e) => setNovoValor(e.target.value)}
                   className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-slate-900 font-mono font-bold focus:outline-none focus:ring-1 focus:ring-emerald-500"
                 />
               </div>
