@@ -1268,60 +1268,39 @@ const server = http.createServer((req, res) => {
         res.end(JSON.stringify({ sucesso: false, erro: 'Informe o e-mail e senha para autenticar.' }));
         return;
       }
-      const clientIp = (req.headers['x-forwarded-for'] || '').split(',')[0].trim() || req.socket?.remoteAddress || '127.0.0.1';
-      const rateLimitKey = email.toLowerCase();
-
-      // Verificar bloqueio por brute-force
-      const rateLimit = checkRateLimit(rateLimitKey);
-      if (!rateLimit.allowed) {
+      // Não confiar em X-Forwarded-For arbitrário: o peer é o único endereço
+      // disponível sem uma configuração explícita de proxy confiável.
+      const clientIp = req.socket?.remoteAddress || 'desconhecido';
+      const emailNormalizado = email.trim().toLowerCase();
+      const user = db.usuarios.find(u =>
+        (u.email && u.email.toLowerCase() === emailNormalizado) ||
+        (Array.isArray(u.aliases) && u.aliases.some(a => typeof a === 'string' && a.toLowerCase() === emailNormalizado))
+      );
+      // Aliases compartilham o limite da conta para não ampliar as tentativas.
+      const contaKey = `conta:${user ? user.email.toLowerCase() : emailNormalizado}`;
+      const ipKey = `ip:${clientIp}`;
+      const accountLimit = checkRateLimit(contaKey);
+      const ipLimit = checkRateLimit(ipKey, 30);
+      if (!accountLimit.allowed || !ipLimit.allowed) {
+        const waitMinutes = Math.max(accountLimit.waitMinutes || 0, ipLimit.waitMinutes || 0, 1);
+        res.setHeader('Retry-After', String(waitMinutes * 60));
         res.statusCode = 429;
-        res.end(JSON.stringify({
-          sucesso: false,
-          erro: `Muitas tentativas sem sucesso. Acesso bloqueado por segurança. Tente novamente em ${rateLimit.waitMinutes || 15} minutos.`,
-          bloqueado: true
-        }));
+        res.end(JSON.stringify({ sucesso: false, erro: `Muitas tentativas sem sucesso. Tente novamente em ${waitMinutes} minutos.`, bloqueado: true }));
         return;
       }
-
-      let user = null;
-      if (email) {
-        user = db.usuarios.find(u => 
-          (u.email && u.email.toLowerCase() === email.toLowerCase()) ||
-          (Array.isArray(u.aliases) && u.aliases.some(a => a.toLowerCase() === email.toLowerCase()))
-        );
-        if (!user) {
-          recordFailedLogin(rateLimitKey);
-          recordFailedLogin(clientIp);
-          res.statusCode = 401;
-          res.end(JSON.stringify({ sucesso: false, erro: 'Credenciais inválidas. Usuário não encontrado ou senha incorreta.' }));
-          return;
-        }
-
-        if (!senha) {
-          recordFailedLogin(rateLimitKey);
-          res.statusCode = 401;
-          res.end(JSON.stringify({ sucesso: false, erro: 'Credenciais inválidas. Informe a senha de acesso.' }));
-          return;
-        }
-
-        const senhaValida = verifyPassword(senha, user.senhaHash);
-        if (!senhaValida) {
-          recordFailedLogin(rateLimitKey);
-          recordFailedLogin(clientIp);
-          res.statusCode = 401;
-          res.end(JSON.stringify({ sucesso: false, erro: 'Credenciais inválidas. Usuário não encontrado ou senha incorreta.' }));
-          return;
-        }
-
-        // Credencial válida: limpar contadores de falha
-        clearFailedLogin(rateLimitKey);
-        clearFailedLogin(clientIp);
-
-        // Migração automática de credenciais legadas para hash forte PBKDF2 (Zero Downtime Rehash)
-        if (!user.senhaHash || !user.senhaHash.startsWith('pbkdf2$')) {
-          user.senhaHash = hashPassword(senha);
-          saveDb(db);
-        }
+      if (!user || !verifyPassword(senha, user.senhaHash)) {
+        recordFailedLogin(contaKey);
+        recordFailedLogin(ipKey, 30);
+        res.statusCode = 401;
+        res.end(JSON.stringify({ sucesso: false, erro: 'Credenciais inválidas. Usuário não encontrado ou senha incorreta.' }));
+        return;
+      }
+      clearFailedLogin(contaKey);
+      // Sucesso não limpa o limite do IP: uma conta válida não deve permitir
+      // apagar falhas feitas contra outras contas a partir do mesmo endereço.
+      if (!user.senhaHash || !user.senhaHash.startsWith('pbkdf2$')) {
+        user.senhaHash = hashPassword(senha);
+        saveDb(db);
       }
 
 
