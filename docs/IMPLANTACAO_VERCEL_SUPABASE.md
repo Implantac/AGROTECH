@@ -60,3 +60,7 @@ O teste `node scripts/test_supabase_fiscal_rls.cjs` exercita a migração em PGl
 ## Verificador de identidade preparado — ainda sem rota
 
 `src/services/supabaseIdentity.mjs` fornece componente isolado para consultar identidade no endpoint Auth do Supabase e, usando o mesmo JWT, verificar vínculo e papel no PostgREST. Exige URL HTTPS padrão do projeto, chave publicável moderna, regras de papel explícitas e responde com erros sanitizados; falhas são fechadas. Não aceita chave privilegiada no parâmetro de configuração. Ainda não é chamado por nenhuma rota, não cria sessão, não configura ambiente, não provisiona membros e não constitui integração pronta. Os testes de `scripts/test_supabase_identity.mjs` simulam HTTP e não verificam JWTs reais, rede ou RLS remota. A API permanece bloqueada.
+
+## Serviço fiscal preparado — ainda sem rota
+
+`src/services/supabaseFiscal.mjs` implementa listagem limitada a 100 registros e criação de lançamentos para integração futura, usando somente token do usuário e chave publicável; valida vínculo, papel, dados e resposta, e conserva RLS na chamada PostgREST. `haMais` indica resultado truncado: paginação ainda não foi implementada. Falhas de rede após envio de escrita podem deixar resultado indeterminado; não repetir automaticamente: falta idempotência e reconciliação. Não há ligação a interface, rota, Supabase real ou geração fiscal. Testes `node scripts/test_supabase_fiscal_service.mjs` usam respostas simuladas, sem comprovar RLS real. APIs permanecem bloqueadas e dados reais não devem ser enviados.
