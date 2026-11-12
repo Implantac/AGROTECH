@@ -226,27 +226,19 @@ async function runTests() {
   assert.ok(linhasBlocoK.some(l => l.startsWith('|K990|')), 'Deve conter encerramento do bloco (|K990|)');
   console.log('  ✅ SPED Bloco K gerado e em conformidade com o Guia Prático da EFD-ICMS/IPI.');
 
-  // TEST 8: Server-Sent Events (SSE) para Telemetria em Tempo Real
-  console.log('\n[8/8] Testando Server-Sent Events (SSE) em /api/v1/telemetria/stream...');
-  const sseOk = await new Promise((resolve, reject) => {
-    const sseReq = http.request(`${BASE_URL}/api/v1/telemetria/stream`, res => {
-      assert.strictEqual(res.statusCode, 200, 'SSE stream deve responder 200');
-      assert.ok(res.headers['content-type'].includes('text/event-stream'), 'Content-Type deve ser text/event-stream');
-      let dataChunks = '';
-      res.on('data', chunk => {
-        dataChunks += chunk.toString();
-        if (dataChunks.includes('event: init') && dataChunks.includes('frotaAtiva')) {
-          sseReq.destroy();
-          resolve(true);
-        }
-      });
-      res.on('error', reject);
-    });
-    sseReq.on('error', reject);
-    sseReq.end();
-  });
-  assert.strictEqual(sseOk, true, 'SSE handshake e evento de inicialização de telemetria recebidos com sucesso');
-  console.log('  ✅ Conexão SSE de telemetria em tempo real validada com sucesso.');
+  // Bloqueio preventivo se aplica mesmo a credenciais válidas e a todos os tenants.
+  console.log('\n[8/8] Testando bloqueio preventivo do streaming...');
+  const token = await loginAdmin();
+  for (const headers of [{}, {Authorization: 'Bearer invalido'}, {Authorization: `Bearer ${token}`}]) {
+    for (const path of ['/api/v1/telemetria/stream', '/api/v1/telemetria/stream?tenantId=outra-fazenda']) {
+      const response = await makeRequest('GET', path, null, headers);
+      assert.strictEqual(response.status, 503);
+      assert.strictEqual(response.data.sucesso, false);
+      assert.ok(!response.raw.includes('frotaAtiva') && !response.raw.includes('posicaoGps'));
+      assert.match(response.headers['cache-control'], /no-store/);
+    }
+  }
+  console.log('  ✅ Stream bloqueado sem dados de frota, inclusive com token válido.');
 
   console.log('\n🎉 ========================================================');
   console.log('🎉 TODOS OS TESTES DE REFORÇO FISCAL, IDOR E IoT PASSARAM!');

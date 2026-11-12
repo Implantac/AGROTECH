@@ -2380,43 +2380,11 @@ ${xmlAssinado}
     return;
   }
 
-  // 3.3.1 API: Server-Sent Events (SSE) para Telemetria em Tempo Real (Cabine e Torre de Controle)
-  if (pathname === '/api/v1/telemetria/stream' && req.method === 'GET') {
-    res.writeHead(200, {
-      'Content-Type': 'text/event-stream',
-      'Cache-Control': 'no-cache, no-transform',
-      'Connection': 'keep-alive',
-      'Access-Control-Allow-Origin': allowedOrigin || 'https://app.agrotech.com.br'
-    });
-
-    const sendEvent = (event, data) => {
-      res.write(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`);
-    };
-
-    const db = loadDb();
-    sendEvent('init', {
-      timestamp: new Date().toISOString(),
-      frotaAtiva: db.frota || [],
-      bufferStatus: telemetryEngine.getStatus()
-    });
-
-    const intervalId = setInterval(() => {
-      const currentDb = loadDb();
-      const randomMachine = (currentDb.frota || [])[0] || { tag: 'TRAT-JD-8R', rpm: 1850 };
-      sendEvent('telemetria_update', {
-        timestamp: new Date().toISOString(),
-        machineId: randomMachine.tag || randomMachine.id,
-        rpm: Math.floor(1800 + Math.random() * 200),
-        temperaturaC: Math.floor(85 + Math.random() * 5),
-        pressaoOleoBar: Number((3.2 + Math.random() * 0.4).toFixed(1)),
-        posicaoGps: randomMachine.posicaoGps || { lat: -12.5512, lng: -55.7098 }
-      });
-    }, 2000);
-
-    req.on('close', () => {
-      clearInterval(intervalId);
-      res.end();
-    });
+  // Bloqueio preventivo: o modelo de frota atual não garante isolamento por tenant.
+  // Não abrir SSE nem consultar o banco até autenticação, autorização e isolamento serem implementados e testados.
+  if (pathname === '/api/v1/telemetria/stream') {
+    res.writeHead(503, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+    res.end(JSON.stringify({ sucesso: false, erro: 'Streaming de telemetria temporariamente indisponível.' }));
     return;
   }
 

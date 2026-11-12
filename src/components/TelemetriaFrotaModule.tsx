@@ -15,34 +15,12 @@ import {
   TrendingDown,
   BarChart3,
   Wrench,
-  Radio,
 } from 'lucide-react';
 import { MAQUINAS_INICIAIS, MaquinaData } from '../data/mockAgroData';
 
 export const TelemetriaFrotaModule: React.FC = () => {
   const [maquinas, setMaquinas] = useState<MaquinaData[]>(MAQUINAS_INICIAIS);
   const [isSimulating, setIsSimulating] = useState<boolean>(true);
-  const [sseConectado, setSseConectado] = useState<boolean>(false);
-  const [ultimoPingSse, setUltimoPingSse] = useState<string>('Aguardando SSE...');
-
-  // O fluxo atual é demonstrativo; sua conexão não confirma origem nem saúde de máquinas.
-  // Os cartões usam exclusivamente dados de exemplo e variação simulada localmente.
-  useEffect(() => {
-    let es: EventSource | null = null;
-    const registrarEvento = () => setUltimoPingSse(new Date().toLocaleTimeString('pt-BR'));
-    try {
-      es = new EventSource('/api/v1/telemetria/stream');
-      es.onopen = () => setSseConectado(true);
-      es.addEventListener('init', registrarEvento);
-      es.addEventListener('telemetria_update', registrarEvento);
-      es.onmessage = registrarEvento;
-      es.onerror = () => setSseConectado(false);
-    } catch {
-      setSseConectado(false);
-    }
-    return () => { if (es) es.close(); };
-  }, []);
-
   // Oscilação local demonstrativa a cada 2,5 segundos; não representa sensores.
   useEffect(() => {
     if (!isSimulating) return;
@@ -92,11 +70,9 @@ export const TelemetriaFrotaModule: React.FC = () => {
               <span className="w-2 h-2 rounded-full bg-emerald-600 animate-ping"></span>
               Simulação de telemetria
             </span>
-            <span className={`px-2 py-0.5 rounded text-xs font-bold border flex items-center gap-1 ${sseConectado ? 'bg-emerald-50 text-emerald-800 border-emerald-300' : 'bg-slate-100 text-slate-700 border-slate-300'}`}>
-              <Radio className="w-3 h-3 text-emerald-700" />
-              {sseConectado ? `Fluxo demonstrativo conectado • último evento: ${ultimoPingSse}` : 'Fluxo demonstrativo indisponível ou conectando'}
+            <span className="px-2 py-0.5 rounded text-xs font-bold border bg-slate-100 text-slate-700 border-slate-300">
+              Streaming indisponível; simulação apenas neste navegador
             </span>
-            <span className="text-xs text-slate-500 font-medium">Conexão não comprova sensores reais</span>
           </div>
           <h2 className="text-xl font-extrabold text-slate-900 flex items-center gap-2">
             <Tractor className="w-5 h-5 text-emerald-700" />
