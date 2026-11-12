@@ -76,3 +76,9 @@ A rota serverless `GET /api/v1/fiscal/lancamentos?tenant_id=...` foi ligada ao s
 `FiscalConsultaExperimental` é um painel separado dos dados demonstrativos. O módulo fiscal o renderiza somente com `VITE_FISCAL_PREVIEW=true` no build. Recebe sessão Supabase e tenant por propriedade, sem recuperar ou tratar o JWT legado como credencial Supabase; atualmente o aplicativo não fornece essa propriedade e a consulta permanece indisponível. Não configurar a flag em produção. Com sessão fornecida por um futuro provedor seguro, usa a rota experimental de leitura, oculta dados ao trocar sessão/fazenda, cancela requisições pendentes e informa falhas e truncamento. Não grava ou integra lançamentos ao LCDPR.
 
 O teste `node scripts/test_fiscal_consulta_ui.mjs` usa Chromium, Vite local e respostas simuladas, inclusive troca de fazenda e requisição pendente; não valida autenticação Supabase nem operação remota. Integração de login, sessão e seleção real de fazenda permanece pendente.
+
+## Preparação de sessão Supabase (ainda não conectada à aplicação)
+
+`src/services/supabaseSessaoPreview.mjs` usa o SDK oficial em modo somente memória, sem persistência, renovação automática ou detecção de sessão pela URL. Aceita apenas endpoint HTTPS padrão Supabase e chave publicável moderna. Autentica por senha e consulta vínculos próprios, rejeitando resposta inconsistente ou truncada; seleção fiscal não permite papel operador. Expiração, saída e tentativas canceladas limpam o estado. A API fiscal ainda verifica usuário, papel e RLS de forma independente: seleção no navegador não é autorização de segurança.
+
+Esse código **não está ligado ao login nem ao painel**, não recebe configuração real e não deve ser ativado em produção. Sessões expiram sem renovação: é necessário entrar novamente. Testes com SDK simulado não substituem testes de Auth, RLS, revogação e roteamento com Supabase real. Provisionamento de vínculos e tratamento de MFA continuam pendentes.

@@ -32,6 +32,7 @@
     "test:e2e": "node scripts/run_e2e_suite.mjs"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.109.0",
     "@tailwindcss/vite": "^4.3.3",
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",

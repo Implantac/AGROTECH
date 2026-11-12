@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import { criarSessaoPreview } from '../src/services/supabaseSessaoPreview.mjs';
+const tenant='10000000-0000-4000-8000-000000000001', outro='10000000-0000-4000-8000-000000000002', user='20000000-0000-4000-8000-000000000001';
+let clock=1700000000000, rows=[{tenant_id:tenant,user_id:user,papel:'contador'},{tenant_id:outro,user_id:user,papel:'operador'}], options, saidas=0, gate=null, broken=false;
+const factory=(url,key,opts)=>{ options=opts; return {auth:{async signInWithPassword(){if(gate) await gate;return {data:{session:{access_token:'header.payload.signature',expires_at:Math.floor(clock/1000)+30,user:{id:user}}},error:broken?{}:null}},async signOut(){saidas++;}},from(table){assert.equal(table,'agrotech_tenant_members');return {select(fields){assert.equal(fields,'tenant_id,user_id,papel');return this},eq(field,value){assert.equal(field,'user_id');assert.equal(value,user);return this},async limit(n){assert.equal(n,101);return {data:rows,error:null}}}}}};
+assert.throws(()=>criarSessaoPreview({url:'https://example.com',publishableKey:'sb_publishable_test',createClientImpl:factory}),/CONFIG_INVALIDA/);
+assert.throws(()=>criarSessaoPreview({url:'https://demo.supabase.co',publishableKey:'sb_secret_test',createClientImpl:factory}),/CONFIG_INVALIDA/);
+const s=criarSessaoPreview({url:'https://demo.supabase.co',publishableKey:'sb_publishable_test',createClientImpl:factory,now:()=>clock});
+assert.deepEqual(options.auth,{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false});
+assert.deepEqual(await s.entrar('a@example.com','senha'),[{tenantId:tenant,papel:'contador'},{tenantId:outro,papel:'operador'}]);
+assert.equal(s.selecionar(tenant).accessToken,'header.payload.signature');assert.throws(()=>s.selecionar(outro),/ACESSO_INDISPONIVEL/);assert.throws(()=>s.selecionar('invalid'),/ACESSO_INDISPONIVEL/);
+clock+=31000;assert.deepEqual(s.listarFazendas(),[]);assert.throws(()=>s.selecionar(tenant),/ACESSO_INDISPONIVEL/);await new Promise(resolve=>setImmediate(resolve));
+rows=[{tenant_id:tenant,user_id:'30000000-0000-4000-8000-000000000001',papel:'gestor'}];await assert.rejects(s.entrar('a@example.com','senha'),/VINCULOS_INDISPONIVEIS/);assert.deepEqual(s.listarFazendas(),[]);
+rows=Array.from({length:101},()=>({tenant_id:tenant,user_id:user,papel:'gestor'}));await assert.rejects(s.entrar('a@example.com','senha'),/VINCULOS_INDISPONIVEIS/);
+rows=[{tenant_id:tenant,user_id:user,papel:'gestor'}];let release;gate=new Promise(r=>release=r);const pending=s.entrar('a@example.com','senha');await assert.rejects(s.entrar('a@example.com','senha'),/OPERACAO_EM_ANDAMENTO/);await s.sair();release();await assert.rejects(pending,/CANCELADO/);assert.deepEqual(s.listarFazendas(),[]);gate=null;
+broken=true;await assert.rejects(s.entrar('a@example.com','senha'),/ENTRADA_INDISPONIVEL/);assert.ok(saidas>=3);
+console.log('OK: sessão em memória, configuração, autorização de fazenda, expiração, falhas e cancelamento simulados.');
