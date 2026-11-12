@@ -240,8 +240,8 @@ function loadDb() {
 
 let lastBackupTime = 0;
 function saveDb(db) {
+  const tmpFile = `${DB_FILE}.tmp.${Date.now()}.${crypto.randomBytes(8).toString('hex')}`;
   try {
-    const tmpFile = `${DB_FILE}.tmp.${Date.now()}.${Math.random().toString(36).slice(2, 6)}`;
     const jsonStr = JSON.stringify(db, null, 2);
     fs.writeFileSync(tmpFile, jsonStr, 'utf8');
     fs.renameSync(tmpFile, DB_FILE);
@@ -258,6 +258,9 @@ function saveDb(db) {
     }
     return true;
   } catch (err) {
+    try { fs.unlinkSync(tmpFile); } catch (cleanupErr) {
+      if (cleanupErr.code !== 'ENOENT') console.error('[DB Temp Cleanup Error]:', cleanupErr.message);
+    }
     console.error('[DB Save Error]:', err);
     return false;
   }
@@ -1301,7 +1304,11 @@ const server = http.createServer((req, res) => {
       // apagar falhas feitas contra outras contas a partir do mesmo endereço.
       if (!user.senhaHash || !user.senhaHash.startsWith('pbkdf2$')) {
         user.senhaHash = hashPassword(senha);
-        saveDb(db);
+        if (!saveDb(db)) {
+          res.statusCode = 500;
+          res.end(JSON.stringify({ sucesso: false, erro: 'Não foi possível atualizar a credencial.' }));
+          return;
+        }
       }
 
 
@@ -1426,8 +1433,8 @@ const server = http.createServer((req, res) => {
         return;
       }
 
-      const tenantId = `tenant-${Date.now()}`;
-      const farmId = `faz-${Date.now()}`;
+      const tenantId = `tenant-${crypto.randomUUID()}`;
+      const farmId = `faz-${crypto.randomUUID()}`;
       const newFarm = {
         id: farmId,
         tenantId: tenantId,
@@ -1444,7 +1451,7 @@ const server = http.createServer((req, res) => {
       db.fazendas.push(newFarm);
 
       const newUser = {
-        id: `usr-${Date.now()}`,
+        id: `usr-${crypto.randomUUID()}`,
         tenantId: tenantId,
         nome,
         email: emailNormalizado,
@@ -1455,7 +1462,11 @@ const server = http.createServer((req, res) => {
         createdAt: new Date().toISOString()
       };
       db.usuarios.push(newUser);
-      saveDb(db);
+      if (!saveDb(db)) {
+        res.statusCode = 500;
+        res.end(JSON.stringify({ sucesso: false, erro: 'Não foi possível salvar o cadastro.' }));
+        return;
+      }
 
       const token = createHmacJwt({
         id: newUser.id,

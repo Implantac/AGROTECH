@@ -51,6 +51,7 @@ const SUITES = [
   'test_limite_corpo_e2e.mjs',
   'test_auth_perfil_e_cadastro_e2e.mjs',
   'test_senha_provisoria_e2e.mjs',
+  'test_falha_gravacao_auth_e2e.mjs',
   'test_limite_login_e2e.mjs',
 ];
 

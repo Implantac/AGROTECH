@@ -21,6 +21,12 @@ const base = process.env.BASE_URL || 'http://127.0.0.1:3000';
     await page.getByText('Não foi possível conectar ao servidor. O cadastro não foi concluído; tente novamente.').waitFor();
     assert.equal(await page.evaluate(() => sessionStorage.getItem('agtech_token')), null);
     assert.equal(await page.getByRole('button', {name:'Concluir e Abrir Cockpit'}).isVisible(), true);
-    console.log('PASS: falha de rede não cria cadastro ou sessão fictícia');
+    await page.unroute('**/api/v1/auth/register');
+    await page.route('**/api/v1/auth/register', route => route.fulfill({status:500, contentType:'application/json', body:JSON.stringify({sucesso:false,erro:'Não foi possível salvar o cadastro.'})}));
+    await page.getByRole('button', {name:'Concluir e Abrir Cockpit'}).click();
+    await page.getByText('Não foi possível salvar o cadastro.').waitFor();
+    assert.equal(await page.evaluate(() => sessionStorage.getItem('agtech_token')), null);
+    assert.equal(await page.getByRole('button', {name:'Concluir e Abrir Cockpit'}).isVisible(), true);
+    console.log('PASS: falha de rede ou gravação não cria cadastro ou sessão fictícia');
   } finally { await browser.close(); }
 })().catch(err => {console.error(err); process.exit(1)});

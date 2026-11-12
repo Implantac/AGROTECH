@@ -26,3 +26,9 @@ O limitador verifica tanto a conta quanto o IP do peer TCP. Aliases e e-mail pri
 Quando `senhaProvisoria` está ativa, o login retorna um token de escopo `troca_senha`, válido por 10 minutos e sem perfil/tenant. O verificador usado nas rotas autenticadas rejeita esse token; somente a rota de troca o aceita, exige a senha atual e não aceita nova senha igual à anterior. Após uma troca bem-sucedida, o mesmo token provisório deixa de funcionar nessa rota. Falha de gravação devolve erro em vez de sucesso.
 
 A tela apresenta a troca obrigatória sem criar sessão; após confirmação, solicita novo login. O token provisório é mantido apenas no estado da tela, não no armazenamento da sessão. A funcionalidade foi testada na API com banco de teste e na interface com respostas simuladas; isso não significa que todas as APIs sejam protegidas: rotas públicas não consultam o verificador. JWTs normais previamente emitidos continuam válidos até expirar ou até rotação do segredo; trocar a senha não revoga outras sessões. Não usar como solução completa para produção distribuída.
+
+## Falha de gravação de credenciais
+
+O cadastro retorna HTTP 500 sem token se o banco local não for gravado; também não confirma troca de senha quando a gravação falha. A migração automática de hash legado no login retorna erro em caso de falha, em vez de emitir sessão com migração não salva. Arquivos temporários de gravação são removidos quando possível, e novos IDs de usuário, fazenda e tenant usam UUID aleatório em vez de horário. Um teste em instalação isolada injeta uma falha no rename e verifica que o banco permanece inalterado e não sobra arquivo temporário.
+
+A gravação local ainda não oferece coordenação entre múltiplos processos, persistência serverless ou transações de banco de dados. Outras rotas que ignoram retorno de gravação não foram corrigidas por esta alteração. A confirmação de gravação também não garante backup ou recuperação após falhas do sistema.
