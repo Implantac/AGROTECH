@@ -60,6 +60,11 @@ jobs:
       - name: Verificar identidade Supabase e autorizacao simuladas
         run: node scripts/test_supabase_identity.mjs
 
+      - name: Validar versoes locais das migracoes
+        run: |
+          node scripts/check_supabase_migrations.mjs
+          node scripts/test_check_supabase_migrations.mjs
+
       - name: Verificar preparacao isolada de administrador global
         run: node scripts/test_supabase_admin_preparacao.cjs
 

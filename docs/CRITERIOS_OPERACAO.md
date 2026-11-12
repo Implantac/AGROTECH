@@ -1,0 +1,18 @@
+# Critérios para entrada em operação
+
+**Decisão atual: NÃO LIBERADO para dados reais ou pilotos operacionais.** As telas são demonstrativas e a integração de produção não está concluída. O projeto Supabase já contém três migrações preliminares autorizadas; isso não significa que a aplicação esteja integrada.
+
+## Bloqueadores, na ordem sugerida
+
+1. **Recuperação:** confirmar política de backup, fazer e comprovar restauração em ambiente separado. Definir responsáveis, retenção, RPO e RTO. Atualmente não há backup ou restauração confirmados.
+2. **Identidade e autorização:** integrar Supabase Auth ao aplicativo, implementar MFA, recuperação de acesso e revogação; implementar provisionamento e papel de administrador global com auditoria. O usuário master solicitado ainda não existe e o registro global atual não concede acesso.
+3. **Isolamento e testes reais:** testar ao menos dois usuários e duas fazendas, papéis permitidos e negados, anônimo, revogação e acesso cruzado com JWT real e PostgREST. Não usar dados de clientes. Validar o método e o ambiente antes de criar dados de teste em produção.
+4. **Dados e APIs:** substituir persistência JSON e APIs legadas por serviços serverless/autorizados; proteger todas as rotas utilizadas. No banco atual, PostgREST permite escrita fiscal a usuários autorizados pelas políticas, independentemente da rota serverless bloqueada. Falta auditoria, idempotência, paginação e reconciliação.
+5. **Fiscal, crédito e telemetria/OEE:** validar o escopo efetivamente operável, distinguir demonstrações, conferir regras e obter homologação aplicável antes de uso fiscal ou decisões financeiras. Não apresentar telemetria simulada como real.
+6. **Publicação e operação:** validar CI e preview protegida com roteamento real; resolver implantação de produção; configurar segredos sem expô-los, observabilidade, alertas, limites distribuídos e resposta a incidentes. Testar restauração e rollback; publicar somente após aprovação explícita.
+
+## Evidências disponíveis e suas limitações
+
+Os testes de RLS são locais em PGlite com usuários simulados; testes da interface e Auth usam mocks. Consultas ao catálogo real confirmaram RLS e permissões instaladas, não o comportamento de JWT/RLS de ponta a ponta. O comparador `node scripts/check_supabase_migrations.mjs --remote-list arquivo.json` compara apenas nomes e versões de uma lista obtida separadamente do projeto; não compara conteúdo SQL nem esquema, e não obtém dados remotamente. Sem `--remote-list` verifica somente os arquivos locais. Nunca usar um retrato antigo como prova do estado atual.
+
+A aprovação de entrada em operação requer evidências atuais dos itens acima, responsáveis definidos e revisão de segurança. Não utilizar a senha que foi exposta na conversa; credenciais GitHub também devem ser rotacionadas.

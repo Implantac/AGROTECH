@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import { validarVersoesLocais, compararHistoricos } from './check_supabase_migrations.mjs';
+const local=validarVersoesLocais(['20261112200130_agrotech_tenants_base.sql','20261112200142_agrotech_lcdpr_base.sql']);
+assert.equal(local.length,2);
+assert.throws(()=>validarVersoesLocais(['errado.sql']),/inválido/);
+assert.throws(()=>validarVersoesLocais(['20261112200130_a.sql','20261112200130_b.sql']),/duplicada/);
+assert.throws(()=>validarVersoesLocais([]),/Nenhuma/);
+assert.throws(()=>compararHistoricos(local,[{version:'1',name:'a'}]),/inválido/);
+assert.throws(()=>compararHistoricos(local,[local[0],local[0]]),/duplicada/);
+assert.deepEqual(compararHistoricos(local,local),{somenteLocal:[],somenteRemoto:[],nomesDivergentes:[]});
+const result=compararHistoricos(local,[{version:local[0].version,name:'outro'},{version:'20261112200148',name:'admin'}]);
+assert.equal(result.somenteLocal.length,1);assert.equal(result.somenteRemoto.length,1);assert.equal(result.nomesDivergentes.length,1);
+console.log('OK: validação de versões e comparação de histórico de migrações.');
