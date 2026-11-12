@@ -1989,9 +1989,9 @@ const server = http.createServer((req, res) => {
     parseRequestBody(body => {
       res.setHeader('Content-Type', 'application/json');
       try {
-        const transacoes = body.transacoes || [];
-        const matriculaImovel = body.matriculaImovel || '001';
-        const cnpjCpfTitular = body.cnpjCpfTitular || '12.345.678/0001-90';
+        const transacoes = body.transacoes;
+        const matriculaImovel = body.matriculaImovel;
+        const cnpjCpfTitular = body.cnpjCpfTitular;
         const lancamentosQ100 = gerarLancamentosLcdprQ100(transacoes, matriculaImovel, cnpjCpfTitular);
         res.statusCode = 200;
         res.end(JSON.stringify({

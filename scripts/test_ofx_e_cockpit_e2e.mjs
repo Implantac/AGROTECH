@@ -158,6 +158,36 @@ async function runTests() {
 
   console.log('  ✅ 4 sugestões Q100 geradas, não integradas ao Livro Caixa.');
 
+  const payloadValido = {transacoes: resImport.data.transacoes, matriculaImovel: '001', cnpjCpfTitular: '18.491.029/0001-88'};
+  const casosQ100 = [
+    {...payloadValido, transacoes: []},
+    {...payloadValido, transacoes: 'invalido'},
+    {...payloadValido, matriculaImovel: ''},
+    {...payloadValido, cnpjCpfTitular: ''},
+    {...payloadValido, cnpjCpfTitular: 'abc'},
+    {...payloadValido, transacoes: [null]},
+    {...payloadValido, transacoes: [{...payloadValido.transacoes[0], data:'2026-02-30'}]},
+    {...payloadValido, transacoes: [{...payloadValido.transacoes[0], valorBrl:'-2.00'}]},
+    {...payloadValido, transacoes: [{...payloadValido.transacoes[0], valorBrl:-1.234}]},
+    {...payloadValido, transacoes: [{...payloadValido.transacoes[0], fitId:'  '}]},
+    {...payloadValido, transacoes: [{...payloadValido.transacoes[0], historicoOriginal:'  '}]},
+    {...payloadValido, transacoes: [{...payloadValido.transacoes[0], classificacaoAutomatica:{contaLcdpr:'3.01.01',tipoOperacaoLcdpr:1}}]},
+    {...payloadValido, transacoes: [payloadValido.transacoes[0], payloadValido.transacoes[0]]},
+    {...payloadValido, transacoes: [{...payloadValido.transacoes[0], fitId:'123456789012345A'}, {...payloadValido.transacoes[1], fitId:'123456789012345B'}]},
+  ];
+  for (const payload of casosQ100) {
+    const response = await makeRequest('POST', '/api/v1/financeiro/ofx/conciliar', payload);
+    assert.strictEqual(response.status, 400);
+    assert.strictEqual(response.data.sucesso, false);
+    assert.ok(!response.data.lancamentosQ100);
+  }
+  const cents = [0.1, 0.2, -0.3].map((valor, i) => ({...payloadValido.transacoes[0], fitId:`cent-${i}`, valorBrl:valor, classificacaoAutomatica:{contaLcdpr:'1.01.99',tipoOperacaoLcdpr:valor >= 0 ? 1 : 2}}));
+  const resCents = await makeRequest('POST', '/api/v1/financeiro/ofx/conciliar', {...payloadValido, transacoes:cents});
+  assert.strictEqual(resCents.status, 200);
+  assert.strictEqual(resCents.data.lancamentosQ100[2].saldoFinalAcumulado, 0);
+  console.log('  ✅ Payloads Q100 inválidos rejeitados e saldo em centavos conferido.');
+
+
   // TEST 4: Verificação de Rejeição de Payload Vazio
   console.log('\n[4/4] Testando Rejeição Segura para OFX Inválido...');
   const resErro = await makeRequest('POST', '/api/v1/financeiro/ofx/importar', {});

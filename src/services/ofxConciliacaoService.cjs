@@ -183,29 +183,55 @@ function parseOfxContent(ofxString) {
   };
 }
 
-/**
- * Converte as transações conciliadas diretamente em registros Q100 para o LCDPR SPED
- */
-function gerarLancamentosLcdprQ100(transacoesConciliadas, matriculaImovel = '001', cnpjCpfTitular = '00.000.000/0001-99') {
-  let saldoAcumulado = 0;
-
+/** Gera apenas sugestões Q100; não persiste nem valida conformidade fiscal. */
+function gerarLancamentosLcdprQ100(transacoesConciliadas, matriculaImovel, cnpjCpfTitular) {
+  if (!Array.isArray(transacoesConciliadas) || transacoesConciliadas.length === 0) {
+    throw new Error('Informe uma lista não vazia de transações.');
+  }
+  if (typeof matriculaImovel !== 'string' || !matriculaImovel.trim()) throw new Error('Informe o código do imóvel.');
+  if (typeof cnpjCpfTitular !== 'string' || !/^(?:\d{11}|\d{14})$/.test(cnpjCpfTitular.replaceAll('.', '').replaceAll('/', '').replaceAll('-', ''))) {
+    throw new Error('Informe CPF ou CNPJ com 11 ou 14 dígitos.');
+  }
+  const documentos = new Set();
+  let saldoCentavos = 0;
   return transacoesConciliadas.map((t, idx) => {
-    saldoAcumulado += t.valorBrl;
-
+    const indice = idx + 1;
+    if (!t || typeof t !== 'object' || typeof t.data !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(t.data)) {
+      throw new Error(`Transação ${indice}: data inválida.`);
+    }
+    const data = new Date(`${t.data}T00:00:00.000Z`);
+    if (Number.isNaN(data.getTime()) || data.toISOString().slice(0, 10) !== t.data) throw new Error(`Transação ${indice}: data inválida.`);
+    if (typeof t.fitId !== 'string' || !t.fitId.trim() || typeof t.historicoOriginal !== 'string' || !t.historicoOriginal.trim()) {
+      throw new Error(`Transação ${indice}: identificador ou histórico inválido.`);
+    }
+    const documento = t.fitId.trim().substring(0, 15);
+    if (documentos.has(documento)) throw new Error(`Transação ${indice}: identificador duplicado ou colidente após truncamento.`);
+    documentos.add(documento);
+    if (typeof t.valorBrl !== 'number' || !Number.isFinite(t.valorBrl)) throw new Error(`Transação ${indice}: valor inválido.`);
+    const centavosBrutos = t.valorBrl * 100;
+    const centavos = Math.round(centavosBrutos);
+    if (!/^-?\d+(?:\.\d{1,2})?$/.test(String(t.valorBrl)) || !Number.isSafeInteger(centavos)) throw new Error(`Transação ${indice}: valor fora do intervalo ou com precisão inválida.`);
+    const classificacao = t.classificacaoAutomatica;
+    if (!classificacao || typeof classificacao.contaLcdpr !== 'string' || !classificacao.contaLcdpr.trim() ||
+        classificacao.tipoOperacaoLcdpr !== (centavos >= 0 ? 1 : 2)) {
+      throw new Error(`Transação ${indice}: classificação incompatível com o valor.`);
+    }
+    saldoCentavos += centavos;
+    if (!Number.isSafeInteger(saldoCentavos)) throw new Error(`Transação ${indice}: saldo fora do intervalo suportado.`);
     return {
       registro: 'Q100',
-      numLinha: idx + 1,
-      data: t.data.replace(/-/g, ''), // Formato DDMMAAAA ou AAAAMMDD
-      codigoImovel: matriculaImovel,
-      codigoConta: t.classificacaoAutomatica.contaLcdpr,
-      numeroDocumento: t.fitId.substring(0, 15),
-      tipoDocumento: 3, // 3 - Recibo / Extrato Bancário
-      historico: t.historicoOriginal.substring(0, 50),
+      numLinha: indice,
+      data: t.data.replace(/-/g, ''),
+      codigoImovel: matriculaImovel.trim(),
+      codigoConta: classificacao.contaLcdpr.trim(),
+      numeroDocumento: documento,
+      tipoDocumento: 3,
+      historico: t.historicoOriginal.trim().substring(0, 50),
       cnpjCpfParticipante: cnpjCpfTitular,
-      tipoLancamento: t.classificacaoAutomatica.tipoOperacaoLcdpr,
-      valorEntrada: t.valorBrl > 0 ? t.valorBrl : 0,
-      valorSaida: t.valorBrl < 0 ? Math.abs(t.valorBrl) : 0,
-      saldoFinalAcumulado: Math.round(saldoAcumulado * 100) / 100,
+      tipoLancamento: classificacao.tipoOperacaoLcdpr,
+      valorEntrada: centavos > 0 ? centavos / 100 : 0,
+      valorSaida: centavos < 0 ? Math.abs(centavos) / 100 : 0,
+      saldoFinalAcumulado: saldoCentavos / 100,
       statusIntegracao: 'PREVIA_NAO_INTEGRADA'
     };
   });
