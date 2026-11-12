@@ -28,8 +28,8 @@ export async function validarIsolamento({url, key, tokenA, tokenB, tenantA, tena
   }
   await checar(tokenA,users[0].id,tenantA,registroA,true);
   await checar(tokenB,users[1].id,tenantB,registroB,true);
-  await checar(tokenA,users[0].id,tenantB,registroB,false);
-  await checar(tokenB,users[1].id,tenantA,registroA,false);
+  await checar(tokenA,users[1].id,tenantB,registroB,false);
+  await checar(tokenB,users[0].id,tenantA,registroA,false);
   return true;
 }
 async function main() {
