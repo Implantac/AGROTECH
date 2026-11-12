@@ -77,6 +77,9 @@ jobs:
       - name: Verificar servico fiscal Supabase simulado
         run: node scripts/test_supabase_fiscal_service.mjs
 
+      - name: Verificar bloqueio de escrita fiscal
+        run: node scripts/test_supabase_fiscal_bloqueio.cjs
+
       - name: Verificar RLS e permissoes dos lancamentos fiscais
         run: node scripts/test_supabase_fiscal_rls.cjs
 
