@@ -51,6 +51,9 @@ jobs:
       - name: Testes unitarios do Motor Agro (codigo de producao)
         run: npm run test:core
 
+      - name: Verificar transparencia do status de migracoes
+        run: node scripts/test_migrations_status.cjs
+
       - name: Seed do banco de teste
         run: node scripts/seed_test_db.cjs
 

@@ -78,7 +78,8 @@ class AgroDatabaseAdapter {
             arquivo: file,
             tamanhoBytes: stat.size,
             modificadoEm: stat.mtime.toISOString(),
-            status: this.isConnected && this.engine.startsWith('POSTGRES') ? 'APLICADO_EM_BANCO' : 'VALIDADO_EM_SCHEMA'
+            // A existência do arquivo ou uma conexão ativa não comprova aplicação.
+            status: 'NAO_VERIFICADO'
           };
         });
     }

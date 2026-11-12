@@ -2,9 +2,11 @@
 
 ## Situação
 
-O projeto Vercel `agrotech` foi criado na equipe `implantacs-projects`, sem vínculo Git e sem deployments. Configuração inicial: Vite, `npm ci`, `npm run build`, saída `app_static`. Isso configura apenas o build do frontend; **não implanta nem adapta o servidor**. A proteção SSO reportada na criação é `all_except_custom_domains`; seu funcionamento deve ser conferido após implantação e não substitui autenticação da aplicação.
+O projeto Vercel `agrotech` está vinculado ao repositório privado `Implantac/AGROTECH`. O último deployment de produção consultado (`0c88bb2`) foi bloqueado por `TEAM_ACCESS_REQUIRED`: autor `AgroTech` sem acesso. A identidade local para novos commits foi configurada como `Implantac`, usando o endereço privado do GitHub; ainda é necessário verificar a atribuição e a permissão em um novo deployment. Configuração Vite produz somente frontend; não implanta o servidor. Proteção SSO `all_except_custom_domains` deve ser comprovada antes de qualquer teste remoto.
 
-Na conexão Supabase disponível não havia projeto identificado como AGROTECH. Não selecionar nem alterar projetos de outras aplicações; é necessário um projeto dedicado explicitamente indicado. Não foi criada tabela, migração, credencial ou conexão. Não foram transferidos dados.
+O usuário autorizou o projeto Supabase dedicado `AGROTECH` (região São Paulo). Consulta somente de metadados retornou zero tabelas no esquema `public` e nenhuma migração registrada. Isso não verifica outros esquemas, dados de autenticação, storage nem backups. Nenhuma migração, credencial ou dado foi criado ou alterado. A interface indicou ausência de backups: confirmar um plano de recuperação antes de alterações em produção.
+
+**Importante:** a identidade Git corrigida pode permitir builds automáticos. Não publicar `main` como teste nem expor uma implantação incompleta; usar branch de trabalho, verificar proteção da prévia e separar ambiente de desenvolvimento antes de migrar dados ou modificar produção.
 
 ## Bloqueios identificados no código
 
@@ -16,7 +18,7 @@ Na conexão Supabase disponível não havia projeto identificado como AGROTECH. 
 
 ## Sequência e critérios de aceite
 
-1. Provisionar projeto Supabase dedicado para desenvolvimento, com região e custos aprovados; manter produção separada. Não enviar senhas ou chaves pela conversa; registrar segredos somente em armazenamento seguro. Confirmar plano e limites antes de criar recursos faturáveis.
+1. O projeto dedicado já foi indicado e está ativo. Definir ambiente separado para desenvolvimento, com região e custos aprovados; manter produção separada. Não enviar senhas ou chaves pela conversa; registrar segredos somente em armazenamento seguro. Confirmar plano e limites antes de criar recursos faturáveis.
 2. Definir fronteira de implantação e inventário de endpoints para os três módulos prioritários. Fora do escopo, negar acesso por padrão até revisão. Configurar handler serverless sem inicializar listeners; testes reais de cold start, rotas, erros e limites da plataforma.
 3. Desenhar esquema versionado e migrações reversíveis para usuários, tenant, vínculos e registros necessários. Migrar leituras e escritas para transações PostgreSQL, com controle de concorrência, erros explícitos e sem fallback para arquivo em produção. Não copiar dados reais sem autorização e plano de migração/backup.
 4. Implementar identidade confiável, verificação de sessão, autorização por papel e isolamento de tenant no servidor e no banco; usar RLS de forma testável quando aplicável. Não expor chave privilegiada ao navegador. Testar usuários de pelo menos dois tenants, acesso anônimo, privilégios e tentativas cruzadas de leitura/escrita.
@@ -30,3 +32,7 @@ Na conexão Supabase disponível não havia projeto identificado como AGROTECH. 
 - Configurar segredos por ambiente; evitar commits, logs e URLs contendo tokens. Rotacionar credenciais expostas.
 - Verificar versões Node e dependências tanto no CI quanto na Vercel.
 - Atualizar este documento conforme cada etapa for comprovadamente implementada e testada.
+
+## Correção do diagnóstico de migração
+
+O adaptador lista arquivos locais, mas não consulta o histórico de migrações no banco. O status de cada arquivo é `NAO_VERIFICADO`, inclusive quando há conexão PostgreSQL. Não interpretar presença de arquivos, número de tabelas declarado pelo código ou status do adaptador como prova de persistência, isolamento ou aplicação das migrações. Teste: `node scripts/test_migrations_status.cjs`. O restante do diagnóstico legado também requer revisão.
