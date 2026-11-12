@@ -68,6 +68,9 @@ jobs:
       - name: Verificar preparacao isolada de administrador global
         run: node scripts/test_supabase_admin_preparacao.cjs
 
+      - name: Testar validador de isolamento Supabase
+        run: node scripts/test_validar_supabase_isolamento_real.mjs
+
       - name: Verificar isolamento RLS em PostgreSQL de teste
         run: node scripts/test_supabase_tenant_rls.cjs
 
