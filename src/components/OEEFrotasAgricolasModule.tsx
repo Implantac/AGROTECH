@@ -69,10 +69,10 @@ export const OEEFrotasAgricolasModule: React.FC = () => {
   const [maquinaAtiva, setMaquinaAtiva] = useState<MaquinaOEE>(MAQUINAS_INICIAIS[0]);
 
   // Custo Horário e Simulações Financeiras de Perdas
-  const [custoHoraMaquinaParada, setCustoHoraMaquinaParada] = useState<number>(450.0); // R$ 450 / hora ociosa
-  const [diasOperacaoSafra, setDiasOperacaoSafra] = useState<number>(45); // 45 dias de janela crítica
+  const [custoHoraMaquinaParada, setCustoHoraMaquinaParada] = useState<string>('450'); // R$ 450 / hora ociosa
+  const [diasOperacaoSafra, setDiasOperacaoSafra] = useState<string>('45'); // 45 dias de janela crítica
 
-  // Cálculo Oficial dos 3 Pilares do OEE (ISO 22400):
+  // Cálculo Oficial dos 3 Pilares do OEE (Modelo ilustrativo):
   // 1. Disponibilidade = Tempo Operacional / Tempo Programado
   const disponibilidade = maquinaAtiva.tempoOperacionalH / maquinaAtiva.tempoProgramadoH;
 
@@ -87,8 +87,13 @@ export const OEEFrotasAgricolasModule: React.FC = () => {
   const oeePct = (oeeConsolidado * 100).toFixed(1);
 
   // Perdas e Ganhos Financeiros
-  const custoParadaTurno = maquinaAtiva.tempoParadoH * custoHoraMaquinaParada;
-  const custoParadaSafra = custoParadaTurno * diasOperacaoSafra;
+  const custoHora = Number(custoHoraMaquinaParada);
+  const dias = Number(diasOperacaoSafra);
+  const custoParadaTurno = maquinaAtiva.tempoParadoH * custoHora;
+  const custoParadaSafra = custoParadaTurno * dias;
+  const custoValido = custoHoraMaquinaParada.trim() !== '' && diasOperacaoSafra.trim() !== '' &&
+    Number.isFinite(custoHora) && custoHora >= 0 && Number.isSafeInteger(dias) && dias >= 0 &&
+    Number.isFinite(custoParadaTurno) && Number.isFinite(custoParadaSafra);
 
   // Potencial de ganho com elevação para meta Classe Mundial (85% OEE)
   const hectaresAdicionaisTurno = Number(
@@ -113,7 +118,7 @@ export const OEEFrotasAgricolasModule: React.FC = () => {
                   Eficiência Operacional OEE de Frotas Agrícolas
                 </h1>
                 <span className="px-2.5 py-0.5 text-xs font-semibold bg-sky-50 text-sky-800 border border-sky-200 rounded-full">
-                  ISO 22400
+                  Modelo ilustrativo
                 </span>
               </div>
               <p className="text-slate-500 text-xs mt-0.5">
@@ -217,6 +222,8 @@ export const OEEFrotasAgricolasModule: React.FC = () => {
                 return (
                   <button
                     key={m.id}
+                    type="button"
+                    aria-pressed={isSelected}
                     onClick={() => setMaquinaAtiva(m)}
                     className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
                       isSelected
@@ -275,49 +282,47 @@ export const OEEFrotasAgricolasModule: React.FC = () => {
             </div>
 
             <p className="text-xs text-slate-500 mb-5">
-              Calcule o custo das horas ociosas e o ganho em produtividade com o atingimento do benchmark de 85%.
+              Estimativa para um turno por dia, com tempos de parada de exemplo e meta hipotética de 85%.
             </p>
 
             <div className="space-y-4 text-xs">
               <div>
-                <label className="text-slate-600 font-medium block mb-1">Custo da Hora-Máquina Parada (R$/h)</label>
-                <input
-                  type="number"
-                  step="10"
+                <label htmlFor="oee-custo" className="text-slate-600 font-medium block mb-1">Custo da Hora-Máquina Parada (R$/h)</label>
+                <input id="oee-custo"
+                  type="number" min="0" step="any" aria-describedby={!custoValido ? 'oee-erro' : undefined}
                   value={custoHoraMaquinaParada}
-                  onChange={(e) => setCustoHoraMaquinaParada(Number(e.target.value))}
+                  onChange={(e) => setCustoHoraMaquinaParada(e.target.value)}
                   className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-slate-900 font-semibold focus:outline-none focus:ring-1 focus:ring-sky-500"
                 />
               </div>
 
               <div>
-                <label className="text-slate-600 font-medium block mb-1">Dias de Operação Crítica na Safra</label>
-                <input
-                  type="number"
-                  step="5"
+                <label htmlFor="oee-dias" className="text-slate-600 font-medium block mb-1">Dias de Operação Crítica na Safra</label>
+                <input id="oee-dias"
+                  type="number" min="0" step="1" aria-describedby={!custoValido ? 'oee-erro' : undefined}
                   value={diasOperacaoSafra}
-                  onChange={(e) => setDiasOperacaoSafra(Number(e.target.value))}
+                  onChange={(e) => setDiasOperacaoSafra(e.target.value)}
                   className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-slate-900 font-semibold focus:outline-none focus:ring-1 focus:ring-sky-500"
                 />
               </div>
             </div>
 
-            {/* Substitution Results Output Box */}
-            <div className="mt-6 p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-3 text-xs">
+            {/* Estimativa ilustrativa: um turno por dia, sem persistência. */}
+            {custoValido ? <section aria-label="Estimativa de custos OEE" aria-live="polite" className="mt-6 p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-3 text-xs">
               <div className="flex justify-between items-center">
                 <span className="text-slate-500">Custo de Paradas por Turno:</span>
-                <span className="text-rose-700 font-bold">R$ {custoParadaTurno.toFixed(2)}</span>
+                <span className="text-rose-700 font-bold">R$ {custoParadaTurno.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
               </div>
 
               <div className="flex justify-between items-center">
                 <span className="text-slate-500">Custo Total na Safra ({diasOperacaoSafra} dias):</span>
                 <span className="text-rose-700 font-bold">
-                  R$ {custoParadaSafra.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
+                  R$ {custoParadaSafra.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                 </span>
               </div>
 
               <div className="pt-2 border-t border-slate-200 flex justify-between items-center">
-                <span className="font-semibold text-slate-900">Ganho com OEE 85%:</span>
+                <span className="font-semibold text-slate-900">Diferença hipotética até 85%:</span>
                 <span className="text-emerald-700 font-bold text-base">
                   +{hectaresAdicionaisTurno} ha / turno
                 </span>
@@ -327,12 +332,12 @@ export const OEEFrotasAgricolasModule: React.FC = () => {
                 <div>
                   <div className="text-xs uppercase font-bold text-sky-800">Oportunidade de OEE</div>
                   <div className="text-xs text-slate-600 mt-0.5">
-                    Eliminar {maquinaAtiva.tempoParadoH}h de paradas diárias economiza <strong>R$ {custoParadaSafra.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</strong> nesta máquina.
+                    Para {maquinaAtiva.tempoParadoH}h de parada por turno, o custo estimado é de <strong>R$ {custoParadaSafra.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</strong> ao longo de {diasOperacaoSafra} dias. Isso não comprova que essas paradas possam ser eliminadas.
                   </div>
                 </div>
                 <CheckCircle2 className="w-6 h-6 text-sky-700 shrink-0" />
               </div>
-            </div>
+            </section> : <p id="oee-erro" role="status" className="mt-6 rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-950">Informe custo não negativo e dias inteiros não negativos.</p>}
           </div>
         </div>
 
