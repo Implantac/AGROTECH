@@ -195,7 +195,7 @@ function gerarLancamentosLcdprQ100(transacoesConciliadas, matriculaImovel = '001
       valorEntrada: t.valorBrl > 0 ? t.valorBrl : 0,
       valorSaida: t.valorBrl < 0 ? Math.abs(t.valorBrl) : 0,
       saldoFinalAcumulado: Math.round(saldoAcumulado * 100) / 100,
-      statusIntegracao: 'PRONTO_PARA_LIVRO_CAIXA'
+      statusIntegracao: 'PREVIA_NAO_INTEGRADA'
     };
   });
 }

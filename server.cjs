@@ -1997,7 +1997,8 @@ const server = http.createServer((req, res) => {
         res.end(JSON.stringify({
           sucesso: true,
           totalLancamentosQ100: lancamentosQ100.length,
-          statusIntegracao: 'INTEGRADO_AO_LIVRO_CAIXA_SPED',
+          statusIntegracao: 'PREVIA_NAO_INTEGRADA',
+          integrado: false,
           lancamentosQ100
         }));
       } catch (err) {

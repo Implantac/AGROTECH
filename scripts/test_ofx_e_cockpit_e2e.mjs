@@ -137,7 +137,7 @@ async function runTests() {
   console.log('  ✅ Todas as 4 transações foram categorizadas corretamente no padrão da Receita Federal.');
 
   // TEST 3: Geração de Registros Q100 para o Livro Caixa Digital (LCDPR)
-  console.log('\n[3/4] Testando Conciliação e Injeção no Registro Q100 do LCDPR...');
+  console.log('\n[3/4] Testando geração de sugestões Q100 não integradas...');
   const resConciliar = await makeRequest('POST', '/api/v1/financeiro/ofx/conciliar', {
     transacoes: resImport.data.transacoes,
     matriculaImovel: '001',
@@ -147,14 +147,16 @@ async function runTests() {
   assert.strictEqual(resConciliar.status, 200);
   assert.strictEqual(resConciliar.data.sucesso, true);
   assert.strictEqual(resConciliar.data.totalLancamentosQ100, 4);
-  assert.strictEqual(resConciliar.data.statusIntegracao, 'INTEGRADO_AO_LIVRO_CAIXA_SPED');
+  assert.strictEqual(resConciliar.data.statusIntegracao, 'PREVIA_NAO_INTEGRADA');
+  assert.strictEqual(resConciliar.data.integrado, false);
+  assert.ok(resConciliar.data.lancamentosQ100.every(t => t.statusIntegracao === 'PREVIA_NAO_INTEGRADA')); 
 
   const q100List = resConciliar.data.lancamentosQ100;
   assert.strictEqual(q100List[0].registro, 'Q100');
   assert.strictEqual(q100List[0].codigoConta, '3.01.01');
   assert.strictEqual(q100List[0].valorSaida, 38500);
 
-  console.log('  ✅ 4 registros Q100 formatados e integrados ao Livro Caixa do Produtor.');
+  console.log('  ✅ 4 sugestões Q100 geradas, não integradas ao Livro Caixa.');
 
   // TEST 4: Verificação de Rejeição de Payload Vazio
   console.log('\n[4/4] Testando Rejeição Segura para OFX Inválido...');

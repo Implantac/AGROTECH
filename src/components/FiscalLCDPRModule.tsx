@@ -129,8 +129,16 @@ SECURITY:NONE
   const [processandoOfx, setProcessandoOfx] = useState<boolean>(false);
   const [resultadoOfxImportado, setResultadoOfxImportado] = useState<any>(null);
   const [lancamentosOfxLcdpr, setLancamentosOfxLcdpr] = useState<any[]>([]);
+  const [erroOfx, setErroOfx] = useState<string | null>(null);
 
   const handleImportarOfx = async () => {
+    setResultadoOfxImportado(null);
+    setLancamentosOfxLcdpr([]);
+    setErroOfx(null);
+    if (!rawOfxTexto.trim()) {
+      setErroOfx('Informe um conteúdo OFX de exemplo para processar.');
+      return;
+    }
     setProcessandoOfx(true);
     try {
       const res = await fetch('/api/v1/financeiro/ofx/importar', {
@@ -138,17 +146,29 @@ SECURITY:NONE
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ conteudoOfx: rawOfxTexto })
       });
+      if (!res.ok) throw new Error('Falha no processamento');
       const data = await res.json();
+      if (!data?.sucesso || !data.cabecalho || !data.resumoFinanceiro || !Array.isArray(data.transacoes) ||
+          !['totalReceitasBrl', 'totalDespesasBrl', 'saldoLiquidoBrl'].every((key) => Number.isFinite(data.resumoFinanceiro[key])) ||
+          !data.transacoes.every((t: any) => typeof t.data === 'string' && typeof t.fitId === 'string' && typeof t.historicoOriginal === 'string' && Number.isFinite(t.valorBrl) && typeof t.classificacaoAutomatica?.categoria === 'string' && typeof t.classificacaoAutomatica?.contaLcdpr === 'string')) {
+        throw new Error('Resposta inválida');
+      }
+      if (data.transacoes.length === 0) {
+        setErroOfx('Nenhuma transação foi reconhecida. Confira o conteúdo e o formato OFX.');
+        return;
+      }
       setResultadoOfxImportado(data);
-    } catch (err) {
-      console.error('Erro ao importar OFX:', err);
+    } catch {
+      setErroOfx('Não foi possível processar o extrato. Confira o formato e tente novamente.');
     } finally {
       setProcessandoOfx(false);
     }
   };
 
   const handleConciliarOfxParaLcdpr = async () => {
-    if (!resultadoOfxImportado || !resultadoOfxImportado.transacoes) return;
+    if (!resultadoOfxImportado?.transacoes?.length) return;
+    setLancamentosOfxLcdpr([]);
+    setErroOfx(null);
     setProcessandoOfx(true);
     try {
       const res = await fetch('/api/v1/financeiro/ofx/conciliar', {
@@ -160,12 +180,12 @@ SECURITY:NONE
           cnpjCpfTitular: '18.491.029/0001-88'
         })
       });
+      if (!res.ok) throw new Error('Falha na geração');
       const data = await res.json();
-      if (data.sucesso && data.lancamentosQ100) {
-        setLancamentosOfxLcdpr(data.lancamentosQ100);
-      }
-    } catch (err) {
-      console.error('Erro ao conciliar OFX:', err);
+      if (!data?.sucesso || !Array.isArray(data.lancamentosQ100)) throw new Error('Resposta inválida');
+      setLancamentosOfxLcdpr(data.lancamentosQ100);
+    } catch {
+      setErroOfx('Não foi possível gerar sugestões Q100. Tente novamente.');
     } finally {
       setProcessandoOfx(false);
     }
@@ -1381,10 +1401,10 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
               <div>
                 <h3 className="text-base font-black text-slate-900 flex items-center gap-2">
                   <Landmark className="w-5 h-5 text-emerald-700" />
-                  Conciliação Inteligente de Extrato Bancário OFX
+                  Prévia de classificação de extrato OFX
                 </h3>
                 <p className="text-xs text-slate-600 mt-0.5">
-                  Importe extratos bancários de cooperativas (Sicredi, Sicoob) e bancos (BB, Bradesco, Santander) com autoclassificação no Plano de Contas do LCDPR.
+                  O conteúdo inicial é fictício. Use somente exemplos nesta demonstração; a classificação é uma sugestão e exige revisão profissional.
                 </p>
               </div>
 
@@ -1393,7 +1413,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
                   Open Financial Exchange (OFX)
                 </span>
                 <span className="px-2.5 py-1 text-xs font-bold bg-blue-50 text-blue-800 rounded-full border border-blue-200">
-                  Automação Registro Q100
+                  Sugestão Q100
                 </span>
               </div>
             </div>
@@ -1401,21 +1421,22 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
             {/* Editor de OFX com Exemplo Pré-Carregado */}
             <div className="space-y-2">
               <div className="flex justify-between items-center text-xs font-bold text-slate-700">
-                <span>Conteúdo do Arquivo .OFX (Extrato Bancário do Produtor):</span>
-                <span className="text-xs text-slate-500 font-mono">Compatível com BB (001), Sicredi (748), Sicoob (756)</span>
+                <label htmlFor="fiscal-ofx">Conteúdo OFX de exemplo:</label>
+                <span className="text-xs text-slate-500 font-mono">Formatos bancários não homologados</span>
               </div>
-              <textarea
+              <textarea id="fiscal-ofx"
                 value={rawOfxTexto}
-                onChange={(e) => setRawOfxTexto(e.target.value)}
+                disabled={processandoOfx}
+                onChange={(e) => { setRawOfxTexto(e.target.value); setResultadoOfxImportado(null); setLancamentosOfxLcdpr([]); setErroOfx(null); }}
                 rows={8}
                 className="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 font-mono text-xs text-slate-800 focus:bg-white focus:outline-none focus:ring-1 focus:ring-emerald-500 leading-relaxed"
-                placeholder="Cole aqui o conteúdo do seu arquivo .ofx..."
+                placeholder="Cole aqui um conteúdo OFX de exemplo..."
               />
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
               <span className="text-xs text-slate-600">
-                O motor semântico identifica pagamentos de diesel, sementes, defensivos e receitas de grãos.
+                O texto é enviado ao servidor para processamento. Não informe extratos ou dados bancários reais nesta demonstração.
               </span>
 
               <button
@@ -1428,6 +1449,8 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
                 {processandoOfx ? 'Analisando Extrato...' : 'Processar & Classificar OFX'}
               </button>
             </div>
+
+            {erroOfx && <p role="alert" className="rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-950">{erroOfx}</p>}
 
             {/* Resultado do Processamento OFX */}
             {resultadoOfxImportado && resultadoOfxImportado.sucesso && (
@@ -1469,7 +1492,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
 
                 {/* Tabela de Transações Classificadas */}
                 <div className="border border-slate-200 rounded-xl overflow-hidden">
-                  <div className="p-3 bg-slate-50 border-b border-slate-200 flex justify-between items-center">
+                  <div className="p-3 bg-slate-50 border-b border-slate-200 flex flex-wrap gap-2 justify-between items-center">
                     <span className="text-xs font-bold text-slate-900">
                       Transações Extraídas & Plano de Contas LCDPR Sugerido
                     </span>
@@ -1480,11 +1503,11 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
                       className="px-3.5 py-1.5 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold rounded-lg flex items-center gap-1.5 shadow-2xs cursor-pointer"
                     >
                       <FileText className="w-3.5 h-3.5" />
-                      Injetar no Livro Caixa (Q100)
+                      Gerar sugestões Q100
                     </button>
                   </div>
 
-                  <table className="w-full text-left text-xs">
+                  <div className="overflow-x-auto"><table className="w-full text-left text-xs">
                     <thead className="bg-slate-100/75 text-xs font-bold text-slate-700 uppercase border-b border-slate-200">
                       <tr>
                         <th className="p-3">Data</th>
@@ -1513,7 +1536,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
                         </tr>
                       ))}
                     </tbody>
-                  </table>
+                  </table></div>
                 </div>
 
                 {/* Confirmação de Lançamentos Q100 */}
