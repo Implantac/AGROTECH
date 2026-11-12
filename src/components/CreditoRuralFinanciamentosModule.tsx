@@ -133,9 +133,9 @@ export const CreditoRuralFinanciamentosModule: React.FC = () => {
   const [contratos] = useState<ContratoCreditoRural[]>(CONTRATOS_INICIAIS);
 
   // Simulador de Nova Linha de Crédito
-  const [simPrincipal, setSimPrincipal] = useState<number>(1500000.0);
-  const [simTaxaAnual, setSimTaxaAnual] = useState<number>(10.5);
-  const [simPrazoMeses, setSimPrazoMeses] = useState<number>(12);
+  const [simPrincipal, setSimPrincipal] = useState<string>('1500000');
+  const [simTaxaAnual, setSimTaxaAnual] = useState<string>('10.5');
+  const [simPrazoMeses, setSimPrazoMeses] = useState<string>('12');
 
   // Estado do Emissor CNAB 240
   const [bancoCnab, setBancoCnab] = useState<string>('001'); // 001=BB, 748=Sicredi, 756=Sicoob
@@ -147,8 +147,8 @@ export const CreditoRuralFinanciamentosModule: React.FC = () => {
   const [resultadoCnab, setResultadoCnab] = useState<CnabResponse | null>(null);
 
   // Estado do Simulador Plano Safra MCR & Dossiê
-  const [safraReceitaBruta, setSafraReceitaBruta] = useState<number>(2400000.0);
-  const [safraValorDesejado, setSafraValorDesejado] = useState<number>(1000000.0);
+  const [safraReceitaBruta, setSafraReceitaBruta] = useState<string>('2400000');
+  const [safraValorDesejado, setSafraValorDesejado] = useState<string>('1000000');
   const [safraFinalidade, setSafraFinalidade] = useState<string>('CUSTEIO_LAVOURA');
   const [simulandoSafra, setSimulandoSafra] = useState<boolean>(false);
   const [resultadoSafra, setResultadoSafra] = useState<any>(null);
@@ -157,7 +157,9 @@ export const CreditoRuralFinanciamentosModule: React.FC = () => {
   const handleSimularPlanoSafra = async () => {
     setResultadoSafra(null);
     setErroSimulacao(null);
-    if (!Number.isFinite(safraReceitaBruta) || safraReceitaBruta < 0 || !Number.isFinite(safraValorDesejado) || safraValorDesejado <= 0) {
+    const receita = Number(safraReceitaBruta);
+    const valor = Number(safraValorDesejado);
+    if (!safraReceitaBruta.trim() || !safraValorDesejado.trim() || !Number.isFinite(receita) || receita < 0 || !Number.isFinite(valor) || valor <= 0) {
       setErroSimulacao('Informe receita não negativa e valor solicitado maior que zero.');
       return;
     }
@@ -166,11 +168,16 @@ export const CreditoRuralFinanciamentosModule: React.FC = () => {
       const res = await fetch('/api/v1/credito/plano-safra/simular', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ receitaBrutaAnualBrl: safraReceitaBruta, valorDesejadoBrl: safraValorDesejado, finalidadeSolicitada: safraFinalidade })
+        body: JSON.stringify({ receitaBrutaAnualBrl: receita, valorDesejadoBrl: valor, finalidadeSolicitada: safraFinalidade })
       });
       if (!res.ok) throw new Error('Falha na resposta');
       const data = await res.json();
-      if (!data?.sucesso || !data.enquadramento || !data.simulacaoValores) throw new Error('Resposta inválida');
+      if (!data?.sucesso || typeof data.enquadramento?.linhaNome !== 'string' ||
+          typeof data.enquadramento?.taxaJurosAnual !== 'string' ||
+          !Number.isFinite(data.enquadramento?.prazoMeses) || !Number.isFinite(data.enquadramento?.carenciaMeses) ||
+          !Number.isFinite(data.simulacaoValores?.valorAprovavelBrl) || !Number.isFinite(data.simulacaoValores?.custoTotalJurosBrl)) {
+        throw new Error('Resposta inválida');
+      }
       setResultadoSafra(data);
     } catch {
       setErroSimulacao('Não foi possível calcular a simulação. Tente novamente.');
@@ -206,10 +213,15 @@ export const CreditoRuralFinanciamentosModule: React.FC = () => {
     }
   ]);
 
-  // Cálculo da Amortização Balão Anual
-  const simTaxaPeriodo = (simTaxaAnual / 100) * (simPrazoMeses / 12);
-  const simJuros = simPrincipal * simTaxaPeriodo;
-  const simMontanteFinalBalao = simPrincipal + simJuros;
+  // Modelo ilustrativo de juros simples, com liquidação única e sem encargos adicionais.
+  const principal = Number(simPrincipal);
+  const taxaAnual = Number(simTaxaAnual);
+  const prazoMeses = Number(simPrazoMeses);
+  const simJuros = principal * (taxaAnual / 100) * (prazoMeses / 12);
+  const simMontanteFinalBalao = principal + simJuros;
+  const simValido = [simPrincipal, simTaxaAnual, simPrazoMeses].every((value) => value.trim() !== '') &&
+    [principal, taxaAnual, prazoMeses, simJuros, simMontanteFinalBalao].every(Number.isFinite) &&
+    principal > 0 && taxaAnual >= 0 && prazoMeses > 0;
 
   // Métricas Consolidadas da Fazenda
   const totalTomado = contratos.reduce((acc, curr) => acc + curr.valorPrincipal, 0);
@@ -361,16 +373,16 @@ export const CreditoRuralFinanciamentosModule: React.FC = () => {
               <div className="text-2xl font-black text-[#285943] font-mono">
                 {taxaMediaPonderada.toFixed(2)}% a.a.
               </div>
-              <p className="text-xs text-slate-600 mt-1">Abaixo do CDI de mercado (~11.5% a.a.)</p>
+              <p className="text-xs text-slate-600 mt-1">Taxa média da carteira de exemplo</p>
             </div>
 
             <div className="bg-emerald-50 border border-[#5F8F52]/40 p-4 rounded-xl shadow-sm">
               <div className="flex items-center justify-between text-[#285943] mb-1">
-                <span className="text-xs font-semibold uppercase tracking-wider">Liquidez Garantida Safra</span>
+                <span className="text-xs font-semibold uppercase tracking-wider">Cobertura da Safra</span>
                 <CheckCircle2 className="w-4 h-4 text-emerald-700" />
               </div>
-              <div className="text-2xl font-black text-[#285943] font-mono">100% Coberta</div>
-              <p className="text-xs text-emerald-700 mt-1">Margem líquida da lavoura superior à dívida</p>
+              <div className="text-2xl font-black text-[#285943] font-mono">Não verificada</div>
+              <p className="text-xs text-emerald-700 mt-1">Esta demonstração não verifica liquidez</p>
             </div>
           </div>
 
@@ -381,9 +393,9 @@ export const CreditoRuralFinanciamentosModule: React.FC = () => {
                 <div>
                   <h2 className="text-base font-bold text-[#285943] flex items-center gap-2">
                     <Scale className="w-5 h-5 text-emerald-700" />
-                    Operações de Crédito Rural & Garantias Reais
+                    Operações e garantias de exemplo
                   </h2>
-                  <p className="text-xs text-slate-600">Contratos vinculados a matrículas, máquinas e penhor de safra</p>
+                  <p className="text-xs text-slate-600">Contratos fictícios para demonstração</p>
                 </div>
               </div>
 
@@ -451,61 +463,59 @@ export const CreditoRuralFinanciamentosModule: React.FC = () => {
                   <h2 className="text-base font-bold text-[#285943]">Simulador de Custeio Rural</h2>
                 </div>
                 <p className="text-xs text-slate-600 mb-4">
-                  Calcule o montante final e juros devidos para liquidação única pós-colheita (Pagamento Balão):
+                  Estimativa com juros simples e pagamento único; não inclui taxas, encargos ou condições bancárias.
                 </p>
 
                 <div className="space-y-3 text-xs">
                   <div>
-                    <label className="text-slate-900 font-semibold block mb-1">Valor Principal Desejado (R$):</label>
-                    <input
+                    <label htmlFor="credito-principal" className="text-slate-900 font-semibold block mb-1">Valor Principal Desejado (R$):</label>
+                    <input id="credito-principal" aria-describedby={!simValido ? "erro-custeio" : undefined}
                       type="number"
                       step="50000"
                       value={simPrincipal}
-                      onChange={(e) => setSimPrincipal(Number(e.target.value))}
+                      onChange={(e) => setSimPrincipal(e.target.value)}
                       className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-[#285943] font-mono font-bold"
                     />
                   </div>
 
                   <div>
-                    <label className="text-slate-900 font-semibold block mb-1">Taxa Equalizada Plano Safra (% a.a.):</label>
-                    <input
+                    <label htmlFor="credito-taxa" className="text-slate-900 font-semibold block mb-1">Taxa anual de exemplo (% a.a.):</label>
+                    <input id="credito-taxa" aria-describedby={!simValido ? "erro-custeio" : undefined}
                       type="number"
                       step="0.5"
                       value={simTaxaAnual}
-                      onChange={(e) => setSimTaxaAnual(Number(e.target.value))}
+                      onChange={(e) => setSimTaxaAnual(e.target.value)}
                       className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-[#285943] font-mono font-bold"
                     />
                   </div>
 
                   <div>
-                    <label className="text-slate-900 font-semibold block mb-1">Prazo de Amortização (Meses):</label>
-                    <input
+                    <label htmlFor="credito-prazo" className="text-slate-900 font-semibold block mb-1">Prazo de Amortização (Meses):</label>
+                    <input id="credito-prazo" aria-describedby={!simValido ? "erro-custeio" : undefined}
                       type="number"
                       value={simPrazoMeses}
-                      onChange={(e) => setSimPrazoMeses(Number(e.target.value))}
+                      onChange={(e) => setSimPrazoMeses(e.target.value)}
                       className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-[#285943] font-mono font-bold"
                     />
                   </div>
                 </div>
               </div>
 
-              <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl text-xs space-y-2">
-                <div className="flex justify-between items-center text-slate-900">
-                  <span>Juros Devidos no Período:</span>
-                  <span className="font-mono font-bold text-amber-700">
-                    + R$ {simJuros.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
-                  </span>
-                </div>
-                <div className="border-t border-slate-200 pt-2 flex justify-between items-center">
-                  <span className="font-bold text-[#285943]">Pagamento Balão no Vencimento:</span>
-                  <span className="font-mono font-black text-sm text-[#285943]">
-                    R$ {simMontanteFinalBalao.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
-                  </span>
-                </div>
-                <span className="text-xs text-slate-600 block">
-                  Equivalente a {(simMontanteFinalBalao / 132).toFixed(0)} sacas de soja @ R$ 132/sc
-                </span>
-              </div>
+              {simValido ? (
+                <section aria-label="Resultado do simulador de custeio" aria-live="polite" className="p-4 bg-slate-50 border border-slate-200 rounded-xl text-xs space-y-2">
+                  <div className="flex justify-between items-center text-slate-900 gap-2">
+                    <span>Juros estimados no período:</span>
+                    <span className="font-mono font-bold text-amber-700">R$ {simJuros.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+                  </div>
+                  <div className="border-t border-slate-200 pt-2 flex justify-between items-center gap-2">
+                    <span className="font-bold text-[#285943]">Pagamento único estimado:</span>
+                    <span className="font-mono font-bold text-sm text-[#285943]">R$ {simMontanteFinalBalao.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+                  </div>
+                  <span className="text-xs text-slate-600 block">Equivalência ilustrativa: {(simMontanteFinalBalao / 132).toFixed(0)} sacas, usando preço fixo de R$ 132/sc (não é cotação atual).</span>
+                </section>
+              ) : (
+                <p id="erro-custeio" role="status" className="rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-950">Informe principal e prazo maiores que zero e taxa não negativa.</p>
+              )}
             </div>
           </div>
         </div>
@@ -519,7 +529,7 @@ export const CreditoRuralFinanciamentosModule: React.FC = () => {
               <div>
                 <h3 className="text-base font-bold text-[#285943] flex items-center gap-2">
                   <FileSpreadsheet className="w-5 h-5 text-emerald-700" />
-                  Gerador de Remessa CNAB 240 (Padrão CNAB ilustrativo)
+                  Prévia demonstrativa de CNAB 240
                 </h3>
                 <p className="text-xs text-slate-600 mt-0.5">
                   Dados de exemplo. Esta prévia não foi homologada por banco e não deve ser enviada para pagamento.
@@ -536,8 +546,8 @@ export const CreditoRuralFinanciamentosModule: React.FC = () => {
             {/* Parâmetros do Emitente */}
             <div className="grid grid-cols-1 sm:grid-cols-4 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200">
               <div>
-                <label className="text-xs font-semibold text-slate-600 block mb-1">Banco Conveniado:</label>
-                <select
+                <label htmlFor="credito-banco" className="text-xs font-semibold text-slate-600 block mb-1">Banco Conveniado:</label>
+                <select id="credito-banco"
                   value={bancoCnab}
                   disabled={gerandoCnab}
                   onChange={(e) => { setBancoCnab(e.target.value); setResultadoCnab(null); }}
@@ -550,8 +560,8 @@ export const CreditoRuralFinanciamentosModule: React.FC = () => {
               </div>
 
               <div>
-                <label className="text-xs font-semibold text-slate-600 block mb-1">CNPJ da Propriedade:</label>
-                <input
+                <label htmlFor="credito-cnpj" className="text-xs font-semibold text-slate-600 block mb-1">CNPJ da Propriedade:</label>
+                <input id="credito-cnpj"
                   type="text"
                   value={cnpjEmitente}
                   disabled={gerandoCnab}
@@ -561,8 +571,8 @@ export const CreditoRuralFinanciamentosModule: React.FC = () => {
               </div>
 
               <div>
-                <label className="text-xs font-semibold text-slate-600 block mb-1">Agência:</label>
-                <input
+                <label htmlFor="credito-agencia" className="text-xs font-semibold text-slate-600 block mb-1">Agência:</label>
+                <input id="credito-agencia"
                   type="text"
                   value={agencia}
                   disabled={gerandoCnab}
@@ -572,8 +582,8 @@ export const CreditoRuralFinanciamentosModule: React.FC = () => {
               </div>
 
               <div>
-                <label className="text-xs font-semibold text-slate-600 block mb-1">Conta Corrente:</label>
-                <input
+                <label htmlFor="credito-conta" className="text-xs font-semibold text-slate-600 block mb-1">Conta Corrente:</label>
+                <input id="credito-conta"
                   type="text"
                   value={conta}
                   disabled={gerandoCnab}
@@ -652,7 +662,7 @@ export const CreditoRuralFinanciamentosModule: React.FC = () => {
 
                 <div>
                   <span className="text-xs text-slate-600 uppercase font-bold block mb-1">
-                    Visualização Hexadecimal / ASCII (Primeiras Linhas Formatadas):
+                    Prévia textual das linhas geradas:
                   </span>
                   <pre className="p-3 bg-white border border-slate-200 rounded-lg font-mono text-xs text-[#285943] overflow-x-auto whitespace-pre leading-relaxed">
                     {resultadoCnab.conteudoCnab240}
@@ -692,14 +702,14 @@ export const CreditoRuralFinanciamentosModule: React.FC = () => {
             {/* Formulário de Simulação */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div>
-                <label className="text-xs font-bold text-slate-700 block mb-1">
+                <label htmlFor="credito-receita" className="text-xs font-bold text-slate-700 block mb-1">
                   Receita Bruta Agropecuária Anual (R$)
                 </label>
-                <input
+                <input id="credito-receita"
                   type="number"
                   value={safraReceitaBruta}
                   disabled={simulandoSafra}
-                  onChange={(e) => { setSafraReceitaBruta(Number(e.target.value)); setResultadoSafra(null); setErroSimulacao(null); }}
+                  onChange={(e) => { setSafraReceitaBruta(e.target.value); setResultadoSafra(null); setErroSimulacao(null); }}
                   className="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-xs font-mono font-bold text-slate-900 focus:bg-white focus:outline-none focus:ring-1 focus:ring-emerald-500"
                 />
                 <span className="text-xs text-slate-600 mt-1 block">
@@ -708,26 +718,26 @@ export const CreditoRuralFinanciamentosModule: React.FC = () => {
               </div>
 
               <div>
-                <label className="text-xs font-bold text-slate-700 block mb-1">
+                <label htmlFor="credito-valor" className="text-xs font-bold text-slate-700 block mb-1">
                   Valor Solicitado de Financiamento (R$)
                 </label>
-                <input
+                <input id="credito-valor"
                   type="number"
                   value={safraValorDesejado}
                   disabled={simulandoSafra}
-                  onChange={(e) => { setSafraValorDesejado(Number(e.target.value)); setResultadoSafra(null); setErroSimulacao(null); }}
+                  onChange={(e) => { setSafraValorDesejado(e.target.value); setResultadoSafra(null); setErroSimulacao(null); }}
                   className="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-xs font-mono font-bold text-slate-900 focus:bg-white focus:outline-none focus:ring-1 focus:ring-emerald-500"
                 />
                 <span className="text-xs text-slate-600 mt-1 block">
-                  Cálculo de parcelas e margem de garantia MCR.
+                  Valor usado no cálculo simplificado, sujeito ao teto do modelo.
                 </span>
               </div>
 
               <div>
-                <label className="text-xs font-bold text-slate-700 block mb-1">
+                <label htmlFor="credito-finalidade" className="text-xs font-bold text-slate-700 block mb-1">
                   Finalidade / Destinação do Recurso
                 </label>
-                <select
+                <select id="credito-finalidade"
                   value={safraFinalidade}
                   disabled={simulandoSafra}
                   onChange={(e) => { setSafraFinalidade(e.target.value); setResultadoSafra(null); setErroSimulacao(null); }}
