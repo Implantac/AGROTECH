@@ -134,7 +134,7 @@ async function runTests() {
   assert.strictEqual(tSoja.classificacaoAutomatica.categoria, 'RECEITA_VENDA_COMMODITIES');
   assert.strictEqual(tSoja.classificacaoAutomatica.contaLcdpr, '1.01.01');
 
-  console.log('  ✅ Todas as 4 transações foram categorizadas corretamente no padrão da Receita Federal.');
+  console.log('  ✅ Quatro classificações de exemplo verificadas; exigem revisão profissional.');
 
   // TEST 3: Geração de Registros Q100 para o Livro Caixa Digital (LCDPR)
   console.log('\n[3/4] Testando geração de sugestões Q100 não integradas...');
@@ -164,6 +164,33 @@ async function runTests() {
   assert.strictEqual(resErro.status, 400);
   assert.strictEqual(resErro.data.sucesso, false);
   console.log('  ✅ Payload vazio rejeitado com HTTP 400 conforme Princípio 2 (Sem mascaramento).');
+
+  const invalidos = [
+    SAMPLE_OFX_CONTENT.replace('<TRNAMT>-38500.00', '<TRNAMT>-38500x'),
+    SAMPLE_OFX_CONTENT.replace('<TRNAMT>-38500.00', '<TRNAMT>1.234'),
+    SAMPLE_OFX_CONTENT.replace('<TRNAMT>-38500.00', '<TRNAMT>999999999999999999'),
+    SAMPLE_OFX_CONTENT.replace('<DTPOSTED>20261002120000', '<DTPOSTED>20260230120000'),
+    SAMPLE_OFX_CONTENT.replace('<DTPOSTED>20261002120000', '<DTPOSTED>'),
+    SAMPLE_OFX_CONTENT.replace('<FITID>TX-SICREDI-01', '<FITID>'),
+    SAMPLE_OFX_CONTENT.replace('TX-SICREDI-02', 'TX-SICREDI-01'),
+    SAMPLE_OFX_CONTENT.replace('</STMTTRN>', ''),
+  ];
+  for (const conteudoOfx of invalidos) {
+    const response = await makeRequest('POST', '/api/v1/financeiro/ofx/importar', {conteudoOfx});
+    assert.strictEqual(response.status, 400);
+    assert.strictEqual(response.data.sucesso, false);
+    assert.ok(!response.data.transacoes);
+  }
+  const invertido = SAMPLE_OFX_CONTENT.replace('<TRNAMT>-38500.00', '<TRNAMT>38500.00');
+  const resInvertido = await makeRequest('POST', '/api/v1/financeiro/ofx/importar', {conteudoOfx: invertido});
+  assert.strictEqual(resInvertido.status, 200);
+  assert.strictEqual(resInvertido.data.transacoes[0].classificacaoAutomatica.tipoOperacaoLcdpr, 1);
+  assert.strictEqual(resInvertido.data.transacoes[0].classificacaoAutomatica.categoria, 'OUTRAS_RECEITAS_OPERACIONAIS');
+  assert.strictEqual(resInvertido.data.transacoes[0].classificacaoAutomatica.confiancaPct, null);
+  const unknownBank = await makeRequest('POST', '/api/v1/financeiro/ofx/importar', {conteudoOfx: SAMPLE_OFX_CONTENT.replace('<BANKID>748', '<BANKID>999')});
+  assert.strictEqual(unknownBank.data.cabecalho.bancoNome, 'Banco não identificado');
+  console.log('  ✅ Valores, datas e identificadores inválidos rejeitados; sinais e banco desconhecido preservados.');
+
 
   console.log('\n🎉 =========================================================================');
   console.log('🎉 TESTES DE CONCILIAÇÃO OFX & LCDPR APROVADOS COM 100% DE SUCESSO!');

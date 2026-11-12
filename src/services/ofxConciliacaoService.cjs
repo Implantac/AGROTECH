@@ -5,8 +5,6 @@
  * Compatibilidade: Banco do Brasil (001), Sicredi (748), Sicoob (756), Bradesco (237), Santander (033), Itaú (341)
  */
 
-const crypto = require('crypto');
-
 // Mapeamento semântico de palavras-chave do agronegócio para o Plano de Contas Oficial do LCDPR (Receita Federal)
 const REGRAS_CATEGORIZACAO_AGRO = [
   {
@@ -74,12 +72,13 @@ function parseOfxContent(ofxString) {
   }
 
   // Identificação do banco
-  let bancoCodigo = '001';
-  let bancoNome = 'Banco do Brasil S.A.';
+  let bancoCodigo = '';
+  let bancoNome = 'Banco não identificado';
   const bankIdMatch = ofxString.match(/<BANKID>([^<\r\n]+)/i);
   if (bankIdMatch) {
     bancoCodigo = bankIdMatch[1].trim();
-    if (bancoCodigo === '748') bancoNome = 'Banco Cooperativo Sicredi S.A.';
+    if (bancoCodigo === '001') bancoNome = 'Banco do Brasil S.A.';
+    else if (bancoCodigo === '748') bancoNome = 'Banco Cooperativo Sicredi S.A.';
     else if (bancoCodigo === '756') bancoNome = 'Banco Cooperativo Sicoob S.A.';
     else if (bancoCodigo === '237') bancoNome = 'Banco Bradesco S.A.';
     else if (bancoCodigo === '033') bancoNome = 'Banco Santander Brasil S.A.';
@@ -87,40 +86,53 @@ function parseOfxContent(ofxString) {
   }
 
   // Identificação da conta
-  let contaCorrente = '00000-0';
+  let contaCorrente = 'Não informada';
   const acctIdMatch = ofxString.match(/<ACCTID>([^<\r\n]+)/i);
   if (acctIdMatch) contaCorrente = acctIdMatch[1].trim();
 
   // Extração das transações <STMTTRN>
   const transacoes = [];
+  const idsEncontrados = new Set();
+  const aberturas = (ofxString.match(/<STMTTRN>/gi) || []).length;
+  const fechamentos = (ofxString.match(/<\/STMTTRN>/gi) || []).length;
+  if (aberturas !== fechamentos) throw new Error('Bloco de transação OFX incompleto.');
   const stmtTrnRegex = /<STMTTRN>([\s\S]*?)<\/STMTTRN>/gi;
   let match;
 
   while ((match = stmtTrnRegex.exec(ofxString)) !== null) {
     const bloco = match[1];
+    if (/<STMTTRN>/i.test(bloco)) throw new Error('Bloco de transação OFX aninhado ou incompleto.');
 
     const trnType = (bloco.match(/<TRNTYPE>([^<\r\n]+)/i) || [])[1] || 'OTHER';
-    const dtPostedRaw = (bloco.match(/<DTPOSTED>([^<\r\n]+)/i) || [])[1] || '';
-    const trnAmtRaw = (bloco.match(/<TRNAMT>([^<\r\n]+)/i) || [])[1] || '0';
-    const fitId = (bloco.match(/<FITID>([^<\r\n]+)/i) || [])[1] || crypto.randomUUID();
-    const memo = (bloco.match(/<MEMO>([^<\r\n]+)/i) || (bloco.match(/<NAME>([^<\r\n]+)/i)) || [])[1] || 'TRANSACAO BANCARIA';
-
-    // Normalização de data (YYYYMMDDHHMMSS -> YYYY-MM-DD)
-    const ano = dtPostedRaw.substring(0, 4) || new Date().getFullYear();
-    const mes = dtPostedRaw.substring(4, 6) || '01';
-    const dia = dtPostedRaw.substring(6, 8) || '01';
-    const dataFormatada = `${ano}-${mes}-${dia}`;
-
-    const valor = parseFloat(trnAmtRaw.replace(',', '.'));
+    const dtPostedRaw = ((bloco.match(/<DTPOSTED>([^<\r\n]+)/i) || [])[1] || '').trim();
+    const trnAmtRaw = ((bloco.match(/<TRNAMT>([^<\r\n]+)/i) || [])[1] || '').trim();
+    const fitId = ((bloco.match(/<FITID>([^<\r\n]+)/i) || [])[1] || '').trim();
+    const memo = ((bloco.match(/<MEMO>([^<\r\n]+)/i) || (bloco.match(/<NAME>([^<\r\n]+)/i)) || [])[1] || 'TRANSACAO BANCARIA').trim();
+    const indice = transacoes.length + 1;
+    if (!fitId || idsEncontrados.has(fitId)) throw new Error(`Transação ${indice}: FITID ausente ou duplicado.`);
+    idsEncontrados.add(fitId);
+    // A data OFX começa por AAAAMMDD, com horário e fuso opcionais.
+    if (!/^\d{8}(?:\d{2}(?:\d{2}(?:\d{2})?)?)?(?:\.\d{1,3})?(?:\[[^\]\r\n]+\])?$/.test(dtPostedRaw)) {
+      throw new Error(`Transação ${indice}: data OFX inválida.`);
+    }
+    const dataFormatada = `${dtPostedRaw.slice(0, 4)}-${dtPostedRaw.slice(4, 6)}-${dtPostedRaw.slice(6, 8)}`;
+    const data = new Date(`${dataFormatada}T00:00:00.000Z`);
+    if (Number.isNaN(data.getTime()) || data.toISOString().slice(0, 10) !== dataFormatada) {
+      throw new Error(`Transação ${indice}: data OFX inválida.`);
+    }
+    // Exige valor decimal completo com no máximo centavos; não aceita parse parcial.
+    if (!/^[+-]?\d+(?:[.,]\d{1,2})?$/.test(trnAmtRaw)) throw new Error(`Transação ${indice}: valor OFX inválido.`);
+    const valor = Number(trnAmtRaw.replace(',', '.'));
+    if (!Number.isFinite(valor) || !Number.isSafeInteger(Math.round(valor * 100))) throw new Error(`Transação ${indice}: valor OFX fora do intervalo suportado.`);
 
     // Categorização automática
     const memoUpper = memo.toUpperCase();
-    let categoriaEncontrada = 'OUTRAS_DESPESAS_OPERACIONAIS';
+    let categoriaEncontrada = valor >= 0 ? 'OUTRAS_RECEITAS_OPERACIONAIS' : 'OUTRAS_DESPESAS_OPERACIONAIS';
     let contaLcdpr = valor >= 0 ? '1.01.99' : '3.01.99';
     let tipoOperacaoLcdpr = valor >= 0 ? 1 : 2;
 
     for (const regra of REGRAS_CATEGORIZACAO_AGRO) {
-      if (regra.palavrasChave.some(kw => memoUpper.includes(kw))) {
+      if (regra.tipoOperacaoLcdpr === (valor >= 0 ? 1 : 2) && regra.palavrasChave.some(kw => memoUpper.includes(kw))) {
         categoriaEncontrada = regra.categoria;
         contaLcdpr = regra.contaLcdpr;
         tipoOperacaoLcdpr = regra.tipoOperacaoLcdpr;
@@ -139,21 +151,20 @@ function parseOfxContent(ofxString) {
         categoria: categoriaEncontrada,
         contaLcdpr,
         tipoOperacaoLcdpr,
-        confiancaPct: 95.0
+        confiancaPct: null
       }
     });
   }
 
+  if (transacoes.length !== aberturas) throw new Error('Bloco de transação OFX incompleto.');
+
   // Totalizadores
-  const totalReceitas = transacoes
-    .filter(t => t.valorBrl > 0)
-    .reduce((acc, t) => acc + t.valorBrl, 0);
-
-  const totalDespesas = transacoes
-    .filter(t => t.valorBrl < 0)
-    .reduce((acc, t) => acc + Math.abs(t.valorBrl), 0);
-
-  const saldoLiquidoPeriodo = totalReceitas - totalDespesas;
+  const receitasCentavos = transacoes.filter(t => t.valorBrl > 0).reduce((acc, t) => acc + Math.round(t.valorBrl * 100), 0);
+  const despesasCentavos = transacoes.filter(t => t.valorBrl < 0).reduce((acc, t) => acc + Math.round(Math.abs(t.valorBrl) * 100), 0);
+  if (!Number.isSafeInteger(receitasCentavos) || !Number.isSafeInteger(despesasCentavos)) throw new Error('Total do extrato fora do intervalo suportado.');
+  const totalReceitas = receitasCentavos / 100;
+  const totalDespesas = despesasCentavos / 100;
+  const saldoLiquidoPeriodo = (receitasCentavos - despesasCentavos) / 100;
 
   return {
     cabecalho: {
