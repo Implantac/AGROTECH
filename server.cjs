@@ -1131,16 +1131,46 @@ const server = http.createServer((req, res) => {
     return;
   }
 
-  // Helper para ler corpo da requisição POST
+  // Limite global em bytes, inclusive requisições com Transfer-Encoding: chunked.
   function parseRequestBody(callback) {
-    let body = '';
-    req.on('data', chunk => { body += chunk; });
+    const limite = 1024 * 1024;
+    let tamanho = 0;
+    let rejeitado = false;
+    const partes = [];
+    req.on('data', chunk => {
+      if (rejeitado) return;
+      tamanho += chunk.length;
+      if (tamanho > limite) {
+        rejeitado = true;
+        partes.length = 0;
+        res.writeHead(413, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+        res.end(JSON.stringify({ sucesso: false, erro: 'Corpo da requisição excede o limite de 1 MiB.' }));
+        return;
+      }
+      partes.push(chunk);
+    });
     req.on('end', () => {
+      if (rejeitado) return;
+      let json;
       try {
-        const json = body ? JSON.parse(body) : {};
-        callback(json);
+        const texto = Buffer.concat(partes).toString('utf8');
+        json = texto ? JSON.parse(texto) : {};
       } catch {
-        callback({});
+        res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+        res.end(JSON.stringify({ sucesso: false, erro: 'JSON inválido.' }));
+        return;
+      }
+      // Não executar novamente o callback se sua lógica lançar um erro.
+      try {
+        callback(json);
+      } catch (err) {
+        console.error('[API] Erro ao processar requisição:', err.message);
+        if (!res.headersSent) {
+          res.writeHead(500, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+          res.end(JSON.stringify({ sucesso: false, erro: 'Erro interno ao processar requisição.' }));
+        } else if (!res.writableEnded) {
+          res.end();
+        }
       }
     });
   }
