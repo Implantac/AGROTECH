@@ -1984,7 +1984,7 @@ export const App: React.FC = () => {
 
           {activeTab === 'UNIFORMIDADE_PLANTIO' && <UniformidadePlantioModule />}
 
-          {activeTab === 'OEE_FROTAS' && <OEEFrotasAgricolasModule />}
+          {activeTab === 'OEE_FROTAS' && <OEEFrotasAgricolasModule modo="demonstracao" />}
 
           {activeTab === 'DANINHAS_RESISTENTES' && <DaninhasResistentesModule />}
 

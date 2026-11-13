@@ -65,7 +65,17 @@ const MAQUINAS_INICIAIS: MaquinaOEE[] = [
   },
 ];
 
-export const OEEFrotasAgricolasModule: React.FC = () => {
+// Sem modo explícito, nunca apresenta equipamentos ou parâmetros de exemplo.
+// Este estado vazio não é uma integração com dados operacionais.
+export const OEEFrotasAgricolasModule: React.FC<{ modo?: 'vazio' | 'demonstracao' }> = ({ modo = 'vazio' }) => {
+  if (modo !== 'demonstracao') return <section role="status" className="rounded-xl border border-slate-200 bg-white p-6">
+    <h1 className="text-xl font-bold">OEE de frotas</h1>
+    <p className="mt-2 text-sm">Nenhum dado operacional disponível. O cadastro de máquinas e a integração de telemetria ainda não estão habilitados.</p>
+  </section>;
+  return <OeeDemonstracao />;
+};
+
+const OeeDemonstracao: React.FC = () => {
   const [maquinas] = useState<MaquinaOEE[]>(MAQUINAS_INICIAIS);
   const [maquinaAtiva, setMaquinaAtiva] = useState<MaquinaOEE>(MAQUINAS_INICIAIS[0]);
 
