@@ -135,19 +135,15 @@ function simularCreditoRural(entrada) {
       montanteFinalEstimadoBrl: Number(montanteFinal.toFixed(2)),
       parcelaEstimadaAnualBrl: Number((montanteFinal / (meses / 12)).toFixed(2))
     },
-    instituicoesParceirasCredenciadas: [
-      'Banco do Brasil (Líder em Crédito Rural)',
-      'Sicredi Agro',
-      'Sicoob Agronegócio',
-      'Caixa Econômica Federal',
-      'Banco Santander Agro'
-    ],
+    // Nenhuma parceria ou credenciamento bancário foi comprovado.
+    instituicoesParceirasCredenciadas: [],
     timestamp: new Date().toISOString()
   };
 }
 
 /**
- * Gera Dossiê Técnico Padronizado pronto para protocolo bancário
+ * Gera apenas um exemplo ilustrativo; não há verificação de documentos,
+ * certidões, taxas ou parceria bancária e não deve ser usado em protocolo.
  */
 function gerarDossieBancario({
   produtorNome = 'Schneider Agricultura e Pecuária Ltda',
@@ -168,6 +164,7 @@ function gerarDossieBancario({
     protocoloDossie,
     statusDossie: 'EXEMPLO_NAO_HOMOLOGADO',
     aviso: 'Documento fictício: dados e certidões não verificados; não utilizar para protocolo bancário.',
+    documentosVerificados: false,
     documentoFormatado: {
       cabecalho: {
         titulo: 'PROJETO TÉCNICO DE CUSTEIO AGRÍCOLA - PLANO SAFRA',
@@ -194,13 +191,8 @@ function gerarDossieBancario({
         { etapa: 'Sementes TSI e Semeadura (Fase 2)', mes: 'Outubro', percentual: 30, valor: valorSolicitadoBrl * 0.30 },
         { etapa: 'Tratos Fitossanitários e Diesel (Fase 3)', mes: 'Novembro a Janeiro', percentual: 25, valor: valorSolicitadoBrl * 0.25 }
       ],
-      checklistDocumentosAnexados: [
-        'CAR (Cadastro Ambiental Rural Ativo e Regular)',
-        'CCIR / ITR do Imóvel Rural em dia',
-        'Outorga de Água ou Declaração de Uso Insignificante',
-        'Zoneamento Agrícola de Risco Climático (ZARC Conforme Proagro)',
-        'Declaração de Aptidão ao PRONAMP/PRONAF'
-      ]
+      checklistDocumentosAnexados: [],
+      observacaoDocumentos: 'Nenhum documento foi anexado ou verificado nesta demonstração.'
     },
     emitidoEm: new Date().toISOString()
   };
