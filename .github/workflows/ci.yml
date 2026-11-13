@@ -91,6 +91,9 @@ jobs:
       - name: Testar auditoria experimental de recursos
         run: node scripts/test_auditoria_recursos_experimental.cjs
 
+      - name: Testar validacao do calculo OEE
+        run: node scripts/test_oee_calculo.mjs
+
       - name: Testar bloqueio de producao e flags de previa
         run: node scripts/test_preview_gates.mjs
 

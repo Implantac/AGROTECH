@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { calcularOee } from '../services/oeeCalculo.mjs';
 import {
   Activity,
   AlertTriangle,
@@ -72,18 +73,11 @@ export const OEEFrotasAgricolasModule: React.FC = () => {
   const [custoHoraMaquinaParada, setCustoHoraMaquinaParada] = useState<string>('450'); // R$ 450 / hora ociosa
   const [diasOperacaoSafra, setDiasOperacaoSafra] = useState<string>('45'); // 45 dias de janela crítica
 
-  // Cálculo Oficial dos 3 Pilares do OEE (Modelo ilustrativo):
-  // 1. Disponibilidade = Tempo Operacional / Tempo Programado
-  const disponibilidade = maquinaAtiva.tempoOperacionalH / maquinaAtiva.tempoProgramadoH;
-
-  // 2. Desempenho = Capacidade Real (ha/h) / Capacidade Teórica (ha/h)
-  const desempenho = maquinaAtiva.capacidadeRealHaH / maquinaAtiva.capacidadeTeoricaHaH;
-
-  // 3. Qualidade = Qualidade (%) / 100
-  const qualidade = maquinaAtiva.qualidadePct / 100;
-
-  // OEE Geral = Disponibilidade * Desempenho * Qualidade
-  const oeeConsolidado = disponibilidade * desempenho * qualidade;
+  // Modelo simplificado para exemplos; não confundir com telemetria homologada.
+  let calculo;
+  try { calculo = calcularOee(maquinaAtiva); }
+  catch { return <p role="alert">Dados de OEE inconsistentes. Não é possível calcular o indicador.</p>; }
+  const { disponibilidade, desempenho, qualidade, oee: oeeConsolidado } = calculo;
   const oeePct = (oeeConsolidado * 100).toFixed(1);
 
   // Perdas e Ganhos Financeiros
@@ -95,7 +89,7 @@ export const OEEFrotasAgricolasModule: React.FC = () => {
     Number.isFinite(custoHora) && custoHora >= 0 && Number.isSafeInteger(dias) && dias >= 0 &&
     Number.isFinite(custoParadaTurno) && Number.isFinite(custoParadaSafra);
 
-  // Potencial de ganho com elevação para meta Classe Mundial (85% OEE)
+  // Diferença ilustrativa para meta hipotética (85% OEE)
   const hectaresAdicionaisTurno = Number(
     (Math.max(0, 0.85 - oeeConsolidado) * (maquinaAtiva.tempoProgramadoH * maquinaAtiva.capacidadeTeoricaHaH)).toFixed(1)
   );
@@ -187,7 +181,7 @@ export const OEEFrotasAgricolasModule: React.FC = () => {
             {oeePct}% <span className="text-sm font-normal text-slate-400">(Meta: 85%)</span>
           </div>
           <div className="text-xs text-slate-500 mt-1">
-            {Number(oeePct) >= 80.0 ? 'Classe Mundial' : Number(oeePct) >= 65.0 ? 'Média Brasil' : 'Abaixo do Benchmark'}
+            {calculo.desempenhoAcimaTeorico ? 'Desempenho acima do teórico: revisar parâmetros' : 'Indicador ilustrativo, sem benchmark homologado'}
           </div>
         </div>
       </div>
@@ -212,12 +206,9 @@ export const OEEFrotasAgricolasModule: React.FC = () => {
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 mb-6">
               {maquinas.map((m) => {
                 const isSelected = m.id === maquinaAtiva.id;
-                const mOee = (
-                  (m.tempoOperacionalH / m.tempoProgramadoH) *
-                  (m.capacidadeRealHaH / m.capacidadeTeoricaHaH) *
-                  (m.qualidadePct / 100) *
-                  100
-                ).toFixed(1);
+                let mOee: string;
+                try { mOee = (calcularOee(m).oee * 100).toFixed(1); }
+                catch { mOee = 'indisponível'; }
 
                 return (
                   <button
@@ -234,7 +225,7 @@ export const OEEFrotasAgricolasModule: React.FC = () => {
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-bold text-slate-900 truncate">{m.nome.split(' (#')[0]}</span>
                       <span className="text-xs px-1.5 py-0.5 rounded font-bold bg-sky-100 text-sky-800">
-                        {mOee}%
+                        {mOee === 'indisponível' ? mOee : `${mOee}%`}
                       </span>
                     </div>
                     <div className="text-xs text-slate-500 mt-1 truncate">Op: {m.operador.split(' ')[0]}</div>
