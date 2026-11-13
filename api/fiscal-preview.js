@@ -20,11 +20,13 @@ export function createFiscalPreviewHandler({ enabled, service }) {
     if (!match || match[1].length > 8192) return send(res,401,{sucesso:false,codigo:'NAO_AUTENTICADO'});
     let params;
     try { params = new URL(req.url,'http://localhost').searchParams; } catch { return send(res,400,{sucesso:false,codigo:'REQUISICAO_INVALIDA'}); }
-    const ids = params.getAll('tenant_id');
-    if (ids.length !== 1 || [...params.keys()].some(key=>key !== 'tenant_id'))
+    const ids = params.getAll('tenant_id'), datas = params.getAll('cursor_data'), cursores = params.getAll('cursor_id');
+    if (ids.length !== 1 || [...params.keys()].some(key=>!['tenant_id','cursor_data','cursor_id'].includes(key)) ||
+        datas.length > 1 || cursores.length > 1 || datas.length !== cursores.length)
       return send(res,400,{sucesso:false,codigo:'REQUISICAO_INVALIDA'});
+    const cursor = datas.length === 1 ? {data:datas[0],id:cursores[0]} : undefined;
     try {
-      const result = await service.listar({token:match[1],tenantId:ids[0]});
+      const result = await service.listar({token:match[1],tenantId:ids[0],cursor});
       return send(res,200,{sucesso:true,...result});
     } catch (err) {
       const codes = {NAO_AUTENTICADO:401, ACESSO_NEGADO:403, REQUISICAO_INVALIDA:400};

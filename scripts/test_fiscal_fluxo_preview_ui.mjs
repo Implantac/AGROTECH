@@ -17,12 +17,19 @@ try {
   else throw new Error('Chamada inesperada no SDK');
   return r.fulfill({status:200,headers,contentType:'application/json',body:JSON.stringify(data)});
  });
- await page.route('**/api/v1/fiscal/lancamentos?*',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({sucesso:true,haMais:false,lancamentos:[{id,tenant_id:tenant,data_lancamento:'2026-01-01',descricao:'Lançamento sintético',tipo:'receita',valor_centavos:100}]})}));
+ await page.route('**/api/v1/fiscal/lancamentos?*',r=>{
+  const u=new URL(r.request().url()); const segunda=u.searchParams.has('cursor_id');
+  if(segunda) { assert.equal(u.searchParams.get('cursor_data'),'2026-01-01'); assert.equal(u.searchParams.get('cursor_id'),id); }
+  const lancamentos=segunda ? [{id,tenant_id:tenant,data_lancamento:'2026-01-01',descricao:'Segunda página sintética',tipo:'receita',valor_centavos:100}] : Array.from({length:100},(_,i)=>({id:i===99?id:`30000000-0000-4000-8000-${String(i).padStart(12,'0')}`,tenant_id:tenant,data_lancamento:'2026-01-01',descricao:'Lançamento sintético '+i,tipo:'receita',valor_centavos:100}));
+  return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({sucesso:true,haMais:!segunda,lancamentos,...(!segunda?{proximoCursor:{data:'2026-01-01',id}}:{})})});
+ });
  const address=`http://127.0.0.1:${server.httpServer.address().port}/scripts/fixtures/fiscal-fluxo-preview.html`;
  await page.goto(address);await page.getByLabel('E-mail').fill('teste@example.com');await page.getByLabel('Senha').fill('senha-sintetica');
  await page.getByRole('button',{name:'Entrar para teste'}).click();const select=page.getByLabel('Fazenda de teste');await select.waitFor();await select.selectOption(tenant);
- await page.getByRole('button',{name:'Consultar lançamentos'}).click();await page.getByText('Lançamento sintético',{exact:false}).waitFor();
- await page.getByRole('button',{name:'Sair',exact:true}).click();await page.getByLabel('E-mail').waitFor();assert.equal(await page.getByText('Lançamento sintético',{exact:false}).count(),0);
+ await page.getByRole('button',{name:'Consultar lançamentos'}).click();await page.getByText('Lançamento sintético 0',{exact:false}).waitFor();
+ await page.getByRole('button',{name:'Próxima página'}).click();await page.getByText('Segunda página sintética',{exact:false}).waitFor();
+ assert.equal(await page.getByText('Lançamento sintético 0',{exact:false}).count(),0);
+ await page.getByRole('button',{name:'Sair',exact:true}).click();await page.getByLabel('E-mail').waitFor();assert.equal(await page.getByText('Segunda página sintética',{exact:false}).count(),0);
  bloqueado=true;await page.goto(address);await page.getByText(/Acesso fiscal experimental indisponível/).waitFor();assert.equal(await page.getByLabel('Senha').count(),0);
  console.log('OK: configuração, SDK, login, vínculo, consulta e saída com rede simulada; guarda fechada mostra indisponibilidade.');
 } finally {if(browser)await browser.close();await server.close();}

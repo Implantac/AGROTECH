@@ -39,6 +39,12 @@ await withServer(createFiscalPreviewHandler({enabled:true,service}),async base=>
  r=await request(base,'/api/v1/fiscal/lancamentos?tenant_id='+tenant); assert.equal(r.status,401);
  r=await request(base,'/api/v1/fiscal/lancamentos?tenant_id='+tenant+'&tenant_id='+tenant,{headers:{Authorization:`Bearer ${token}`}}); assert.equal(r.status,400);
  r=await request(base,'/api/v1/fiscal/lancamentos?tenant_id=invalid',{headers:{Authorization:`Bearer ${token}`}}); assert.equal(r.status,400); assert.equal(calls.length,3);
+ for (const q of ['&cursor_data=2026-01-31','&cursor_id='+id,'&cursor_data=2026-01-31&cursor_data=2026-01-31&cursor_id='+id,'&cursor_data=2026-02-30&cursor_id='+id]) {
+  r=await request(base,'/api/v1/fiscal/lancamentos?tenant_id='+tenant+q,{headers:{Authorization:`Bearer ${token}`}}); assert.equal(r.status,400); assert.equal(calls.length,3);
+ }
+ r=await request(base,'/api/v1/fiscal/lancamentos?tenant_id='+tenant+'&cursor_data=2026-01-31&cursor_id='+id,{headers:{Authorization:`Bearer ${token}`}});
+ assert.equal(r.status,200); assert.equal(calls.length,6);
+ assert.equal(new URL(calls[5][0]).searchParams.get('or'),`(data_lancamento.lt.2026-01-31,and(data_lancamento.eq.2026-01-31,id.lt.${id}))`);
 });
 await withServer(createFiscalPreviewHandler({enabled:true,service:{listar:async()=>{throw Error('segredo interno')}}}),async base=>{
  const r=await request(base,'/api/v1/fiscal/lancamentos?tenant_id='+tenant,{headers:{Authorization:`Bearer ${token}`}});
