@@ -32,13 +32,18 @@ f=fixture({resp:json([{...row,created_by:id}])}); await rejects(f.service.criar(
 f=fixture({resp:json({},403)}); await rejects(f.service.criar({token,tenantId:a,lancamento:input}),'ACESSO_NEGADO');
 f=fixture({resp:json({},500)}); await rejects(f.service.criar({token,tenantId:a,lancamento:input}),'SERVICO_INDISPONIVEL');
 f=fixture({fail:true}); await rejects(f.service.listar({token,tenantId:a}),'SERVICO_INDISPONIVEL');
-f=fixture({resp:json(Array.from({length:101},()=>row))});
+const paginas=Array.from({length:101},(_,i)=>({...row,id:`30000000-0000-4000-8000-${String(999-i).padStart(12,'0')}`}));
+f=fixture({resp:json(paginas)});
 const primeira=await f.service.listar({token,tenantId:a});
-assert.equal(primeira.haMais,true); assert.deepEqual(primeira.proximoCursor,{data:input.data_lancamento,id});
-f=fixture(); await f.service.listar({token,tenantId:a,cursor:primeira.proximoCursor});
+assert.equal(primeira.haMais,true); assert.deepEqual(primeira.proximoCursor,{data:input.data_lancamento,id:paginas[99].id});
+f=fixture({resp:json([paginas[100]])}); await f.service.listar({token,tenantId:a,cursor:primeira.proximoCursor});
 const params=new URL(f.calls[2][0]).searchParams;
 assert.equal(params.get('tenant_id'),`eq.${a}`);
-assert.equal(params.get('or'),`(data_lancamento.lt.2026-01-31,and(data_lancamento.eq.2026-01-31,id.lt.${id}))`);
+assert.equal(params.get('or'),`(data_lancamento.lt.2026-01-31,and(data_lancamento.eq.2026-01-31,id.lt.${paginas[99].id}))`);
+for (const resp of [[row,row],[paginas[1],paginas[0]]]) {
+ f=fixture({resp:json(resp)}); await rejects(f.service.listar({token,tenantId:a}),'RESPOSTA_INVALIDA');
+}
+f=fixture({resp:json([paginas[99]])}); await rejects(f.service.listar({token,tenantId:a,cursor:primeira.proximoCursor}),'RESPOSTA_INVALIDA');
 for (const cursor of [null, {}, {data:'2026-02-30',id}, {data:'2026-01-31',id:'x),tenant_id.neq.'}, {data:'2026-01-31',id,tenant:b}]) {
   f=fixture(); await rejects(f.service.listar({token,tenantId:a,cursor}),'REQUISICAO_INVALIDA'); assert.equal(f.calls.length,0);
 }

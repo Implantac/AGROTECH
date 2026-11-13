@@ -16,7 +16,8 @@ const token='header.payload.signature'; const calls=[];
 const reply=data=>new Response(JSON.stringify(data),{status:200});
 const fetchImpl=async (url,opts)=>{calls.push([String(url),opts]); if(String(url).includes('/auth/v1/user'))return reply({id:user});
   if(String(url).includes('tenant_members'))return reply([{tenant_id:tenant,user_id:user,papel:'contador'}]);
-  return reply([{id,tenant_id:tenant,created_by:user,data_lancamento:'2026-01-31',descricao:'Exemplo',tipo:'receita',valor_centavos:123,created_at:'2026-01-31T00:00:00Z'}]);};
+  const paginada=new URL(url).searchParams.has('or');
+  return reply([{id,tenant_id:tenant,created_by:user,data_lancamento:paginada?'2026-01-30':'2026-01-31',descricao:'Exemplo',tipo:'receita',valor_centavos:123,created_at:'2026-01-31T00:00:00Z'}]);};
 const service=createSupabaseFiscal({url:'https://example.supabase.co',publishableKey:'sb_publishable_example',fetchImpl});
 async function withServer(fn, run) {const server=http.createServer((req,res)=>void fn(req,res)); await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
   try {await run(`http://127.0.0.1:${server.address().port}`);} finally {await new Promise((resolve,reject)=>server.close(e=>e?reject(e):resolve()));}}

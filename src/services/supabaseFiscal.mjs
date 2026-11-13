@@ -54,6 +54,15 @@ export function createSupabaseFiscal({ url, publishableKey, fetchImpl = globalTh
     if (cursor) query.set('or', `(data_lancamento.lt.${cursor.data},and(data_lancamento.eq.${cursor.data},id.lt.${cursor.id}))`);
     const rows = await send({token,method:'GET',query});
     if (!Array.isArray(rows) || rows.length > 101 || rows.some(row=>!validRow(row,tenantId))) throw new IdentityError('RESPOSTA_INVALIDA');
+    // Recusar duplicatas, ordem divergente e registros fora do cursor: não tratar
+    // uma resposta inconsistente como uma página completa ou confiável.
+    const menorQue = (row, prev) => row.data_lancamento < prev.data ||
+      (row.data_lancamento === prev.data && row.id.toLowerCase() < prev.id.toLowerCase());
+    let anterior = cursor;
+    for (const row of rows) {
+      if (anterior && !menorQue(row, anterior)) throw new IdentityError('RESPOSTA_INVALIDA');
+      anterior = {data:row.data_lancamento,id:row.id};
+    }
     const lancamentos = rows.slice(0,100), haMais = rows.length > 100;
     // A paginação não é um snapshot: alterações simultâneas podem mudar os resultados.
     return {lancamentos, haMais, ...(haMais ? {proximoCursor:{data:lancamentos[99].data_lancamento,id:lancamentos[99].id}} : {})};
