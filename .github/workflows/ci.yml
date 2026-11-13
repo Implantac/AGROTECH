@@ -82,6 +82,9 @@ jobs:
       - name: Testar contrato experimental de delegacao por fazenda
         run: node scripts/test_delegacao_fazenda.mjs
 
+      - name: Testar fontes simuladas de contexto de delegacao
+        run: node scripts/test_delegacao_contexto_servidor.mjs
+
       - name: Testar bloqueio de producao e flags de previa
         run: node scripts/test_preview_gates.mjs
 
