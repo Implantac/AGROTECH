@@ -775,33 +775,31 @@ export const App: React.FC = () => {
     );
   }
 
-  // MODO DEMONSTRAÇÃO / SESSÃO LOCAL: cockpit aberto sem token de sessão
-  // (entrada pela landing via "Acessar Cockpit" ou ?view=platform).
-  // Sinaliza ao usuário que a visualização não está vinculada a uma conta
-  // autenticada — antes o bypass era silencioso e indistinguível de sessão real.
+  // O cockpit contém exemplos mesmo quando há token legado; sua presença não
+  // comprova sessão válida nem autoriza uso operacional. O aviso é sempre visível.
+  // A existência do token só controla o atalho visual para a tela de login.
   const semSessaoAutenticada =
     typeof window !== 'undefined' && !sessionStorage.getItem('agtech_token');
 
   return (
     <div className="min-h-screen bg-[#F8FAF6] text-[#122117] font-sans antialiased selection:bg-[#1D6F42] selection:text-white">
-      {semSessaoAutenticada && (
-        <div
-          className="sticky top-0 z-[60] flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2 bg-[#FEF3C7] border-b-2 border-[#F59E0B] text-[#78350F] text-xs font-bold shadow-sm"
-          data-testid="banner-sessao-local"
+      <div
+        className="relative flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2 bg-[#FEF3C7] border-b-2 border-[#F59E0B] text-[#78350F] text-xs font-bold shadow-sm"
+        data-testid="banner-sessao-local"
+        role="note"
+      >
+        <span aria-hidden="true">⚠️</span>
+        <span>
+          Ambiente demonstrativo: telas podem conter dados fictícios. Sistema em validação; não utilize para operação ou dados reais.
+        </span>
+        {semSessaoAutenticada && <button
+          type="button"
+          onClick={() => handleNavigateView('LOGIN')}
+          className="ml-auto px-3 py-1 rounded-lg bg-[#78350F] hover:bg-[#451A03] text-[#FEF3C7] text-xs font-black uppercase tracking-wide transition-colors cursor-pointer"
         >
-          <span aria-hidden="true">⚠️</span>
-          <span>
-            Sessão local sem login — modo demonstração com dados fictícios. Entre com sua conta para operar de verdade.
-          </span>
-          <button
-            type="button"
-            onClick={() => handleNavigateView('LOGIN')}
-            className="ml-auto px-3 py-1 rounded-lg bg-[#78350F] hover:bg-[#451A03] text-[#FEF3C7] text-xs font-black uppercase tracking-wide transition-colors cursor-pointer"
-          >
-            Entrar
-          </button>
-        </div>
-      )}
+          Entrar
+        </button>}
+      </div>
       <div className="flex">
       {/* 1. SIDEBAR CORPORATIVA ENTERPRISE (Verde Floresta Noturno #112319) */}
       <aside

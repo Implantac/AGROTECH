@@ -139,6 +139,9 @@ jobs:
       - name: Recusar perfil incompleto no login legado
         run: node scripts/test_login_perfil_ui.mjs
 
+      - name: Manter aviso de dados demonstrativos
+        run: node scripts/test_aviso_demonstracao_ui.mjs
+
       - name: Testar fluxo experimental de acesso fiscal
         run: node scripts/test_fiscal_acesso_ui.mjs
 
