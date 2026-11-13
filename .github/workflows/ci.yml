@@ -133,6 +133,9 @@ jobs:
       - name: Testar fluxo fiscal de previa com SDK e rede simulada
         run: node scripts/test_fiscal_fluxo_preview_ui.mjs
 
+      - name: Recusar perfil incompleto no login legado
+        run: node scripts/test_login_perfil_ui.mjs
+
       - name: Testar fluxo experimental de acesso fiscal
         run: node scripts/test_fiscal_acesso_ui.mjs
 

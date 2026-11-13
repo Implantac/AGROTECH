@@ -137,14 +137,17 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
         return;
       }
       if (resp.ok && data.sucesso && typeof data.token === 'string' && data.token) {
-        if (data.token) {
-          sessionStorage.setItem('agtech_token', data.token);
+        // Nunca substituir identidade ou fazenda ausentes por dados fictícios.
+        const usuario = data.usuario;
+        if (!usuario || typeof usuario.nome !== 'string' || !usuario.nome.trim() ||
+            typeof usuario.perfil !== 'string' || !usuario.perfil.trim() ||
+            typeof usuario.fazenda !== 'string' || !usuario.fazenda.trim()) {
+          sessionStorage.removeItem('agtech_token');
+          setErroLogin('Não foi possível validar o perfil da sessão. Entre em contato com o suporte.');
+          return;
         }
-        onLoginSuccess({
-          name: data.usuario?.nome || 'Carlos Eduardo Silva',
-          role: data.usuario?.perfil || 'Produtor Titular',
-          farm: data.usuario?.fazenda || 'Fazenda Santa Maria'
-        });
+        sessionStorage.setItem('agtech_token', data.token);
+        onLoginSuccess({ name: usuario.nome, role: usuario.perfil, farm: usuario.fazenda });
       } else {
         setErroLogin(data.erro || 'Credenciais inválidas.');
       }
