@@ -4,4 +4,6 @@
 
 Não confundir configuração da fazenda com direito individual; a autorização real deve verificar ambos. Não habilitar escrita fiscal por meio deste experimento.
 
-Teste: `node scripts/test_recursos_fazenda_experimental.cjs`.
+`auditoria_recursos_experimental.sql` adiciona um trigger de auditoria transacional à tabela experimental. O teste local verifica eventos, rollback e bloqueio aos papéis simulados. É apenas prova de conceito: o proprietário do banco pode alterar ou apagar a trilha, `auth.uid()` precisa vir de JWT efetivamente validado (no teste é simulado), não há armazenamento independente, retenção, leitura autorizada, monitoramento, correlação, garantia de identidade para operações privilegiadas nem auditoria de falhas ou de outros fluxos. Antes de considerar produção, definir modelo de ameaça, ator e procedimentos de recuperação, controle de acesso a logs e revisão independente. O SQL não habilita escrita ou acesso administrativo.
+
+Testes: `node scripts/test_recursos_fazenda_experimental.cjs` e `node scripts/test_auditoria_recursos_experimental.cjs`.
