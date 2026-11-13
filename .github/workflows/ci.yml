@@ -79,6 +79,9 @@ jobs:
       - name: Verificar isolamento RLS em PostgreSQL de teste
         run: node scripts/test_supabase_tenant_rls.cjs
 
+      - name: Testar contrato experimental de delegacao por fazenda
+        run: node scripts/test_delegacao_fazenda.mjs
+
       - name: Testar bloqueio de producao e flags de previa
         run: node scripts/test_preview_gates.mjs
 
