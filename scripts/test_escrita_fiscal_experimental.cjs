@@ -19,6 +19,8 @@ async function main(){
   await db.exec('SET ROLE authenticated'); await identidade(u);
   await assert.rejects(chamar(a,key),/permission denied/i);
   await db.exec('RESET ROLE; GRANT USAGE ON SCHEMA agrotech_fiscal_experimento TO authenticated; GRANT EXECUTE ON FUNCTION agrotech_fiscal_experimento.criar_lancamento(uuid,uuid,date,text,text,bigint) TO authenticated; SET ROLE authenticated');
+  await assert.rejects(db.query('SELECT * FROM agrotech_fiscal_experimento.auditoria'),/permission denied/i);
+  await assert.rejects(db.query('SELECT * FROM agrotech_fiscal_experimento.requisicoes'),/permission denied/i);
   await assert.rejects(chamar(b,key),/ACESSO_NEGADO/);
   await assert.rejects(chamar(a,key,' ',100),/REQUISICAO_INVALIDA/);
   const id=(await chamar(a,key)).rows[0].id;assert.equal((await chamar(a,key,'Exemplo')).rows[0].id,id);
@@ -27,9 +29,22 @@ async function main(){
   await identidade(c);await assert.rejects(chamar(a,key2),/ACESSO_NEGADO/);
   await identidade(v);await assert.rejects(chamar(a,key),/ACESSO_NEGADO/);
   await identidade(u);await db.exec('BEGIN');await chamar(a,key2);await db.exec('ROLLBACK');
+  // Falha de auditoria deve reverter não apenas o evento, mas também a reserva
+  // de idempotência e o lançamento; não perder a possibilidade de nova tentativa.
+  await db.exec(`RESET ROLE;
+    CREATE FUNCTION agrotech_fiscal_experimento.falha_teste() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN RAISE EXCEPTION 'FALHA_AUDITORIA_TESTE'; END $$;
+    CREATE TRIGGER falha_teste BEFORE INSERT ON agrotech_fiscal_experimento.auditoria FOR EACH ROW EXECUTE FUNCTION agrotech_fiscal_experimento.falha_teste();
+    SET ROLE authenticated`);
+  await assert.rejects(chamar(a,key2),/FALHA_AUDITORIA_TESTE/);
   await db.exec('RESET ROLE');
   const n=await db.query('SELECT (SELECT count(*)::int FROM public.agrotech_lcdpr_lancamentos) AS lancamentos,(SELECT count(*)::int FROM agrotech_fiscal_experimento.requisicoes) AS requisicoes,(SELECT count(*)::int FROM agrotech_fiscal_experimento.auditoria) AS eventos');
   assert.deepEqual(n.rows,[{lancamentos:1,requisicoes:1,eventos:1}]);
+  await db.exec('DROP TRIGGER falha_teste ON agrotech_fiscal_experimento.auditoria; SET ROLE authenticated');
+  const novo=(await chamar(a,key2)).rows[0].id;assert.notEqual(novo,id);
+  assert.equal((await chamar(a,key2)).rows[0].id,novo);
+  await db.exec('RESET ROLE');
+  const final=await db.query('SELECT (SELECT count(*)::int FROM public.agrotech_lcdpr_lancamentos) AS lancamentos,(SELECT count(*)::int FROM agrotech_fiscal_experimento.auditoria) AS eventos');
+  assert.deepEqual(final.rows,[{lancamentos:2,eventos:2}]);
   await db.query('DELETE FROM public.agrotech_tenant_members WHERE tenant_id=$1 AND user_id=$2',[a,u]);await db.exec('SET ROLE authenticated');await identidade(u);await assert.rejects(chamar(a,key),/ACESSO_NEGADO/);
   console.log('OK: escrita experimental idempotente, isolamento, revogação e rollback em PGlite; sem JWT real.');
  } finally {await db.close();}

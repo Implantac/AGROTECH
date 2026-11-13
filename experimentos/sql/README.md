@@ -8,6 +8,8 @@ Não confundir configuração da fazenda com direito individual; a autorização
 
 `escrita_fiscal_idempotente.sql` experimenta criação fiscal transacional com chave idempotente por fazenda, validação do vínculo, bloqueio de vínculo durante a transação e registro de auditoria. **Nenhuma execução é concedida a authenticated, anon ou PUBLIC no arquivo.** O teste concede permissão apenas no banco PGlite efêmero para exercitar o experimento. Escrita direta permanece revogada.
 
+O teste local injeta falha na gravação da auditoria e verifica rollback do lançamento e da chave, seguida de nova tentativa bem-sucedida. Ele também verifica que as tabelas privadas não ficam disponíveis a usuários autenticados mesmo quando a execução da função é concedida exclusivamente no ambiente efêmero.
+
 Essa prova não é um fluxo operacional: não valida JWT/MFA real, não testa concorrência entre conexões reais, não cobre período fiscal, alteração, exclusão, cancelamento, controles de abuso, reconciliação, restauração, origem e retenção de auditoria ou regras LCDPR. A chave não substitui autorização nem preserva deduplicação após remoção ou perda da tabela; é necessário definir política de retenção e recuperação. Uma função SECURITY DEFINER exige revisão independente do proprietário, privilégios, esquema, search_path e permissões antes de qualquer eventual migração. Autor de banco com privilégios pode modificar auditoria. Não a aplicar remotamente ou anexar a rotas.
 
 Testes: `node scripts/test_recursos_fazenda_experimental.cjs`, `node scripts/test_auditoria_recursos_experimental.cjs` e `node scripts/test_escrita_fiscal_experimental.cjs`.
