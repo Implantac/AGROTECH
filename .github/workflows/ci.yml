@@ -74,6 +74,9 @@ jobs:
       - name: Verificar isolamento RLS em PostgreSQL de teste
         run: node scripts/test_supabase_tenant_rls.cjs
 
+      - name: Verificar configuracao fiscal restrita a previa
+        run: node scripts/test_fiscal_preview_config.mjs
+
       - name: Verificar integracao HTTP fiscal protegida
         run: node scripts/test_fiscal_preview_http.mjs
 
@@ -103,6 +106,9 @@ jobs:
 
       - name: Testar preparacao de sessao Supabase
         run: node scripts/test_supabase_sessao_preview.mjs
+
+      - name: Testar fluxo fiscal de previa com SDK e rede simulada
+        run: node scripts/test_fiscal_fluxo_preview_ui.mjs
 
       - name: Testar fluxo experimental de acesso fiscal
         run: node scripts/test_fiscal_acesso_ui.mjs

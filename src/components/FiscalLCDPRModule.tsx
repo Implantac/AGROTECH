@@ -25,6 +25,7 @@ import {
 } from 'lucide-react';
 import { CONDOMINOS_FAZENDA, LANCAMENTOS_FISCAIS_SAFRA, CondominoData, LancamentoFiscalData } from '../data/mockAgroData';
 import { FiscalConsultaExperimental, type SessaoFiscalPreview } from './FiscalConsultaExperimental';
+import { FiscalAcessoPreview } from './FiscalAcessoPreview';
 import {
   ReformaTributariaService,
   TABELA_CCLASSTRIB_RURAL,
@@ -520,7 +521,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
       <div role="note" className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950">
         <strong>Ambiente demonstrativo.</strong> Os dados fiscais iniciais são exemplos. Esta tela não transmite NF-e à SEFAZ nem valida arquivos LCDPR. Não use os documentos apresentados para fins fiscais.
       </div>
-      {import.meta.env.VITE_FISCAL_PREVIEW === 'true' && <FiscalConsultaExperimental sessao={sessaoFiscalPreview} />}
+      {import.meta.env.VITE_FISCAL_PREVIEW === 'true' && (sessaoFiscalPreview ? <FiscalConsultaExperimental sessao={sessaoFiscalPreview} /> : <FiscalAcessoPreview />)}
       {/* Top Banner de Condomínio Rural */}
       <div className="bg-white border border-slate-200/80 p-6 rounded-2xl shadow-2xs flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div>
