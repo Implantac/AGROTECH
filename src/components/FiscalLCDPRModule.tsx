@@ -40,6 +40,9 @@ export const FiscalLCDPRModule: React.FC<{ modo?: 'vazio' | 'demonstracao'; sess
   if (modo !== 'demonstracao') return <section role="status" className="rounded-xl border border-slate-200 bg-white p-6">
     <h1 className="text-xl font-bold">Fiscal / LCDPR</h1>
     <p className="mt-2 text-sm">Nenhum dado fiscal operacional disponível. A integração e a escrita fiscal ainda não estão habilitadas.</p>
+    {import.meta.env.VITE_FISCAL_PREVIEW === 'true' && <div className="mt-4">
+      {sessaoFiscalPreview ? <FiscalConsultaExperimental sessao={sessaoFiscalPreview} /> : <FiscalAcessoPreview />}
+    </div>}
   </section>;
   return <FiscalDemonstracao sessaoFiscalPreview={sessaoFiscalPreview} />;
 };
