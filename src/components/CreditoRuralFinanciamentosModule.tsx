@@ -128,7 +128,15 @@ const CONTRATOS_INICIAIS: ContratoCreditoRural[] = [
   },
 ];
 
-export const CreditoRuralFinanciamentosModule: React.FC = () => {
+export const CreditoRuralFinanciamentosModule: React.FC<{ modo?: 'vazio' | 'demonstracao' }> = ({ modo = 'vazio' }) => {
+  if (modo !== 'demonstracao') return <section role="status" className="rounded-xl border border-slate-200 bg-white p-6">
+    <h1 className="text-xl font-bold">Crédito Rural</h1>
+    <p className="mt-2 text-sm">Nenhum contrato operacional disponível. O cadastro e a integração de crédito ainda não estão habilitados.</p>
+  </section>;
+  return <CreditoDemonstracao />;
+};
+
+const CreditoDemonstracao: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'carteira' | 'cnab240' | 'planoSafra'>('carteira');
   const [contratos] = useState<ContratoCreditoRural[]>(CONTRATOS_INICIAIS);
 

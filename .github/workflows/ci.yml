@@ -145,6 +145,9 @@ jobs:
       - name: Testar estado vazio de OEE
         run: node scripts/test_oee_vazio_ui.mjs
 
+      - name: Testar estados vazios fiscal, credito e telemetria
+        run: node scripts/test_modulos_vazios_ui.mjs
+
       - name: Testar fluxo experimental de acesso fiscal
         run: node scripts/test_fiscal_acesso_ui.mjs
 

@@ -36,7 +36,15 @@ import {
   RegimeTributarioAgroCodigo
 } from '../services/reformaTributariaService';
 
-export const FiscalLCDPRModule: React.FC<{ sessaoFiscalPreview?: SessaoFiscalPreview | null }> = ({ sessaoFiscalPreview = null }) => {
+export const FiscalLCDPRModule: React.FC<{ modo?: 'vazio' | 'demonstracao'; sessaoFiscalPreview?: SessaoFiscalPreview | null }> = ({ modo = 'vazio', sessaoFiscalPreview = null }) => {
+  if (modo !== 'demonstracao') return <section role="status" className="rounded-xl border border-slate-200 bg-white p-6">
+    <h1 className="text-xl font-bold">Fiscal / LCDPR</h1>
+    <p className="mt-2 text-sm">Nenhum dado fiscal operacional disponível. A integração e a escrita fiscal ainda não estão habilitadas.</p>
+  </section>;
+  return <FiscalDemonstracao sessaoFiscalPreview={sessaoFiscalPreview} />;
+};
+
+const FiscalDemonstracao: React.FC<{ sessaoFiscalPreview: SessaoFiscalPreview | null }> = ({ sessaoFiscalPreview }) => {
   const [selectedCondomino, setSelectedCondomino] = useState<CondominoData>(CONDOMINOS_FAZENDA[0]);
   const [lancamentos, setLancamentos] = useState<LancamentoFiscalData[]>(LANCAMENTOS_FISCAIS_SAFRA);
   const [generatedTxt, setGeneratedTxt] = useState<string | null>(null);

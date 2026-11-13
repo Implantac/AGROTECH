@@ -18,7 +18,15 @@ import {
 } from 'lucide-react';
 import { MAQUINAS_INICIAIS, MaquinaData } from '../data/mockAgroData';
 
-export const TelemetriaFrotaModule: React.FC = () => {
+export const TelemetriaFrotaModule: React.FC<{ modo?: 'vazio' | 'demonstracao' }> = ({ modo = 'vazio' }) => {
+  if (modo !== 'demonstracao') return <section role="status" className="rounded-xl border border-slate-200 bg-white p-6">
+    <h1 className="text-xl font-bold">Telemetria de frota</h1>
+    <p className="mt-2 text-sm">Nenhuma telemetria operacional disponível. O cadastro de máquinas e as integrações ainda não estão habilitados.</p>
+  </section>;
+  return <TelemetriaDemonstracao />;
+};
+
+const TelemetriaDemonstracao: React.FC = () => {
   const [maquinas, setMaquinas] = useState<MaquinaData[]>(MAQUINAS_INICIAIS);
   const [isSimulating, setIsSimulating] = useState<boolean>(true);
   // Oscilação local demonstrativa a cada 2,5 segundos; não representa sensores.

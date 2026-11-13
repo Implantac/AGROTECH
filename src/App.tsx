@@ -1902,7 +1902,7 @@ export const App: React.FC = () => {
             </div>
           )}
 
-          {activeTab === 'FROTA' && <TelemetriaFrotaModule />}
+          {activeTab === 'FROTA' && <TelemetriaFrotaModule modo="demonstracao" />}
 
           {activeTab === 'OFICINA' && <ManutencaoOficinaModule />}
 
@@ -1922,7 +1922,7 @@ export const App: React.FC = () => {
 
           {activeTab === 'BARTER' && <ComercializacaoBarterModule />}
 
-          {activeTab === 'CREDITO' && <CreditoRuralFinanciamentosModule />}
+          {activeTab === 'CREDITO' && <CreditoRuralFinanciamentosModule modo="demonstracao" />}
 
           {activeTab === 'RELATORIO' && <RelatorioSafraModule profileId={subscriptionConfig.profileId} />}
 
@@ -2160,7 +2160,7 @@ export const App: React.FC = () => {
 
           {activeTab === 'SENSIBILIDADE' && <SensibilidadeSafraModule />}
 
-          {activeTab === 'FISCAL' && <FiscalLCDPRModule />}
+          {activeTab === 'FISCAL' && <FiscalLCDPRModule modo="demonstracao" />}
 
           {activeTab === 'ESTOQUE' && <AlmoxarifadoModule />}
 
