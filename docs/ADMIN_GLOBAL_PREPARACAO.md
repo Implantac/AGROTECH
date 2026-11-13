@@ -19,3 +19,9 @@ O objetivo é administrar usuários e fazendas da plataforma, inclusive operaç�
 7. Validar especificamente concessão indevida, revogação com sessão ativa, acesso cruzado autorizado e negado, falhas de serviço, replay, MFA e testes de regressão; revisão independente antes de produção.
 
 O teste `node scripts/test_supabase_admin_preparacao.cjs` usa PostgreSQL PGlite com `auth.uid()` e papéis simulados. Ele verifica apenas que o registro começa vazio, é inativo por padrão, é inacessível a papéis de navegador e não modifica isolamento de tenants. Isso não comprova segurança ou funcionamento no Supabase real.
+
+## Verificação experimental com MFA
+
+A migração local `20261112210000_agrotech_verificar_admin_global.sql` **ainda não foi aplicada**. Ela prepara uma função `SECURITY DEFINER`, com `search_path` fixo e sem parâmetro de usuário, que retorna somente se o usuário do JWT tem registro global ativo e nível de autenticação `aal2`. A execução é concedida apenas ao papel autenticado; não libera a tabela privada, operações administrativas, bypass RLS nem acesso entre fazendas. Depende de o Supabase validar o JWT e preencher `auth.uid()` e `auth.jwt()` corretamente. Deve ser revisada e testada com Auth/PostgREST reais, inclusive revogação, antes de uso; não pressupõe que qualquer usuário já tenha MFA configurado.
+
+`src/services/supabaseAdminGlobal.mjs` prepara o uso server-side: primeiro valida o token pelo Auth e depois chama a RPC com o mesmo JWT, recusando erros ou respostas inválidas. Não está conectado a rotas, não é um sistema de provisionamento e não estabelece uma sessão master. `scripts/test_supabase_admin_mfa.cjs` e `scripts/test_supabase_admin_global.mjs` usam respectivamente PGlite e rede simulada; não são validação real de MFA, JWT ou segurança do Supabase hospedado. Auditoria, provisionamento e autorização de operações continuam pendentes.

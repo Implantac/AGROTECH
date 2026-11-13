@@ -65,6 +65,11 @@ jobs:
           node scripts/check_supabase_migrations.mjs
           node scripts/test_check_supabase_migrations.mjs
 
+      - name: Testar verificação de administrador global com MFA simulado
+        run: |
+          node scripts/test_supabase_admin_mfa.cjs
+          node scripts/test_supabase_admin_global.mjs
+
       - name: Verificar preparacao isolada de administrador global
         run: node scripts/test_supabase_admin_preparacao.cjs
 
