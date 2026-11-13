@@ -1949,7 +1949,7 @@ const server = http.createServer((req, res) => {
     parseRequestBody(body => {
       res.setHeader('Content-Type', 'application/json');
       const resultado = simularCreditoRural(body);
-      res.statusCode = 200;
+      res.statusCode = resultado.sucesso ? 200 : 400;
       res.end(JSON.stringify(resultado));
     });
     return;

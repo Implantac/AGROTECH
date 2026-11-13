@@ -182,8 +182,10 @@ const CreditoDemonstracao: React.FC = () => {
       const data = await res.json();
       if (!data?.sucesso || typeof data.enquadramento?.linhaNome !== 'string' ||
           typeof data.enquadramento?.taxaJurosAnual !== 'string' ||
-          !Number.isFinite(data.enquadramento?.prazoMeses) || !Number.isFinite(data.enquadramento?.carenciaMeses) ||
-          !Number.isFinite(data.simulacaoValores?.valorAprovavelBrl) || !Number.isFinite(data.simulacaoValores?.custoTotalJurosBrl)) {
+          !Number.isSafeInteger(data.enquadramento?.prazoMeses) || data.enquadramento.prazoMeses <= 0 ||
+          !Number.isSafeInteger(data.enquadramento?.carenciaMeses) || data.enquadramento.carenciaMeses < 0 || data.enquadramento.carenciaMeses > data.enquadramento.prazoMeses ||
+          !Number.isFinite(data.simulacaoValores?.valorAprovavelBrl) || data.simulacaoValores.valorAprovavelBrl <= 0 || data.simulacaoValores.valorAprovavelBrl > valor ||
+          !Number.isFinite(data.simulacaoValores?.custoTotalJurosBrl) || data.simulacaoValores.custoTotalJurosBrl < 0) {
         throw new Error('Resposta inválida');
       }
       setResultadoSafra(data);

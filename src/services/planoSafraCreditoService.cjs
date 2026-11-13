@@ -1,7 +1,6 @@
 /**
- * AGROTECH ENTERPRISE - SIMULADOR DO PLANO SAFRA & GERADOR DE DOSSIÊ BANCÁRIO (BACEN MCR)
- * Enquadramento em linhas oficiais: Pronaf, Pronamp, Moderfrota, Proirriga, PCA e Inovagro.
- * Manual de Crédito Rural (MCR / BACEN).
+ * Simulador e dossiê de demonstração. Taxas, limites e documentos são exemplos
+ * fixos não homologados; não representam condições oficiais nem aprovação.
  */
 
 const LINHAS_PLANO_SAFRA = [
@@ -70,12 +69,15 @@ const LINHAS_PLANO_SAFRA = [
 /**
  * Simula o financiamento do Plano Safra e indica o melhor enquadramento
  */
-function simularCreditoRural({
-  receitaBrutaAnualBrl = 2400000.00,
-  valorDesejadoBrl = 800000.00,
-  finalidadeSolicitada = 'CUSTEIO_LAVOURA', // ou MAQUINARIO, IRRIGACAO, ARMAZENAGEM, TECNOLOGIA
-  prazoDesejadoAnos = 1
-}) {
+function simularCreditoRural(entrada) {
+  const finalidades = ['CUSTEIO_LAVOURA', 'MAQUINARIO', 'IRRIGACAO', 'ARMAZENAGEM', 'TECNOLOGIA'];
+  if (!entrada || typeof entrada !== 'object' || Array.isArray(entrada) ||
+      typeof entrada.receitaBrutaAnualBrl !== 'number' || !Number.isFinite(entrada.receitaBrutaAnualBrl) || entrada.receitaBrutaAnualBrl < 0 ||
+      typeof entrada.valorDesejadoBrl !== 'number' || !Number.isFinite(entrada.valorDesejadoBrl) || entrada.valorDesejadoBrl <= 0 ||
+      !finalidades.includes(entrada.finalidadeSolicitada)) {
+    return { sucesso: false, codigo: 'PARAMETROS_INVALIDOS' };
+  }
+  const { receitaBrutaAnualBrl, valorDesejadoBrl, finalidadeSolicitada } = entrada;
   let linhaRecomendada = null;
 
   if (finalidadeSolicitada === 'CUSTEIO_LAVOURA') {
@@ -114,6 +116,8 @@ function simularCreditoRural({
 
   return {
     sucesso: true,
+    demonstrativo: true,
+    aviso: 'Parâmetros de exemplo não homologados; não representa aprovação ou oferta de crédito.',
     enquadramento: {
       linhaCodigo: linhaRecomendada.codigo,
       linhaNome: linhaRecomendada.nome,
@@ -162,7 +166,8 @@ function gerarDossieBancario({
   return {
     sucesso: true,
     protocoloDossie,
-    statusDossie: 'PRONTO_PARA_PROTOCOLO_BANCARIO',
+    statusDossie: 'EXEMPLO_NAO_HOMOLOGADO',
+    aviso: 'Documento fictício: dados e certidões não verificados; não utilizar para protocolo bancário.',
     documentoFormatado: {
       cabecalho: {
         titulo: 'PROJETO TÉCNICO DE CUSTEIO AGRÍCOLA - PLANO SAFRA',

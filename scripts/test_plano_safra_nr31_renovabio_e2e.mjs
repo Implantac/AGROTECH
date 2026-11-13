@@ -58,7 +58,8 @@ async function runTests() {
     valorSolicitadoBrl: 1000000.00
   });
   assert.strictEqual(resDossie.status, 200);
-  assert.strictEqual(resDossie.data.statusDossie, 'PRONTO_PARA_PROTOCOLO_BANCARIO');
+  assert.strictEqual(resDossie.data.statusDossie, 'EXEMPLO_NAO_HOMOLOGADO');
+  assert.match(resDossie.data.aviso, /não utilizar para protocolo bancário/);
   assert.ok(resDossie.data.protocoloDossie.startsWith('DOSSIE-MCR-'));
   assert.strictEqual(resDossie.data.documentoFormatado.cronogramaDesembolsoBrl.length, 3);
   console.log('  ✅ Dossiê gerado com sucesso. Protocolo:', resDossie.data.protocoloDossie);
