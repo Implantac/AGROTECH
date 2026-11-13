@@ -85,6 +85,9 @@ jobs:
       - name: Testar fontes simuladas de contexto de delegacao
         run: node scripts/test_delegacao_contexto_servidor.mjs
 
+      - name: Testar isolamento experimental de recursos por fazenda
+        run: node scripts/test_recursos_fazenda_experimental.cjs
+
       - name: Testar bloqueio de producao e flags de previa
         run: node scripts/test_preview_gates.mjs
 
