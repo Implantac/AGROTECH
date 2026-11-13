@@ -44,12 +44,19 @@ export function createSupabaseFiscal({ url, publishableKey, fetchImpl = globalTh
     if (!response.ok) throw new IdentityError('SERVICO_INDISPONIVEL');
     try { return await response.json(); } catch { throw new IdentityError('RESPOSTA_INVALIDA'); }
   }
-  async function listar({token, tenantId}) {
+  async function listar({token, tenantId, cursor}) {
+    // Cursor é somente uma posição, nunca uma autorização; validar antes de montar o filtro PostgREST.
+    if (cursor !== undefined && (!cursor || typeof cursor !== 'object' || Array.isArray(cursor) ||
+      Object.keys(cursor).sort().join(',') !== 'data,id' || !validDate(cursor.data) ||
+      typeof cursor.id !== 'string' || !UUID.test(cursor.id))) throw new IdentityError('REQUISICAO_INVALIDA');
     await identity.authorize({token,tenantId,allowedRoles:READ_ROLES});
     const query = new URLSearchParams({select:fields,tenant_id:`eq.${tenantId}`,order:'data_lancamento.desc,id.desc',limit:'101'});
+    if (cursor) query.set('or', `(data_lancamento.lt.${cursor.data},and(data_lancamento.eq.${cursor.data},id.lt.${cursor.id}))`);
     const rows = await send({token,method:'GET',query});
     if (!Array.isArray(rows) || rows.length > 101 || rows.some(row=>!validRow(row,tenantId))) throw new IdentityError('RESPOSTA_INVALIDA');
-    return {lancamentos:rows.slice(0,100), haMais:rows.length > 100};
+    const lancamentos = rows.slice(0,100), haMais = rows.length > 100;
+    // A paginação não é um snapshot: alterações simultâneas podem mudar os resultados.
+    return {lancamentos, haMais, ...(haMais ? {proximoCursor:{data:lancamentos[99].data_lancamento,id:lancamentos[99].id}} : {})};
   }
   async function criar({token,tenantId,lancamento}) {
     if (!validInput(lancamento)) throw new IdentityError('REQUISICAO_INVALIDA');

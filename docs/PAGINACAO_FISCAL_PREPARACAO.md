@@ -1,0 +1,5 @@
+# Paginação fiscal — preparação local
+
+O serviço `supabaseFiscal.mjs` admite um cursor validado `{data,id}` para consultar a próxima página, ordenada por data e ID descendentes, limitando cada página a 100 registros mais um para detectar continuação. Ele volta a validar identidade, papel e fazenda em cada chamada; o cursor não é credencial. O cursor usa dados públicos do próprio registro e não deve carregar token. Esta mudança não habilita escrita.
+
+A rota HTTP de prévia e a interface ainda não expõem o cursor; usuários ainda não conseguem percorrer as páginas pela tela. Os testes usam rede simulada e verificam a construção do filtro, não confirmam comportamento do PostgREST hospedado. Antes de uso: validar filtro e ordenação com dados sintéticos reais, paginação e limites configurados no Supabase, negações entre tenants e chamadas repetidas. Dados alterados durante a leitura podem mudar a sequência: a paginação não oferece snapshot consistente e não deve ser usada como exportação fiscal completa ou reconciliação sem solução específica. Validar formato, completude e regras com contador antes de uso fiscal.
