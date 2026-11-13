@@ -9,6 +9,10 @@
       "destination": "/api/fiscal-preview-config"
     },
     {
+      "source": "/api/v1/admin/preview-status",
+      "destination": "/api/admin-preview"
+    },
+    {
       "source": "/api/:path*",
       "destination": "/api/indisponivel"
     }
