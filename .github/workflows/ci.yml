@@ -94,6 +94,12 @@ jobs:
       - name: Testar escrita fiscal experimental isolada
         run: node scripts/test_escrita_fiscal_experimental.cjs
 
+      - name: Instalar PostgreSQL para teste de concorrencia isolado
+        run: sudo apt-get update -qq && sudo apt-get install -y postgresql postgresql-client libpq-dev
+
+      - name: Testar concorrencia fiscal em PostgreSQL local descartavel
+        run: node scripts/test_fiscal_concorrencia_postgres.cjs
+
       - name: Testar validacao do calculo OEE
         run: node scripts/test_oee_calculo.mjs
 
