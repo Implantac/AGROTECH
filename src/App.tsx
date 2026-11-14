@@ -381,6 +381,9 @@ export const App: React.FC = () => {
   });
   const [isFarmDropdownOpen, setIsFarmDropdownOpen] = useState<boolean>(false);
   const [selectedDomain, setSelectedDomain] = useState<string>('TODOS');
+  const [domainChooser, setDomainChooser] = useState<string | null>(null);
+  const domainHeadingRef = useRef<HTMLHeadingElement>(null);
+  useEffect(() => { if (domainChooser) domainHeadingRef.current?.focus(); }, [domainChooser]);
   const [ribbonFilter, setRibbonFilter] = useState<string>('');
 
   const farmsList = [
@@ -653,6 +656,7 @@ export const App: React.FC = () => {
 
   // Seleção e sincronização inteligente de módulos
   const handleSelectModule = (id: string) => {
+    setDomainChooser(null);
     setIsMobileNavOpen(false);
     setActiveTab(id);
     const mod = ALL_MODULES.find((m: ModuleItem) => m.id === id);
@@ -994,7 +998,7 @@ export const App: React.FC = () => {
                       setSelectedDomain('TODOS');
                     }}
                     className={`w-full flex items-center justify-between px-2.5 py-3 min-h-[44px] rounded-xl text-xs font-semibold transition-all cursor-pointer ${
-                      activeTab === 'BI'
+                      !domainChooser && activeTab === 'BI'
                         ? 'bg-[#426d58] text-white font-bold shadow-xs'
                         : 'text-[#CBD8CE] hover:bg-[#354e40] hover:text-white'
                     }`}
@@ -1012,7 +1016,7 @@ export const App: React.FC = () => {
                       setSelectedDomain('TODOS');
                     }}
                     className={`w-full flex items-center justify-between px-2.5 py-3 min-h-[44px] rounded-xl text-xs font-semibold transition-all cursor-pointer ${
-                      activeTab === 'SIG'
+                      !domainChooser && activeTab === 'SIG'
                         ? 'bg-[#426d58] text-white font-bold shadow-xs'
                         : 'text-[#CBD8CE] hover:bg-[#354e40] hover:text-white'
                     }`}
@@ -1030,7 +1034,7 @@ export const App: React.FC = () => {
                       setSelectedDomain('TODOS');
                     }}
                     className={`w-full flex items-center justify-between px-2.5 py-3 min-h-[44px] rounded-xl text-xs font-semibold transition-all cursor-pointer ${
-                      activeTab === 'COPILOT'
+                      !domainChooser && activeTab === 'COPILOT'
                         ? 'bg-[#426d58] text-white font-bold shadow-xs'
                         : 'text-[#CBD8CE] hover:bg-[#354e40] hover:text-white'
                     }`}
@@ -1051,7 +1055,7 @@ export const App: React.FC = () => {
                       setSelectedDomain('TODOS');
                     }}
                     className={`w-full flex items-center justify-between px-2.5 py-3 min-h-[44px] rounded-xl text-xs font-semibold transition-all cursor-pointer ${
-                      activeTab === 'MOBILE'
+                      !domainChooser && activeTab === 'MOBILE'
                         ? 'bg-[#426d58] text-white font-bold shadow-xs'
                         : 'text-[#CBD8CE] hover:bg-[#354e40] hover:text-white'
                     }`}
@@ -1080,26 +1084,22 @@ export const App: React.FC = () => {
                   { id: 'MERCADO', label: 'Mercado & Finanças', icon: TrendingUp, count: mercadoCount, iconColor: 'text-[#FBBF24]' },
                   { id: 'FISCAL', label: 'Fiscal & ESG', icon: FileCheck, count: fiscalCount, iconColor: 'text-[#c2dfc8]' },
                   { id: 'PECUARIA', label: 'Pecuária & ILPF', icon: ShieldCheck, count: pecuariaCount, iconColor: 'text-[#FB7185]' },
-                  { id: 'FAVORITOS', label: 'Módulos Favoritos', icon: Star, count: favoritos.length, iconColor: 'text-[#FBBF24]' },
+                  { id: 'FAVORITOS', label: 'Módulos Favoritos', icon: Star, count: availableModules.filter((m: ModuleItem) => favoritos.includes(m.id)).length, iconColor: 'text-[#FBBF24]' },
                 ]
-                  .filter((dom) => (dom.id === 'FAVORITOS' ? dom.count > 0 : dom.count > 0))
+                  .filter((dom) => dom.id === 'FAVORITOS' || dom.count > 0)
                   .map((dom) => {
                     const IconComponent = dom.icon;
                     const isCurrentDomain =
                       selectedDomain === dom.id &&
-                      !['BI', 'SIG', 'COPILOT', 'MOBILE'].includes(activeTab);
+                      (domainChooser === dom.id || !['BI', 'SIG', 'COPILOT', 'MOBILE'].includes(activeTab));
 
                     return (
                       <button
                         key={dom.id}
                         onClick={() => {
                           setSelectedDomain(dom.id);
-                          const targetMod = availableModules.find((m) =>
-                            dom.id === 'FAVORITOS'
-                              ? favoritos.includes(m.id)
-                              : m.category === dom.id && !['BI', 'SIG', 'COPILOT', 'MOBILE'].includes(m.id)
-                          );
-                          if (targetMod) handleSelectModule(targetMod.id);
+                          setDomainChooser(dom.id);
+                          setIsMobileNavOpen(false);
                         }}
                         className={`w-full flex items-center justify-between px-2.5 py-3 min-h-[44px] rounded-xl text-xs font-medium transition-all cursor-pointer ${
                           isCurrentDomain
@@ -1508,7 +1508,7 @@ export const App: React.FC = () => {
             </span>
             <ChevronRight className="hidden sm:block w-3.5 h-3.5 text-emerald-200/70 shrink-0" />
             <span className="hidden sm:block text-emerald-100/85 font-medium shrink min-w-0 truncate">
-              {activeTab === 'BI'
+              {domainChooser ? 'Escolher módulo' : activeTab === 'BI'
                 ? 'Painel Executivo Safra 2026/27'
                 : activeTab === 'SIG'
                 ? 'Geointeligência'
@@ -1518,7 +1518,7 @@ export const App: React.FC = () => {
                 ? 'Dispositivos de Campo'
                 : activeModuleObj.category}
             </span>
-            {activeTab !== 'BI' && (
+            {!domainChooser && activeTab !== 'BI' && (
               <>
                 <ChevronRight className="hidden sm:block w-3.5 h-3.5 text-[#a3b9a9] shrink-0" />
                 <span className="hidden sm:block text-[#355c4b] font-bold bg-[#EBF7EE] px-2 py-0.5 rounded-md border border-[#B7E4C4] truncate min-w-0">
@@ -1636,7 +1636,7 @@ export const App: React.FC = () => {
         <div className="hidden md:block">
         <CommoditiesTickerTape
           onOpenBarter={() => {
-            setActiveTab('BARTER');
+            handleSelectModule('BARTER');
             setSelectedDomain('MERCADO');
           }}
           onOpenDossie={() => setIsDossieBancarioOpen(true)}
@@ -1644,7 +1644,7 @@ export const App: React.FC = () => {
         </div>
 
         {/* Faixa Contextual de Submódulos (Aparece se o usuário estiver explorando um domínio específico) */}
-        {selectedDomain !== 'TODOS' &&
+        {!domainChooser && selectedDomain !== 'TODOS' &&
           activeTab !== 'BI' &&
           activeTab !== 'SIG' &&
           activeTab !== 'COPILOT' &&
@@ -1686,6 +1686,26 @@ export const App: React.FC = () => {
         {/* Conteúdo Principal Dinâmico */}
         <main className="flex-1 max-w-7xl w-full mx-auto p-4 lg:p-8 space-y-6">
 
+        {domainChooser ? (
+          <section aria-labelledby="seletor-dominio" className="rounded-2xl border border-emerald-200 bg-white p-5 sm:p-6 shadow-xs">
+            <h1 id="seletor-dominio" ref={domainHeadingRef} tabIndex={-1} className="text-xl font-bold text-emerald-950 outline-offset-4">
+              {({CAMPO:'Campo & Manejo',FROTA:'Máquinas & Frotas',MERCADO:'Mercado & Finanças',FISCAL:'Fiscal & ESG',PECUARIA:'Pecuária & ILPF',FAVORITOS:'Módulos Favoritos'} as Record<string,string>)[domainChooser] || 'Módulos'}
+            </h1>
+            <p className="mt-2 text-sm text-slate-600">Escolha uma área para continuar. São exibidos apenas os módulos disponíveis no perfil desta demonstração.</p>
+            {domainChooser === 'FAVORITOS' && !availableModules.some((m: ModuleItem) => favoritos.includes(m.id)) && (
+              <p role="status" className="mt-5 rounded-xl bg-slate-50 p-4 text-sm text-slate-700">Nenhum favorito disponível neste perfil. Abra um módulo e selecione Favoritar para encontrá-lo aqui.</p>
+            )}
+            <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
+              {availableModules.filter((m: ModuleItem) => domainChooser === 'FAVORITOS' ? favoritos.includes(m.id) : m.category === domainChooser && !['BI','SIG','COPILOT','MOBILE'].includes(m.id)).map((m: ModuleItem) => (
+                <button key={m.id} type="button" onClick={() => handleSelectModule(m.id)} className="group min-h-[96px] rounded-xl border border-slate-200 bg-slate-50 p-4 text-left hover:border-emerald-300 hover:bg-emerald-50 transition-colors">
+                  <span className="block text-sm font-bold text-emerald-950">{m.name}</span>
+                  <span className="mt-1 block text-sm text-slate-600">Demonstração · {m.description}</span>
+                  <span className="mt-2 block text-xs font-semibold text-emerald-800">Abrir módulo →</span>
+                </button>
+              ))}
+            </div>
+          </section>
+        ) : <>
         {/* Active Module Header (Exibido apenas em módulos especializados, omitido nas 4 centrais executivas) */}
         {!['BI', 'SIG', 'COPILOT', 'MOBILE'].includes(activeTab) && (
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 pb-3 border-b border-slate-200/80">
@@ -2172,6 +2192,7 @@ export const App: React.FC = () => {
             )}
           </React.Suspense>
         </ModuleErrorBoundary>
+        </>}
         </main>
 
         {/* Footer com Arquitetura, Atalhos e Indicadores de Sistema */}
