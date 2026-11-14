@@ -672,11 +672,11 @@ export const App: React.FC = () => {
     ALL_MODULES[0];
 
   // Contadores por Domínio Operacional (apenas módulos contratados)
-  const campoCount = availableModules.filter((m: ModuleItem) => m.category === 'CAMPO').length;
-  const frotaCount = availableModules.filter((m: ModuleItem) => m.category === 'FROTA').length;
-  const mercadoCount = availableModules.filter((m: ModuleItem) => m.category === 'MERCADO').length;
-  const fiscalCount = availableModules.filter((m: ModuleItem) => m.category === 'FISCAL').length;
-  const pecuariaCount = availableModules.filter((m: ModuleItem) => m.category === 'PECUARIA').length;
+  const campoCount = availableModules.filter((m: ModuleItem) => m.category === 'CAMPO' && !['BI', 'SIG', 'COPILOT', 'MOBILE'].includes(m.id)).length;
+  const frotaCount = availableModules.filter((m: ModuleItem) => m.category === 'FROTA' && !['BI', 'SIG', 'COPILOT', 'MOBILE'].includes(m.id)).length;
+  const mercadoCount = availableModules.filter((m: ModuleItem) => m.category === 'MERCADO' && !['BI', 'SIG', 'COPILOT', 'MOBILE'].includes(m.id)).length;
+  const fiscalCount = availableModules.filter((m: ModuleItem) => m.category === 'FISCAL' && !['BI', 'SIG', 'COPILOT', 'MOBILE'].includes(m.id)).length;
+  const pecuariaCount = availableModules.filter((m: ModuleItem) => m.category === 'PECUARIA' && !['BI', 'SIG', 'COPILOT', 'MOBILE'].includes(m.id)).length;
 
   // Módulos exibidos na fita de navegação rápida com busca instantânea
   const ribbonModules = availableModules.filter((m: ModuleItem) => {
@@ -1691,7 +1691,7 @@ export const App: React.FC = () => {
             <h1 id="seletor-dominio" ref={domainHeadingRef} tabIndex={-1} className="text-xl font-bold text-emerald-950 outline-offset-4">
               {({CAMPO:'Campo & Manejo',FROTA:'Máquinas & Frotas',MERCADO:'Mercado & Finanças',FISCAL:'Fiscal & ESG',PECUARIA:'Pecuária & ILPF',FAVORITOS:'Módulos Favoritos'} as Record<string,string>)[domainChooser] || 'Módulos'}
             </h1>
-            <p className="mt-2 text-sm text-slate-600">Escolha uma área para continuar. São exibidos apenas os módulos disponíveis no perfil desta demonstração.</p>
+            <p className="mt-2 text-sm text-slate-600">Escolha um módulo para continuar. São exibidos apenas os módulos disponíveis no perfil desta demonstração.</p>
             {domainChooser === 'FAVORITOS' && !availableModules.some((m: ModuleItem) => favoritos.includes(m.id)) && (
               <p role="status" className="mt-5 rounded-xl bg-slate-50 p-4 text-sm text-slate-700">Nenhum favorito disponível neste perfil. Abra um módulo e selecione Favoritar para encontrá-lo aqui.</p>
             )}
@@ -1699,7 +1699,7 @@ export const App: React.FC = () => {
               {availableModules.filter((m: ModuleItem) => domainChooser === 'FAVORITOS' ? favoritos.includes(m.id) : m.category === domainChooser && !['BI','SIG','COPILOT','MOBILE'].includes(m.id)).map((m: ModuleItem) => (
                 <button key={m.id} type="button" onClick={() => handleSelectModule(m.id)} className="group min-h-[96px] rounded-xl border border-slate-200 bg-slate-50 p-4 text-left hover:border-emerald-300 hover:bg-emerald-50 transition-colors">
                   <span className="block text-sm font-bold text-emerald-950">{m.name}</span>
-                  <span className="mt-1 block text-sm text-slate-600">Demonstração · {m.description}</span>
+                  <span className="mt-1 block text-sm text-slate-600">Conteúdo demonstrativo, sujeito a validação.</span>
                   <span className="mt-2 block text-xs font-semibold text-emerald-800">Abrir módulo →</span>
                 </button>
               ))}
@@ -1733,11 +1733,14 @@ export const App: React.FC = () => {
                   </span>
                 )}
               </div>
-              <p className="text-xs text-[#415446] mt-0.5">{activeModuleObj.description}</p>
+              <p className="text-xs text-[#415446] mt-0.5">Conteúdo demonstrativo, sujeito a validação.</p>
             </div>
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
+            <button type="button" onClick={() => { setDomainChooser(selectedDomain === 'FAVORITOS' ? 'FAVORITOS' : activeModuleObj.category); setSelectedDomain(selectedDomain === 'FAVORITOS' ? 'FAVORITOS' : activeModuleObj.category); }} className="min-h-[44px] rounded-xl border border-[#E2E8DF] bg-white px-3 text-xs font-semibold text-[#415446] hover:bg-[#f6f7f3]">
+              ← Escolher módulo
+            </button>
             {/* Atalhos Rápidos Operacionais do Módulo */}
             <div className="hidden sm:flex items-center gap-1 bg-[#EFF3EB] p-1 rounded-xl border border-[#E2E8DF]">
               {activeTab !== 'BI' && (
@@ -1779,6 +1782,9 @@ export const App: React.FC = () => {
             </div>
 
             <button
+              type="button"
+              aria-label={favoritos.includes(activeModuleObj.id) ? `Remover ${activeModuleObj.name} dos favoritos` : `Adicionar ${activeModuleObj.name} aos favoritos`}
+              aria-pressed={favoritos.includes(activeModuleObj.id)}
               onClick={() => handleToggleFavorito(activeModuleObj.id)}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-semibold transition cursor-pointer shadow-2xs ${
                 favoritos.includes(activeModuleObj.id)
