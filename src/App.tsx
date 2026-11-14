@@ -384,7 +384,6 @@ export const App: React.FC = () => {
   const [domainChooser, setDomainChooser] = useState<string | null>(null);
   const domainHeadingRef = useRef<HTMLHeadingElement>(null);
   useEffect(() => { if (domainChooser) domainHeadingRef.current?.focus(); }, [domainChooser]);
-  const [ribbonFilter, setRibbonFilter] = useState<string>('');
 
   const farmsList = [
     {
@@ -678,23 +677,15 @@ export const App: React.FC = () => {
   const fiscalCount = availableModules.filter((m: ModuleItem) => m.category === 'FISCAL' && !['BI', 'SIG', 'COPILOT', 'MOBILE'].includes(m.id)).length;
   const pecuariaCount = availableModules.filter((m: ModuleItem) => m.category === 'PECUARIA' && !['BI', 'SIG', 'COPILOT', 'MOBILE'].includes(m.id)).length;
 
-  // Módulos exibidos na fita de navegação rápida com busca instantânea
-  const ribbonModules = availableModules.filter((m: ModuleItem) => {
-    const matchesDomain =
-      selectedDomain === 'FAVORITOS'
-        ? favoritos.includes(m.id)
-        : selectedDomain === 'TODOS'
-        ? true
-        : m.category === selectedDomain;
-    if (!matchesDomain) return false;
-    if (!ribbonFilter.trim()) return true;
-    const q = ribbonFilter.toLowerCase();
-    return (
-      m.name.toLowerCase().includes(q) ||
-      m.fullName.toLowerCase().includes(q) ||
-      m.description.toLowerCase().includes(q)
-    );
-  });
+  // Atalhos disponíveis na área escolhida; a lista é apenas uma conveniência visual.
+  const ribbonModules = availableModules.filter((m: ModuleItem) =>
+    selectedDomain === 'FAVORITOS' ? favoritos.includes(m.id) :
+    selectedDomain === 'TODOS' ? true : m.category === selectedDomain && !['BI', 'SIG', 'COPILOT', 'MOBILE'].includes(m.id)
+  );
+  const domainLabels: Record<string, string> = {
+    CAMPO: 'Campo & Manejo', FROTA: 'Máquinas & Frotas', MERCADO: 'Mercado & Finanças',
+    FISCAL: 'Fiscal & ESG', PECUARIA: 'Pecuária & ILPF', FAVORITOS: 'Módulos Favoritos',
+  };
 
   // Lista dos módulos favoritos da barra superior (apenas ativos)
   const modulosBarraSuperior = availableModules.filter(
@@ -1649,16 +1640,18 @@ export const App: React.FC = () => {
           activeTab !== 'SIG' &&
           activeTab !== 'COPILOT' &&
           activeTab !== 'MOBILE' && (
-            <div className="bg-white border-b border-[#E2E8DF] px-6 py-2 shadow-2xs flex items-center justify-between gap-3 overflow-x-auto text-xs shrink-0 print:hidden">
+            <nav aria-label="Atalhos de módulos da área" className="bg-white border-b border-[#E2E8DF] px-4 sm:px-6 py-2 shadow-2xs flex items-center justify-between gap-3 overflow-x-auto text-xs shrink-0 print:hidden">
               <div className="flex items-center gap-1.5 overflow-x-auto">
                 <span className="text-[#415446] font-bold text-xs uppercase tracking-wider pr-1 shrink-0">
-                  Módulos de {selectedDomain}:
+                  {domainLabels[selectedDomain] || 'Módulos'}:
                 </span>
                 {ribbonModules.map((m: ModuleItem) => {
                   const isActive = activeTab === m.id;
                   return (
                     <button
                       key={m.id}
+                      type="button"
+                      aria-current={isActive ? 'page' : undefined}
                       onClick={() => handleSelectModule(m.id)}
                       className={`px-3 py-1 min-h-[44px] rounded-lg flex items-center gap-1.5 text-xs font-medium transition-all whitespace-nowrap cursor-pointer border ${
                         isActive
@@ -1670,17 +1663,15 @@ export const App: React.FC = () => {
                     </button>
                   );
                 })}
+                {ribbonModules.length === 0 && <span role="status" className="text-slate-600 whitespace-nowrap">Nenhum atalho disponível.</span>}
               </div>
 
               <div className="flex items-center gap-2 shrink-0">
-                <button
-                  onClick={() => handleSelectModule('BI')}
-                  className="text-xs text-[#355c4b] hover:underline font-bold"
-                >
-                  ← Voltar ao BI
+                <button type="button" onClick={() => handleSelectModule('BI')} className="min-h-[44px] px-2 text-xs text-[#355c4b] hover:underline font-bold whitespace-nowrap">
+                  ← Voltar ao painel
                 </button>
               </div>
-            </div>
+            </nav>
           )}
 
         {/* Conteúdo Principal Dinâmico */}
@@ -1689,7 +1680,7 @@ export const App: React.FC = () => {
         {domainChooser ? (
           <section aria-labelledby="seletor-dominio" className="rounded-2xl border border-emerald-200 bg-white p-5 sm:p-6 shadow-xs">
             <h1 id="seletor-dominio" ref={domainHeadingRef} tabIndex={-1} className="text-xl font-bold text-emerald-950 outline-offset-4">
-              {({CAMPO:'Campo & Manejo',FROTA:'Máquinas & Frotas',MERCADO:'Mercado & Finanças',FISCAL:'Fiscal & ESG',PECUARIA:'Pecuária & ILPF',FAVORITOS:'Módulos Favoritos'} as Record<string,string>)[domainChooser] || 'Módulos'}
+              {domainLabels[domainChooser] || 'Módulos'}
             </h1>
             <p className="mt-2 text-sm text-slate-600">Escolha um módulo para continuar. São exibidos apenas os módulos disponíveis no perfil desta demonstração.</p>
             {domainChooser === 'FAVORITOS' && !availableModules.some((m: ModuleItem) => favoritos.includes(m.id)) && (

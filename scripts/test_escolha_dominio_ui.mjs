@@ -18,6 +18,11 @@ try {
   if(mobile) assert.equal(await page.getByRole('button',{name:'Abrir menu de módulos'}).getAttribute('aria-expanded'),'false');
   await page.locator('main button').filter({hasText:'Almoxarifado'}).click();
   assert.equal(await page.locator('#seletor-dominio').count(),0);
+  const ribbon=page.getByRole('navigation',{name:'Atalhos de módulos da área'});
+  assert.equal(await ribbon.getByRole('button',{name:'Almoxarifado'}).getAttribute('aria-current'),'page');
+  assert.equal(await ribbon.getByText('Fiscal & ESG:',{exact:true}).isVisible(),true);
+  assert.equal(await ribbon.getByRole('button',{name:'LCDPR Fiscal'}).count(),0);
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
   const favorite=page.getByRole('button',{name:/Almoxarifado.*favoritos/});
   assert.equal(await favorite.isVisible(),true);
   assert.ok(['true','false'].includes(await favorite.getAttribute('aria-pressed')));
