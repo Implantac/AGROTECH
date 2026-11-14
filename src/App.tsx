@@ -1506,8 +1506,8 @@ export const App: React.FC = () => {
             <span className="font-bold text-white truncate max-w-[100px] sm:max-w-[180px] shrink">
               {selectedFarm.split('(')[0].trim()}
             </span>
-            <ChevronRight className="w-3.5 h-3.5 text-emerald-200/70 shrink-0" />
-            <span className="text-emerald-100/85 font-medium shrink min-w-0 truncate">
+            <ChevronRight className="hidden sm:block w-3.5 h-3.5 text-emerald-200/70 shrink-0" />
+            <span className="hidden sm:block text-emerald-100/85 font-medium shrink min-w-0 truncate">
               {activeTab === 'BI'
                 ? 'Painel Executivo Safra 2026/27'
                 : activeTab === 'SIG'
@@ -1557,12 +1557,12 @@ export const App: React.FC = () => {
             <button
               onClick={() => setIsDeltaTModalOpen(true)}
               className="hidden min-[1850px]:flex items-center gap-1.5 px-2.5 py-1.5 bg-[#EBF7EE] hover:bg-[#DCF2E2] text-[#114B2B] rounded-xl border border-[#B7E4C4] text-xs font-mono font-bold shadow-2xs transition-all cursor-pointer"
-              title="Monitor Psicrométrico de Delta T ASABE S572: 5.2°C (Janela Ideal para Pulverização)"
+              title="Abrir demonstração de Delta T"
             >
               <Droplet className="w-3.5 h-3.5 text-[#355c4b]" />
               <span>ΔT exemplo</span>
               <span className="text-xs px-1.5 py-0.2 rounded bg-[#C3E8CC] text-[#114B2B] font-sans font-extrabold uppercase">
-                Janela Ideal
+                Exemplo
               </span>
             </button>
 
@@ -1589,24 +1589,23 @@ export const App: React.FC = () => {
             {/* Manual de Uso e Implantação Telemática CAN Bus */}
             <button
               onClick={() => setIsManualModalOpen(true)}
+              aria-label="Abrir manual e guias"
               className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 bg-[#EBF7EE] hover:bg-[#DCF2E2] text-[#114B2B] rounded-xl border border-[#B7E4C4] text-xs font-bold shadow-2xs transition-all cursor-pointer"
               title="Manual Completo de Uso, Implantação e Instalação Telemática CAN Bus"
             >
               <BookOpen className="w-3.5 h-3.5 text-[#355c4b] shrink-0" />
-              <span className="inline">Manual & Guias</span>
+              <span className="hidden sm:inline whitespace-nowrap">Manual & Guias</span>
               <span className="text-xs px-1.5 py-0.2 rounded bg-[#426d58] text-white font-mono hidden md:inline">v2.6</span>
             </button>
 
             {/* Central de Notificações */}
             <button
               onClick={() => setIsNotificationOpen(true)}
+              aria-label="Abrir notificações de exemplo"
               className="relative p-2 bg-[#f6f7f3] hover:bg-[#EFF3EB] text-[#415446] hover:text-[#122117] rounded-xl border border-[#E2E8DF] text-xs transition-all cursor-pointer shadow-2xs"
               title="Central de Alertas e Notificações"
             >
               <Bell className="w-4 h-4" />
-              <span className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-[#DC2626] text-white text-xs font-bold flex items-center justify-center">
-                3
-              </span>
             </button>
 
             {/* Painel de Governança RBAC Exclusivo Superadmin */}

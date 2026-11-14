@@ -19,5 +19,10 @@ try{
  assert.equal(await page.getByText('Sync Ativo').count(),0);
  const mobile=await browser.newPage({viewport:{width:390,height:844}});await mobile.goto(url+'?view=platform',{waitUntil:'networkidle'});
  assert.equal(await mobile.getByText('MERCADO · EXEMPLO').isVisible(),false);
+ assert.equal(await mobile.getByRole('button',{name:'Abrir manual e guias'}).isVisible(),true);
+ assert.equal(await mobile.getByRole('button',{name:'Abrir notificações de exemplo'}).isVisible(),true);
+ await mobile.getByRole('heading',{name:'Olá! O que você deseja fazer hoje?'}).waitFor();
+ assert.equal(await mobile.getByText('Janela Ideal',{exact:false}).count(),0);
+ assert.ok(await mobile.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  console.log('OK: avisos honestos e navegação móvel sem ticker; sessão e APIs não foram validadas.');
 }finally{if(browser)await browser.close();await server.close();}

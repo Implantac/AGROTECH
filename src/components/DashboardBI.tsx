@@ -84,11 +84,13 @@ export const DashboardBI: React.FC<DashboardBIProps> = ({
             <h2 id="prioridades-piloto" className="text-base font-bold text-emerald-950">Módulos prioritários</h2>
             <p className="mt-1 text-sm text-slate-600">Acesso rápido às frentes de validação disponíveis para seu perfil.</p>
           </div>
-          <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
+          <div className={`grid grid-cols-1 gap-3 ${prioridades.length === 1 ? "md:grid-cols-1" : prioridades.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"}`}>
             {prioridades.map((item) => (
-              <div key={item.title} className="rounded-xl border border-slate-200 p-4 flex flex-col gap-2">
-                <h3 className="text-sm font-bold text-emerald-950">{item.title}</h3>
-                <p className="text-sm text-slate-600 flex-1">{item.descricao}</p>
+              <div key={item.title} className={`rounded-xl border border-slate-200 p-4 flex flex-col gap-2 ${prioridades.length === 1 ? 'md:flex-row md:items-center md:justify-between' : ''}`}>
+                <div className="space-y-1">
+                  <h3 className="text-sm font-bold text-emerald-950">{item.title}</h3>
+                  <p className="text-sm text-slate-600">{item.descricao}</p>
+                </div>
                 <div className="flex flex-wrap gap-2 mt-1">
                   {item.options.map((option) => (
                     <button key={option.id} type="button" onClick={() => onNavigate(option.id)} className="min-h-[44px] rounded-lg bg-emerald-800 px-3 py-2 text-xs font-bold text-white hover:bg-emerald-900 transition-colors">
@@ -131,7 +133,7 @@ export const DashboardBI: React.FC<DashboardBIProps> = ({
               <span>Painel Descomplicado da Fazenda</span>
             </div>
             <h2 className="text-xl font-black text-white tracking-tight">
-              Olá, Produtor! O que você deseja fazer hoje?
+              Olá! O que você deseja fazer hoje?
             </h2>
             <p className="text-xs text-slate-200 mt-1 max-w-xl">
               Acesse as principais rotinas do campo em 1 clique ou consulte o passo a passo ilustrado com esquemas elétricos e tutoriais.
@@ -201,7 +203,7 @@ export const DashboardBI: React.FC<DashboardBIProps> = ({
               </div>
               <div className="min-w-0">
                 <span className="text-xs font-bold block truncate text-slate-900">Clima & Pulverização</span>
-                <span className="text-xs text-emerald-700 font-semibold truncate block">ΔT 5.2°C • Janela Ideal</span>
+                <span className="text-xs text-emerald-700 font-semibold truncate block">Análise de exemplo · não operacional</span>
               </div>
             </button>
 
