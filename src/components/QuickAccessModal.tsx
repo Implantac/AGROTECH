@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import {
   Search,
   Star,
@@ -1487,6 +1487,9 @@ export const QuickAccessModal: React.FC<QuickAccessModalProps> = ({
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('TODOS');
   const [filterOnlySubscribed, setFilterOnlySubscribed] = useState<boolean>(true);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef(onClose);
+  closeRef.current = onClose;
 
   // Filtra por habilitação contratada se ativado (para não-superadmin, o filtro é sempre estrito)
   const baseModules = useMemo(() => {
@@ -1497,14 +1500,23 @@ export const QuickAccessModal: React.FC<QuickAccessModalProps> = ({
     return ALL_MODULES;
   }, [enabledModuleIds, filterOnlySubscribed, isSuperAdmin]);
 
-  // Fecha no ESC
+  // Mantém o teclado no diálogo e devolve o foco ao controle que o abriu.
   useEffect(() => {
+    if (!isOpen) return;
+    const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    dialogRef.current?.querySelector<HTMLInputElement>('input[aria-label="Pesquisar módulos"]')?.focus();
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') { e.preventDefault(); closeRef.current(); return; }
+      if (e.key !== 'Tab' || !dialogRef.current) return;
+      const focusable = Array.from(dialogRef.current.querySelectorAll<HTMLElement>('button:not(:disabled), input:not(:disabled), [href], [tabindex]:not([tabindex="-1"])')).filter(el => el.getClientRects().length > 0);
+      if (!focusable.length) { e.preventDefault(); return; }
+      const first = focusable[0], last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     };
-    if (isOpen) window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, onClose]);
+    window.addEventListener('keydown', handleKeyDown);
+    return () => { window.removeEventListener('keydown', handleKeyDown); if (previous?.isConnected) previous.focus(); };
+  }, [isOpen]);
 
   if (!isOpen) return null;
 
@@ -1559,19 +1571,21 @@ export const QuickAccessModal: React.FC<QuickAccessModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-[1000] bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 animate-fade-in">
-      <div className="bg-white border border-slate-200 w-full max-w-3xl rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
+      <div ref={dialogRef} role="dialog" aria-modal="true" aria-label="Buscar módulos" className="bg-white border border-slate-200 w-full max-w-3xl rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
         {/* Barra de Pesquisa Rápida (Command Palette) */}
         <div className="p-4 border-b border-slate-200 flex items-center gap-3 bg-slate-50">
           <Search className="w-5 h-5 text-emerald-700 shrink-0" />
           <input
             type="text"
+            aria-label="Pesquisar módulos"
             placeholder="Digite o que deseja acessar (ex: clima, trator, romaneio, lcdpr, adubo, cpr)..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            autoFocus
             className="w-full bg-transparent text-sm text-slate-900 placeholder-slate-400 focus:outline-none"
           />
           <button
+            type="button"
+            aria-label="Fechar busca de módulos"
             onClick={onClose}
             className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200 cursor-pointer transition-colors"
           >
@@ -1615,7 +1629,7 @@ export const QuickAccessModal: React.FC<QuickAccessModalProps> = ({
               </div>
             ) : (
               <span className="text-xs text-slate-500 italic">
-                Acesso restrito ao perfil. Recursos extras liberados pelo Superadmin.
+                Nesta demonstração, a lista considera o perfil e a configuração selecionados.
               </span>
             )}
           </div>
@@ -1641,7 +1655,7 @@ export const QuickAccessModal: React.FC<QuickAccessModalProps> = ({
                 : 'text-amber-800 hover:bg-amber-50'
             }`}
           >
-            <Star className="w-3.5 h-3.5 fill-current text-amber-500" /> Favoritos ({favoritos.length})
+            <Star className="w-3.5 h-3.5 fill-current text-amber-500" /> Favoritos ({baseModules.filter((m: ModuleItem) => favoritos.includes(m.id)).length})
           </button>
           <span className="text-slate-300">|</span>
           <button
@@ -1686,11 +1700,14 @@ export const QuickAccessModal: React.FC<QuickAccessModalProps> = ({
           </button>
         </div>
 
+        <p className="px-4 py-2 text-xs text-slate-600 bg-amber-50 border-b border-amber-100">Catálogo demonstrativo: nomes e resultados não confirmam integração, disponibilidade operacional ou homologação.</p>
+
         {/* Lista de Módulos Grid */}
         <div className="p-4 overflow-y-auto space-y-2.5 flex-1">
           {filteredModules.length === 0 ? (
             <div className="text-center py-12 text-slate-500 text-xs">
-              Nenhum módulo encontrado para "{searchTerm}". Tente pesquisar por outros termos.
+              <p role="status">Nenhum módulo encontrado. Tente outros termos ou limpe os filtros.</p>
+              <button type="button" className="mt-3 min-h-[44px] px-4 rounded-lg border border-slate-300 text-emerald-800 font-bold hover:bg-white" onClick={() => { setSearchTerm(''); setSelectedCategory('TODOS'); }}>Limpar busca e filtros</button>
             </div>
           ) : (
             filteredModules.map((mod: ModuleItem) => {
@@ -1701,17 +1718,13 @@ export const QuickAccessModal: React.FC<QuickAccessModalProps> = ({
               return (
                 <div
                   key={mod.id}
-                  onClick={() => {
-                    onSelectModule(mod.id);
-                    onClose();
-                  }}
-                  className={`p-3.5 rounded-xl border flex items-center justify-between gap-4 cursor-pointer transition-all ${
+                  className={`p-2 rounded-xl border flex items-center justify-between gap-2 transition-all ${
                     isActive
                       ? 'bg-emerald-50 border-emerald-500 shadow-2xs'
                       : 'bg-slate-50 border-slate-200 hover:border-slate-300 hover:bg-slate-100'
                   }`}
                 >
-                  <div className="flex items-center gap-3.5 min-w-0">
+                  <button type="button" onClick={() => { onSelectModule(mod.id); onClose(); }} className="flex flex-1 items-center gap-3.5 min-w-0 text-left rounded-lg p-1.5 focus-visible:outline-2 focus-visible:outline-emerald-700">
                     <div
                       className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
                         isActive
@@ -1723,23 +1736,17 @@ export const QuickAccessModal: React.FC<QuickAccessModalProps> = ({
                     </div>
 
                     <div className="min-w-0">
-                      <div className="flex items-center gap-2">
-                        <h4 className="text-xs font-bold text-slate-900 truncate">{mod.fullName}</h4>
-                        {mod.badge && (
-                          <span className="px-1.5 py-0.2 bg-slate-100 text-slate-700 text-xs font-mono rounded border border-slate-200 shrink-0">
-                            {mod.badge}
-                          </span>
-                        )}
-                      </div>
-                      <p className="text-xs text-slate-600 line-clamp-1 mt-0.5">
-                        {mod.description}
-                      </p>
+                      <span className="block text-sm font-bold text-slate-900">{mod.name}</span>
+                      <span className="block text-xs text-slate-600 mt-0.5">Conteúdo demonstrativo, sujeito a validação.</span>
                     </div>
-                  </div>
+                  </button>
 
                   <div className="flex items-center gap-2 shrink-0">
                     {/* Botão de Estrela de Favorito */}
                     <button
+                      type="button"
+                      aria-label={isFav ? `Remover ${mod.name} dos favoritos` : `Adicionar ${mod.name} aos favoritos`}
+                      aria-pressed={isFav}
                       onClick={(e) => {
                         e.stopPropagation();
                         onToggleFavorito(mod.id);

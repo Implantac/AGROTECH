@@ -166,6 +166,9 @@ jobs:
       - name: Testar escolha de modulos por dominio
         run: node scripts/test_escolha_dominio_ui.mjs
 
+      - name: Testar busca de modulos acessivel e demonstrativa
+        run: node scripts/test_busca_modulos_acessivel.mjs
+
       - name: Testar estado vazio de OEE
         run: node scripts/test_oee_vazio_ui.mjs
 
