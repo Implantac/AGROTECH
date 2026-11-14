@@ -57,7 +57,7 @@ export const CommoditiesTickerTape: React.FC<CommoditiesTickerTapeProps> = ({
   }, []);
 
   return (
-    <div className="bg-[#0B2B22] text-white border-b border-[#1D3E2B] px-4 py-1.5 flex items-center justify-between text-xs overflow-hidden select-none print:hidden z-10">
+    <div className="bg-[#283e35] text-white border-b border-[#405a4c] px-4 py-1.5 flex items-center justify-between text-xs overflow-hidden select-none print:hidden z-10">
       {/* Label de Abertura de Mercado */}
       <div className="flex items-center gap-2 shrink-0 pr-3 border-r border-emerald-900/60">
         <span className="flex h-2 w-2 relative">

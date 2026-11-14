@@ -298,31 +298,78 @@
   /* =========================================================================
      PALETA AGRO MODERNA ENTERPRISE - ALTA PERFORMANCE & CONFORTO VISUAL
      Proporção Áurea 60-30-10:
-     • 60% Fundo & Canvas Neutro Orgânico (Off-white / Névoa de Campo #F8FAF6)
+     • 60% Fundo & Canvas Neutro Orgânico (Off-white / Névoa de Campo #f6f7f3)
      • 30% Estrutura & Navegação (Verde Floresta Noturno #112319 / Tintas Botânicas)
      • 10% Destaques de Ação & Safra (Verde Safra #1D6F42 / Ouro Colheita #D97706)
      ========================================================================= */
+  /* Paleta operacional: tons naturais, menos saturação e contraste legível.
+     As cores semânticas continuam distintas; não usar cor como único sinal. */
+  --color-emerald-50: #f1f6f2; --color-emerald-100: #e1ece4;
+  --color-emerald-200: #cadfce; --color-emerald-300: #a9cab0;
+  --color-emerald-400: #86ad92; --color-emerald-500: #4d7862;
+  --color-emerald-600: #426d58; --color-emerald-700: #355c4b;
+  --color-emerald-800: #294b3e; --color-emerald-900: #223d34; --color-emerald-950: #182d27;
+  --color-green-50: #f2f6f1; --color-green-100: #e5eee3;
+  --color-green-200: #d0e1cc; --color-green-300: #b3cdb0;
+  --color-green-400: #91b08c; --color-green-500: #52795f;
+  --color-green-600: #456b53; --color-green-700: #385a46;
+  --color-green-800: #2d493a; --color-green-900: #253e32; --color-green-950: #1a2d25;
+  --color-sky-50: #f1f6f7; --color-sky-100: #e2edef;
+  --color-sky-200: #cadde1; --color-sky-300: #acc9cf;
+  --color-sky-400: #86aab3; --color-sky-500: #527989;
+  --color-sky-600: #466d7b; --color-sky-700: #375c6b;
+  --color-sky-800: #2d4c5a; --color-sky-900: #263f4b; --color-sky-950: #1b2d35;
+  --color-blue-50: #f3f6f9; --color-blue-100: #e4ebf1;
+  --color-blue-200: #cedbe6; --color-blue-300: #b3c8d9;
+  --color-blue-400: #8baac1; --color-blue-500: #56788f;
+  --color-blue-600: #496d86; --color-blue-700: #3a5a70;
+  --color-blue-800: #304b5e; --color-blue-900: #283f4f; --color-blue-950: #1c2e3a;
+  --color-amber-50: #faf7f0; --color-amber-100: #f3ebd9;
+  --color-amber-200: #e8d9b8; --color-amber-300: #dac497;
+  --color-amber-400: #c9aa70; --color-amber-500: #8c6e41;
+  --color-amber-600: #85653a; --color-amber-700: #70512e;
+  --color-amber-800: #5c432a; --color-amber-900: #4d3825; --color-amber-950: #34271c;
+  --color-rose-50: #fbf4f3; --color-rose-100: #f6e8e6;
+  --color-rose-200: #ead1ce; --color-rose-300: #dcb5b1;
+  --color-rose-400: #c58f89; --color-rose-500: #a55d58;
+  --color-rose-600: #944d49; --color-rose-700: #7c3f3c;
+  --color-rose-800: #663635; --color-rose-900: #542f2e; --color-rose-950: #3b2020;
+  --color-red-50: #fbf4f3; --color-red-100: #f5e7e5;
+  --color-red-200: #ead0cc; --color-red-300: #dcb3ad;
+  --color-red-400: #c88f87; --color-red-500: #a96058;
+  --color-red-600: #974f49; --color-red-700: #803f3a;
+  --color-red-800: #6a3532; --color-red-900: #572e2b; --color-red-950: #3b201f;
+  --color-violet-50: #f7f5f9; --color-violet-100: #eee9f2;
+  --color-violet-200: #ddd3e6; --color-violet-300: #c9bad6;
+  --color-violet-400: #ad9abb; --color-violet-500: #806d90;
+  --color-violet-600: #705d80; --color-violet-700: #5c4c6e;
+  --color-violet-800: #4d405c; --color-violet-900: #40364b; --color-violet-950: #2d2535;
+  --color-purple-50: #f8f5f9; --color-purple-100: #f0eaf1;
+  --color-purple-200: #dfd4e1; --color-purple-300: #cdbbce;
+  --color-purple-400: #b09bb2; --color-purple-500: #846f88;
+  --color-purple-600: #735d78; --color-purple-700: #604d64;
+  --color-purple-800: #504154; --color-purple-900: #423744; --color-purple-950: #2f2531;
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-display: 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif;
 
-  /* Verdes Naturais da Lavoura & Floresta — linha Agro Pulse (mais viva) */
-  --color-agro-forest: #0B2B22;       /* Verde-floresta com fundo teal (Sidebar / Âncora) */
-  --color-agro-forest-light: #103A2B; /* Floresta Destaque / Hover Sidebar */
-  --color-agro-forest-surface: #15503A; /* Superfícies Interativas Sidebar */
-  --color-agro-green: #16A34A;        /* Verde Safra vibrante (Ações Primárias / Botões) */
-  --color-agro-green-hover: #15803D;  /* Verde Safra Interativo Hover */
-  --color-agro-soft: #10B981;         /* Esmeralda / Acentos Vivos */
-  --color-agro-sprout: #34D399;       /* Broto Novo / Badges de Alta Produtividade */
+  /* Tons naturais de marca, suavizados para uso prolongado. */
+  --color-agro-forest: #283e35;       /* Verde-floresta com fundo teal (Sidebar / Âncora) */
+  --color-agro-forest-light: #344f41; /* Floresta Destaque / Hover Sidebar */
+  --color-agro-forest-surface: #496b57; /* Superfícies Interativas Sidebar */
+  --color-agro-green: #426d58;        /* Verde sálvia profundo para ações primárias. */
+  --color-agro-green-hover: #355c4b;  /* Verde Safra Interativo Hover */
+  --color-agro-soft: #6e9981;         /* Esmeralda / Acentos Vivos */
+  --color-agro-sprout: #a1c5ab;       /* Broto Novo / Badges de Alta Produtividade */
   --color-agro-sprout-light: #ECFDF5; /* Fundo Suave Verde Broto */
 
   /* Tons de Terra, Safra & Grãos */
-  --color-agro-amber: #F59E0B;        /* Âmbar vibrante / Soja & Milho Maduro */
+  --color-agro-amber: #a98755;        /* Âmbar terroso para destaques. */
   --color-agro-amber-light: #FEF3C7;  /* Fundo Suave Âmbar Safra */
   --color-agro-clay: #8C5332;         /* Terra Fértil / Argila & Manejo de Solo */
   --color-agro-clay-light: #F7ECE4;   /* Fundo Suave Terra */
 
   /* Canvas, Superfícies & Bordas Orgânicas (60% da UI) */
-  --color-agro-bg: #F8FAF6;           /* Fundo Névoa Matinal da Fazenda */
+  --color-agro-bg: #f6f7f3;           /* Fundo Névoa Matinal da Fazenda */
   --color-agro-card: #FFFFFF;         /* Superfície do Card Alabastro Puro */
   --color-agro-sand: #EFF3EB;         /* Fundo Neutro Secundário / Insets */
   --color-agro-light: #E2E8DF;        /* Borda Orgânica Nítida (Substitui Slate Frio) */
@@ -334,9 +381,9 @@
   --color-agro-subtle: #6B7F71;       /* Tinta Terciária / Rótulos e Metadados */
 
   /* Recursos Específicos do Agro */
-  --color-agro-sky: #0EA5E9;          /* Azul Manancial vibrante / Hídrico & Pivot */
+  --color-agro-sky: #597f8d;          /* Azul Manancial vibrante / Hídrico & Pivot */
   --color-agro-sky-light: #E0F2FE;    /* Fundo Azul Irrigação */
-  --color-agro-alert: #DC2626;        /* Alerta Fitosanitário / Fiscal */
+  --color-agro-alert: #a05b55;        /* Alerta Fitosanitário / Fiscal */
   --color-agro-alert-light: #FEE2E2;  /* Fundo Alerta Suave */
 }
 
@@ -348,7 +395,7 @@ html, body {
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
   color: #122117;
-  background-color: #F8FAF6;
+  background-color: #f6f7f3;
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
 }
 
@@ -417,16 +464,16 @@ h1, h2, h3, .font-display {
 
 /* Degradês de assinatura */
 .agro-grad-vivid {
-  background-image: linear-gradient(118deg, #059669 0%, #10b981 44%, #06b6d4 100%);
+  background-image: linear-gradient(118deg, #355b4b 0%, #527865 52%, #718b82 100%);
 }
 .agro-grad-deep {
-  background-image: linear-gradient(122deg, #052e22 0%, #065f46 46%, #0e7490 100%);
+  background-image: linear-gradient(122deg, #263e35 0%, #355c4c 54%, #536e68 100%);
 }
 .agro-grad-deep-2 {
-  background-image: linear-gradient(120deg, #064e3b 0%, #047857 52%, #0891b2 100%);
+  background-image: linear-gradient(120deg, #304d3f 0%, #496d5a 52%, #6b827a 100%);
 }
 .agro-grad-sun {
-  background-image: linear-gradient(118deg, #f59e0b 0%, #f97316 100%);
+  background-image: linear-gradient(118deg, #a78855 0%, #b48d65 100%);
 }
 .agro-grad-animated {
   background-size: 220% 220%;

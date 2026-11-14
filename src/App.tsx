@@ -782,7 +782,7 @@ export const App: React.FC = () => {
     typeof window !== 'undefined' && !sessionStorage.getItem('agtech_token');
 
   return (
-    <div className="min-h-screen bg-[#F8FAF6] text-[#122117] font-sans antialiased selection:bg-[#1D6F42] selection:text-white">
+    <div className="min-h-screen bg-[#f6f7f3] text-[#122117] font-sans antialiased selection:bg-[#1D6F42] selection:text-white">
       <div
         className="relative flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2 bg-[#FEF3C7] border-b-2 border-[#F59E0B] text-[#78350F] text-xs font-bold shadow-sm"
         data-testid="banner-sessao-local"
@@ -813,12 +813,12 @@ export const App: React.FC = () => {
           isMobileNavOpen
             ? 'flex fixed inset-y-0 left-0 z-50 w-64 shadow-2xl lg:hidden'
             : 'hidden lg:flex'
-        } bg-[#0B2B22] text-[#CBD8CE] flex-col h-screen lg:sticky lg:top-0 border-r border-[#1C3626] shrink-0 select-none z-30 transition-all duration-200 print:hidden ${
+        } bg-[#283e35] text-[#CBD8CE] flex-col h-screen lg:sticky lg:top-0 border-r border-[#40594a] shrink-0 select-none z-30 transition-all duration-200 print:hidden ${
           isSidebarCollapsed ? 'lg:w-16' : 'lg:w-64'
         }`}
       >
         {/* Brand Header */}
-        <div className="h-14 px-4 flex items-center justify-between border-b border-[#1C3626]">
+        <div className="h-14 px-4 flex items-center justify-between border-b border-[#40594a]">
           {(!isSidebarCollapsed || isMobileNavOpen) ? (
             <AgroTechLogo variant="full" theme="dark" size="sm" showBadge={true} />
           ) : (
@@ -837,7 +837,7 @@ export const App: React.FC = () => {
           </button>
           <button
             onClick={() => setIsSidebarCollapsed((prev) => !prev)}
-            className="hidden lg:block p-1.5 text-[#8DA697] hover:text-white hover:bg-[#183324] rounded-lg transition-colors cursor-pointer"
+            className="hidden lg:block p-1.5 text-[#a3b9a9] hover:text-white hover:bg-[#354e40] rounded-lg transition-colors cursor-pointer"
             title={isSidebarCollapsed ? 'Expandir menu lateral' : 'Recolher menu lateral'}
           >
             {isSidebarCollapsed ? <PanelLeft className="w-4 h-4" /> : <PanelLeftClose className="w-4 h-4" />}
@@ -847,35 +847,35 @@ export const App: React.FC = () => {
         {(!isSidebarCollapsed || isMobileNavOpen) ? (
           <>
             {/* Seletor de Propriedade Agrícola */}
-            <div className="p-3 border-b border-[#1C3626] relative">
+            <div className="p-3 border-b border-[#40594a] relative">
               <button
                 onClick={() => setIsFarmDropdownOpen((prev) => !prev)}
                 aria-expanded={isFarmDropdownOpen}
                 aria-controls={isFarmDropdownOpen ? "menu-propriedades" : undefined}
-                className="w-full p-2.5 rounded-xl bg-[#183123] hover:bg-[#1E3E2D] border border-[#264C37] text-left transition-all cursor-pointer group shadow-2xs"
+                className="w-full p-2.5 rounded-xl bg-[#324b3d] hover:bg-[#405d4b] border border-[#4b6654] text-left transition-all cursor-pointer group shadow-2xs"
               >
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-1.5 min-w-0">
-                    <MapPin className="w-3.5 h-3.5 text-[#34D399] shrink-0" />
+                    <MapPin className="w-3.5 h-3.5 text-[#a8cfb3] shrink-0" />
                     <span className="text-xs font-bold text-white truncate">
                       {selectedFarm.split('(')[0].trim()}
                     </span>
                   </div>
-                  <ChevronDown className="w-3.5 h-3.5 text-[#8DA697] group-hover:text-white shrink-0 transition-transform" />
+                  <ChevronDown className="w-3.5 h-3.5 text-[#a3b9a9] group-hover:text-white shrink-0 transition-transform" />
                 </div>
-                <div className="flex items-center justify-between mt-1 text-xs text-[#8DA697]">
+                <div className="flex items-center justify-between mt-1 text-xs text-[#a3b9a9]">
                   <span className="truncate">
                     {selectedFarm.includes('(') ? selectedFarm.split('(')[1].replace(')', '').trim() : 'Sorriso - MT'} • 2.450 ha
                   </span>
-                  <span className="px-1.5 py-0.2 bg-[#0E2417] text-[#34D399] rounded text-xs font-mono border border-[#1E4D30] shrink-0 ml-1">
+                  <span className="px-1.5 py-0.2 bg-[#23362d] text-[#a8cfb3] rounded text-xs font-mono border border-[#1E4D30] shrink-0 ml-1">
                     PostGIS
                   </span>
                 </div>
               </button>
 
               {isFarmDropdownOpen && (
-                <div id="menu-propriedades" className="absolute left-3 right-3 top-full mt-1 bg-[#13281C] border border-[#264C37] rounded-xl shadow-2xl p-1.5 z-50 space-y-1 text-[#E2EBE5]">
-                  <span className="text-xs uppercase font-bold text-[#8DA697] px-2 py-0.5 block">
+                <div id="menu-propriedades" className="absolute left-3 right-3 top-full mt-1 bg-[#2b4034] border border-[#4b6654] rounded-xl shadow-2xl p-1.5 z-50 space-y-1 text-[#E2EBE5]">
+                  <span className="text-xs uppercase font-bold text-[#a3b9a9] px-2 py-0.5 block">
                     Trocar Propriedade Agrícola:
                   </span>
                   {farmsList.map((f) => (
@@ -884,17 +884,17 @@ export const App: React.FC = () => {
                       onClick={() => handleSelectFarm(f)}
                       className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition-all flex flex-col cursor-pointer ${
                         selectedFarm.includes(f.nome)
-                          ? 'bg-[#1D6F42]/40 text-[#6EE7B7] font-bold border border-[#2D7A4F]'
-                          : 'text-[#CBD8CE] hover:bg-[#183123] hover:text-white'
+                          ? 'bg-[#1D6F42]/40 text-[#c2dfc8] font-bold border border-[#2D7A4F]'
+                          : 'text-[#CBD8CE] hover:bg-[#324b3d] hover:text-white'
                       }`}
                     >
                       <div className="flex items-center justify-between">
                         <span className="font-semibold text-white">{f.nome}</span>
-                        <span className="text-xs px-1.5 py-0.2 rounded bg-[#183123] text-[#CBD8CE] font-mono font-bold">
+                        <span className="text-xs px-1.5 py-0.2 rounded bg-[#324b3d] text-[#CBD8CE] font-mono font-bold">
                           {f.profileLabel}
                         </span>
                       </div>
-                      <span className="text-xs text-[#8DA697]">
+                      <span className="text-xs text-[#a3b9a9]">
                         {f.local} • {f.area}
                       </span>
                     </button>
@@ -904,22 +904,22 @@ export const App: React.FC = () => {
             </div>
 
             {/* Perfil Operacional RBAC: Governança Superadmin vs Perfil Restrito */}
-            <div className="px-3 py-2 border-b border-[#1C3626]">
+            <div className="px-3 py-2 border-b border-[#40594a]">
               {isSuperAdminUser ? (
                 <div className="space-y-1.5">
-                  <div className="flex items-center justify-between text-xs font-bold text-[#8DA697] uppercase tracking-wider px-1">
-                    <span className="flex items-center gap-1.5 text-[#34D399] font-bold">
+                  <div className="flex items-center justify-between text-xs font-bold text-[#a3b9a9] uppercase tracking-wider px-1">
+                    <span className="flex items-center gap-1.5 text-[#a8cfb3] font-bold">
                       <KeyRound className="w-3.5 h-3.5" /> Governança RBAC
                     </span>
                     <button
                       onClick={() => { setIsMobileNavOpen(false); setIsSuperadminModalOpen(true); }}
-                      className="px-2 py-0.5 rounded text-xs font-bold bg-[#16A34A] text-white hover:bg-[#165A34] transition cursor-pointer shadow-2xs"
+                      className="px-2 py-0.5 rounded text-xs font-bold bg-[#426d58] text-white hover:bg-[#165A34] transition cursor-pointer shadow-2xs"
                       title="Gerenciar Perfis de Acesso e Matriz de Recursos"
                     >
                       Matriz
                     </button>
                   </div>
-                  <div className="flex items-center gap-1.5 text-xs text-[#8DA697] px-1 font-medium">
+                  <div className="flex items-center gap-1.5 text-xs text-[#a3b9a9] px-1 font-medium">
                     <span
                       className="bg-[#78350F] text-[#FEF3C7] text-xs font-bold uppercase tracking-wider px-1.5 py-0.5 rounded"
                       title="Ambiente de demonstração: os perfis abaixo são simulação e não alteram permissões reais."
@@ -928,7 +928,7 @@ export const App: React.FC = () => {
                     </span>
                     <span>Simular visão operacional:</span>
                   </div>
-                  <div className="grid grid-cols-2 gap-1 bg-[#0E2417] p-1 rounded-xl border border-[#1C3626]">
+                  <div className="grid grid-cols-2 gap-1 bg-[#23362d] p-1 rounded-xl border border-[#40594a]">
                     {[
                       { id: 'SUPERADMIN', label: 'Superadmin', icon: KeyRound },
                       { id: 'PRODUTOR', label: 'Produtor', icon: Crown },
@@ -950,8 +950,8 @@ export const App: React.FC = () => {
                         }}
                         className={`flex items-center gap-1.5 px-2 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                           activeUserRole === r.id
-                            ? 'bg-[#16A34A] text-white font-bold shadow-2xs'
-                            : 'text-[#8DA697] hover:text-white hover:bg-[#183123]'
+                            ? 'bg-[#426d58] text-white font-bold shadow-2xs'
+                            : 'text-[#a3b9a9] hover:text-white hover:bg-[#324b3d]'
                         }`}
                       >
                         <r.icon className="w-3 h-3 shrink-0" />
@@ -961,19 +961,19 @@ export const App: React.FC = () => {
                   </div>
                 </div>
               ) : (
-                <div className="bg-[#0E2417] p-2.5 rounded-xl border border-[#1C3626] space-y-1">
+                <div className="bg-[#23362d] p-2.5 rounded-xl border border-[#40594a] space-y-1">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-[#8DA697] uppercase tracking-wider">
+                    <span className="text-xs font-bold text-[#a3b9a9] uppercase tracking-wider">
                       Perfil de Acesso
                     </span>
-                    <span className="px-1.5 py-0.2 rounded text-xs font-bold bg-[#183123] text-[#34D399] border border-[#264C37]">
+                    <span className="px-1.5 py-0.2 rounded text-xs font-bold bg-[#324b3d] text-[#a8cfb3] border border-[#4b6654]">
                       {ROLE_DEFINITIONS[activeUserRole]?.shortLabel || activeUserRole}
                     </span>
                   </div>
                   <p className="text-xs font-bold text-white truncate">
                     {ROLE_DEFINITIONS[activeUserRole]?.label || currentUser.role}
                   </p>
-                  <p className="text-xs text-[#8DA697] leading-tight">
+                  <p className="text-xs text-[#a3b9a9] leading-tight">
                     Recursos restritos ao perfil cadastrado. Liberação de módulos extras exclusivamente pelo Superadmin.
                   </p>
                 </div>
@@ -984,7 +984,7 @@ export const App: React.FC = () => {
             <div className="flex-1 overflow-y-auto px-3 py-3 space-y-4 text-xs">
               {/* Central Executiva */}
               <div className="space-y-1">
-                <span className="text-xs font-bold text-[#8DA697] uppercase tracking-wider px-2">
+                <span className="text-xs font-bold text-[#a3b9a9] uppercase tracking-wider px-2">
                   Central Executiva
                 </span>
                 {effectiveModuleIds.has('BI') && (
@@ -995,12 +995,12 @@ export const App: React.FC = () => {
                     }}
                     className={`w-full flex items-center justify-between px-2.5 py-3 min-h-[44px] rounded-xl text-xs font-semibold transition-all cursor-pointer ${
                       activeTab === 'BI'
-                        ? 'bg-[#16A34A] text-white font-bold shadow-xs'
-                        : 'text-[#CBD8CE] hover:bg-[#183324] hover:text-white'
+                        ? 'bg-[#426d58] text-white font-bold shadow-xs'
+                        : 'text-[#CBD8CE] hover:bg-[#354e40] hover:text-white'
                     }`}
                   >
                     <div className="flex items-center gap-2.5">
-                      <LayoutDashboard className="w-4 h-4 text-[#34D399]" />
+                      <LayoutDashboard className="w-4 h-4 text-[#a8cfb3]" />
                       <span>Painel Executivo (BI)</span>
                     </div>
                   </button>
@@ -1013,8 +1013,8 @@ export const App: React.FC = () => {
                     }}
                     className={`w-full flex items-center justify-between px-2.5 py-3 min-h-[44px] rounded-xl text-xs font-semibold transition-all cursor-pointer ${
                       activeTab === 'SIG'
-                        ? 'bg-[#16A34A] text-white font-bold shadow-xs'
-                        : 'text-[#CBD8CE] hover:bg-[#183324] hover:text-white'
+                        ? 'bg-[#426d58] text-white font-bold shadow-xs'
+                        : 'text-[#CBD8CE] hover:bg-[#354e40] hover:text-white'
                     }`}
                   >
                     <div className="flex items-center gap-2.5">
@@ -1031,8 +1031,8 @@ export const App: React.FC = () => {
                     }}
                     className={`w-full flex items-center justify-between px-2.5 py-3 min-h-[44px] rounded-xl text-xs font-semibold transition-all cursor-pointer ${
                       activeTab === 'COPILOT'
-                        ? 'bg-[#16A34A] text-white font-bold shadow-xs'
-                        : 'text-[#CBD8CE] hover:bg-[#183324] hover:text-white'
+                        ? 'bg-[#426d58] text-white font-bold shadow-xs'
+                        : 'text-[#CBD8CE] hover:bg-[#354e40] hover:text-white'
                     }`}
                   >
                     <div className="flex items-center gap-2.5">
@@ -1052,15 +1052,15 @@ export const App: React.FC = () => {
                     }}
                     className={`w-full flex items-center justify-between px-2.5 py-3 min-h-[44px] rounded-xl text-xs font-semibold transition-all cursor-pointer ${
                       activeTab === 'MOBILE'
-                        ? 'bg-[#16A34A] text-white font-bold shadow-xs'
-                        : 'text-[#CBD8CE] hover:bg-[#183324] hover:text-white'
+                        ? 'bg-[#426d58] text-white font-bold shadow-xs'
+                        : 'text-[#CBD8CE] hover:bg-[#354e40] hover:text-white'
                     }`}
                   >
                     <div className="flex items-center gap-2.5">
-                      <Smartphone className="w-4 h-4 text-[#34D399]" />
+                      <Smartphone className="w-4 h-4 text-[#a8cfb3]" />
                       <span>PWA Mobile Offline</span>
                     </div>
-                    <span className="w-2 h-2 rounded-full bg-[#34D399] animate-pulse"></span>
+                    <span className="w-2 h-2 rounded-full bg-[#a8cfb3] animate-pulse"></span>
                   </button>
                 )}
               </div>
@@ -1068,17 +1068,17 @@ export const App: React.FC = () => {
               {/* Domínios Operacionais da Fazenda */}
               <div className="space-y-1">
                 <div className="flex items-center justify-between px-2">
-                  <span className="text-xs font-bold text-[#8DA697] uppercase tracking-wider">
+                  <span className="text-xs font-bold text-[#a3b9a9] uppercase tracking-wider">
                     Domínios da Fazenda
                   </span>
                   <span className="text-xs text-[#769382] font-mono">{availableModules.length} mds</span>
                 </div>
 
                 {[
-                  { id: 'CAMPO', label: 'Campo & Manejo', icon: Sprout, count: campoCount, iconColor: 'text-[#34D399]' },
+                  { id: 'CAMPO', label: 'Campo & Manejo', icon: Sprout, count: campoCount, iconColor: 'text-[#a8cfb3]' },
                   { id: 'FROTA', label: 'Máquinas & Frotas', icon: Tractor, count: frotaCount, iconColor: 'text-[#38BDF8]' },
                   { id: 'MERCADO', label: 'Mercado & Finanças', icon: TrendingUp, count: mercadoCount, iconColor: 'text-[#FBBF24]' },
-                  { id: 'FISCAL', label: 'Fiscal & ESG', icon: FileCheck, count: fiscalCount, iconColor: 'text-[#6EE7B7]' },
+                  { id: 'FISCAL', label: 'Fiscal & ESG', icon: FileCheck, count: fiscalCount, iconColor: 'text-[#c2dfc8]' },
                   { id: 'PECUARIA', label: 'Pecuária & ILPF', icon: ShieldCheck, count: pecuariaCount, iconColor: 'text-[#FB7185]' },
                   { id: 'FAVORITOS', label: 'Módulos Favoritos', icon: Star, count: favoritos.length, iconColor: 'text-[#FBBF24]' },
                 ]
@@ -1103,15 +1103,15 @@ export const App: React.FC = () => {
                         }}
                         className={`w-full flex items-center justify-between px-2.5 py-3 min-h-[44px] rounded-xl text-xs font-medium transition-all cursor-pointer ${
                           isCurrentDomain
-                            ? 'bg-[#183324] text-[#34D399] font-bold border border-[#264C37]'
-                            : 'text-[#8DA697] hover:bg-[#183324]/70 hover:text-white'
+                            ? 'bg-[#354e40] text-[#a8cfb3] font-bold border border-[#4b6654]'
+                            : 'text-[#a3b9a9] hover:bg-[#354e40]/70 hover:text-white'
                         }`}
                       >
                         <div className="flex items-center gap-2.5 truncate">
                           <IconComponent className={`w-4 h-4 ${dom.iconColor} shrink-0`} />
                           <span className="truncate">{dom.label}</span>
                         </div>
-                        <span className="text-xs font-mono px-1.5 py-0.2 rounded bg-[#0E2417] text-[#8DA697] shrink-0">
+                        <span className="text-xs font-mono px-1.5 py-0.2 rounded bg-[#23362d] text-[#a3b9a9] shrink-0">
                           {dom.count}
                         </span>
                       </button>
@@ -1121,19 +1121,19 @@ export const App: React.FC = () => {
 
               {/* Sistema & Assinatura */}
               <div className="space-y-1">
-                <span className="text-xs font-bold text-[#8DA697] uppercase tracking-wider px-2">
+                <span className="text-xs font-bold text-[#a3b9a9] uppercase tracking-wider px-2">
                   Sistema & Gestão
                 </span>
                 {isSuperAdminUser && (
                   <button
                     onClick={() => { setIsMobileNavOpen(false); setIsSuperadminModalOpen(true); }}
-                    className="w-full flex items-center justify-between px-2.5 py-3 min-h-[44px] rounded-xl text-xs font-bold text-[#6EE7B7] bg-[#0E2819] border border-[#1E5232] hover:bg-[#153D26] transition-all cursor-pointer"
+                    className="w-full flex items-center justify-between px-2.5 py-3 min-h-[44px] rounded-xl text-xs font-bold text-[#c2dfc8] bg-[#0E2819] border border-[#1E5232] hover:bg-[#153D26] transition-all cursor-pointer"
                   >
                     <div className="flex items-center gap-2 truncate pr-1">
-                      <KeyRound className="w-4 h-4 text-[#34D399] shrink-0" />
+                      <KeyRound className="w-4 h-4 text-[#a8cfb3] shrink-0" />
                       <span className="truncate">Perfis &amp; Matriz RBAC</span>
                     </div>
-                    <span className="text-xs px-1.5 py-0.2 rounded bg-[#16A34A] text-white font-mono shrink-0 font-bold">
+                    <span className="text-xs px-1.5 py-0.2 rounded bg-[#426d58] text-white font-mono shrink-0 font-bold">
                       ADMIN
                     </span>
                   </button>
@@ -1141,97 +1141,97 @@ export const App: React.FC = () => {
                 {isSuperAdminUser && (
                   <button
                     onClick={() => { setIsMobileNavOpen(false); setIsModuleConfigOpen(true); }}
-                    className="w-full flex items-center justify-between px-2.5 py-3 min-h-[44px] rounded-xl text-xs font-medium text-[#8DA697] hover:bg-[#183324] hover:text-white transition-all cursor-pointer"
+                    className="w-full flex items-center justify-between px-2.5 py-3 min-h-[44px] rounded-xl text-xs font-medium text-[#a3b9a9] hover:bg-[#354e40] hover:text-white transition-all cursor-pointer"
                   >
                     <div className="flex items-center gap-2 truncate pr-1">
-                      <Sliders className="w-4 h-4 text-[#8DA697] shrink-0" />
+                      <Sliders className="w-4 h-4 text-[#a3b9a9] shrink-0" />
                       <span className="truncate">Configurar Módulos</span>
                     </div>
-                    <span className="text-xs px-1.5 py-0.2 rounded bg-[#0E2417] text-[#CBD8CE] font-mono shrink-0 whitespace-nowrap">
+                    <span className="text-xs px-1.5 py-0.2 rounded bg-[#23362d] text-[#CBD8CE] font-mono shrink-0 whitespace-nowrap">
                       {activeProfile.shortLabel.split(' ')[0]}
                     </span>
                   </button>
                 )}
                 <button
                   onClick={() => { setIsMobileNavOpen(false); setIsBillingModalOpen(true); }}
-                  className="w-full flex items-center justify-between px-2.5 py-3 min-h-[44px] rounded-xl text-xs font-medium text-[#8DA697] hover:bg-[#183324] hover:text-white transition-all cursor-pointer"
+                  className="w-full flex items-center justify-between px-2.5 py-3 min-h-[44px] rounded-xl text-xs font-medium text-[#a3b9a9] hover:bg-[#354e40] hover:text-white transition-all cursor-pointer"
                 >
                   <div className="flex items-center gap-2 truncate pr-1">
-                    <CreditCard className="w-4 h-4 text-[#34D399] shrink-0" />
+                    <CreditCard className="w-4 h-4 text-[#a8cfb3] shrink-0" />
                     <span className="truncate">Planos & Assinatura</span>
                   </div>
-                  <span className="text-xs px-1.5 py-0.2 rounded bg-[#0E2819] text-[#6EE7B7] font-bold border border-[#1E5232]">
+                  <span className="text-xs px-1.5 py-0.2 rounded bg-[#0E2819] text-[#c2dfc8] font-bold border border-[#1E5232]">
                     PRO
                   </span>
                 </button>
                 <button
                   onClick={() => { setIsMobileNavOpen(false); setIsTenantCredsModalOpen(true); }}
-                  className="w-full flex items-center justify-between px-2.5 py-3 min-h-[44px] rounded-xl text-xs font-medium text-[#8DA697] hover:bg-[#183324] hover:text-white transition-all cursor-pointer"
+                  className="w-full flex items-center justify-between px-2.5 py-3 min-h-[44px] rounded-xl text-xs font-medium text-[#a3b9a9] hover:bg-[#354e40] hover:text-white transition-all cursor-pointer"
                 >
                   <div className="flex items-center gap-2 truncate pr-1">
-                    <Key className="w-4 h-4 text-[#34D399] shrink-0" />
+                    <Key className="w-4 h-4 text-[#a8cfb3] shrink-0" />
                     <span className="truncate">Certificado A1 & APIs</span>
                   </div>
-                  <span className="text-xs px-1.5 py-0.2 rounded bg-[#0E2417] text-[#CBD8CE] font-mono">
+                  <span className="text-xs px-1.5 py-0.2 rounded bg-[#23362d] text-[#CBD8CE] font-mono">
                     SEFAZ
                   </span>
                 </button>
                 <button
                   onClick={() => handleNavigateView('LANDING')}
-                  className="w-full flex items-center gap-2 px-2.5 py-3 min-h-[44px] rounded-xl text-xs font-medium text-[#8DA697] hover:bg-[#183324] hover:text-white transition-all cursor-pointer"
+                  className="w-full flex items-center gap-2 px-2.5 py-3 min-h-[44px] rounded-xl text-xs font-medium text-[#a3b9a9] hover:bg-[#354e40] hover:text-white transition-all cursor-pointer"
                 >
-                  <Globe className="w-4 h-4 text-[#8DA697]" />
+                  <Globe className="w-4 h-4 text-[#a3b9a9]" />
                   <span>Portal & Planos SaaS</span>
                 </button>
               </div>
 
               {/* Seção Própria da Sidebar: Manual & Implantação */}
-              <div className="space-y-1 pt-2 border-t border-[#1C3626]">
+              <div className="space-y-1 pt-2 border-t border-[#40594a]">
                 <div className="flex items-center justify-between px-2 pb-1">
-                  <span className="text-xs font-bold text-[#34D399] uppercase tracking-wider flex items-center gap-1.5">
-                    <BookOpen className="w-3.5 h-3.5 text-[#34D399]" />
+                  <span className="text-xs font-bold text-[#a8cfb3] uppercase tracking-wider flex items-center gap-1.5">
+                    <BookOpen className="w-3.5 h-3.5 text-[#a8cfb3]" />
                     <span>Manual &amp; Guias</span>
                   </span>
-                  <span className="text-xs px-1.5 py-0.2 rounded bg-[#0E2819] text-[#6EE7B7] font-mono border border-[#1E5232] font-bold">
+                  <span className="text-xs px-1.5 py-0.2 rounded bg-[#0E2819] text-[#c2dfc8] font-mono border border-[#1E5232] font-bold">
                     v2.6
                   </span>
                 </div>
                 <button
                   onClick={() => { setIsMobileNavOpen(false); setIsManualModalOpen(true); }}
-                  className="w-full flex items-center justify-between px-2.5 py-3 min-h-[44px] rounded-xl text-xs font-semibold text-white bg-[#193625] hover:bg-[#204430] hover:text-[#6EE7B7] border border-[#2B543B] transition-all cursor-pointer group shadow-2xs"
+                  className="w-full flex items-center justify-between px-2.5 py-3 min-h-[44px] rounded-xl text-xs font-semibold text-white bg-[#193625] hover:bg-[#204430] hover:text-[#c2dfc8] border border-[#2B543B] transition-all cursor-pointer group shadow-2xs"
                   title="Abrir o Manual Completo e Ilustrado de Uso do Sistema"
                 >
                   <div className="flex items-center gap-2 truncate pr-1">
-                    <BookOpen className="w-4 h-4 text-[#34D399] shrink-0 group-hover:scale-110 transition-transform" />
+                    <BookOpen className="w-4 h-4 text-[#a8cfb3] shrink-0 group-hover:scale-110 transition-transform" />
                     <span className="truncate">Manual do Usuário</span>
                   </div>
-                  <span className="text-xs px-1.5 py-0.2 rounded bg-[#155734] text-[#6EE7B7] font-bold border border-[#246B42]">
+                  <span className="text-xs px-1.5 py-0.2 rounded bg-[#155734] text-[#c2dfc8] font-bold border border-[#246B42]">
                     ILUSTRADO
                   </span>
                 </button>
                 <button
                   onClick={() => { setIsMobileNavOpen(false); setIsManualModalOpen(true); }}
-                  className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-xl text-xs font-medium text-[#CBD8CE] hover:bg-[#183324] hover:text-white transition-all cursor-pointer"
+                  className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-xl text-xs font-medium text-[#CBD8CE] hover:bg-[#354e40] hover:text-white transition-all cursor-pointer"
                   title="Esquemático Elétrico e Pinagem do Conector Deutsch J1939"
                 >
                   <div className="flex items-center gap-2 truncate pr-1">
-                    <Cpu className="w-3.5 h-3.5 text-[#8DA697] shrink-0" />
+                    <Cpu className="w-3.5 h-3.5 text-[#a3b9a9] shrink-0" />
                     <span className="truncate">Chicote CAN Bus J1939</span>
                   </div>
-                  <span className="text-xs px-1.5 py-0.2 rounded bg-[#0E2417] text-[#8DA697] font-mono">
+                  <span className="text-xs px-1.5 py-0.2 rounded bg-[#23362d] text-[#a3b9a9] font-mono">
                     DEUTSCH
                   </span>
                 </button>
                 <button
                   onClick={() => { setIsMobileNavOpen(false); setIsManualModalOpen(true); }}
-                  className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-xl text-xs font-medium text-[#CBD8CE] hover:bg-[#183324] hover:text-white transition-all cursor-pointer"
+                  className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-xl text-xs font-medium text-[#CBD8CE] hover:bg-[#354e40] hover:text-white transition-all cursor-pointer"
                   title="Instalação Local na Fazenda e Hospedagem nas Nuvens do Brasil"
                 >
                   <div className="flex items-center gap-2 truncate pr-1">
-                    <Server className="w-3.5 h-3.5 text-[#8DA697] shrink-0" />
+                    <Server className="w-3.5 h-3.5 text-[#a3b9a9] shrink-0" />
                     <span className="truncate">Instalação Local &amp; Nuvem</span>
                   </div>
-                  <span className="text-xs px-1.5 py-0.2 rounded bg-[#0E2417] text-[#8DA697] font-mono">
+                  <span className="text-xs px-1.5 py-0.2 rounded bg-[#23362d] text-[#a3b9a9] font-mono">
                     DOCKER
                   </span>
                 </button>
@@ -1239,19 +1239,19 @@ export const App: React.FC = () => {
             </div>
 
             {/* Sidebar Footer */}
-            <div className="p-3 border-t border-[#1C3626] bg-[#0C1B13] space-y-2.5">
+            <div className="p-3 border-t border-[#40594a] bg-[#0C1B13] space-y-2.5">
               {/* Clima & Psicrometria Delta T */}
               <button
                 type="button"
                 onClick={() => setIsDeltaTModalOpen(true)}
-                className="w-full flex items-center justify-between text-xs font-mono bg-[#13281C] hover:bg-[#183123] px-2.5 py-1.5 rounded-xl border border-[#1E3E2D] transition cursor-pointer text-left"
+                className="w-full flex items-center justify-between text-xs font-mono bg-[#2b4034] hover:bg-[#324b3d] px-2.5 py-1.5 rounded-xl border border-[#405d4b] transition cursor-pointer text-left"
                 title="Ver Análise Psicrométrica ASABE S572 (ΔT Janela de Pulverização)"
               >
                 <div className="flex items-center gap-1.5 text-[#CBD8CE]">
-                  <Droplet className="w-3.5 h-3.5 text-[#34D399]" />
+                  <Droplet className="w-3.5 h-3.5 text-[#a8cfb3]" />
                   <span>ΔT 5.2°C</span>
                 </div>
-                <span className="px-1.5 py-0.2 rounded bg-[#0E2819] text-[#34D399] text-xs font-sans font-bold border border-[#1E5232]">
+                <span className="px-1.5 py-0.2 rounded bg-[#0E2819] text-[#a8cfb3] text-xs font-sans font-bold border border-[#1E5232]">
                   IDEAL
                 </span>
               </button>
@@ -1260,25 +1260,25 @@ export const App: React.FC = () => {
               <button
                 type="button"
                 onClick={() => { setIsMobileNavOpen(false); setIsTenantCredsModalOpen(true); }}
-                className="w-full flex items-center justify-between text-xs text-[#8DA697] hover:text-[#34D399] px-1 font-mono transition-colors cursor-pointer text-left"
+                className="w-full flex items-center justify-between text-xs text-[#a3b9a9] hover:text-[#a8cfb3] px-1 font-mono transition-colors cursor-pointer text-left"
                 title="Configurar Certificado Digital A1 e Chaves do Tenant"
               >
                 <span className="flex items-center gap-1.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#34D399]"></span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#a8cfb3]"></span>
                   SEFAZ A1 Conectado
                 </span>
                 <span>DB 18ms</span>
               </button>
 
               {/* Perfil do Usuário & Governança RBAC */}
-              <div className="relative pt-1 border-t border-[#1C3626]">
+              <div className="relative pt-1 border-t border-[#40594a]">
                 {isUserMenuOpen && (
-                  <div className="absolute bottom-full left-0 mb-2 w-64 bg-[#13281C] border border-[#264C37] rounded-xl shadow-xl p-2 z-50 text-xs animate-fade-in space-y-2">
-                    <div className="px-2 py-1 border-b border-[#1C3626]">
-                      <span className="text-xs font-bold text-[#8DA697] uppercase tracking-wider block">
+                  <div className="absolute bottom-full left-0 mb-2 w-64 bg-[#2b4034] border border-[#4b6654] rounded-xl shadow-xl p-2 z-50 text-xs animate-fade-in space-y-2">
+                    <div className="px-2 py-1 border-b border-[#40594a]">
+                      <span className="text-xs font-bold text-[#a3b9a9] uppercase tracking-wider block">
                         Usuário Autenticado
                       </span>
-                      <span className="text-xs text-[#34D399] font-semibold truncate block">
+                      <span className="text-xs text-[#a8cfb3] font-semibold truncate block">
                         {currentUser.farm}
                       </span>
                     </div>
@@ -1290,12 +1290,12 @@ export const App: React.FC = () => {
                             setIsUserMenuOpen(false);
                             setIsSuperadminModalOpen(true);
                           }}
-                          className="w-full flex items-center gap-2 px-2 py-1.5 rounded-lg bg-[#0E2819] text-[#6EE7B7] hover:bg-[#153D26] border border-[#1E5232] text-left font-bold cursor-pointer"
+                          className="w-full flex items-center gap-2 px-2 py-1.5 rounded-lg bg-[#0E2819] text-[#c2dfc8] hover:bg-[#153D26] border border-[#1E5232] text-left font-bold cursor-pointer"
                         >
                           <KeyRound className="w-3.5 h-3.5" />
                           <span>Gerenciar Matriz de Acesso</span>
                         </button>
-                        <span className="text-xs uppercase font-bold text-[#8DA697] px-1 block pt-1">
+                        <span className="text-xs uppercase font-bold text-[#a3b9a9] px-1 block pt-1">
                           Simular Perfil Operacional:
                         </span>
                         {[
@@ -1318,36 +1318,36 @@ export const App: React.FC = () => {
                             }}
                             className={`w-full flex items-center gap-2 px-2 py-1.5 rounded-lg text-left transition cursor-pointer ${
                               activeUserRole === perfil.role
-                                ? 'bg-[#16A34A] text-white font-bold border border-[#2D7A4F]'
-                                : 'text-[#CBD8CE] hover:bg-[#183324] hover:text-white'
+                                ? 'bg-[#426d58] text-white font-bold border border-[#2D7A4F]'
+                                : 'text-[#CBD8CE] hover:bg-[#354e40] hover:text-white'
                             }`}
                           >
-                            <div className="w-5 h-5 rounded-full bg-[#183324] text-[#34D399] font-bold flex items-center justify-center text-xs shrink-0">
+                            <div className="w-5 h-5 rounded-full bg-[#354e40] text-[#a8cfb3] font-bold flex items-center justify-center text-xs shrink-0">
                               {perfil.sigla}
                             </div>
                             <div className="truncate min-w-0">
                               <p className="truncate font-semibold text-xs leading-tight">{perfil.nome}</p>
-                              <p className="text-xs text-[#8DA697] truncate">{perfil.label}</p>
+                              <p className="text-xs text-[#a3b9a9] truncate">{perfil.label}</p>
                             </div>
                           </button>
                         ))}
                       </div>
                     ) : (
-                      <div className="p-2 bg-[#0E2417] rounded-lg space-y-1">
-                        <div className="flex items-center gap-1.5 text-[#34D399] font-bold">
+                      <div className="p-2 bg-[#23362d] rounded-lg space-y-1">
+                        <div className="flex items-center gap-1.5 text-[#a8cfb3] font-bold">
                           <ShieldAlert className="w-3.5 h-3.5" />
                           <span>Acesso Restrito ao Perfil</span>
                         </div>
                         <p className="text-xs text-[#CBD8CE]">
                           Seu perfil cadastrado ({ROLE_DEFINITIONS[activeUserRole]?.label || currentUser.role}) possui acesso exclusivo aos módulos autorizados.
                         </p>
-                        <p className="text-xs text-[#8DA697] italic">
+                        <p className="text-xs text-[#a3b9a9] italic">
                           Solicitações de recursos adicionais devem ser autorizadas pelo Superadmin.
                         </p>
                       </div>
                     )}
 
-                    <div className="pt-1 border-t border-[#1C3626]">
+                    <div className="pt-1 border-t border-[#40594a]">
                       <button
                         onClick={() => {
                           setIsUserMenuOpen(false);
@@ -1365,22 +1365,22 @@ export const App: React.FC = () => {
                 <div className="flex items-center justify-between">
                   <button
                     onClick={() => setIsUserMenuOpen(!isUserMenuOpen)}
-                    className="flex items-center gap-2 min-w-0 flex-1 text-left p-1 rounded-lg hover:bg-[#183324] transition cursor-pointer"
+                    className="flex items-center gap-2 min-w-0 flex-1 text-left p-1 rounded-lg hover:bg-[#354e40] transition cursor-pointer"
                     title={isSuperAdminUser ? 'Menu Superadmin Master' : 'Ver detalhes do perfil cadastrado'}
                   >
-                    <div className="w-7 h-7 rounded-full bg-[#16A34A] text-white font-bold flex items-center justify-center text-xs shrink-0">
+                    <div className="w-7 h-7 rounded-full bg-[#426d58] text-white font-bold flex items-center justify-center text-xs shrink-0">
                       {userInitials}
                     </div>
                     <div className="truncate min-w-0 flex-1">
                       <p className="text-xs font-bold text-white truncate">{currentUser.name}</p>
-                      <p className="text-xs text-[#34D399] truncate font-semibold">
+                      <p className="text-xs text-[#a8cfb3] truncate font-semibold">
                         {ROLE_DEFINITIONS[activeUserRole]?.shortLabel || currentUser.role}
                       </p>
                     </div>
                   </button>
                   <button
                     onClick={() => handleNavigateView('LOGIN')}
-                    className="p-1.5 text-[#8DA697] hover:text-rose-400 hover:bg-[#183324] rounded-lg transition-colors cursor-pointer shrink-0"
+                    className="p-1.5 text-[#a3b9a9] hover:text-rose-400 hover:bg-[#354e40] rounded-lg transition-colors cursor-pointer shrink-0"
                     title="Sair do sistema"
                   >
                     <LogOut className="w-3.5 h-3.5" />
@@ -1399,8 +1399,8 @@ export const App: React.FC = () => {
               }}
               className={`p-2.5 rounded-xl transition cursor-pointer ${
                 activeTab === 'BI'
-                  ? 'bg-[#16A34A] text-white'
-                  : 'text-[#8DA697] hover:bg-[#183324] hover:text-white'
+                  ? 'bg-[#426d58] text-white'
+                  : 'text-[#a3b9a9] hover:bg-[#354e40] hover:text-white'
               }`}
               title="Painel Executivo BI"
             >
@@ -1413,8 +1413,8 @@ export const App: React.FC = () => {
               }}
               className={`p-2.5 rounded-xl transition cursor-pointer ${
                 activeTab === 'SIG'
-                  ? 'bg-[#16A34A] text-white'
-                  : 'text-[#8DA697] hover:bg-[#183324] hover:text-white'
+                  ? 'bg-[#426d58] text-white'
+                  : 'text-[#a3b9a9] hover:bg-[#354e40] hover:text-white'
               }`}
               title="Mapas SIG & Satélite"
             >
@@ -1427,8 +1427,8 @@ export const App: React.FC = () => {
               }}
               className={`p-2.5 rounded-xl transition cursor-pointer ${
                 activeTab === 'COPILOT'
-                  ? 'bg-[#16A34A] text-white'
-                  : 'text-[#8DA697] hover:bg-[#183324] hover:text-white'
+                  ? 'bg-[#426d58] text-white'
+                  : 'text-[#a3b9a9] hover:bg-[#354e40] hover:text-white'
               }`}
               title="Copilot IA Safra"
             >
@@ -1441,31 +1441,31 @@ export const App: React.FC = () => {
               }}
               className={`p-2.5 rounded-xl transition cursor-pointer ${
                 activeTab === 'MOBILE'
-                  ? 'bg-[#16A34A] text-white'
-                  : 'text-[#8DA697] hover:bg-[#183324] hover:text-white'
+                  ? 'bg-[#426d58] text-white'
+                  : 'text-[#a3b9a9] hover:bg-[#354e40] hover:text-white'
               }`}
               title="PWA Mobile Offline"
             >
               <Smartphone className="w-5 h-5" />
             </button>
-            <div className="h-px w-8 bg-[#1C3626] my-1"></div>
+            <div className="h-px w-8 bg-[#40594a] my-1"></div>
             <button
               onClick={() => { setIsMobileNavOpen(false); setIsQuickAccessOpen(true); }}
-              className="p-2.5 rounded-xl text-[#8DA697] hover:bg-[#183324] hover:text-white transition cursor-pointer"
+              className="p-2.5 rounded-xl text-[#a3b9a9] hover:bg-[#354e40] hover:text-white transition cursor-pointer"
               title="Busca Rápida (Ctrl+K)"
             >
               <Search className="w-5 h-5" />
             </button>
             <button
               onClick={() => { setIsMobileNavOpen(false); setIsManualModalOpen(true); }}
-              className="p-2.5 rounded-xl text-[#8DA697] hover:bg-[#183324] hover:text-[#34D399] transition cursor-pointer"
+              className="p-2.5 rounded-xl text-[#a3b9a9] hover:bg-[#354e40] hover:text-[#a8cfb3] transition cursor-pointer"
               title="Manual do Sistema & Implantação (v2.6)"
             >
               <BookOpen className="w-5 h-5" />
             </button>
             <button
               onClick={() => handleNavigateView('LOGIN')}
-              className="mt-auto p-2.5 rounded-xl text-[#8DA697] hover:text-rose-400 hover:bg-[#183324] transition cursor-pointer"
+              className="mt-auto p-2.5 rounded-xl text-[#a3b9a9] hover:text-rose-400 hover:bg-[#354e40] transition cursor-pointer"
               title="Sair"
             >
               <LogOut className="w-5 h-5" />
@@ -1520,8 +1520,8 @@ export const App: React.FC = () => {
             </span>
             {activeTab !== 'BI' && (
               <>
-                <ChevronRight className="hidden sm:block w-3.5 h-3.5 text-[#8DA697] shrink-0" />
-                <span className="hidden sm:block text-[#15803D] font-bold bg-[#EBF7EE] px-2 py-0.5 rounded-md border border-[#B7E4C4] truncate min-w-0">
+                <ChevronRight className="hidden sm:block w-3.5 h-3.5 text-[#a3b9a9] shrink-0" />
+                <span className="hidden sm:block text-[#355c4b] font-bold bg-[#EBF7EE] px-2 py-0.5 rounded-md border border-[#B7E4C4] truncate min-w-0">
                   {activeModuleObj.fullName}
                 </span>
               </>
@@ -1531,10 +1531,10 @@ export const App: React.FC = () => {
           {/* Centro: Barra de Comando Ctrl+K */}
           <button
             onClick={() => setIsQuickAccessOpen(true)}
-            className="hidden md:flex items-center gap-2.5 px-3 py-1.5 bg-[#F8FAF6] hover:bg-[#EFF3EB] text-[#415446] rounded-xl border border-[#E2E8DF] text-xs font-medium shadow-2xs transition-all cursor-pointer flex-1 basis-44 min-w-[140px] max-w-80"
+            className="hidden md:flex items-center gap-2.5 px-3 py-1.5 bg-[#f6f7f3] hover:bg-[#EFF3EB] text-[#415446] rounded-xl border border-[#E2E8DF] text-xs font-medium shadow-2xs transition-all cursor-pointer flex-1 basis-44 min-w-[140px] max-w-80"
             title="Pressione Ctrl + K para abrir o Command Palette"
           >
-            <Search className="w-3.5 h-3.5 text-[#8DA697] shrink-0" />
+            <Search className="w-3.5 h-3.5 text-[#a3b9a9] shrink-0" />
             <span className="truncate">Buscar módulo, talhão ou comando...</span>
             <kbd className="ml-auto px-1.5 py-0.5 text-xs font-mono bg-white text-[#415446] rounded border border-[#E2E8DF] shrink-0">
               Ctrl K
@@ -1544,10 +1544,10 @@ export const App: React.FC = () => {
           {/* Ações Rápidas: Cotações, Dossiê, Alertas, Novo Lançamento */}
           <div className="flex items-center gap-2 sm:gap-3 shrink min-w-0 overflow-x-auto no-scrollbar">
             {/* Cotação B3/CBOT (também ao vivo na barra de ticker; só em telas largas) */}
-            <div className="hidden min-[1850px]:flex items-center gap-2 text-xs font-mono bg-[#F8FAF6] px-2.5 py-1 rounded-xl border border-[#E2E8DF] text-[#122117]">
+            <div className="hidden min-[1850px]:flex items-center gap-2 text-xs font-mono bg-[#f6f7f3] px-2.5 py-1 rounded-xl border border-[#E2E8DF] text-[#122117]">
               <span className="text-xs font-sans font-medium text-[#415446]">Soja B3:</span>
               <span className="font-bold text-[#122117]">R$ 130,00</span>
-              <span className="text-[#15803D] font-bold text-xs">▲ +1.2%</span>
+              <span className="text-[#355c4b] font-bold text-xs">▲ +1.2%</span>
               <span className="text-[#CBD5C5]">|</span>
               <span className="text-xs font-sans font-medium text-[#415446]">Dólar:</span>
               <span className="font-bold text-[#122117]">R$ 5,42</span>
@@ -1559,7 +1559,7 @@ export const App: React.FC = () => {
               className="hidden min-[1850px]:flex items-center gap-1.5 px-2.5 py-1.5 bg-[#EBF7EE] hover:bg-[#DCF2E2] text-[#114B2B] rounded-xl border border-[#B7E4C4] text-xs font-mono font-bold shadow-2xs transition-all cursor-pointer"
               title="Monitor Psicrométrico de Delta T ASABE S572: 5.2°C (Janela Ideal para Pulverização)"
             >
-              <Droplet className="w-3.5 h-3.5 text-[#15803D]" />
+              <Droplet className="w-3.5 h-3.5 text-[#355c4b]" />
               <span>ΔT 5.2°C</span>
               <span className="text-xs px-1.5 py-0.2 rounded bg-[#C3E8CC] text-[#114B2B] font-sans font-extrabold uppercase">
                 Janela Ideal
@@ -1569,20 +1569,20 @@ export const App: React.FC = () => {
             {/* Status Sincronização PWA Offline Outbox */}
             <button
               onClick={() => setIsOfflineSyncModalOpen(true)}
-              className="hidden xl:flex items-center gap-1.5 px-2.5 py-1.5 bg-[#F8FAF6] hover:bg-[#EFF3EB] text-[#415446] rounded-xl border border-[#E2E8DF] text-xs font-medium shadow-2xs transition-all cursor-pointer"
+              className="hidden xl:flex items-center gap-1.5 px-2.5 py-1.5 bg-[#f6f7f3] hover:bg-[#EFF3EB] text-[#415446] rounded-xl border border-[#E2E8DF] text-xs font-medium shadow-2xs transition-all cursor-pointer"
               title="Central de Sincronização Offline-First PWA (Outbox & Fila)"
             >
-              <span className="w-2 h-2 rounded-full bg-[#16A34A] animate-pulse"></span>
+              <span className="w-2 h-2 rounded-full bg-[#426d58] animate-pulse"></span>
               <span className="font-mono text-xs">Sync Ativo</span>
             </button>
 
             {/* Dossiê Bancário Executivo (também na barra de ticker) */}
             <button
               onClick={() => setIsDossieBancarioOpen(true)}
-              className="hidden xl:flex items-center gap-1.5 px-3 py-1.5 bg-[#F8FAF6] hover:bg-[#EFF3EB] text-[#415446] rounded-xl border border-[#E2E8DF] text-xs font-semibold shadow-2xs transition-all cursor-pointer"
+              className="hidden xl:flex items-center gap-1.5 px-3 py-1.5 bg-[#f6f7f3] hover:bg-[#EFF3EB] text-[#415446] rounded-xl border border-[#E2E8DF] text-xs font-semibold shadow-2xs transition-all cursor-pointer"
               title="Dossiê Executivo de Crédito Rural (Plano Safra / Bancos)"
             >
-              <FileCheck className="w-3.5 h-3.5 text-[#15803D]" />
+              <FileCheck className="w-3.5 h-3.5 text-[#355c4b]" />
               <span className="hidden lg:inline">Dossiê Bancário</span>
             </button>
 
@@ -1592,15 +1592,15 @@ export const App: React.FC = () => {
               className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 bg-[#EBF7EE] hover:bg-[#DCF2E2] text-[#114B2B] rounded-xl border border-[#B7E4C4] text-xs font-bold shadow-2xs transition-all cursor-pointer"
               title="Manual Completo de Uso, Implantação e Instalação Telemática CAN Bus"
             >
-              <BookOpen className="w-3.5 h-3.5 text-[#15803D] shrink-0" />
+              <BookOpen className="w-3.5 h-3.5 text-[#355c4b] shrink-0" />
               <span className="inline">Manual & Guias</span>
-              <span className="text-xs px-1.5 py-0.2 rounded bg-[#16A34A] text-white font-mono hidden md:inline">v2.6</span>
+              <span className="text-xs px-1.5 py-0.2 rounded bg-[#426d58] text-white font-mono hidden md:inline">v2.6</span>
             </button>
 
             {/* Central de Notificações */}
             <button
               onClick={() => setIsNotificationOpen(true)}
-              className="relative p-2 bg-[#F8FAF6] hover:bg-[#EFF3EB] text-[#415446] hover:text-[#122117] rounded-xl border border-[#E2E8DF] text-xs transition-all cursor-pointer shadow-2xs"
+              className="relative p-2 bg-[#f6f7f3] hover:bg-[#EFF3EB] text-[#415446] hover:text-[#122117] rounded-xl border border-[#E2E8DF] text-xs transition-all cursor-pointer shadow-2xs"
               title="Central de Alertas e Notificações"
             >
               <Bell className="w-4 h-4" />
@@ -1613,7 +1613,7 @@ export const App: React.FC = () => {
             {isSuperAdminUser && (
               <button
                 onClick={() => setIsSuperadminModalOpen(true)}
-                className="flex items-center gap-1.5 px-3 py-1.5 bg-[#16A34A] hover:bg-[#165A34] text-white font-bold rounded-xl text-xs shadow-2xs transition-all cursor-pointer border border-[#15803D]"
+                className="flex items-center gap-1.5 px-3 py-1.5 bg-[#426d58] hover:bg-[#165A34] text-white font-bold rounded-xl text-xs shadow-2xs transition-all cursor-pointer border border-[#355c4b]"
                 title="Governança RBAC: Gestão de Perfis & Liberação de Recursos"
               >
                 <KeyRound className="w-3.5 h-3.5 text-[#A7F3D0]" />
@@ -1624,7 +1624,7 @@ export const App: React.FC = () => {
             {/* Botão Novo Lançamento */}
             <button
               onClick={() => setIsQuickEntryOpen(true)}
-              className="flex items-center gap-1.5 px-3.5 py-1.5 bg-[#16A34A] hover:bg-[#165A34] text-white font-bold rounded-xl text-xs shadow-xs transition-all cursor-pointer"
+              className="flex items-center gap-1.5 px-3.5 py-1.5 bg-[#426d58] hover:bg-[#165A34] text-white font-bold rounded-xl text-xs shadow-xs transition-all cursor-pointer"
               title="Novo Lançamento Operacional (Tecla N)"
             >
               <Plus className="w-4 h-4 stroke-[3]" />
@@ -1661,8 +1661,8 @@ export const App: React.FC = () => {
                       onClick={() => handleSelectModule(m.id)}
                       className={`px-3 py-1 min-h-[44px] rounded-lg flex items-center gap-1.5 text-xs font-medium transition-all whitespace-nowrap cursor-pointer border ${
                         isActive
-                          ? 'bg-[#16A34A] text-white font-bold border-[#1D6F42] shadow-2xs'
-                          : 'bg-[#F8FAF6] text-[#415446] border-[#E2E8DF] hover:bg-[#EFF3EB]'
+                          ? 'bg-[#426d58] text-white font-bold border-[#1D6F42] shadow-2xs'
+                          : 'bg-[#f6f7f3] text-[#415446] border-[#E2E8DF] hover:bg-[#EFF3EB]'
                       }`}
                     >
                       <span>{m.name}</span>
@@ -1674,7 +1674,7 @@ export const App: React.FC = () => {
               <div className="flex items-center gap-2 shrink-0">
                 <button
                   onClick={() => handleSelectModule('BI')}
-                  className="text-xs text-[#15803D] hover:underline font-bold"
+                  className="text-xs text-[#355c4b] hover:underline font-bold"
                 >
                   ← Voltar ao BI
                 </button>
@@ -1707,7 +1707,7 @@ export const App: React.FC = () => {
                 </span>
                 <h1 className="text-base font-bold text-[#122117]">{activeModuleObj.fullName}</h1>
                 {activeModuleObj.badge && (
-                  <span className="text-xs px-2 py-0.5 bg-[#EBF7EE] text-[#15803D] border border-[#B7E4C4] rounded-full font-bold">
+                  <span className="text-xs px-2 py-0.5 bg-[#EBF7EE] text-[#355c4b] border border-[#B7E4C4] rounded-full font-bold">
                     {activeModuleObj.badge}
                   </span>
                 )}
@@ -1740,10 +1740,10 @@ export const App: React.FC = () => {
               {activeTab !== 'COPILOT' && (
                 <button
                   onClick={() => handleSelectModule('COPILOT')}
-                  className="px-2.5 py-1 text-xs font-semibold text-[#15803D] hover:text-[#165A34] hover:bg-white rounded-lg transition-all flex items-center gap-1 cursor-pointer"
+                  className="px-2.5 py-1 text-xs font-semibold text-[#355c4b] hover:text-[#165A34] hover:bg-white rounded-lg transition-all flex items-center gap-1 cursor-pointer"
                   title="Copilot IA Safra"
                 >
-                  <Sparkles className="w-3 h-3 text-[#15803D]" /> Copilot IA
+                  <Sparkles className="w-3 h-3 text-[#355c4b]" /> Copilot IA
                 </button>
               )}
               {activeTab !== 'MOBILE' && (
@@ -1752,7 +1752,7 @@ export const App: React.FC = () => {
                   className="px-2.5 py-1 text-xs font-semibold text-[#415446] hover:text-[#122117] hover:bg-white rounded-lg transition-all flex items-center gap-1 cursor-pointer"
                   title="Simulador de Aplicativo Mobile Offline"
                 >
-                  <Smartphone className="w-3 h-3 text-[#8DA697]" /> Mobile
+                  <Smartphone className="w-3 h-3 text-[#a3b9a9]" /> Mobile
                 </button>
               )}
             </div>
@@ -1762,19 +1762,19 @@ export const App: React.FC = () => {
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-semibold transition cursor-pointer shadow-2xs ${
                 favoritos.includes(activeModuleObj.id)
                   ? 'bg-[#FEF3C7] border-[#FCD34D] text-[#92400E]'
-                  : 'bg-white hover:bg-[#F8FAF6] border-[#E2E8DF] text-[#415446]'
+                  : 'bg-white hover:bg-[#f6f7f3] border-[#E2E8DF] text-[#415446]'
               }`}
             >
               <Star
                 className={`w-3.5 h-3.5 ${
-                  favoritos.includes(activeModuleObj.id) ? 'fill-current text-[#D97706]' : 'text-[#8DA697]'
+                  favoritos.includes(activeModuleObj.id) ? 'fill-current text-[#D97706]' : 'text-[#a3b9a9]'
                 }`}
               />
               <span className="hidden sm:inline">{favoritos.includes(activeModuleObj.id) ? 'Favoritado' : 'Favoritar'}</span>
             </button>
             <button
               onClick={() => setIsQuickAccessOpen(true)}
-              className="p-1.5 bg-white hover:bg-[#F8FAF6] border border-[#E2E8DF] rounded-xl text-[#415446] hover:text-[#122117] transition cursor-pointer shadow-2xs"
+              className="p-1.5 bg-white hover:bg-[#f6f7f3] border border-[#E2E8DF] rounded-xl text-[#415446] hover:text-[#122117] transition cursor-pointer shadow-2xs"
               title="Abrir Command Palette (Ctrl+K)"
             >
               <Search className="w-4 h-4" />

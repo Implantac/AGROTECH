@@ -73,7 +73,7 @@ export const AgroTechLogo: React.FC<AgroTechLogoProps> = ({
             }`}
           >
             AGRO
-            <span className="text-[#22C55E] font-extrabold ml-[1px]">
+            <span className={`font-extrabold ml-[1px] ${isDark ? 'text-[#a8cbb1]' : 'text-[#426d58]'}`}>
               TECH
             </span>
           </span>

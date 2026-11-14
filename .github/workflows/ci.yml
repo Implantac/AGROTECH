@@ -106,6 +106,9 @@ jobs:
       - name: Testar validacao do calculo OEE
         run: node scripts/test_oee_calculo.mjs
 
+      - name: Testar contrastes principais da paleta
+        run: node scripts/test_paleta_contraste.mjs
+
       - name: Testar seguranca da simulacao de credito
         run: node scripts/test_plano_safra_validacao.cjs
 
