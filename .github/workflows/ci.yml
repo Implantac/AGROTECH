@@ -88,6 +88,9 @@ jobs:
       - name: Testar isolamento experimental de recursos por fazenda
         run: node scripts/test_recursos_fazenda_experimental.cjs
 
+      - name: Testar habilitacao experimental por usuario e fazenda
+        run: node scripts/test_permissoes_usuario_recursos.cjs
+
       - name: Testar auditoria experimental de recursos
         run: node scripts/test_auditoria_recursos_experimental.cjs
 
