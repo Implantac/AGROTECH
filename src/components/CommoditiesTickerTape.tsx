@@ -30,7 +30,7 @@ export const CommoditiesTickerTape: React.FC<CommoditiesTickerTapeProps> = ({
     { id: 'BARTER_MAP', nome: 'Relação Barter MAP', preco: 32.6, unidade: 'sc/ton', variacao: -1.10, tendencia: 'FAVORAVEL' }
   ]);
   const [isRefreshing, setIsRefreshing] = useState(false);
-  const [lastUpdate, setLastUpdate] = useState<string>('Ao vivo');
+  const [lastUpdate, setLastUpdate] = useState<string>('Não verificada');
 
   const fetchCotacoes = async () => {
     setIsRefreshing(true);
@@ -65,7 +65,7 @@ export const CommoditiesTickerTape: React.FC<CommoditiesTickerTapeProps> = ({
           <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
         </span>
         <span className="font-mono font-bold text-xs tracking-wider text-emerald-300 uppercase">
-          MERCADO AGRO
+          MERCADO · EXEMPLO
         </span>
       </div>
 

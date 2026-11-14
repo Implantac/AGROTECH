@@ -41,7 +41,6 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
   const [emailOrCpf, setEmailOrCpf] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
-  const [lembrarDispositivo, setLembrarDispositivo] = useState(true);
   const [loading, setLoading] = useState(false);
   const [autenticandoBiometria, setAutenticandoBiometria] = useState(false);
   const [erroLogin, setErroLogin] = useState<string | null>(null);
@@ -298,7 +297,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
               </h2>
               
               <p className="text-xs text-slate-200 leading-relaxed font-normal">
-                Acesse seus talhões, balança rodoviária, telemetria de colheita e o Livro Caixa Digital do Produtor Rural em um ambiente criptografado e offline-first.
+                Conheça as telas de gestão, fiscal, crédito e frota. Esta versão está em validação e não deve receber dados reais.
               </p>
             </div>
 
@@ -308,8 +307,8 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                   <ShieldCheck className="w-5 h-5 text-white" />
                 </div>
                 <div className="text-xs">
-                  <span className="font-bold text-white block">Criptografia Ponta a Ponta</span>
-                  <span className="text-xs text-slate-300">Certificado Digital A1 ICP-Brasil</span>
+                  <span className="font-bold text-white block">Segurança em preparação</span>
+                  <span className="text-xs text-slate-300">Integrações e controles ainda precisam de validação</span>
                 </div>
               </div>
 
@@ -318,15 +317,15 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                   <Database className="w-5 h-5 text-white" />
                 </div>
                 <div className="text-xs">
-                  <span className="font-bold text-white block">Sincronização Outbox Local</span>
-                  <span className="text-xs text-slate-300">Opera normalmente mesmo sem sinal 4G/5G</span>
+                  <span className="font-bold text-white block">Sincronização em preparação</span>
+                  <span className="text-xs text-slate-300">Operação offline ainda não homologada</span>
                 </div>
               </div>
             </div>
 
             <div className="pt-4 border-t border-white/15 flex items-center justify-between text-xs text-slate-300">
-              <span>Central Agronômica:</span>
-              <b className="text-emerald-300 font-mono">0800 400 AGRO</b>
+              <span>Ambiente de demonstração</span>
+              <b className="text-emerald-300">Em validação</b>
             </div>
           </div>
 
@@ -443,27 +442,13 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between pt-1">
-                  <label className="flex items-center gap-2 cursor-pointer text-xs text-slate-700 font-medium">
-                    <input
-                      type="checkbox"
-                      checked={lembrarDispositivo}
-                      onChange={(e) => setLembrarDispositivo(e.target.checked)}
-                      className="rounded border-slate-300 text-emerald-700 focus:ring-emerald-600 w-4 h-4"
-                    />
-                    <span>Lembrar este dispositivo</span>
-                  </label>
-
-                  <button
-                    type="button"
-                    onClick={handleSimularFaceId}
-                    disabled={autenticandoBiometria}
-                    className="flex items-center gap-1.5 text-xs font-bold text-emerald-800 hover:text-emerald-950 transition cursor-pointer"
-                  >
+                {DEMO_MODE && <div className="flex items-center justify-end pt-1">
+                  <button type="button" onClick={handleSimularFaceId} disabled={autenticandoBiometria}
+                    className="flex items-center gap-1.5 text-xs font-bold text-emerald-800 hover:text-emerald-950 transition cursor-pointer">
                     <ScanFace className="w-4 h-4 text-emerald-700" />
-                    <span>{autenticandoBiometria ? 'Escaneando...' : 'Entrar com Face ID'}</span>
+                    <span>{autenticandoBiometria ? 'Preparando demonstração...' : 'Simular acesso facial'}</span>
                   </button>
-                </div>
+                </div>}
 
                 <button
                   type="submit"
@@ -494,7 +479,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
 
       {/* Rodapé Seguro */}
       <footer className="p-4 text-center text-xs text-slate-600 border-t border-slate-300 bg-white">
-        AGROTECH Enterprise • Ambiente Auditado e Seguro • Conexão Criptografada SSL/TLS 256-bit
+        AGROTECH • Ambiente em validação • Não insira dados reais
       </footer>
     </div>
   );

@@ -1245,14 +1245,14 @@ export const App: React.FC = () => {
                 type="button"
                 onClick={() => setIsDeltaTModalOpen(true)}
                 className="w-full flex items-center justify-between text-xs font-mono bg-[#2b4034] hover:bg-[#324b3d] px-2.5 py-1.5 rounded-xl border border-[#405d4b] transition cursor-pointer text-left"
-                title="Ver Análise Psicrométrica ASABE S572 (ΔT Janela de Pulverização)"
+                title="Abrir exemplo de análise Delta T"
               >
                 <div className="flex items-center gap-1.5 text-[#CBD8CE]">
                   <Droplet className="w-3.5 h-3.5 text-[#a8cfb3]" />
-                  <span>ΔT 5.2°C</span>
+                  <span>ΔT exemplo</span>
                 </div>
                 <span className="px-1.5 py-0.2 rounded bg-[#0E2819] text-[#a8cfb3] text-xs font-sans font-bold border border-[#1E5232]">
-                  IDEAL
+                  EXEMPLO
                 </span>
               </button>
 
@@ -1265,9 +1265,9 @@ export const App: React.FC = () => {
               >
                 <span className="flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#a8cfb3]"></span>
-                  SEFAZ A1 Conectado
+                  SEFAZ: não verificado
                 </span>
-                <span>DB 18ms</span>
+                <span>DB: não verificado</span>
               </button>
 
               {/* Perfil do Usuário & Governança RBAC */}
@@ -1560,7 +1560,7 @@ export const App: React.FC = () => {
               title="Monitor Psicrométrico de Delta T ASABE S572: 5.2°C (Janela Ideal para Pulverização)"
             >
               <Droplet className="w-3.5 h-3.5 text-[#355c4b]" />
-              <span>ΔT 5.2°C</span>
+              <span>ΔT exemplo</span>
               <span className="text-xs px-1.5 py-0.2 rounded bg-[#C3E8CC] text-[#114B2B] font-sans font-extrabold uppercase">
                 Janela Ideal
               </span>
@@ -1573,7 +1573,7 @@ export const App: React.FC = () => {
               title="Central de Sincronização Offline-First PWA (Outbox & Fila)"
             >
               <span className="w-2 h-2 rounded-full bg-[#426d58] animate-pulse"></span>
-              <span className="font-mono text-xs">Sync Ativo</span>
+              <span className="font-mono text-xs">Sincronização</span>
             </button>
 
             {/* Dossiê Bancário Executivo (também na barra de ticker) */}
@@ -1634,6 +1634,7 @@ export const App: React.FC = () => {
         </header>
 
         {/* Ticker Tape de Cotações de Commodities em Tempo Real no Topbar */}
+        <div className="hidden md:block">
         <CommoditiesTickerTape
           onOpenBarter={() => {
             setActiveTab('BARTER');
@@ -1641,6 +1642,7 @@ export const App: React.FC = () => {
           }}
           onOpenDossie={() => setIsDossieBancarioOpen(true)}
         />
+        </div>
 
         {/* Faixa Contextual de Submódulos (Aparece se o usuário estiver explorando um domínio específico) */}
         {selectedDomain !== 'TODOS' &&

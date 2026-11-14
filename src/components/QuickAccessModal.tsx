@@ -428,7 +428,7 @@ export const ALL_MODULES: ModuleItem[] = [
     description: 'RPM, velocidade de plantio, consumo de diesel instantâneo (L/h) e horas ociosas.',
     category: 'FROTA',
     icon: Tractor,
-    badge: 'Tempo Real',
+    badge: 'Demonstração',
     keywords: ['trator', 'diesel', 'combustivel', 'horimetro', 'rpm', 'can bus', 'frota'],
   },
   {

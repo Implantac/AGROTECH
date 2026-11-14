@@ -473,14 +473,14 @@ h1, h2, h3, .font-display {
   background-image: linear-gradient(120deg, #304d3f 0%, #496d5a 52%, #6b827a 100%);
 }
 .agro-grad-sun {
-  background-image: linear-gradient(118deg, #a78855 0%, #b48d65 100%);
+  background-image: linear-gradient(118deg, #80643d 0%, #795b3f 100%);
 }
 .agro-grad-animated {
   background-size: 220% 220%;
   animation: agroGradShift 9s ease infinite;
 }
 .agro-text-grad {
-  background-image: linear-gradient(100deg, #6ee7b7 0%, #5eead4 52%, #7dd3fc 100%);
+  background-image: linear-gradient(100deg, #c1d8c6 0%, #b6d0c5 52%, #c6d8dd 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

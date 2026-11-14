@@ -11,5 +11,8 @@ for(const cor of ['emerald','green','sky','blue','amber','rose','red','violet','
  assert.ok(b>=4.5,`branco sobre ${cor}-500: ${b.toFixed(2)}`);
 }
 assert.ok(contraste('#ffffff','#426d58')>=4.5);
+const gradiente=css.match(/\.agro-grad-sun\s*\{[^}]*linear-gradient\([^)]*(#[0-9a-f]{6})[^)]*(#[0-9a-f]{6})/i);
+assert.ok(gradiente, 'Gradiente de ação não encontrado');
+for (const cor of gradiente.slice(1)) assert.ok(contraste('#ffffff',cor)>=4.5, `Ação branca sobre ${cor}`);
 assert.ok(contraste('#a3b9a9','#283e35')>=4.5);
 console.log('OK: contrastes selecionados da paleta >= 4,5:1; não substitui auditoria completa das telas.');

@@ -160,6 +160,9 @@ jobs:
       - name: Manter aviso de dados demonstrativos
         run: node scripts/test_aviso_demonstracao_ui.mjs
 
+      - name: Testar clareza de status e navegacao movel
+        run: node scripts/test_clareza_estados_ui.mjs
+
       - name: Testar estado vazio de OEE
         run: node scripts/test_oee_vazio_ui.mjs
 

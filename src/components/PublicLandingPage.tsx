@@ -80,34 +80,34 @@ export const PublicLandingPage: React.FC<PublicLandingPageProps> = ({
     {
       icone: Tractor,
       tag: 'Telemetria CAN Bus J1939',
-      titulo: 'Sua frota trabalhando, conectada e ao vivo',
-      texto: 'RPM, consumo L/h, horímetro e alertas de motor em streaming, com contingência offline no talhão.',
-      metrica: 'OEE da frota 84,9%',
-      gradiente: 'linear-gradient(120deg,#059669 0%,#10b981 50%,#06b6d4 100%)',
+      titulo: 'Uma visão ilustrativa da operação da frota',
+      texto: 'Conheça a demonstração de indicadores de máquinas. A integração com equipamentos ainda precisa ser validada.',
+      metrica: 'Dados de exemplo',
+      gradiente: 'linear-gradient(120deg,#355b49 0%,#537966 55%,#718b82 100%)',
     },
     {
       icone: Compass,
       tag: 'Sentinel-2 · NDVI / NDRE · VRA',
-      titulo: 'Geointeligência por satélite que antecipa o problema',
-      texto: 'Mapas de vigor e prescrições em taxa variável ISO-XML prontas para o monitor da máquina.',
-      metrica: 'Resolução 10 m/pixel',
-      gradiente: 'linear-gradient(120deg,#0e7490 0%,#0891b2 50%,#10b981 100%)',
+      titulo: 'Conheça a visualização de mapas e talhões',
+      texto: 'Explore a interface demonstrativa de mapas e prescrições; integrações dependem de validação.',
+      metrica: 'Interface demonstrativa',
+      gradiente: 'linear-gradient(120deg,#425f6b 0%,#62818a 55%,#729184 100%)',
     },
     {
       icone: TrendingUp,
       tag: 'Financeiro · Barter · CPR Digital',
       titulo: 'Margem, break-even e crédito rural em um só cockpit',
       texto: 'Custeio ABC por talhão, simulação do Plano Safra e comercialização com hedge e barter.',
-      metrica: 'Até 18% menos diesel',
-      gradiente: 'linear-gradient(120deg,#b45309 0%,#f59e0b 52%,#f97316 100%)',
+      metrica: 'Simulações ilustrativas',
+      gradiente: 'linear-gradient(120deg,#6f5941 0%,#967c59 52%,#ad9677 100%)',
     },
     {
       icone: MoonStar,
       tag: 'Operação 24/7 · Monitoramento Noturno',
-      titulo: 'A fazenda não para: vigilância ativa mesmo de madrugada',
-      texto: 'Telemetria, pivôs, sensores e alertas acompanham a operação em tempo real durante a noite inteira.',
-      metrica: 'Uptime 99,9%',
-      gradiente: 'linear-gradient(120deg,#0b1220 0%,#134e4a 55%,#0e7490 100%)',
+      titulo: 'Acompanhe a evolução da plataforma',
+      texto: 'Os módulos estão em preparação e precisam de testes antes de uso operacional.',
+      metrica: 'Em validação',
+      gradiente: 'linear-gradient(120deg,#25353a 0%,#3b5a55 55%,#5f7c79 100%)',
     },
   ];
   useEffect(() => {
@@ -996,7 +996,7 @@ export const PublicLandingPage: React.FC<PublicLandingPageProps> = ({
             {demoTabAtiva === 'MAQUINAS' && (
               <div className="space-y-4">
                 <div className="flex justify-between items-center text-xs">
-                  <span className="font-bold text-slate-900">Telemetria CAN Bus J1939 em Tempo Real</span>
+                  <span className="font-bold text-slate-900">Telemetria CAN Bus J1939 — demonstração</span>
                   <span className="text-emerald-700 font-mono text-xs">Latência: 12ms</span>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -1408,7 +1408,7 @@ export const PublicLandingPage: React.FC<PublicLandingPageProps> = ({
 
                 <ul className="space-y-2.5 text-xs text-slate-900 pt-4 border-t border-slate-200">
                   <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0" /><span><b>Tudo do plano Start, mais:</b></span></li>
-                  <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0" /><span>Telemetria CAN Bus J1939 em Tempo Real</span></li>
+                  <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0" /><span>Telemetria CAN Bus J1939 — demonstração</span></li>
                   <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0" /><span>Barter Multi-Commodity & CPR na B3</span></li>
                   <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0" /><span>MDF-e SEFAZ & Emissão de CIOT ANTT</span></li>
                   <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0" /><span>Até 12 Usuários & Suporte Prioritário</span></li>
@@ -1610,7 +1610,7 @@ export const PublicLandingPage: React.FC<PublicLandingPageProps> = ({
 
           <div className="pt-8 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
             <span>© 2026 AGROTECH Sistemas Agrícolas S.A. Todos os direitos reservados.</span>
-            <span>Ambiente Auditado e Conforme com Normas da Receita Federal & BACEN</span>
+            <span>Ambiente demonstrativo — funcionalidades e conformidade em validação</span>
           </div>
         </div>
       </footer>
