@@ -154,6 +154,9 @@ jobs:
       - name: Testar preparacao de sessao Supabase
         run: node scripts/test_supabase_sessao_preview.mjs
 
+      - name: Testar timeout e nova tentativa de configuracao fiscal
+        run: node scripts/test_fiscal_config_timeout_ui.mjs
+
       - name: Testar timeout da consulta fiscal experimental
         run: node scripts/test_fiscal_timeout_ui.mjs
 

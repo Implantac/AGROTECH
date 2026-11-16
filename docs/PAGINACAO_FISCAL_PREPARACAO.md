@@ -15,3 +15,5 @@ As chamadas experimentais de identidade e da consulta fiscal limitam a leitura d
 A interface experimental também limita o corpo da configuração a 16 KiB e o da consulta a 512 KiB antes de interpretá-los. Respostas acima do limite resultam em indisponibilidade, não em dados parciais. O teste é local com rede simulada; não comprova o comportamento do SSO, do rewrite da Vercel ou do PostgREST real.
 
 A consulta de prévia no navegador encerra a espera após dez segundos e oferece nova tentativa. Trocar de fazenda ou sair cancela a requisição e ignora o resultado antigo; teste de navegador usa relógio e rede simulados. O cancelamento não garante que uma operação remota já iniciada tenha parado; esta rota experimental é somente de leitura.
+
+A busca da configuração da prévia também tem espera máxima de dez segundos e apresenta ação de nova tentativa; não inicia sessão quando a configuração é indisponível. Respostas antigas são descartadas. O teste é local e simulado, sem comprovar comportamento de infraestrutura ou login em produção.
