@@ -154,6 +154,9 @@ jobs:
       - name: Testar preparacao de sessao Supabase
         run: node scripts/test_supabase_sessao_preview.mjs
 
+      - name: Testar limite de resposta fiscal no navegador
+        run: node scripts/test_fiscal_limite_resposta_ui.mjs
+
       - name: Testar recusa de redirecionamento fiscal
         run: node scripts/test_fiscal_redirect_preview_ui.mjs
 

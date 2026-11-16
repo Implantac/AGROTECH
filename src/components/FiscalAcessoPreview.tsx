@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { FiscalAcessoExperimental, type GerenciadorSessaoFiscal } from './FiscalAcessoExperimental';
 import { criarSessaoPreview } from '../services/supabaseSessaoPreview.mjs';
+import { lerJsonLimitado } from '../services/respostaJsonLimitada.mjs';
 
 // Montado apenas com flag de build; a configuração depende de guarda server-side.
 export function FiscalAcessoPreview() {
@@ -12,7 +13,7 @@ export function FiscalAcessoPreview() {
       try {
         const r = await fetch('/api/v1/fiscal/preview-config', {cache:'no-store',redirect:'error',signal:controller.signal});
         if (!r.ok) throw new Error('indisponivel');
-        const dados: unknown = await r.json();
+        const dados: unknown = await lerJsonLimitado(r, 16 * 1024);
         if (!dados || typeof dados !== 'object') throw new Error('invalido');
         const cfg = dados as { sucesso?: unknown; url?: unknown; publishableKey?: unknown };
         if (cfg.sucesso !== true || typeof cfg.url !== 'string' || typeof cfg.publishableKey !== 'string') throw new Error('invalido');

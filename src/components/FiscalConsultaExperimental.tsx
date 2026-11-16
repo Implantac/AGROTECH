@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { lerJsonLimitado } from '../services/respostaJsonLimitada.mjs';
 
 // Sessão deve vir futuramente do Supabase Auth; nunca reutilizar o JWT legado.
 export type SessaoFiscalPreview = { accessToken: string; tenantId: string };
@@ -36,7 +37,7 @@ export function FiscalConsultaExperimental({ sessao }: { sessao: SessaoFiscalPre
         cache: 'no-store', redirect: 'error', referrerPolicy: 'no-referrer', signal: controller.signal,
       });
       if (!response.ok) throw new Error('indisponivel');
-      const data: unknown = await response.json();
+      const data: unknown = await lerJsonLimitado(response, 512 * 1024);
       if (!data || typeof data !== 'object') throw new Error('invalid');
       const payload = data as { sucesso?: unknown; lancamentos?: unknown; haMais?: unknown; proximoCursor?: unknown };
       if (payload.sucesso !== true || typeof payload.haMais !== 'boolean' || !Array.isArray(payload.lancamentos) || payload.lancamentos.length > 100 ||

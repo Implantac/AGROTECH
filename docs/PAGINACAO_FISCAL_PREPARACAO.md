@@ -11,3 +11,5 @@ A consulta experimental do navegador recusa redirecionamentos HTTP e não envia 
 ## Limite defensivo de respostas
 
 As chamadas experimentais de identidade e da consulta fiscal limitam a leitura do corpo remoto, inclusive quando não há Content-Length: respectivamente 256 KiB e 512 KiB. Corpos grandes, UTF-8 inválido e JSON malformado falham sem incluir o conteúdo no erro. Os limites e testes são locais e simulados; podem precisar de ajuste com respostas reais e não constituem mitigação completa de indisponibilidade, autenticação ou isolamento. Escrita e produção permanecem bloqueadas.
+
+A interface experimental também limita o corpo da configuração a 16 KiB e o da consulta a 512 KiB antes de interpretá-los. Respostas acima do limite resultam em indisponibilidade, não em dados parciais. O teste é local com rede simulada; não comprova o comportamento do SSO, do rewrite da Vercel ou do PostgREST real.
