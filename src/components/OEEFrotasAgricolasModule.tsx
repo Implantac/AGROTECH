@@ -140,10 +140,8 @@ const OeeDemonstracao: React.FC = () => {
               Relatório indisponível
             </button>
             <div className="text-right pl-4 border-l border-slate-200 hidden sm:block">
-              <div className="text-xs text-slate-500">OEE Atual</div>
-              <div className={`text-lg font-bold ${
-                Number(oeePct) >= 80.0 ? 'text-emerald-700' : Number(oeePct) >= 65.0 ? 'text-amber-700' : 'text-rose-700'
-              }`}>
+              <div className="text-xs text-slate-500">OEE do exemplo</div>
+              <div className="text-lg font-bold text-slate-800">
                 {oeePct}%
               </div>
             </div>
@@ -185,10 +183,8 @@ const OeeDemonstracao: React.FC = () => {
 
         <div className="bg-white border border-slate-200/80 p-4 rounded-xl shadow-2xs">
           <div className="text-xs font-medium text-slate-500">OEE Consolidado</div>
-          <div className={`text-2xl font-bold mt-1 ${
-            Number(oeePct) >= 80.0 ? 'text-emerald-700' : Number(oeePct) >= 65.0 ? 'text-amber-700' : 'text-rose-700'
-          }`}>
-            {oeePct}% <span className="text-sm font-normal text-slate-400">(Meta: 85%)</span>
+          <div className="text-2xl font-bold mt-1 text-slate-800">
+            {oeePct}% <span className="text-sm font-normal text-slate-600">(referência hipotética: 85%)</span>
           </div>
           <div className="text-xs text-slate-500 mt-1">
             {calculo.desempenhoAcimaTeorico ? 'Desempenho acima do teórico: revisar parâmetros' : 'Indicador ilustrativo, sem benchmark homologado'}
@@ -261,7 +257,7 @@ const OeeDemonstracao: React.FC = () => {
 
               <div className="p-3 bg-sky-50/60 border border-sky-200/80 rounded-lg text-slate-600 leading-relaxed text-xs">
                 <strong className="text-sky-900 block mb-1">Cenário ilustrativo:</strong>
-                A diferença até a meta hipotética de 85% corresponde a <strong>{hectaresAdicionaisTurno} hectares por turno</strong> nesta fórmula simplificada. Não é uma previsão de ganho nem uma recomendação operacional.
+                A diferença até a referência hipotética de 85%, multiplicada pela capacidade teórica do turno, equivale a <strong>{hectaresAdicionaisTurno} ha por turno</strong> neste exercício. Não representa área adicional realizável, previsão de ganho ou recomendação operacional.
               </div>
             </div>
           </div>
@@ -323,15 +319,15 @@ const OeeDemonstracao: React.FC = () => {
               </div>
 
               <div className="pt-2 border-t border-slate-200 flex justify-between items-center">
-                <span className="font-semibold text-slate-900">Diferença hipotética até 85%:</span>
+                <span className="font-semibold text-slate-900">Equivalência teórica até 85%:</span>
                 <span className="text-emerald-700 font-bold text-base">
-                  +{hectaresAdicionaisTurno} ha / turno
+                  {hectaresAdicionaisTurno} ha / turno
                 </span>
               </div>
 
               <div className="p-3 bg-sky-50 border border-sky-200 rounded-lg flex items-center justify-between">
                 <div>
-                  <div className="text-xs uppercase font-bold text-sky-800">Oportunidade de OEE</div>
+                  <div className="text-xs uppercase font-bold text-sky-800">Cenário de custo ilustrativo</div>
                   <div className="text-xs text-slate-600 mt-0.5">
                     Para {maquinaAtiva.tempoParadoH}h de parada por turno, o custo estimado é de <strong>R$ {custoParadaSafra.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</strong> ao longo de {diasOperacaoSafra} dias. Isso não comprova que essas paradas possam ser eliminadas.
                   </div>

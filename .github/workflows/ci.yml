@@ -178,6 +178,9 @@ jobs:
       - name: Testar estado vazio de OEE
         run: node scripts/test_oee_vazio_ui.mjs
 
+      - name: Testar cenario ilustrativo de OEE
+        run: node scripts/test_oee_cenario_ui.mjs
+
       - name: Testar estados vazios fiscal, credito e telemetria
         run: node scripts/test_modulos_vazios_ui.mjs
 
