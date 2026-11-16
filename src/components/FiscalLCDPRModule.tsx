@@ -90,6 +90,41 @@ const FiscalDemonstracao: React.FC<{ sessaoFiscalPreview: SessaoFiscalPreview | 
   const [modalCertificadoA1, setModalCertificadoA1] = useState<boolean>(false);
   const [regimeDetalheModal, setRegimeDetalheModal] = useState<DetalheRegimeTributario | null>(null);
 
+  // Estes quatro diálogos são abertos individualmente a partir das abas fiscais.
+  const dialogDetalheRef = useRef<HTMLDivElement>(null);
+  const dialogDetalhe = modalCertificadoA1 ? 'certificado' : mostrarModalDanfe ? 'danfe' : mostrarModalXml ? 'xml' : regimeDetalheModal ? 'regime' : null;
+  useEffect(() => {
+    if (!dialogDetalhe) return;
+    const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const dialog = dialogDetalheRef.current;
+    dialog?.querySelector<HTMLElement>('button:not(:disabled)')?.focus();
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault(); event.stopImmediatePropagation();
+        if (dialogDetalhe === 'certificado') setModalCertificadoA1(false);
+        else if (dialogDetalhe === 'danfe') setMostrarModalDanfe(false);
+        else if (dialogDetalhe === 'xml') setMostrarModalXml(false);
+        else setRegimeDetalheModal(null);
+        return;
+      }
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault(); event.stopImmediatePropagation(); return;
+      }
+      if (event.key !== 'Tab' || !dialog) return;
+      const controls = Array.from(dialog.querySelectorAll<HTMLElement>('button:not(:disabled), a[href], input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])')).filter(el => el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden');
+      const first = controls[0], last = controls[controls.length - 1];
+      if (!first || !last) { event.preventDefault(); dialog.focus(); }
+      else if (event.shiftKey && (document.activeElement === first || !dialog.contains(document.activeElement))) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && (document.activeElement === last || !dialog.contains(document.activeElement))) { event.preventDefault(); first.focus(); }
+    };
+    window.addEventListener('keydown', onKeyDown, true);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown, true);
+      if (previous?.isConnected && previous.getClientRects().length) previous.focus();
+      else document.querySelector<HTMLElement>('[data-aba-nfe]')?.focus();
+    };
+  }, [dialogDetalhe]);
+
   // Navegação Estruturada por Abas do Módulo Fiscal
   const [abaFiscal, setAbaFiscal] = useState<'TODOS_REGIMES' | 'NFE_EMISSAO' | 'LCDPR_SPED' | 'CONCILIACAO_OFX'>('LCDPR_SPED');
 
@@ -579,6 +614,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
         <button
           type="button"
           onClick={() => setAbaFiscal('NFE_EMISSAO')}
+          data-aba-nfe
           aria-pressed={abaFiscal === 'NFE_EMISSAO'}
           className={`min-h-[48px] py-2.5 px-3 rounded-xl text-xs font-bold transition flex items-center justify-start sm:justify-center gap-2 cursor-pointer ${
             abaFiscal === 'NFE_EMISSAO'
@@ -965,7 +1001,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
         <div className="bg-white border border-slate-200/80 rounded-2xl p-6 shadow-2xs">
           <div className="flex flex-col md:flex-row md:items-center justify-between pb-4 border-b border-slate-200 gap-4">
             <div>
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <span className={`px-2.5 py-0.5 rounded text-xs font-bold border ${
                   ambienteFiscal === 'PRODUCAO'
                     ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
@@ -1607,20 +1643,21 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
       {/* Modal Gerenciador de Certificado Digital A1 (ICP-Brasil) */}
       {modalCertificadoA1 && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white border border-slate-200 rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-4">
+          <div ref={dialogDetalheRef} role="dialog" aria-modal="true" aria-labelledby="certificado-dialogo" tabIndex={-1} className="bg-white border border-slate-200 rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <div className="flex items-center gap-2">
                 <span className="p-2 bg-emerald-50 text-emerald-800 border border-emerald-200 rounded-xl">
                   <KeyRound className="w-5 h-5 text-emerald-700" />
                 </span>
                 <div>
-                  <h3 className="text-base font-bold text-slate-900">Certificado Digital A1 (ICP-Brasil)</h3>
+                  <h3 id="certificado-dialogo" className="text-base font-bold text-slate-900">Certificado Digital A1 (ICP-Brasil)</h3>
                   <p className="text-xs text-slate-500">Esta tela não instala nem valida certificado digital.</p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => setModalCertificadoA1(false)}
+                aria-label="Fechar informações do certificado"
                 className="text-slate-600 hover:text-slate-700 text-sm font-bold cursor-pointer"
               >
                 ✕
@@ -1750,15 +1787,15 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
       {/* Modal Visualizador do DANFE SEFAZ Modelo 55 */}
       {mostrarModalDanfe && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white border border-slate-200 rounded-3xl max-w-4xl w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
+          <div ref={dialogDetalheRef} role="dialog" aria-modal="true" aria-labelledby="danfe-dialogo" tabIndex={-1} className="bg-white border border-slate-200 rounded-3xl max-w-4xl w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between pb-4 border-b border-slate-200 mb-4">
               <div className="flex items-center gap-2">
                 <FileCheck2 className="w-6 h-6 text-emerald-700" />
                 <div>
-                  <h3 className="text-base font-bold text-slate-900">
+                  <h3 id="danfe-dialogo" className="text-base font-bold text-slate-900">
                     Exemplo de DANFE — sem valor fiscal
                   </h3>
-                  <span className="text-xs text-slate-500 font-mono">
+                  <span className="block break-all text-xs text-slate-500 font-mono">
                     Chave: {chaveAcessoSefaz} • Ambiente: {ambienteFiscal}
                   </span>
                 </div>
@@ -1766,6 +1803,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
               <button
                 type="button"
                 onClick={() => setMostrarModalDanfe(false)}
+                aria-label="Fechar exemplo de DANFE"
                 className="text-slate-600 hover:text-slate-700 text-sm font-bold cursor-pointer"
               >
                 ✕
@@ -1773,7 +1811,9 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
             </div>
 
             {/* Espelho DANFE */}
-            <div className="border border-slate-300 p-4 rounded-xl text-xs space-y-4 font-sans bg-white text-slate-900">
+            <p className="mb-2 text-xs text-slate-700 sm:hidden">Deslize o exemplo para ver todo o documento.</p>
+            <div role="region" aria-label="Exemplo de DANFE com rolagem horizontal" tabIndex={0} className="overflow-x-auto focus-visible:outline-2 focus-visible:outline-emerald-800">
+            <div className="min-w-[540px] border border-slate-300 p-4 rounded-xl text-xs space-y-4 font-sans bg-white text-slate-900">
               <div className="flex justify-between border-b border-slate-300 pb-3">
                 <div>
                   <h4 className="font-bold text-sm text-slate-900">FAZENDA SANTA HELENA AGROPECUARIA</h4>
@@ -1876,6 +1916,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
                 </p>
               </div>
             </div>
+            </div>
 
             <div className="flex justify-end gap-3 pt-3 border-t border-slate-200 mt-4">
               <button
@@ -1900,10 +1941,10 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
       {/* Modal Visualizador de XML SEFAZ */}
       {mostrarModalXml && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white border border-slate-200 rounded-3xl max-w-2xl w-full p-6 shadow-2xl">
+          <div ref={dialogDetalheRef} role="dialog" aria-modal="true" aria-labelledby="xml-dialogo" tabIndex={-1} className="bg-white border border-slate-200 rounded-3xl max-w-2xl w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between pb-3 border-b border-slate-200 mb-3">
               <div>
-                <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
+                <h3 id="xml-dialogo" className="text-base font-bold text-slate-900 flex items-center gap-2">
                   <FileCode className="w-5 h-5 text-emerald-700" />
                   XML de exemplo — não assinado nem autorizado
                 </h3>
@@ -1914,6 +1955,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
               <button
                 type="button"
                 onClick={() => setMostrarModalXml(false)}
+                aria-label="Fechar exemplo de XML"
                 className="text-slate-600 hover:text-slate-700 text-sm font-bold cursor-pointer"
               >
                 ✕
@@ -1941,26 +1983,28 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
       {/* Modal de Detalhamento Jurídico e Tributário do Regime */}
       {regimeDetalheModal && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white border border-slate-200 rounded-3xl max-w-2xl w-full p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+          <div ref={dialogDetalheRef} role="dialog" aria-modal="true" aria-labelledby="regime-dialogo" tabIndex={-1} className="bg-white border border-slate-200 rounded-3xl max-w-2xl w-full p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between pb-3 border-b border-slate-200">
               <div className="flex items-center gap-2">
                 <span className="p-2 bg-emerald-50 text-emerald-800 border border-emerald-200 rounded-xl">
                   <ShieldCheck className="w-5 h-5 text-emerald-700" />
                 </span>
                 <div>
-                  <h3 className="text-base font-bold text-slate-900">{regimeDetalheModal.nome}</h3>
+                  <h3 id="regime-dialogo" className="text-base font-bold text-slate-900">{regimeDetalheModal.nome} — exemplo</h3>
                   <span className="text-xs text-slate-500 font-mono">Enquadramento: {regimeDetalheModal.categoria} • {regimeDetalheModal.limiteFaturamento}</span>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => setRegimeDetalheModal(null)}
+                aria-label="Fechar detalhes do regime"
                 className="text-slate-600 hover:text-slate-700 text-sm font-bold cursor-pointer"
               >
                 ✕
               </button>
             </div>
 
+            <p role="note" className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-950">Informações ilustrativas e não revisadas para o seu caso. Não constituem orientação tributária ou jurídica; consulte profissional habilitado.</p>
             <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-2 text-xs">
               <p className="text-slate-700"><strong>Fundamentação Legal:</strong> {regimeDetalheModal.fundamentoLegal}</p>
               <p className="text-slate-700"><strong>PIS e COFINS:</strong> {regimeDetalheModal.pisCofins.detalhes}</p>
@@ -2006,7 +2050,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
                 }}
                 className="px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white font-bold rounded-xl text-xs cursor-pointer shadow-2xs"
               >
-                Emitir NF-e neste Regime
+                Ver exemplo de NF-e
               </button>
             </div>
           </div>

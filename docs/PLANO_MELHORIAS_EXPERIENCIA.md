@@ -33,6 +33,8 @@ Base: avaliação de navegação em desktop e celular, interface local demonstra
 
 ## Etapa 3 — Mobile, acessibilidade e validação humana (parcialmente executada localmente)
 
+- [x] Adicionar identificação, foco e Escape aos quatro diálogos de detalhes fiscais; tornar o documento DANFE de exemplo rolável no celular e indicar que a fundamentação do regime é ilustrativa. Testes automatizados não substituem leitores de tela e avaliação humana.
+
 - [x] Melhorar contraste de textos auxiliares no módulo fiscal e testar pontualmente o texto do identificador de exemplo. Testar foco, escape e retorno de foco no guia em três larguras. Não é auditoria WCAG completa.
 
 - [x] Antecipar os lançamentos fiscais e colocar o resumo do produtor após a atividade; organizar ações em duas colunas no celular, com seleção identificada e alvos maiores.
