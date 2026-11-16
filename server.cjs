@@ -1118,6 +1118,15 @@ const server = http.createServer((req, res) => {
   const parsedUrl = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
   const pathname = parsedUrl.pathname;
 
+  // Prévia legada OFX não é uma API de produção: não recebe dados em produção.
+  // Outras rotas continuam sujeitas à revisão; este bloqueio não as torna seguras.
+  if (process.env.NODE_ENV === 'production' &&
+      (pathname === '/api/v1/financeiro/ofx/importar' || pathname === '/api/v1/financeiro/ofx/conciliar')) {
+    res.writeHead(503, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+    res.end(JSON.stringify({ sucesso: false, erro: 'Prévia OFX indisponível em produção.' }));
+    return;
+  }
+
   // Contenção temporária: essas rotas usam dados ou buffer globais sem isolamento
   // confiável por tenant. Negar para todos os usuários e métodos até revisão completa.
   const rotasFrotaBloqueadas = new Set([
@@ -4763,7 +4772,7 @@ server.listen(PORT, HOST, () => {
   try {
     const handler = server.listeners('request')[0];
     const secondaryPort = (Number(PORT) === 3000) ? 5173 : 3000;
-    if (handler) {
+    if (handler && process.env.AGROTECH_SINGLE_PORT !== '1') {
       const secondaryServer = http.createServer(handler);
       secondaryServer.on('error', (e) => console.log(`[Port ${secondaryPort} bind skipped]:`, e.message));
       secondaryServer.listen(secondaryPort, HOST, () => {

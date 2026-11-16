@@ -28,7 +28,7 @@ fi
 PORT="$(node -e 'const n=require("net").createServer();n.listen(0,"127.0.0.1",()=>{console.log(n.address().port);n.close()})')"
 SECRET="$(node -e 'console.log(require("crypto").randomBytes(32).toString("hex"))')"
 # Não herdar DATABASE_URL nem outras configurações do ambiente do usuário.
-env -i PATH="$PATH" HOME="$HOME" NODE_ENV=test PORT="$PORT" JWT_SECRET="$SECRET" node server.cjs >"$TMP/server.log" 2>&1 &
+env -i PATH="$PATH" HOME="$HOME" NODE_ENV=test PORT="$PORT" AGROTECH_SINGLE_PORT=1 JWT_SECRET="$SECRET" node server.cjs >"$TMP/server.log" 2>&1 &
 SERVER_PID=$!
 export BASE_URL="http://127.0.0.1:$PORT"
 if ! node - "$SERVER_PID" <<'NODE'

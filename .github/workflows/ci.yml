@@ -184,6 +184,9 @@ jobs:
       - name: Testar estados vazios fiscal, credito e telemetria
         run: node scripts/test_modulos_vazios_ui.mjs
 
+      - name: Testar bloqueio da previa OFX em producao
+        run: node scripts/test_ofx_guard_producao.cjs
+
       - name: Testar limites OFX no servico
         run: node scripts/test_ofx_limites.cjs
 
