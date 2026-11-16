@@ -33,7 +33,7 @@ export function FiscalConsultaExperimental({ sessao }: { sessao: SessaoFiscalPre
       if (cursor) { query.set('cursor_data', cursor.data); query.set('cursor_id', cursor.id); }
       const response = await fetch(`/api/v1/fiscal/lancamentos?${query}`, {
         headers: { Authorization: `Bearer ${accessToken}`, Accept: 'application/json' },
-        cache: 'no-store', signal: controller.signal,
+        cache: 'no-store', redirect: 'error', referrerPolicy: 'no-referrer', signal: controller.signal,
       });
       if (!response.ok) throw new Error('indisponivel');
       const data: unknown = await response.json();

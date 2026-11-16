@@ -151,6 +151,9 @@ jobs:
       - name: Testar preparacao de sessao Supabase
         run: node scripts/test_supabase_sessao_preview.mjs
 
+      - name: Testar recusa de redirecionamento fiscal
+        run: node scripts/test_fiscal_redirect_preview_ui.mjs
+
       - name: Testar fluxo fiscal de previa com SDK e rede simulada
         run: node scripts/test_fiscal_fluxo_preview_ui.mjs
 
