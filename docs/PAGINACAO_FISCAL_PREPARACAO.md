@@ -7,3 +7,7 @@ A rota HTTP de prévia e a interface experimental agora permitem ir à próxima 
 ## Proteção contra redirecionamento
 
 A consulta experimental do navegador recusa redirecionamentos HTTP e não envia Referer. Um teste com rede simulada verifica que uma resposta 302 não encaminha a consulta ou o token ao destino. Cookies de mesma origem não foram desativados, pois a proteção SSO da prévia pode depender deles. Esse teste não valida o SSO real nem substitui a autorização server-side; a rota continua bloqueada em produção.
+
+## Limite defensivo de respostas
+
+As chamadas experimentais de identidade e da consulta fiscal limitam a leitura do corpo remoto, inclusive quando não há Content-Length: respectivamente 256 KiB e 512 KiB. Corpos grandes, UTF-8 inválido e JSON malformado falham sem incluir o conteúdo no erro. Os limites e testes são locais e simulados; podem precisar de ajuste com respostas reais e não constituem mitigação completa de indisponibilidade, autenticação ou isolamento. Escrita e produção permanecem bloqueadas.

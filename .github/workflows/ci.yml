@@ -148,6 +148,9 @@ jobs:
       - name: Instalar Chromium para testes de interface
         run: npx playwright install --with-deps chromium
 
+      - name: Testar limite de respostas remotas Supabase
+        run: node scripts/test_resposta_json_limitada.mjs
+
       - name: Testar preparacao de sessao Supabase
         run: node scripts/test_supabase_sessao_preview.mjs
 

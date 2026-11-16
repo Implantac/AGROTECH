@@ -1,3 +1,4 @@
+import { lerJsonLimitado } from './respostaJsonLimitada.mjs';
 // Preparação isolada para autenticação Supabase; ainda não conectada às rotas.
 // Não aceita service_role nem confia em JWT decodificado sem validação remota.
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -24,7 +25,7 @@ export function createSupabaseIdentity({ url, publishableKey, fetchImpl = global
     } catch { throw new IdentityError('SERVICO_INDISPONIVEL'); }
     if (response.status === 401 || response.status === 403) throw new IdentityError('NAO_AUTENTICADO');
     if (!response.ok) throw new IdentityError('SERVICO_INDISPONIVEL');
-    try { return await response.json(); } catch { throw new IdentityError('RESPOSTA_INVALIDA'); }
+    try { return await lerJsonLimitado(response, 256 * 1024); } catch { throw new IdentityError('RESPOSTA_INVALIDA'); }
   }
 
   async function authorize({ token, tenantId, allowedRoles }) {

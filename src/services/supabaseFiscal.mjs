@@ -1,3 +1,4 @@
+import { lerJsonLimitado } from './respostaJsonLimitada.mjs';
 // Camada preparatória; integrada somente a rota de prévia desativada por padrão.
 // O token do próprio usuário é usado no PostgREST para manter a RLS ativa.
 import { createSupabaseIdentity, IdentityError } from './supabaseIdentity.mjs';
@@ -42,7 +43,7 @@ export function createSupabaseFiscal({ url, publishableKey, fetchImpl = globalTh
     if (response.status === 401) throw new IdentityError('NAO_AUTENTICADO');
     if (response.status === 403) throw new IdentityError('ACESSO_NEGADO');
     if (!response.ok) throw new IdentityError('SERVICO_INDISPONIVEL');
-    try { return await response.json(); } catch { throw new IdentityError('RESPOSTA_INVALIDA'); }
+    try { return await lerJsonLimitado(response, 512 * 1024); } catch { throw new IdentityError('RESPOSTA_INVALIDA'); }
   }
   async function listar({token, tenantId, cursor}) {
     // Cursor é somente uma posição, nunca uma autorização; validar antes de montar o filtro PostgREST.
