@@ -41,7 +41,7 @@ const base = process.env.BASE_URL || 'http://127.0.0.1:3000';
     assert.equal(await page.getByText('00000000000000', {exact:false}).count() > 0, true);
     assert.equal(await page.getByRole('button', { name: /Baixar XML/ }).count(), 0);
     await page.getByRole('button', { name: 'Fechar', exact: true }).last().click();
-    await page.getByRole('button', { name: 'Visualizar DANFE' }).click();
+    await page.getByRole('button', { name: 'Visualizar exemplo de DANFE' }).click();
     await page.getByText('DEMONSTRAÇÃO — SEM VALOR FISCAL').waitFor();
     await page.getByText('DESTINATÁRIO DE EXEMPLO', {exact:false}).waitFor();
     assert.equal(await page.getByText('18.491.029/0001-88', {exact:false}).count(), 0);

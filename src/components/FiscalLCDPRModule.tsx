@@ -26,6 +26,7 @@ import {
 import { CONDOMINOS_FAZENDA, LANCAMENTOS_FISCAIS_SAFRA, CondominoData, LancamentoFiscalData } from '../data/mockAgroData';
 import { FiscalConsultaExperimental, type SessaoFiscalPreview } from './FiscalConsultaExperimental';
 import { FiscalAcessoPreview } from './FiscalAcessoPreview';
+import { lerJsonLimitado } from '../services/respostaJsonLimitada.mjs';
 import {
   ReformaTributariaService,
   TABELA_CCLASSTRIB_RURAL,
@@ -143,6 +144,24 @@ SECURITY:NONE
   const [resultadoOfxImportado, setResultadoOfxImportado] = useState<any>(null);
   const [lancamentosOfxLcdpr, setLancamentosOfxLcdpr] = useState<any[]>([]);
   const [erroOfx, setErroOfx] = useState<string | null>(null);
+  const requisicaoOfx = useRef<AbortController | null>(null);
+  useEffect(() => () => { requisicaoOfx.current?.abort(); }, []);
+
+  // Limites também cobrem a leitura do corpo, não apenas a chegada dos cabeçalhos.
+  const solicitarOfx = async (rota: string, corpo: unknown): Promise<any> => {
+    const controller = new AbortController();
+    requisicaoOfx.current = controller;
+    const timer = setTimeout(() => controller.abort(), 10000);
+    try {
+      const res = await fetch(rota, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(corpo), signal: controller.signal, redirect: 'error', cache: 'no-store' });
+      if (!res.ok) throw new Error('Resposta indisponível');
+      return await lerJsonLimitado(res, 2 * 1024 * 1024);
+    } finally {
+      clearTimeout(timer);
+      if (requisicaoOfx.current === controller) requisicaoOfx.current = null;
+    }
+  };
 
   const handleImportarOfx = async () => {
     setResultadoOfxImportado(null);
@@ -158,13 +177,7 @@ SECURITY:NONE
     }
     setProcessandoOfx(true);
     try {
-      const res = await fetch('/api/v1/financeiro/ofx/importar', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ conteudoOfx: rawOfxTexto })
-      });
-      if (!res.ok) throw new Error('Falha no processamento');
-      const data = await res.json();
+      const data = await solicitarOfx('/api/v1/financeiro/ofx/importar', { conteudoOfx: rawOfxTexto });
       if (data?.sucesso !== true || !data.cabecalho || !data.resumoFinanceiro || !Array.isArray(data.transacoes) || data.transacoes.length > 1000 ||
           typeof data.cabecalho.bancoNome !== 'string' || typeof data.cabecalho.contaCorrente !== 'string' ||
           !Number.isSafeInteger(data.cabecalho.totalTransacoes) || data.cabecalho.totalTransacoes !== data.transacoes.length ||
@@ -178,7 +191,7 @@ SECURITY:NONE
       }
       setResultadoOfxImportado(data);
     } catch {
-      setErroOfx('Não foi possível processar o extrato. O serviço pode estar indisponível ou o formato pode não ser aceito. Confira o exemplo e tente novamente mais tarde.');
+      setErroOfx('Não foi possível processar o extrato. O serviço pode estar indisponível, ter demorado demais ou o formato pode não ser aceito. Confira o exemplo e tente novamente mais tarde.');
     } finally {
       setProcessandoOfx(false);
     }
@@ -190,21 +203,13 @@ SECURITY:NONE
     setErroOfx(null);
     setProcessandoOfx(true);
     try {
-      const res = await fetch('/api/v1/financeiro/ofx/conciliar', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          transacoes: resultadoOfxImportado.transacoes,
-          matriculaImovel: '001',
-          cnpjCpfTitular: '00.000.000/0000-00'
-        })
+      const data = await solicitarOfx('/api/v1/financeiro/ofx/conciliar', {
+        transacoes: resultadoOfxImportado.transacoes, matriculaImovel: '001', cnpjCpfTitular: '00.000.000/0000-00'
       });
-      if (!res.ok) throw new Error('Falha na geração');
-      const data = await res.json();
       if (data?.sucesso !== true || !Array.isArray(data.lancamentosQ100) || data.lancamentosQ100.length !== resultadoOfxImportado.transacoes.length) throw new Error('Resposta inválida');
       setLancamentosOfxLcdpr(data.lancamentosQ100);
     } catch {
-      setErroOfx('Não foi possível gerar sugestões Q100. Tente novamente.');
+      setErroOfx('Não foi possível gerar sugestões Q100. O serviço pode estar indisponível ou ter demorado demais. Tente novamente.');
     } finally {
       setProcessandoOfx(false);
     }
@@ -945,7 +950,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
                         }}
                         className="px-3 py-1.5 bg-emerald-700 hover:bg-emerald-800 text-white rounded-lg text-xs font-bold cursor-pointer transition shadow-2xs"
                       >
-                        Aplicar na NF-e
+                        Usar neste exemplo de NF-e
                       </button>
                     </div>
                   </div>
@@ -979,7 +984,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
                 </span>
               </div>
               <h3 className="text-base font-bold text-slate-900 mt-1.5 flex items-center gap-2">
-                <FileCheck2 className="w-5 h-5 text-emerald-700" /> Emissor Eletrônico de Nota Fiscal de Produtor Rural
+                <FileCheck2 className="w-5 h-5 text-emerald-700" /> Prévia ilustrativa de nota fiscal do produtor
               </h3>
               <p className="text-xs text-slate-500 mt-0.5">
                 Prévia ilustrativa de cálculos e XML. Nenhuma transmissão ou autorização é realizada.
@@ -1026,7 +1031,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
                 onClick={() => setMostrarModalDanfe(true)}
                 className="px-3.5 py-2 bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer"
               >
-                <Eye className="w-4 h-4 text-slate-500" /> Visualizar DANFE
+                <Eye className="w-4 h-4 text-slate-500" /> Visualizar exemplo de DANFE
               </button>
 
               <button
@@ -1456,7 +1461,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
                     <span className="text-sm font-black text-emerald-800 font-mono block mt-1">
                       R$ {resultadoOfxImportado.resumoFinanceiro.totalReceitasBrl.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
                     </span>
-                    <span className="text-xs text-emerald-700">Entradas creditadas</span>
+                    <span className="text-xs text-emerald-700">Entradas do exemplo</span>
                   </div>
 
                   <div className="bg-rose-50/60 p-3.5 rounded-xl border border-rose-200">
@@ -1464,7 +1469,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
                     <span className="text-sm font-black text-rose-800 font-mono block mt-1">
                       R$ {resultadoOfxImportado.resumoFinanceiro.totalDespesasBrl.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
                     </span>
-                    <span className="text-xs text-rose-700">Insumos e serviços rurais</span>
+                    <span className="text-xs text-rose-700">Saídas do exemplo</span>
                   </div>
 
                   <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
@@ -1499,7 +1504,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
                         <th className="p-3">Data</th>
                         <th className="p-3">Histórico Bancário</th>
                         <th className="p-3">Valor (R$)</th>
-                        <th className="p-3">Categoria Agro Identificada</th>
+                        <th className="p-3">Categoria sugerida</th>
                         <th className="p-3">Conta LCDPR</th>
                       </tr>
                     </thead>
@@ -1852,22 +1857,22 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
                     <strong className="font-mono text-slate-900">R$ {valorBrutoNfe.toFixed(2)}</strong>
                   </div>
                   <div className="border-r border-sky-200 pr-1">
-                    <span className="block text-xs text-slate-600">CBS Devida (0,36%):</span>
+                    <span className="block text-xs text-slate-600">CBS estimada (0,36%):</span>
                     <strong className="font-mono text-slate-900">R$ {tributacaoConsolidada.regraIbsCbs.vCBS.toFixed(2)}</strong>
                   </div>
                   <div className="border-r border-sky-200 pr-1">
-                    <span className="block text-xs text-slate-600">IBS Devido (0,04%):</span>
+                    <span className="block text-xs text-slate-600">IBS estimado (0,04%):</span>
                     <strong className="font-mono text-slate-900">R$ {tributacaoConsolidada.regraIbsCbs.vIBS.toFixed(2)}</strong>
                   </div>
                   <div>
-                    <span className="block text-xs text-slate-600">Crédito Presumido Comprador:</span>
+                    <span className="block text-xs text-slate-600">Crédito hipotético:</span>
                     <strong className="font-mono text-emerald-800">
                       R$ {(tributacaoConsolidada.regraIbsCbs.gCredPresProdRural?.vCredPres || (valorBrutoNfe * 0.085)).toFixed(2)} (8,5%)
                     </strong>
                   </div>
                 </div>
                 <p className="text-xs text-slate-500 italic mt-1">
-                  Produtor Rural Pessoa Física Não Optante: isenção de débito na saída conforme Art. 140 da LC 214/2025, com geração de crédito presumido ao comprador para garantia da neutralidade tributária da cadeia produtiva.
+                  Exemplo simplificado, sem validação das regras aplicáveis. Não utilize estes valores para apuração tributária.
                 </p>
               </div>
             </div>

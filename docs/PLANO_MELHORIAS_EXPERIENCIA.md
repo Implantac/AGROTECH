@@ -15,6 +15,8 @@ Base: avaliação de navegação em desktop e celular, interface local demonstra
 
 ## Etapa 2 — Jornadas e linguagem (parcialmente executada localmente)
 
+- [x] Tornar mais explícitos os rótulos da prévia de nota e de categorias do extrato. Limitar o tempo e o tamanho das respostas OFX no navegador; cobertura usa serviço simulado e não valida ambiente de produção.
+
 - [x] Simplificar os nomes das atividades fiscais e retirar promessa de automação da conciliação.
 - [x] Substituir o manual da interface, que apresentava procedimentos e integrações não homologados, por guia curto de navegação e limitações. Identificar os documentos legados como não homologados; mantidos apenas como referência histórica.
 
