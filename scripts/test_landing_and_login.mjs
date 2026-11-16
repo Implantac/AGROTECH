@@ -39,19 +39,13 @@ console.log('✓ RegisterOnboardingScreen.tsx encontrado com sucesso.');
 const landingContent = fs.readFileSync(landingPath, 'utf8');
 
 const requiredLandingSnippets = [
-  'O sistema operacional da empresa rural',
-  'A inteligência que conecta toda a sua operação agrícola',
-  'Gestão agrícola, máquinas, produção, custos, estoque, mercado, financeiro e inteligência em uma única plataforma',
-  'START',
-  'PROFESSIONAL',
-  'ENTERPRISE',
-  'Sua operação já é grande demais para depender de planilhas',
-  'Quanto custou produzir cada saca neste talhão?',
-  'Minhas máquinas estão trabalhando ou paradas agora?',
-  'Qual é o meu resultado financeiro real consolidado?',
-  'Quando e quanto devo vender da minha produção futura?',
+  'Ambiente demonstrativo',
+  'Explorar demonstração',
+  'Três áreas para explorar',
+  'Fiscal / LCDPR',
+  'Crédito Rural',
+  'Telemetria / OEE',
   'onGoToLogin',
-  'onGoToRegister',
   'onEnterPlatformDirectly'
 ];
 

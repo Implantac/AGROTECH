@@ -190,7 +190,7 @@ const CreditoDemonstracao: React.FC = () => {
       }
       setResultadoSafra(data);
     } catch {
-      setErroSimulacao('Não foi possível calcular a simulação. Tente novamente.');
+      setErroSimulacao('Não foi possível calcular a simulação. O serviço pode estar indisponível; confira os valores e tente novamente mais tarde.');
     } finally {
       setSimulandoSafra(false);
     }

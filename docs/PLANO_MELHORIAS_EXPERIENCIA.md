@@ -1,0 +1,39 @@
+# Plano de melhorias da experiência — AGROTECH
+
+Base: avaliação de navegação em desktop e celular, interface local demonstrativa. As entregas abaixo não representam homologação ou autorização para uso com dados reais.
+
+## Etapa 1 — Confiança e primeiro contato (executada localmente)
+
+- [x] Substituir a página pública extensa por uma entrada objetiva, acolhedora e concentrada nas três frentes em validação; remover dessa entrada promessas não verificadas de integração, segurança, tempo real e economia.
+- [x] Separar o botão de entrada da exploração da demonstração e explicar que os dados e integrações ainda não são operacionais. O login continua em preparação.
+- [x] Explicar no painel, junto dos indicadores, que os números e talhões são exemplos, e ajustar rótulos que sugeriam custo real ou monitoramento real.
+- [x] Apresentar o Fiscal primeiro na visão de livro caixa e colocar as opções de tarefas antes dos dados do exemplo; identificar o botão selecionado de modo acessível.
+- [x] Reduzir linguagem conclusiva do resumo comparativo de regimes fiscais e explicitar necessidade de revisão profissional. As demais descrições e hipóteses do módulo exigem revisão especializada antes de uso operacional.
+- [x] Corrigir transbordamento horizontal observado no comparativo fiscal em 320 px.
+- [x] Dar mensagens de falha de crédito e OFX que reconhecem possível indisponibilidade do serviço sem inventar a causa.
+- [x] Criar regressão das jornadas de entrada e Fiscal em 320, 390 e 1440 px.
+
+## Etapa 2 — Jornadas e linguagem (pendente)
+
+- [ ] Fazer inventário de termos técnicos e avisos por tela nas três frentes; revisar nomenclatura com produtor e contador.
+- [ ] Simplificar a jornada do Crédito: finalidade, valor e prazo, resultado com premissas e próximo passo; padronizar valores em pt-BR e validar erros do serviço.
+- [ ] Reorganizar Telemetria/OEE em estados sem conexão, exemplo e conexão validada; explicar métricas e última atualização somente quando dados reais existirem.
+- [ ] Revisar o conteúdo fiscal com especialista e substituir identificadores que aparentem ser dados pessoais reais por exemplos claramente fictícios.
+- [ ] Rever navegação, perfis simulados e ações rápidas para mostrar apenas caminhos relevantes ao contexto, sem confundir simulação com permissão real.
+
+## Etapa 3 — Mobile, acessibilidade e validação humana (pendente)
+
+- [ ] Reduzir rolagem e hierarquizar resumos nos fluxos móveis; avaliar tabelas e formulário com teclado virtual.
+- [ ] Padronizar paleta, foco, tipografia, estados e formatos; auditar contraste, zoom de 200%, navegação por teclado e leitor de tela, sem declarar conformidade antecipadamente.
+- [ ] Testar tarefas com produtor, contador e operador, em aparelhos reais, inclusive sob luz externa. Registrar taxa de conclusão, tempo, dúvidas e melhorias.
+- [ ] Verificar separadamente todas as telas e fluxos não cobertos pela inspeção inicial.
+
+## Etapa 4 — Condições para cliente real (pendente)
+
+- [ ] Integrar autenticação, MFA, convites, autorização no servidor e isolamento de fazendas; verificar com JWTs reais e perfis distintos.
+- [ ] Validar persistência, recuperação e evidência de backup; revisar integrações, homologação fiscal e segurança operacional.
+- [ ] Fazer QA em ambiente isolado antes de habilitar funcionalidades reais. Não importar usuários ou dados de produção para a demonstração.
+
+## Verificação
+
+As verificações automatizadas são regressões funcionais em ambiente local e não substituem pesquisa com usuários, homologação fiscal, auditoria de acessibilidade nem testes de segurança reais. Alterações de código devem passar por build, testes de interface e revisão do diff antes de publicação.

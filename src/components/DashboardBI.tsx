@@ -70,9 +70,9 @@ export const DashboardBI: React.FC<DashboardBIProps> = ({
   const isMisto = profileId === 'AGROPECUARIA_MISTA';
 
   const prioridades = [
-    { title: 'Fiscal / LCDPR', descricao: 'Consulte o módulo fiscal e o livro caixa.', options: [{ id: 'FISCAL', label: 'Abrir Fiscal / LCDPR' }] },
-    { title: 'Crédito Rural', descricao: 'Acesse opções e simulações de financiamento.', options: [{ id: 'CREDITO', label: 'Abrir Crédito Rural' }] },
-    { title: 'Telemetria / OEE', descricao: 'Acompanhe máquinas e indicadores operacionais.', options: [{ id: 'FROTA', label: 'Abrir Telemetria' }, { id: 'OEE_FROTAS', label: 'Abrir OEE' }] },
+    { title: 'Fiscal / LCDPR', descricao: 'Explore lançamentos e a prévia de livro caixa de exemplo.', options: [{ id: 'FISCAL', label: 'Abrir Fiscal / LCDPR' }] },
+    { title: 'Crédito Rural', descricao: 'Conheça uma simulação ilustrativa de financiamento.', options: [{ id: 'CREDITO', label: 'Abrir Crédito Rural' }] },
+    { title: 'Telemetria / OEE', descricao: 'Explore indicadores de máquinas e eficiência simulados.', options: [{ id: 'FROTA', label: 'Abrir Telemetria' }, { id: 'OEE_FROTAS', label: 'Abrir OEE' }] },
   ].map((item) => ({ ...item, options: item.options.filter((option) => availableModuleIds?.has(option.id)) }))
    .filter((item) => item.options.length > 0);
 
@@ -81,8 +81,8 @@ export const DashboardBI: React.FC<DashboardBIProps> = ({
       {onNavigate && prioridades.length > 0 && (
         <section aria-labelledby="prioridades-piloto" className="rounded-2xl border border-emerald-200 bg-white p-4 sm:p-5 shadow-xs">
           <div className="mb-4">
-            <h2 id="prioridades-piloto" className="text-base font-bold text-emerald-950">Módulos prioritários</h2>
-            <p className="mt-1 text-sm text-slate-600">Acesso rápido às frentes de validação disponíveis para seu perfil.</p>
+            <h2 id="prioridades-piloto" className="text-base font-bold text-emerald-950">Por onde você deseja começar?</h2>
+            <p className="mt-1 text-sm text-slate-600">Escolha uma área para explorar. Todas usam exemplos e estão em validação.</p>
           </div>
           <div className={`grid grid-cols-1 gap-3 ${prioridades.length === 1 ? "md:grid-cols-1" : prioridades.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"}`}>
             {prioridades.map((item) => (
@@ -103,6 +103,9 @@ export const DashboardBI: React.FC<DashboardBIProps> = ({
           </div>
         </section>
       )}
+      <div role="note" className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950">
+        <strong>Dados de exemplo.</strong> Os indicadores, valores e talhões abaixo são fictícios e não representam a sua fazenda. Não os use para decisões operacionais.
+      </div>
       {/* PAINEL DE ACOLHIMENTO AO PRODUTOR & AÇÕES RÁPIDAS DO DIA A DIA */}
       <div className="bg-emerald-950 text-white rounded-2xl p-5 shadow-xs border border-emerald-700/60 relative overflow-hidden">
         {/* Fundo fotográfico (fileiras verdes) com overlay de degradê para legibilidade */}
@@ -473,7 +476,7 @@ export const DashboardBI: React.FC<DashboardBIProps> = ({
               <span className="text-emerald-800 font-bold flex items-center">
                 <ArrowUpRight className="w-3.5 h-3.5" /> 100%
               </span>
-              <span>Total investido no ciclo atual da fazenda</span>
+              <span>Total ilustrativo do ciclo de exemplo</span>
             </div>
           </div>
 
@@ -481,7 +484,7 @@ export const DashboardBI: React.FC<DashboardBIProps> = ({
             <div className="flex justify-between items-start">
               <div>
                 <span className="text-xs font-bold text-slate-600 uppercase tracking-wider block">
-                  Custo Real Médio / Hectare
+                  Custo médio por hectare • exemplo
                 </span>
                 <p className="text-2xl font-black text-slate-900 mt-1">
                   R$ {custoMedioHa.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
@@ -512,7 +515,7 @@ export const DashboardBI: React.FC<DashboardBIProps> = ({
             </div>
             <div className="flex items-center gap-1.5 mt-3 text-xs text-slate-600">
               <span className="text-emerald-800 font-bold">Meta: 68 sc/ha</span>
-              <span>(Você precisa colher {breakEvenMedio.toFixed(0)} sc/ha para pagar a conta)</span>
+              <span>(Neste exemplo: {breakEvenMedio.toFixed(0)} sc/ha para cobrir o custo)</span>
             </div>
           </div>
 
@@ -520,7 +523,7 @@ export const DashboardBI: React.FC<DashboardBIProps> = ({
             <div className="flex justify-between items-start">
               <div>
                 <span className="text-xs font-bold text-slate-600 uppercase tracking-wider block">
-                  Área Total Monitorada
+                  Área total de exemplo
                 </span>
                 <p className="text-2xl font-black text-slate-900 mt-1">
                   {totalAreaHa.toLocaleString('pt-BR')} <span className="text-sm font-semibold text-slate-600">ha</span>
@@ -531,7 +534,7 @@ export const DashboardBI: React.FC<DashboardBIProps> = ({
               </div>
             </div>
             <div className="flex items-center gap-1.5 mt-3 text-xs text-slate-600">
-              <span>6 Talhões mapeados com imagens de satélite</span>
+              <span>6 talhões ilustrativos; monitoramento real não verificado</span>
             </div>
           </div>
         </div>
@@ -549,10 +552,10 @@ export const DashboardBI: React.FC<DashboardBIProps> = ({
                 ? 'Composição de Custos de Hortifrúti (Fertirrigação & Colheita)'
                 : isBioenergia
                 ? 'Composição de Custos Sucroalcooleiros (CCT & Agrícola)'
-                : 'Composição Real de Custo Agrícola (Custeio ABC)'}
+                : 'Composição de custo agrícola • exemplo (ABC)'}
             </h3>
             <p className="text-xs text-slate-600 mt-0.5">
-              Superando planilhas fragmentadas com rateio matemático real
+              Distribuição ilustrativa dos custos; valores não correspondem à sua fazenda
             </p>
           </div>
           <span className="text-xs font-mono bg-emerald-50 text-emerald-800 border border-emerald-200 px-3 py-1 rounded-full font-bold">

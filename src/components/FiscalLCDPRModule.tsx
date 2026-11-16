@@ -90,7 +90,7 @@ const FiscalDemonstracao: React.FC<{ sessaoFiscalPreview: SessaoFiscalPreview | 
   const [regimeDetalheModal, setRegimeDetalheModal] = useState<DetalheRegimeTributario | null>(null);
 
   // Navegação Estruturada por Abas do Módulo Fiscal
-  const [abaFiscal, setAbaFiscal] = useState<'TODOS_REGIMES' | 'NFE_EMISSAO' | 'LCDPR_SPED' | 'CONCILIACAO_OFX'>('TODOS_REGIMES');
+  const [abaFiscal, setAbaFiscal] = useState<'TODOS_REGIMES' | 'NFE_EMISSAO' | 'LCDPR_SPED' | 'CONCILIACAO_OFX'>('LCDPR_SPED');
 
   // Estado Conciliação OFX
   const [rawOfxTexto, setRawOfxTexto] = useState<string>(`OFXHEADER:100
@@ -178,7 +178,7 @@ SECURITY:NONE
       }
       setResultadoOfxImportado(data);
     } catch {
-      setErroOfx('Não foi possível processar o extrato. Confira o formato e tente novamente.');
+      setErroOfx('Não foi possível processar o extrato. O serviço pode estar indisponível ou o formato pode não ser aceito. Confira o exemplo e tente novamente mais tarde.');
     } finally {
       setProcessandoOfx(false);
     }
@@ -539,6 +539,66 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
         <strong>Ambiente demonstrativo.</strong> Os dados fiscais iniciais são exemplos. Esta tela não transmite NF-e à SEFAZ nem valida arquivos LCDPR. Não use os documentos apresentados para fins fiscais.
       </div>
       {import.meta.env.VITE_FISCAL_PREVIEW === 'true' && (sessaoFiscalPreview ? <FiscalConsultaExperimental sessao={sessaoFiscalPreview} /> : <FiscalAcessoPreview />)}
+      <div className="rounded-xl border border-emerald-200 bg-white p-4">
+        <h2 className="text-base font-bold text-emerald-950">O que você deseja explorar?</h2>
+        <p className="mt-1 text-sm text-slate-600">Escolha uma atividade de exemplo abaixo. Nenhuma delas substitui a conferência fiscal profissional.</p>
+      </div>
+      {/* Navegação Estratégica por Abas do Módulo Fiscal & Tributário */}
+      <div className="flex flex-col sm:flex-row border-b border-slate-200 bg-white rounded-2xl p-1.5 shadow-2xs gap-1.5">
+        <button
+          type="button"
+          onClick={() => setAbaFiscal('TODOS_REGIMES')}
+          aria-pressed={abaFiscal === 'TODOS_REGIMES'}
+          className={`flex-1 py-3 px-4 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 cursor-pointer ${
+            abaFiscal === 'TODOS_REGIMES'
+              ? 'bg-emerald-700 text-white shadow-2xs'
+              : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+          }`}
+        >
+          <Calculator className="w-4 h-4" />
+          <span>Auditor de Todos os Regimes (PF, PJ, Simples, Coop, Exportação)</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => setAbaFiscal('NFE_EMISSAO')}
+          aria-pressed={abaFiscal === 'NFE_EMISSAO'}
+          className={`flex-1 py-3 px-4 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 cursor-pointer ${
+            abaFiscal === 'NFE_EMISSAO'
+              ? 'bg-emerald-700 text-white shadow-2xs'
+              : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+          }`}
+        >
+          <FileCheck2 className="w-4 h-4" />
+          <span>Demonstração NF-e Produtor (Mod. 55)</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => setAbaFiscal('LCDPR_SPED')}
+          aria-pressed={abaFiscal === 'LCDPR_SPED'}
+          className={`flex-1 py-3 px-4 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 cursor-pointer ${
+            abaFiscal === 'LCDPR_SPED'
+              ? 'bg-emerald-700 text-white shadow-2xs'
+              : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+          }`}
+        >
+          <FileText className="w-4 h-4" />
+          <span>Escrituração Fiscal LCDPR (Layout RFB 0013)</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => setAbaFiscal('CONCILIACAO_OFX')}
+          aria-pressed={abaFiscal === 'CONCILIACAO_OFX'}
+          className={`flex-1 py-3 px-4 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 cursor-pointer ${
+            abaFiscal === 'CONCILIACAO_OFX'
+              ? 'bg-emerald-700 text-white shadow-2xs'
+              : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+          }`}
+        >
+          <Landmark className="w-4 h-4" />
+          <span>Conciliação Bancária OFX & Automação LCDPR</span>
+        </button>
+      </div>
+
       {/* Top Banner de Condomínio Rural */}
       <div className="bg-white border border-slate-200/80 p-6 rounded-2xl shadow-2xs flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div>
@@ -557,7 +617,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
         </div>
 
         {/* Seletor de Condômino */}
-        <div className="flex items-center gap-2 bg-slate-50 p-2 rounded-xl border border-slate-200">
+        <div className="flex flex-wrap items-center gap-2 bg-slate-50 p-2 rounded-xl border border-slate-200">
           <span className="text-xs text-slate-500 font-semibold px-2">Produtor:</span>
           {CONDOMINOS_FAZENDA.map((cond) => (
             <button
@@ -621,58 +681,6 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
           </p>
           <p className="text-xs text-slate-400">Base para IRPF Livro Caixa</p>
         </div>
-      </div>
-
-      {/* Navegação Estratégica por Abas do Módulo Fiscal & Tributário */}
-      <div className="flex flex-col sm:flex-row border-b border-slate-200 bg-white rounded-2xl p-1.5 shadow-2xs gap-1.5">
-        <button
-          type="button"
-          onClick={() => setAbaFiscal('TODOS_REGIMES')}
-          className={`flex-1 py-3 px-4 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 cursor-pointer ${
-            abaFiscal === 'TODOS_REGIMES'
-              ? 'bg-emerald-700 text-white shadow-2xs'
-              : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
-          }`}
-        >
-          <Calculator className="w-4 h-4" />
-          <span>Auditor de Todos os Regimes (PF, PJ, Simples, Coop, Exportação)</span>
-        </button>
-        <button
-          type="button"
-          onClick={() => setAbaFiscal('NFE_EMISSAO')}
-          className={`flex-1 py-3 px-4 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 cursor-pointer ${
-            abaFiscal === 'NFE_EMISSAO'
-              ? 'bg-emerald-700 text-white shadow-2xs'
-              : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
-          }`}
-        >
-          <FileCheck2 className="w-4 h-4" />
-          <span>Demonstração NF-e Produtor (Mod. 55)</span>
-        </button>
-        <button
-          type="button"
-          onClick={() => setAbaFiscal('LCDPR_SPED')}
-          className={`flex-1 py-3 px-4 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 cursor-pointer ${
-            abaFiscal === 'LCDPR_SPED'
-              ? 'bg-emerald-700 text-white shadow-2xs'
-              : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
-          }`}
-        >
-          <FileText className="w-4 h-4" />
-          <span>Escrituração Fiscal LCDPR (Layout RFB 0013)</span>
-        </button>
-        <button
-          type="button"
-          onClick={() => setAbaFiscal('CONCILIACAO_OFX')}
-          className={`flex-1 py-3 px-4 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 cursor-pointer ${
-            abaFiscal === 'CONCILIACAO_OFX'
-              ? 'bg-emerald-700 text-white shadow-2xs'
-              : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
-          }`}
-        >
-          <Landmark className="w-4 h-4" />
-          <span>Conciliação Bancária OFX & Automação LCDPR</span>
-        </button>
       </div>
 
       {/* ABA 1: Auditoria e Planejamento Tributário - Todos os 7 Regimes */}
@@ -740,7 +748,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
                     className="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-slate-900 font-mono font-bold focus:outline-none focus:ring-1 focus:ring-emerald-500"
                   />
                 </div>
-                <span className="text-xs text-slate-400 mt-0.5 block">100% dedutível no LCDPR (Art. 59 RIR)</span>
+                <span className="text-xs text-slate-400 mt-0.5 block">Hipótese do modelo; dedutibilidade depende de análise profissional.</span>
               </div>
 
               <div>
@@ -782,7 +790,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
                 <div>
                   <div className="flex items-center gap-2">
                     <span className="px-2 py-0.5 bg-amber-400 text-slate-950 rounded text-xs font-black uppercase tracking-wider">
-                      🏆 Regime Vencedor em Economia Fiscal
+                      Cenário ilustrativo com menor carga no modelo
                     </span>
                     <span className="text-xs text-emerald-200">
                       Score de Atratividade: {auditoriaMultiRegimes.melhorRegime.scoreAtratividade}/100
@@ -797,7 +805,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
                 </div>
               </div>
 
-              <div className="flex items-center gap-6 bg-emerald-950/40 border border-emerald-700/50 p-4 rounded-xl shrink-0">
+              <div className="flex flex-wrap items-start gap-4 bg-emerald-950/40 border border-emerald-700/50 p-4 rounded-xl min-w-0">
                 <div>
                   <span className="text-xs text-emerald-300 block">Carga Tributária Efetiva:</span>
                   <div className="text-2xl font-black font-mono text-emerald-300">
@@ -807,22 +815,22 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
                     R$ {auditoriaMultiRegimes.melhorRegime.cargaTributariaTotal.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
                   </span>
                 </div>
-                <div className="border-l border-emerald-700/60 pl-6">
-                  <span className="text-xs text-amber-300 block font-semibold">Economia Anual vs Pior Regime:</span>
+                <div className="sm:border-l sm:border-emerald-700/60 sm:pl-6">
+                  <span className="text-xs text-amber-300 block font-semibold">Diferença estimada entre cenários:</span>
                   <div className="text-2xl font-black font-mono text-amber-300">
                     R$ {auditoriaMultiRegimes.economiaAnualEstimadaVsPior.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
                   </div>
-                  <span className="text-xs text-emerald-300">Mais sobra líquida no caixa</span>
+                  <span className="text-xs text-emerald-300">Comparação ilustrativa, não economia comprovada</span>
                 </div>
               </div>
             </div>
 
-            <div className="pt-2 border-t border-emerald-700/40 text-xs text-emerald-100 flex items-center justify-between">
-              <span>{auditoriaMultiRegimes.analisePlanejamentoTributario}</span>
+            <div className="pt-2 border-t border-emerald-700/40 text-xs text-emerald-100 flex flex-wrap items-center justify-between gap-3">
+              <span>Esta comparação usa premissas simplificadas e não recomenda enquadramento tributário. Consulte um profissional habilitado antes de qualquer decisão.</span>
               <button
                 type="button"
                 onClick={() => setRegimeDetalheModal(auditoriaMultiRegimes.melhorRegime)}
-                className="text-amber-300 hover:text-white font-bold underline cursor-pointer shrink-0 ml-4"
+                className="text-amber-300 hover:text-white font-bold underline cursor-pointer"
               >
                 Ver Detalhes do Enquadramento →
               </button>
@@ -877,7 +885,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
                             </span>
                             {isMelhor && (
                               <span className="px-2 py-0.5 rounded text-xs font-black bg-emerald-100 text-emerald-800 border border-emerald-300">
-                                🏆 Mais Econômico
+                                Menor no modelo
                               </span>
                             )}
                             {isInelegivel && (

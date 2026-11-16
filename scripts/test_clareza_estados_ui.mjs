@@ -6,7 +6,9 @@ try{
  await server.listen();browser=await chromium.launch({headless:true,args:['--no-sandbox']});
  const url=`http://127.0.0.1:${server.httpServer.address().port}/`,page=await browser.newPage({viewport:{width:1440,height:900}});
  await page.goto(url,{waitUntil:'networkidle'});
- await page.getByText('Uma visão ilustrativa da operação da frota').waitFor();
+ await page.getByRole('heading',{name:'Três áreas para explorar'}).waitFor();
+ assert.equal(await page.getByText('Dados Reais Integrados').count(),0);
+ assert.equal(await page.getByText('Telemetria CAN Bus J1939 ao vivo').count(),0);
  assert.equal(await page.getByText('Uptime 99,9%').count(),0);
  await page.locator('header button').filter({hasText:'Entrar'}).first().click();
  await page.getByText('Segurança em preparação').waitFor();
