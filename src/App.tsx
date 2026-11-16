@@ -2174,7 +2174,7 @@ export const App: React.FC = () => {
               Ambiente demonstrativo • Safra de exemplo
             </span>
           </div>
-          <div className="flex items-center gap-3 text-xs text-slate-500">
+          <div className="hidden sm:flex items-center gap-3 text-xs text-slate-500">
             <span>Atalhos de Teclado:</span>
             <span className="flex items-center gap-1 font-mono">
               <kbd className="px-1.5 py-0.5 text-xs bg-slate-100 text-slate-700 rounded border border-slate-200">

@@ -544,38 +544,12 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
         <p className="mt-1 text-sm text-slate-600">Escolha uma atividade de exemplo abaixo. Nenhuma delas substitui a conferência fiscal profissional.</p>
       </div>
       {/* Navegação Estratégica por Abas do Módulo Fiscal & Tributário */}
-      <div className="flex flex-col sm:flex-row border-b border-slate-200 bg-white rounded-2xl p-1.5 shadow-2xs gap-1.5">
-        <button
-          type="button"
-          onClick={() => setAbaFiscal('TODOS_REGIMES')}
-          aria-pressed={abaFiscal === 'TODOS_REGIMES'}
-          className={`flex-1 py-3 px-4 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 cursor-pointer ${
-            abaFiscal === 'TODOS_REGIMES'
-              ? 'bg-emerald-700 text-white shadow-2xs'
-              : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
-          }`}
-        >
-          <Calculator className="w-4 h-4" />
-          <span>Auditor de Todos os Regimes (PF, PJ, Simples, Coop, Exportação)</span>
-        </button>
-        <button
-          type="button"
-          onClick={() => setAbaFiscal('NFE_EMISSAO')}
-          aria-pressed={abaFiscal === 'NFE_EMISSAO'}
-          className={`flex-1 py-3 px-4 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 cursor-pointer ${
-            abaFiscal === 'NFE_EMISSAO'
-              ? 'bg-emerald-700 text-white shadow-2xs'
-              : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
-          }`}
-        >
-          <FileCheck2 className="w-4 h-4" />
-          <span>Demonstração NF-e Produtor (Mod. 55)</span>
-        </button>
+      <div className="grid grid-cols-1 min-[360px]:grid-cols-2 lg:grid-cols-4 border-b border-slate-200 bg-white rounded-2xl p-1.5 shadow-2xs gap-1.5">
         <button
           type="button"
           onClick={() => setAbaFiscal('LCDPR_SPED')}
           aria-pressed={abaFiscal === 'LCDPR_SPED'}
-          className={`flex-1 py-3 px-4 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 cursor-pointer ${
+          className={`min-h-[48px] py-2.5 px-3 rounded-xl text-xs font-bold transition flex items-center justify-start sm:justify-center gap-2 cursor-pointer ${
             abaFiscal === 'LCDPR_SPED'
               ? 'bg-emerald-700 text-white shadow-2xs'
               : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
@@ -588,7 +562,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
           type="button"
           onClick={() => setAbaFiscal('CONCILIACAO_OFX')}
           aria-pressed={abaFiscal === 'CONCILIACAO_OFX'}
-          className={`flex-1 py-3 px-4 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 cursor-pointer ${
+          className={`min-h-[48px] py-2.5 px-3 rounded-xl text-xs font-bold transition flex items-center justify-start sm:justify-center gap-2 cursor-pointer ${
             abaFiscal === 'CONCILIACAO_OFX'
               ? 'bg-emerald-700 text-white shadow-2xs'
               : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
@@ -597,10 +571,36 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
           <Landmark className="w-4 h-4" />
           <span>Conciliação Bancária OFX & Automação LCDPR</span>
         </button>
+        <button
+          type="button"
+          onClick={() => setAbaFiscal('NFE_EMISSAO')}
+          aria-pressed={abaFiscal === 'NFE_EMISSAO'}
+          className={`min-h-[48px] py-2.5 px-3 rounded-xl text-xs font-bold transition flex items-center justify-start sm:justify-center gap-2 cursor-pointer ${
+            abaFiscal === 'NFE_EMISSAO'
+              ? 'bg-emerald-700 text-white shadow-2xs'
+              : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+          }`}
+        >
+          <FileCheck2 className="w-4 h-4" />
+          <span>Demonstração NF-e Produtor (Mod. 55)</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => setAbaFiscal('TODOS_REGIMES')}
+          aria-pressed={abaFiscal === 'TODOS_REGIMES'}
+          className={`min-h-[48px] py-2.5 px-3 rounded-xl text-xs font-bold transition flex items-center justify-start sm:justify-center gap-2 cursor-pointer ${
+            abaFiscal === 'TODOS_REGIMES'
+              ? 'bg-emerald-700 text-white shadow-2xs'
+              : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+          }`}
+        >
+          <Calculator className="w-4 h-4" />
+          <span>Auditor de Todos os Regimes (PF, PJ, Simples, Coop, Exportação)</span>
+        </button>
       </div>
 
       {/* Top Banner de Condomínio Rural */}
-      <div className="bg-white border border-slate-200/80 p-6 rounded-2xl shadow-2xs flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div className="bg-white border border-slate-200/80 p-4 sm:p-6 rounded-2xl shadow-2xs flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
         <div>
           <div className="flex items-center gap-2 mb-1">
             <span className="px-2 py-0.5 bg-emerald-50 text-emerald-800 border border-emerald-200 rounded text-xs font-semibold">
@@ -622,11 +622,13 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
           {CONDOMINOS_FAZENDA.map((cond) => (
             <button
               key={cond.id}
+              type="button"
+              aria-pressed={selectedCondomino.id === cond.id}
               onClick={() => {
                 setSelectedCondomino(cond);
                 setGeneratedTxt(null);
               }}
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+              className={`min-h-[44px] px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                 selectedCondomino.id === cond.id
                   ? 'bg-emerald-700 text-white shadow-2xs'
                   : 'text-slate-600 hover:bg-slate-200/60'
@@ -635,51 +637,6 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
               {cond.nome.split(' ')[0]} ({cond.percentual}%)
             </button>
           ))}
-        </div>
-      </div>
-
-      {/* Cards de Métricas do Cotista Selecionado */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-        <div className="bg-white border border-slate-200/80 p-4 rounded-xl shadow-2xs">
-          <div className="flex justify-between items-center text-xs text-slate-500 mb-1">
-            <span>Quota Societária</span>
-            <span className="font-bold text-emerald-700">{selectedCondomino.percentual}% de Posse</span>
-          </div>
-          <p className="text-base font-bold text-slate-900 truncate">{selectedCondomino.nome}</p>
-          <p className="text-xs text-slate-400 font-mono mt-0.5">CPF de exemplo, inválido: {selectedCondomino.cpf}</p>
-        </div>
-
-        <div className="bg-white border border-slate-200/80 p-4 rounded-xl shadow-2xs">
-          <div className="flex justify-between items-center text-xs text-slate-500 mb-1">
-            <span>Despesas Custeio (Rateada)</span>
-            <TrendingDown className="w-4 h-4 text-rose-600" />
-          </div>
-          <p className="text-lg font-bold text-rose-700 font-mono">
-            R$ {despesaCotista.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
-          </p>
-          <p className="text-xs text-slate-400">Total fazenda: R$ {totalDespesas.toLocaleString('pt-BR')}</p>
-        </div>
-
-        <div className="bg-white border border-slate-200/80 p-4 rounded-xl shadow-2xs">
-          <div className="flex justify-between items-center text-xs text-slate-500 mb-1">
-            <span>Receita Bruta (Rateada)</span>
-            <TrendingUp className="w-4 h-4 text-emerald-700" />
-          </div>
-          <p className="text-lg font-bold text-emerald-700 font-mono">
-            R$ {receitaCotista.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
-          </p>
-          <p className="text-xs text-slate-400">Total fazenda: R$ {totalReceitas.toLocaleString('pt-BR')}</p>
-        </div>
-
-        <div className="bg-white border border-slate-200/80 p-4 rounded-xl shadow-2xs">
-          <div className="flex justify-between items-center text-xs text-slate-500 mb-1">
-            <span>Saldo Líquido Tributável</span>
-            <Calculator className="w-4 h-4 text-slate-600" />
-          </div>
-          <p className="text-lg font-bold text-slate-900 font-mono">
-            R$ {saldoCotista.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
-          </p>
-          <p className="text-xs text-slate-400">Base para IRPF Livro Caixa</p>
         </div>
       </div>
 
@@ -1342,7 +1299,8 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
               </div>
             </div>
 
-            <div className="overflow-x-auto">
+            <p className="px-4 py-2 text-sm text-slate-600 sm:hidden">Deslize a tabela para ver todas as colunas.</p>
+            <div className="overflow-x-auto" role="region" aria-label="Tabela de lançamentos fiscais de exemplo" tabIndex={0}>
               <table className="w-full text-xs text-left text-slate-900">
                 <thead className="bg-slate-50 text-slate-600 uppercase text-xs tracking-wider border-b border-slate-200">
                   <tr>
@@ -1591,6 +1549,55 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
           </div>
         </div>
       )}
+
+      <section aria-labelledby="resumo-cotista-exemplo" className="space-y-3">
+        <h2 id="resumo-cotista-exemplo" className="text-base font-bold text-slate-900">Resumo do produtor de exemplo</h2>
+      {/* Cards de Métricas do Cotista Selecionado */}
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+        <div className="bg-white border border-slate-200/80 p-4 rounded-xl shadow-2xs">
+          <div className="flex justify-between items-center text-xs text-slate-500 mb-1">
+            <span>Quota Societária</span>
+            <span className="font-bold text-emerald-700">{selectedCondomino.percentual}% de Posse</span>
+          </div>
+          <p className="text-base font-bold text-slate-900 truncate">{selectedCondomino.nome}</p>
+          <p className="text-xs text-slate-400 font-mono mt-0.5">CPF de exemplo, inválido: {selectedCondomino.cpf}</p>
+        </div>
+
+        <div className="bg-white border border-slate-200/80 p-4 rounded-xl shadow-2xs">
+          <div className="flex justify-between items-center text-xs text-slate-500 mb-1">
+            <span>Despesas Custeio (Rateada)</span>
+            <TrendingDown className="w-4 h-4 text-rose-600" />
+          </div>
+          <p className="text-lg font-bold text-rose-700 font-mono">
+            R$ {despesaCotista.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
+          </p>
+          <p className="text-xs text-slate-400">Total fazenda: R$ {totalDespesas.toLocaleString('pt-BR')}</p>
+        </div>
+
+        <div className="bg-white border border-slate-200/80 p-4 rounded-xl shadow-2xs">
+          <div className="flex justify-between items-center text-xs text-slate-500 mb-1">
+            <span>Receita Bruta (Rateada)</span>
+            <TrendingUp className="w-4 h-4 text-emerald-700" />
+          </div>
+          <p className="text-lg font-bold text-emerald-700 font-mono">
+            R$ {receitaCotista.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
+          </p>
+          <p className="text-xs text-slate-400">Total fazenda: R$ {totalReceitas.toLocaleString('pt-BR')}</p>
+        </div>
+
+        <div className="bg-white border border-slate-200/80 p-4 rounded-xl shadow-2xs">
+          <div className="flex justify-between items-center text-xs text-slate-500 mb-1">
+            <span>Saldo Líquido Tributável</span>
+            <Calculator className="w-4 h-4 text-slate-600" />
+          </div>
+          <p className="text-lg font-bold text-slate-900 font-mono">
+            R$ {saldoCotista.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
+          </p>
+          <p className="text-xs text-slate-400">Base para IRPF Livro Caixa</p>
+        </div>
+      </div>
+
+      </section>
 
       {/* Modal Gerenciador de Certificado Digital A1 (ICP-Brasil) */}
       {modalCertificadoA1 && (

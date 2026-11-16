@@ -11,8 +11,12 @@ try{
   await page.goto(url);await page.getByRole('button',{name:'Abrir Crédito Rural'}).click();
   const tab=page.getByRole('button',{name:/Simular financiamento/});await tab.waitFor();
   assert.equal(await tab.getAttribute('aria-pressed'),'true');
+  assert.ok(await tab.evaluate(el=>el.getBoundingClientRect().height)>=44);
+  assert.ok(await page.getByRole('button',{name:'Carteira e custeio de exemplo'}).evaluate(el=>el.getBoundingClientRect().height)>=44);
+
   const finalidade=page.getByLabel('Finalidade / Destinação do Recurso');const receita=page.getByLabel('Receita Bruta Agropecuária Anual (R$)');const valor=page.getByLabel('Valor Solicitado de Financiamento (R$)');
   assert.ok(await finalidade.evaluate((el)=>el.compareDocumentPosition(document.getElementById('credito-receita')) & Node.DOCUMENT_POSITION_FOLLOWING));
+  if(width===390) assert.ok(await finalidade.evaluate(el=>el.getBoundingClientRect().top+scrollY)<1300,'formulário deve ficar mais próximo do início');
   assert.equal(await page.getByText('R$ 2.400.000,00',{exact:false}).isVisible(),true);
   await valor.fill('350000');assert.equal(await page.getByText('R$ 350.000,00',{exact:false}).isVisible(),true);
   await page.route('**/api/v1/credito/plano-safra/simular',async route=>{

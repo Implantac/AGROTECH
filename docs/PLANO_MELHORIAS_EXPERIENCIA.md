@@ -26,9 +26,11 @@ Base: avaliação de navegação em desktop e celular, interface local demonstra
 - [ ] Revisar o conteúdo fiscal com especialista e ampliar o inventário de identificadores fictícios para os demais módulos e exemplos.
 - [ ] Rever navegação, perfis simulados e ações rápidas para mostrar apenas caminhos relevantes ao contexto, sem confundir simulação com permissão real.
 
-## Etapa 3 — Mobile, acessibilidade e validação humana (pendente)
+## Etapa 3 — Mobile, acessibilidade e validação humana (parcialmente executada localmente)
 
-- [ ] Reduzir rolagem e hierarquizar resumos nos fluxos móveis; avaliar tabelas e formulário com teclado virtual.
+- [x] Antecipar os lançamentos fiscais e colocar o resumo do produtor após a atividade; organizar ações em duas colunas no celular, com seleção identificada e alvos maiores.
+- [x] Indicar rolagem lateral da tabela fiscal e torná-la focalizável por teclado. Compactar o cabeçalho e orientação de crédito no celular, e ocultar dicas de teclado físico no rodapé móvel.
+- [ ] Continuar reduzindo rolagem nos demais fluxos e avaliar tabelas e formulário com teclado virtual em aparelhos reais.
 - [ ] Padronizar paleta, foco, tipografia, estados e formatos; auditar contraste, zoom de 200%, navegação por teclado e leitor de tela, sem declarar conformidade antecipadamente.
 - [ ] Testar tarefas com produtor, contador e operador, em aparelhos reais, inclusive sob luz externa. Registrar taxa de conclusão, tempo, dúvidas e melhorias.
 - [ ] Verificar separadamente todas as telas e fluxos não cobertos pela inspeção inicial.

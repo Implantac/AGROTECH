@@ -285,7 +285,7 @@ const CreditoDemonstracao: React.FC = () => {
         <strong>Ambiente demonstrativo.</strong> Carteira e pagamentos são exemplos. As simulações usam parâmetros fixos que podem estar desatualizados; não representam aprovação, oferta bancária ou análise de elegibilidade. Consulte a instituição financeira.
       </div>
       {/* Cabeçalho do Módulo - Paleta Verde Floresta */}
-      <div className="bg-gradient-to-r from-[#1D4B38] via-[#285943] to-[#3A6B4F] text-white border border-[#5F8F52]/40 p-6 rounded-2xl shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="bg-gradient-to-r from-[#1D4B38] via-[#285943] to-[#3A6B4F] text-white border border-[#5F8F52]/40 p-4 sm:p-6 rounded-2xl shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-3">
             <div className="p-2.5 bg-white/10 border border-white/20 rounded-xl text-[#EAF4E7]">
@@ -294,10 +294,10 @@ const CreditoDemonstracao: React.FC = () => {
             <div>
               <div className="flex flex-wrap items-center gap-2">
                 <h1 className="text-xl font-black text-white">Crédito Rural, Financiamentos & CNAB 240</h1>
-                <span className="px-2 py-0.5 text-xs font-bold bg-emerald-50 text-[#285943] rounded-full">
+                <span className="hidden sm:inline-flex px-2 py-0.5 text-xs font-bold bg-emerald-50 text-[#285943] rounded-full">
                   Simulação com parâmetros de exemplo
                 </span>
-                <span className="px-2 py-0.5 text-xs font-semibold bg-white/15 text-white border border-white/20 rounded-full">
+                <span className="hidden sm:inline-flex px-2 py-0.5 text-xs font-semibold bg-white/15 text-white border border-white/20 rounded-full">
                   CNAB ilustrativo
                 </span>
               </div>
@@ -309,16 +309,15 @@ const CreditoDemonstracao: React.FC = () => {
         </div>
       </div>
 
-      <div className="rounded-xl border border-emerald-200 bg-white px-4 py-3">
+      {/* Opções de tarefas demonstrativas */}
+      <div>
         <h2 className="text-base font-bold text-emerald-950">Por onde começar?</h2>
-        <p className="mt-1 text-sm text-slate-600">Comece pela simulação ilustrativa ou escolha uma carteira ou remessa de exemplo. Não informe dados reais.</p>
-      </div>
-      {/* Tabs de Navegação */}
+        <p className="mt-1 mb-3 text-sm text-slate-600">Escolha uma atividade de exemplo. Não informe dados reais.</p>
       <div className="flex flex-wrap gap-2 border-b border-slate-200 pb-2">
         <button
           onClick={() => setActiveTab('planoSafra')}
           type="button" aria-pressed={activeTab === 'planoSafra'}
-          className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
+          className={`min-h-[44px] px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
             activeTab === 'planoSafra'
               ? 'bg-[#285943] text-white shadow-md'
               : 'bg-slate-50 text-slate-900 hover:bg-emerald-50 border border-slate-200'
@@ -331,7 +330,7 @@ const CreditoDemonstracao: React.FC = () => {
         <button
           onClick={() => setActiveTab('carteira')}
           type="button" aria-pressed={activeTab === 'carteira'}
-          className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
+          className={`min-h-[44px] px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
             activeTab === 'carteira'
               ? 'bg-[#285943] text-white shadow-md'
               : 'bg-slate-50 text-slate-900 hover:bg-emerald-50 border border-slate-200'
@@ -344,7 +343,7 @@ const CreditoDemonstracao: React.FC = () => {
         <button
           onClick={() => setActiveTab('cnab240')}
           type="button" aria-pressed={activeTab === 'cnab240'}
-          className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
+          className={`min-h-[44px] px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
             activeTab === 'cnab240'
               ? 'bg-[#285943] text-white shadow-md'
               : 'bg-slate-50 text-slate-900 hover:bg-emerald-50 border border-slate-200'
@@ -354,7 +353,7 @@ const CreditoDemonstracao: React.FC = () => {
           Prévia de remessa CNAB 240
         </button>
 
-
+      </div>
       </div>
 
       {/* Aba 1: Carteira e Métricas */}

@@ -27,6 +27,19 @@ try {
     assert.equal(await menu.getAttribute('aria-pressed'),'true');
     assert.equal(await fiscal.getByRole('heading',{name:'O que você deseja explorar?'}).isVisible(),true);
     assert.equal(await fiscal.getByText('Demonstrativo de Lançamentos Fiscais da Safra').isVisible(),true);
+    const lancamento=fiscal.getByRole('button',{name:'Novo Lançamento LCDPR'});
+    const resumo=fiscal.getByRole('heading',{name:'Resumo do produtor de exemplo'});
+    assert.ok(await lancamento.evaluate(el => Boolean(el.compareDocumentPosition(document.getElementById('resumo-cotista-exemplo')) & Node.DOCUMENT_POSITION_FOLLOWING)),'ações devem vir antes do resumo');
+    const carlos=fiscal.getByRole('button',{name:'Carlos (40%)'}), mariana=fiscal.getByRole('button',{name:'Mariana (30%)'});
+    assert.equal(await carlos.getAttribute('aria-pressed'),'true');await mariana.click();
+    assert.equal(await mariana.getAttribute('aria-pressed'),'true');
+    assert.ok(await resumo.isVisible());
+    const tabela=fiscal.getByRole('region',{name:'Tabela de lançamentos fiscais de exemplo'});
+    await tabela.focus();assert.equal(await tabela.evaluate(el => document.activeElement===el),true);
+    if(width<640){assert.equal(await fiscal.getByText('Deslize a tabela para ver todas as colunas.').isVisible(),true);
+      if(width===390) assert.ok(await lancamento.evaluate(el=>el.getBoundingClientRect().top+scrollY)<1500,'ação fiscal deve ficar mais próxima do início');
+    }
+
     await fiscal.getByRole('button',{name:/Auditor de Todos os Regimes/}).click();
     assert.equal(await fiscal.getByText('Cenário ilustrativo com menor carga no modelo').isVisible(),true);
     assert.equal(await fiscal.getByText('Regime Vencedor em Economia Fiscal').count(),0);
