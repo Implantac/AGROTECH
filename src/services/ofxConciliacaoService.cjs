@@ -71,6 +71,8 @@ function parseOfxContent(ofxString) {
     throw new Error('Conteúdo OFX inválido ou vazio');
   }
 
+  if (Buffer.byteLength(ofxString, 'utf8') > 256 * 1024) throw new Error('Conteúdo OFX excede o limite de 256 KiB.');
+
   // Identificação do banco
   let bancoCodigo = '';
   let bancoNome = 'Banco não identificado';
@@ -95,6 +97,7 @@ function parseOfxContent(ofxString) {
   const idsEncontrados = new Set();
   const aberturas = (ofxString.match(/<STMTTRN>/gi) || []).length;
   const fechamentos = (ofxString.match(/<\/STMTTRN>/gi) || []).length;
+  if (aberturas > 1000) throw new Error('Extrato excede o limite de 1000 transações.');
   if (aberturas !== fechamentos) throw new Error('Bloco de transação OFX incompleto.');
   const stmtTrnRegex = /<STMTTRN>([\s\S]*?)<\/STMTTRN>/gi;
   let match;
@@ -188,6 +191,7 @@ function gerarLancamentosLcdprQ100(transacoesConciliadas, matriculaImovel, cnpjC
   if (!Array.isArray(transacoesConciliadas) || transacoesConciliadas.length === 0) {
     throw new Error('Informe uma lista não vazia de transações.');
   }
+  if (transacoesConciliadas.length > 1000) throw new Error('Lista excede o limite de 1000 transações.');
   if (typeof matriculaImovel !== 'string' || !matriculaImovel.trim()) throw new Error('Informe o código do imóvel.');
   if (typeof cnpjCpfTitular !== 'string' || !/^(?:\d{11}|\d{14})$/.test(cnpjCpfTitular.replaceAll('.', '').replaceAll('/', '').replaceAll('-', ''))) {
     throw new Error('Informe CPF ou CNPJ com 11 ou 14 dígitos.');

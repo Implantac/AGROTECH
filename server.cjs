@@ -2011,11 +2011,17 @@ const server = http.createServer((req, res) => {
   if (pathname === '/api/v1/financeiro/ofx/importar' && req.method === 'POST') {
     parseRequestBody(body => {
       res.setHeader('Content-Type', 'application/json');
+      res.setHeader('Cache-Control', 'no-store');
       try {
         const conteudoOfx = body.conteudoOfx || body.rawOfx || body.arquivo;
         if (!conteudoOfx) {
           res.statusCode = 400;
           res.end(JSON.stringify({ sucesso: false, erro: 'Campo conteudoOfx é obrigatório.' }));
+          return;
+        }
+        if (typeof conteudoOfx === 'string' && Buffer.byteLength(conteudoOfx, 'utf8') > 256 * 1024) {
+          res.statusCode = 413;
+          res.end(JSON.stringify({ sucesso: false, erro: 'Conteúdo OFX excede o limite de 256 KiB.' }));
           return;
         }
         const resultadoOfx = parseOfxContent(conteudoOfx);
@@ -2032,6 +2038,7 @@ const server = http.createServer((req, res) => {
   if (pathname === '/api/v1/financeiro/ofx/conciliar' && req.method === 'POST') {
     parseRequestBody(body => {
       res.setHeader('Content-Type', 'application/json');
+      res.setHeader('Cache-Control', 'no-store');
       try {
         const transacoes = body.transacoes;
         const matriculaImovel = body.matriculaImovel;
