@@ -16,9 +16,9 @@ export function FiscalConsultaExperimental({ sessao }: { sessao: SessaoFiscalPre
   const tenantId = sessao?.tenantId;
   const accessToken = sessao?.accessToken;
   useEffect(() => {
-    request.current?.abort();
+    request.current?.abort(); request.current = null;
     setResultado(null); setErro(''); setCarregando(false);
-    return () => request.current?.abort();
+    return () => { request.current?.abort(); request.current = null; };
   }, [tenantId, accessToken]);
   const visivel = resultado && resultado.tenantId === tenantId && resultado.token === accessToken ? resultado : null;
 
@@ -28,6 +28,8 @@ export function FiscalConsultaExperimental({ sessao }: { sessao: SessaoFiscalPre
     }
     request.current?.abort();
     const controller = new AbortController(); request.current = controller;
+    let expirou = false;
+    const timer = setTimeout(() => { expirou = true; controller.abort(); }, 10000);
     setResultado(null); setErro(''); setCarregando(true);
     try {
       const query = new URLSearchParams({ tenant_id: tenantId });
@@ -57,9 +59,15 @@ export function FiscalConsultaExperimental({ sessao }: { sessao: SessaoFiscalPre
       } else if (payload.proximoCursor !== undefined) throw new Error('invalid');
       if (!controller.signal.aborted) setResultado({token:accessToken,tenantId,linhas:payload.lancamentos as Lancamento[],haMais:payload.haMais,proximoCursor});
     } catch {
-      if (!controller.signal.aborted) setErro('Não foi possível consultar os lançamentos. Confira sua sessão e tente novamente.');
+      if (request.current === controller && (!controller.signal.aborted || expirou)) {
+        setErro(expirou ? 'A consulta demorou mais que o esperado. Tente novamente.' : 'Não foi possível consultar os lançamentos. Confira sua sessão e tente novamente.');
+      }
     } finally {
-      if (!controller.signal.aborted) setCarregando(false);
+      clearTimeout(timer);
+      if (request.current === controller) {
+        request.current = null;
+        setCarregando(false);
+      }
     }
   }
   return <section aria-labelledby="fiscal-preview-title" className="rounded-xl border border-blue-200 bg-blue-50 p-4 space-y-3">
