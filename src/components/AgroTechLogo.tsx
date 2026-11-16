@@ -62,13 +62,13 @@ export const AgroTechLogo: React.FC<AgroTechLogoProps> = ({
   }
 
   return (
-    <div className={`inline-flex items-center gap-2.5 sm:gap-3 group select-none ${className}`}>
+    <div className={`inline-flex items-center ${size === 'sm' ? 'gap-2' : 'gap-2.5 sm:gap-3'} group select-none min-w-0 ${className}`}>
       <AgroTechIcon size={iconSizes[size]} />
 
       <div className="flex flex-col leading-none">
         <div className="flex items-center gap-1.5">
           <span
-            className={`font-['Outfit',sans-serif] tracking-[-0.03em] font-extrabold text-base min-[380px]:text-[18px] sm:text-[21px] transition-colors ${
+            className={`font-['Outfit',sans-serif] tracking-[-0.03em] font-extrabold whitespace-nowrap ${size === 'sm' ? 'text-[17px]' : 'text-base min-[380px]:text-[18px] sm:text-[21px]'} transition-colors ${
               isDark ? 'text-white' : 'text-[#1B4332]'
             }`}
           >
@@ -93,7 +93,7 @@ export const AgroTechLogo: React.FC<AgroTechLogoProps> = ({
 
         {variant === 'full' && (
           <span
-            className={`text-xs tracking-wide font-semibold mt-0.5 uppercase transition-colors ${
+            className={`${size === 'sm' ? 'text-[9.5px] tracking-normal whitespace-nowrap' : 'text-xs tracking-wide'} font-semibold mt-1 uppercase transition-colors ${
               isDark ? 'text-[#8DA697]' : 'text-[#52796F]'
             }`}
           >

@@ -34,6 +34,7 @@ import {
   Bell,
   MapPin,
   ChevronDown,
+  MoreHorizontal,
   Wifi,
   Globe,
   LogOut,
@@ -368,6 +369,19 @@ export const App: React.FC = () => {
   const [selectedTalhao, setSelectedTalhao] = useState<TalhaoData | null>(null);
   const [isQuickAccessOpen, setIsQuickAccessOpen] = useState<boolean>(false);
   const [isNotificationOpen, setIsNotificationOpen] = useState<boolean>(false);
+  const topActionsRef = useRef<HTMLDetailsElement>(null);
+  useEffect(() => {
+    const closeOutside = (event: PointerEvent) => { if (topActionsRef.current && !topActionsRef.current.contains(event.target as Node)) topActionsRef.current.open = false; };
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape' && topActionsRef.current?.open) {
+        topActionsRef.current.open = false;
+        topActionsRef.current.querySelector<HTMLElement>('summary')?.focus();
+      }
+    };
+    document.addEventListener('pointerdown', closeOutside);
+    document.addEventListener('keydown', closeOnEscape);
+    return () => { document.removeEventListener('pointerdown', closeOutside); document.removeEventListener('keydown', closeOnEscape); };
+  }, []);
   const [selectedFarm, setSelectedFarm] = useState<string>(() => {
     try {
       if (typeof window !== 'undefined' && window.localStorage) {
@@ -813,7 +827,7 @@ export const App: React.FC = () => {
         }`}
       >
         {/* Brand Header */}
-        <div className="h-14 px-4 flex items-center justify-between border-b border-[#40594a]">
+        <div data-testid="sidebar-brand" className="h-[72px] px-3 flex items-center justify-between gap-1 border-b border-[#40594a] shrink-0">
           {(!isSidebarCollapsed || isMobileNavOpen) ? (
             <AgroTechLogo variant="full" theme="dark" size="sm" showBadge={true} />
           ) : (
@@ -1477,7 +1491,7 @@ export const App: React.FC = () => {
       {/* 2. ÁREA DE TRABALHO PRINCIPAL */}
       <div className="flex-1 flex flex-col min-w-0 min-h-screen">
         {/* Top Navbar Corporativo (56px) */}
-        <header className="h-14 agro-grad-deep-2 border-b border-emerald-900/40 px-3 sm:px-6 flex items-center justify-between shrink-0 shadow-md shadow-emerald-950/20 sticky top-0 z-20 print:bg-white print:shadow-none print:text-slate-900">
+        <header aria-label="Barra superior" className="h-[72px] agro-grad-deep-2 border-b border-emerald-900/40 px-3 sm:px-4 flex items-center gap-2 lg:gap-3 shrink-0 shadow-md shadow-emerald-950/20 sticky top-0 z-20 print:bg-white print:shadow-none print:text-slate-900">
           {/* Botão de menu mobile (drawer de módulos) */}
           <button
             type="button"
@@ -1493,14 +1507,14 @@ export const App: React.FC = () => {
           </button>
 
           {/* Breadcrumb Executivo */}
-          <div className="flex items-center gap-2 text-xs shrink min-w-0">
+          <div className="flex items-center gap-2 text-xs flex-1 min-w-0">
             <span className="font-bold text-white truncate max-w-[100px] sm:max-w-[180px] shrink">
               {selectedFarm.split('(')[0].trim()}
             </span>
             <ChevronRight className="hidden sm:block w-3.5 h-3.5 text-emerald-200/70 shrink-0" />
             <span className="hidden sm:block text-emerald-100/85 font-medium shrink min-w-0 truncate">
               {domainChooser ? 'Escolher módulo' : activeTab === 'BI'
-                ? 'Painel Executivo Safra 2026/27'
+                ? 'Painel Executivo'
                 : activeTab === 'SIG'
                 ? 'Geointeligência'
                 : activeTab === 'COPILOT'
@@ -1519,106 +1533,62 @@ export const App: React.FC = () => {
             )}
           </div>
 
-          {/* Centro: Barra de Comando Ctrl+K */}
+          {/* Busca e ações essenciais ficam visíveis; opções secundárias ficam no menu. */}
           <button
+            type="button"
             onClick={() => setIsQuickAccessOpen(true)}
-            className="hidden md:flex items-center gap-2.5 px-3 py-1.5 bg-[#f6f7f3] hover:bg-[#EFF3EB] text-[#415446] rounded-xl border border-[#E2E8DF] text-xs font-medium shadow-2xs transition-all cursor-pointer flex-1 basis-44 min-w-[140px] max-w-80"
-            title="Pressione Ctrl + K para abrir o Command Palette"
+            aria-label="Buscar módulos"
+            className="flex items-center justify-center xl:justify-start gap-2 min-h-[44px] min-w-[44px] xl:w-52 xl:max-w-52 px-3 bg-[#f6f7f3] hover:bg-[#EFF3EB] text-[#415446] rounded-xl border border-[#E2E8DF] text-xs font-medium transition-colors shrink-0"
+            title="Buscar módulos (Ctrl+K)"
           >
-            <Search className="w-3.5 h-3.5 text-[#a3b9a9] shrink-0" />
-            <span className="truncate">Buscar módulo, talhão ou comando...</span>
-            <kbd className="ml-auto px-1.5 py-0.5 text-xs font-mono bg-white text-[#415446] rounded border border-[#E2E8DF] shrink-0">
-              Ctrl K
-            </kbd>
+            <Search className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <span className="hidden xl:inline whitespace-nowrap">Buscar módulos</span>
+            <kbd className="hidden 2xl:inline ml-auto px-1.5 py-0.5 text-xs font-mono bg-white rounded border border-[#E2E8DF]">Ctrl K</kbd>
           </button>
 
-          {/* Ações Rápidas: Cotações, Dossiê, Alertas, Novo Lançamento */}
-          <div className="flex items-center gap-2 sm:gap-3 shrink min-w-0 overflow-x-auto no-scrollbar">
-            {/* Cotação B3/CBOT (também ao vivo na barra de ticker; só em telas largas) */}
-            <div className="hidden min-[1850px]:flex items-center gap-2 text-xs font-mono bg-[#f6f7f3] px-2.5 py-1 rounded-xl border border-[#E2E8DF] text-[#122117]">
-              <span className="text-xs font-sans font-medium text-[#415446]">Soja B3:</span>
-              <span className="font-bold text-[#122117]">R$ 130,00</span>
-              <span className="text-[#355c4b] font-bold text-xs">▲ +1.2%</span>
-              <span className="text-[#CBD5C5]">|</span>
-              <span className="text-xs font-sans font-medium text-[#415446]">Dólar:</span>
-              <span className="font-bold text-[#122117]">R$ 5,42</span>
-            </div>
-
-            {/* Monitor Psicrométrico Delta T ASABE S572 (também na barra de ticker) */}
-            <button
-              onClick={() => setIsDeltaTModalOpen(true)}
-              className="hidden min-[1850px]:flex items-center gap-1.5 px-2.5 py-1.5 bg-[#EBF7EE] hover:bg-[#DCF2E2] text-[#114B2B] rounded-xl border border-[#B7E4C4] text-xs font-mono font-bold shadow-2xs transition-all cursor-pointer"
-              title="Abrir demonstração de Delta T"
-            >
-              <Droplet className="w-3.5 h-3.5 text-[#355c4b]" />
-              <span>ΔT exemplo</span>
-              <span className="text-xs px-1.5 py-0.2 rounded bg-[#C3E8CC] text-[#114B2B] font-sans font-extrabold uppercase">
-                Exemplo
-              </span>
-            </button>
-
-            {/* Status Sincronização PWA Offline Outbox */}
-            <button
-              onClick={() => setIsOfflineSyncModalOpen(true)}
-              className="hidden xl:flex items-center gap-1.5 px-2.5 py-1.5 bg-[#f6f7f3] hover:bg-[#EFF3EB] text-[#415446] rounded-xl border border-[#E2E8DF] text-xs font-medium shadow-2xs transition-all cursor-pointer"
-              title="Central de Sincronização Offline-First PWA (Outbox & Fila)"
-            >
-              <span className="w-2 h-2 rounded-full bg-[#426d58] animate-pulse"></span>
-              <span className="font-mono text-xs">Sincronização</span>
-            </button>
-
-            {/* Dossiê Bancário Executivo (também na barra de ticker) */}
-            <button
-              onClick={() => setIsDossieBancarioOpen(true)}
-              className="hidden xl:flex items-center gap-1.5 px-3 py-1.5 bg-[#f6f7f3] hover:bg-[#EFF3EB] text-[#415446] rounded-xl border border-[#E2E8DF] text-xs font-semibold shadow-2xs transition-all cursor-pointer"
-              title="Dossiê Executivo de Crédito Rural (Plano Safra / Bancos)"
-            >
-              <FileCheck className="w-3.5 h-3.5 text-[#355c4b]" />
-              <span className="hidden lg:inline">Dossiê Bancário</span>
-            </button>
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <details ref={topActionsRef} className="relative">
+              <summary aria-label="Mais ações" className="list-none flex items-center justify-center gap-1.5 min-h-[44px] min-w-[44px] px-3 rounded-xl border border-[#E2E8DF] bg-[#f6f7f3] text-[#415446] hover:bg-[#EFF3EB] text-xs font-semibold cursor-pointer [&::-webkit-details-marker]:hidden">
+                <MoreHorizontal className="w-4 h-4" aria-hidden="true" /><span className="hidden 2xl:inline whitespace-nowrap">Mais ações</span>
+              </summary>
+              <div className="absolute right-0 top-full mt-2 w-56 p-1.5 rounded-xl border border-slate-200 bg-white text-slate-800 shadow-xl z-50">
+                <button type="button" onClick={() => { if (topActionsRef.current) topActionsRef.current.open = false; setIsOfflineSyncModalOpen(true); }} className="w-full min-h-[44px] rounded-lg px-3 text-left text-sm font-medium hover:bg-slate-100">Sincronização</button>
+                <button type="button" onClick={() => { if (topActionsRef.current) topActionsRef.current.open = false; setIsDossieBancarioOpen(true); }} className="w-full min-h-[44px] rounded-lg px-3 text-left text-sm font-medium hover:bg-slate-100">Dossiê bancário</button>
+                <button type="button" onClick={() => { if (topActionsRef.current) topActionsRef.current.open = false; setIsDeltaTModalOpen(true); }} className="w-full min-h-[44px] rounded-lg px-3 text-left text-sm font-medium hover:bg-slate-100">Delta T — exemplo</button>
+                {isSuperAdminUser && <button type="button" onClick={() => { if (topActionsRef.current) topActionsRef.current.open = false; setIsSuperadminModalOpen(true); }} className="w-full min-h-[44px] rounded-lg px-3 text-left text-sm font-medium hover:bg-slate-100">Matriz de perfis demonstrativa</button>}
+              </div>
+            </details>
 
             {/* Manual de Uso e Implantação Telemática CAN Bus */}
             <button
               onClick={() => setIsManualModalOpen(true)}
               aria-label="Abrir manual e guias"
-              className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 bg-[#EBF7EE] hover:bg-[#DCF2E2] text-[#114B2B] rounded-xl border border-[#B7E4C4] text-xs font-bold shadow-2xs transition-all cursor-pointer"
+              className="flex items-center justify-center gap-1.5 min-h-[44px] min-w-[44px] px-3 bg-[#EBF7EE] hover:bg-[#DCF2E2] text-[#114B2B] rounded-xl border border-[#B7E4C4] text-xs font-bold shadow-2xs transition-all cursor-pointer"
               title="Manual Completo de Uso, Implantação e Instalação Telemática CAN Bus"
             >
               <BookOpen className="w-3.5 h-3.5 text-[#355c4b] shrink-0" />
-              <span className="hidden sm:inline whitespace-nowrap">Manual & Guias</span>
-              <span className="text-xs px-1.5 py-0.2 rounded bg-[#426d58] text-white font-mono hidden md:inline">v2.6</span>
+              <span className="hidden min-[1450px]:inline whitespace-nowrap">Manual & Guias</span>
             </button>
 
             {/* Central de Notificações */}
             <button
               onClick={() => setIsNotificationOpen(true)}
               aria-label="Abrir notificações de exemplo"
-              className="relative p-2 bg-[#f6f7f3] hover:bg-[#EFF3EB] text-[#415446] hover:text-[#122117] rounded-xl border border-[#E2E8DF] text-xs transition-all cursor-pointer shadow-2xs"
+              className="relative min-w-[44px] min-h-[44px] flex items-center justify-center p-2 bg-[#f6f7f3] hover:bg-[#EFF3EB] text-[#415446] hover:text-[#122117] rounded-xl border border-[#E2E8DF] text-xs transition-all cursor-pointer shadow-2xs"
               title="Central de Alertas e Notificações"
             >
               <Bell className="w-4 h-4" />
             </button>
 
-            {/* Painel de Governança RBAC Exclusivo Superadmin */}
-            {isSuperAdminUser && (
-              <button
-                onClick={() => setIsSuperadminModalOpen(true)}
-                className="flex items-center gap-1.5 px-3 py-1.5 bg-[#426d58] hover:bg-[#165A34] text-white font-bold rounded-xl text-xs shadow-2xs transition-all cursor-pointer border border-[#355c4b]"
-                title="Governança RBAC: Gestão de Perfis & Liberação de Recursos"
-              >
-                <KeyRound className="w-3.5 h-3.5 text-[#A7F3D0]" />
-                <span className="hidden xl:inline">Perfis &amp; Matriz RBAC</span>
-              </button>
-            )}
-
             {/* Botão Novo Lançamento */}
             <button
               onClick={() => setIsQuickEntryOpen(true)}
-              className="flex items-center gap-1.5 px-3.5 py-1.5 bg-[#426d58] hover:bg-[#165A34] text-white font-bold rounded-xl text-xs shadow-xs transition-all cursor-pointer"
+              aria-label="Novo lançamento"
+              className="flex items-center justify-center min-w-[44px] min-h-[44px] gap-1.5 px-3 py-1.5 bg-[#426d58] hover:bg-[#165A34] text-white font-bold rounded-xl text-xs shadow-xs transition-all cursor-pointer"
               title="Novo Lançamento Operacional (Tecla N)"
             >
               <Plus className="w-4 h-4 stroke-[3]" />
-              <span className="hidden sm:inline">Novo Lançamento</span>
+              <span className="hidden min-[1450px]:inline whitespace-nowrap">Novo lançamento</span>
             </button>
           </div>
         </header>
