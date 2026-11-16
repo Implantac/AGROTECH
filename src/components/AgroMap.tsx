@@ -131,7 +131,7 @@ export const AgroMap: React.FC<AgroMapProps> = ({ onSelectTalhao, selectedTalhao
       features: talhoesList.map((t) => ({
         type: 'Feature',
         properties: { codigo: t.codigo, nome: t.nome, demonstracao: true },
-        geometry: { type: 'Polygon', coordinates: [t.coordenadas.map(([lat, lng]) => [lng, lat])] },
+        geometry: { type: 'Polygon', coordinates: [[...t.coordenadas, t.coordenadas[0]].map(([lat, lng]) => [lng, lat])] },
       })),
     };
     const blob = new Blob([JSON.stringify(geojson, null, 2)], { type: 'application/geo+json' });
@@ -294,13 +294,15 @@ export const AgroMap: React.FC<AgroMapProps> = ({ onSelectTalhao, selectedTalhao
       const ndreVal = (talhao.ndviMedio * 0.58).toFixed(2);
       const ndwiVal = (talhao.ndviMedio * 0.42 - 0.05).toFixed(2);
 
-      polygon.bindTooltip(
-        `<b>${talhao.codigo} - ${talhao.nome}</b><br/>
-         Área: ${talhao.areaHa} ha • Cultura: ${talhao.cultura}<br/>
-         NDVI: <b>${talhao.ndviMedio.toFixed(2)}</b> • NDRE: <b>${ndreVal}</b> • NDWI: <b>${ndwiVal}</b><br/>
-         Indicadores ilustrativos; não são medições de satélite.`,
-        { permanent: false, direction: 'center', className: 'agro-tooltip' }
-      );
+      // Leaflet interpreta strings como HTML; dados importados devem ser inseridos como texto.
+      const tooltip = document.createElement('div');
+      const title = document.createElement('strong');
+      title.textContent = `${talhao.codigo} - ${talhao.nome}`;
+      tooltip.append(title, document.createElement('br'));
+      tooltip.append(document.createTextNode(`Área: ${talhao.areaHa} ha • Cultura: ${talhao.cultura}`), document.createElement('br'));
+      tooltip.append(document.createTextNode(`NDVI: ${talhao.ndviMedio.toFixed(2)} • NDRE: ${ndreVal} • NDWI: ${ndwiVal}`), document.createElement('br'));
+      tooltip.append(document.createTextNode('Indicadores ilustrativos; não são medições de satélite.'));
+      polygon.bindTooltip(tooltip, { permanent: false, direction: 'center', className: 'agro-tooltip' });
 
       polygon.on('click', () => {
         onSelectTalhao(talhao);
@@ -349,30 +351,37 @@ export const AgroMap: React.FC<AgroMapProps> = ({ onSelectTalhao, selectedTalhao
   const parseGeoJSON = (content: string, filename: string) => {
     try {
       const parsed = JSON.parse(content);
-      const features = parsed.type === 'FeatureCollection' ? parsed.features : [parsed];
+      const features = parsed?.type === 'FeatureCollection' ? parsed.features : [parsed];
+      if (!Array.isArray(features) || features.length > 200) throw new Error('Coleção inválida ou com mais de 200 elementos.');
       const novosTalhoes: TalhaoData[] = [];
 
       features.forEach((feat: any, idx: number) => {
         let coordsRaw: any = null;
-        if (feat.geometry?.type === 'Polygon') {
+        if (feat?.geometry?.type === 'Polygon' && Array.isArray(feat.geometry.coordinates) && feat.geometry.coordinates.length === 1) {
           coordsRaw = feat.geometry.coordinates[0];
-        } else if (feat.geometry?.type === 'MultiPolygon') {
+        } else if (feat?.geometry?.type === 'MultiPolygon' && Array.isArray(feat.geometry.coordinates) && feat.geometry.coordinates.length === 1 && Array.isArray(feat.geometry.coordinates[0]) && feat.geometry.coordinates[0].length === 1) {
           coordsRaw = feat.geometry.coordinates[0][0];
         }
 
-        if (coordsRaw && Array.isArray(coordsRaw)) {
-          // Converte [lng, lat] para [lat, lng] compatível com Leaflet
-          const leafletCoords: [number, number][] = coordsRaw.map((pt: any) => [Number(pt[1]), Number(pt[0])]);
-          const props = feat.properties || {};
+        if (!Array.isArray(coordsRaw) || coordsRaw.length < 4 || coordsRaw.length > 10000 || !coordsRaw.every((pt: any) => Array.isArray(pt) && typeof pt[0] === 'number' && typeof pt[1] === 'number' && Number.isFinite(pt[0]) && Number.isFinite(pt[1]) && Math.abs(pt[0]) <= 180 && Math.abs(pt[1]) <= 90) || coordsRaw[0][0] !== coordsRaw[coordsRaw.length - 1][0] || coordsRaw[0][1] !== coordsRaw[coordsRaw.length - 1][1]) {
+          throw new Error(`Geometria ${idx + 1} inválida ou não suportada. Use polígonos fechados simples, sem buracos.`);
+        }
+        {
+          // Converte [longitude, latitude] para [latitude, longitude] no Leaflet.
+          const leafletCoords: [number, number][] = coordsRaw.map((pt: number[]) => [pt[1], pt[0]]);
+          const props = feat.properties && typeof feat.properties === 'object' ? feat.properties : {};
+          const texto = (value: unknown, fallback: string) => typeof value === 'string' && value.trim() ? value.slice(0, 160) : fallback;
+          const area = Number(props.areaHa ?? props.area);
+          if ((props.areaHa != null || props.area != null) && (!Number.isFinite(area) || area < 0)) throw new Error(`Área inválida no polígono ${idx + 1}.`);
 
           novosTalhoes.push({
             id: `imported-${Date.now()}-${idx}`,
-            codigo: props.codigo || `IMP-${talhoesList.length + idx + 1}`,
-            nome: props.nome || `${filename.replace(/\.[^/.]+$/, '')} (Gleba ${idx + 1})`,
-            areaHa: Number(props.areaHa || props.area || 185.4),
-            cultura: props.cultura || 'Soja Grão',
-            variedade: props.variedade || 'TMG 2381 IPRO',
-            dataPlantio: props.dataPlantio || '15/10/2026',
+            codigo: texto(props.codigo, `IMP-${talhoesList.length + idx + 1}`),
+            nome: texto(props.nome, `${filename.replace(/\.[^/.]+$/, '').slice(0, 100)} (Gleba ${idx + 1})`),
+            areaHa: Number.isFinite(area) ? area : 185.4,
+            cultura: texto(props.cultura, 'Soja Grão'),
+            variedade: texto(props.variedade, 'TMG 2381 IPRO'),
+            dataPlantio: texto(props.dataPlantio, '15/10/2026'),
             status: 'PLANTADO',
             coordenadas: leafletCoords,
             custoTotalABC: 145000.0,
@@ -406,7 +415,9 @@ export const AgroMap: React.FC<AgroMapProps> = ({ onSelectTalhao, selectedTalhao
     try {
       const parser = new DOMParser();
       const xmlDoc = parser.parseFromString(content, 'text/xml');
+      if (xmlDoc.querySelector('parsererror')) throw new Error('KML inválido.');
       const placemarks = xmlDoc.getElementsByTagName('Placemark');
+      if (placemarks.length > 200) throw new Error('Arquivo com mais de 200 elementos.');
       const novosTalhoes: TalhaoData[] = [];
 
       for (let i = 0; i < placemarks.length; i++) {
@@ -418,6 +429,7 @@ export const AgroMap: React.FC<AgroMapProps> = ({ onSelectTalhao, selectedTalhao
         if (coordNode && coordNode.textContent) {
           const coordText = coordNode.textContent.trim();
           const points = coordText.split(/\s+/);
+          if (points.length > 10000) throw new Error('Polígono com mais de 10.000 pontos.');
           const leafletCoords: [number, number][] = [];
 
           points.forEach((p) => {
@@ -425,7 +437,7 @@ export const AgroMap: React.FC<AgroMapProps> = ({ onSelectTalhao, selectedTalhao
             if (parts.length >= 2) {
               const lng = parseFloat(parts[0]);
               const lat = parseFloat(parts[1]);
-              if (!isNaN(lat) && !isNaN(lng)) {
+              if (Number.isFinite(lat) && Number.isFinite(lng) && Math.abs(lat) <= 90 && Math.abs(lng) <= 180) {
                 leafletCoords.push([lat, lng]);
               }
             }
@@ -469,6 +481,7 @@ export const AgroMap: React.FC<AgroMapProps> = ({ onSelectTalhao, selectedTalhao
 
   const handleFileUpload = (file: File) => {
     const filename = file.name;
+    if (file.size > 2 * 1024 * 1024) { setImportFeedback('Arquivo muito grande. Limite demonstrativo: 2 MB.'); return; }
     const reader = new FileReader();
 
     reader.onload = (e) => {
@@ -489,6 +502,7 @@ export const AgroMap: React.FC<AgroMapProps> = ({ onSelectTalhao, selectedTalhao
       }
     };
 
+    reader.onerror = () => setImportFeedback('Não foi possível ler o arquivo.');
     reader.readAsText(file);
   };
 
@@ -701,6 +715,7 @@ export const AgroMap: React.FC<AgroMapProps> = ({ onSelectTalhao, selectedTalhao
                   setImportModalOpen(false);
                   setImportFeedback(null);
                 }}
+                aria-label="Fechar importação"
                 className="text-slate-400 hover:text-slate-700 p-1 rounded-xl cursor-pointer"
               >
                 <X className="w-5 h-5" />
@@ -708,7 +723,7 @@ export const AgroMap: React.FC<AgroMapProps> = ({ onSelectTalhao, selectedTalhao
             </div>
 
             <p className="text-xs text-slate-500 mb-4">
-              Arraste ou selecione arquivos <strong>GeoJSON (.geojson, .json)</strong> ou <strong>KML (.kml)</strong> do CAR da fazenda ou do piloto automático do trator.
+              Para experimentar, selecione um arquivo de até 2 MB. A importação é temporária e não foi homologada para dados reais; indicadores não são calculados a partir do arquivo. GeoJSON aceita somente polígonos simples fechados, sem buracos. KML tem suporte parcial e pode omitir geometrias.
             </p>
 
             <input
@@ -724,6 +739,9 @@ export const AgroMap: React.FC<AgroMapProps> = ({ onSelectTalhao, selectedTalhao
 
             {/* Zona de Drop Interativa */}
             <div
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileInputRef.current?.click(); } }}
               onDragOver={(e) => {
                 e.preventDefault();
                 setIsDragging(true);
@@ -756,7 +774,7 @@ export const AgroMap: React.FC<AgroMapProps> = ({ onSelectTalhao, selectedTalhao
 
             {/* Feedback da Importação */}
             {importFeedback && (
-              <div className={`p-3 rounded-xl mb-4 text-xs flex items-center gap-2 ${
+              <div role="status" className={`p-3 rounded-xl mb-4 text-xs flex items-center gap-2 ${
                 importFeedback.startsWith('Sucesso')
                   ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
                   : 'bg-rose-50 text-rose-800 border border-rose-200'

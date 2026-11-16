@@ -172,6 +172,9 @@ jobs:
       - name: Testar rotulagem demonstrativa e exportacao do mapa
         run: node scripts/test_mapa_demo_ui.mjs
 
+      - name: Testar validacao e seguranca da importacao no mapa
+        run: node scripts/test_mapa_importacao_ui.mjs
+
       - name: Testar estado vazio de OEE
         run: node scripts/test_oee_vazio_ui.mjs
 
