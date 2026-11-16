@@ -47,7 +47,7 @@ const { TEST_PASSWORD } = require('./seed_test_db.cjs');
     const sidebar = page.locator('#menu-modulos');
     assert.equal(await sidebar.getByText('Central Executiva').isVisible(), true);
     assert.equal(await sidebar.getByTitle('Expandir menu lateral').isVisible(), false);
-    const farm = sidebar.locator('button[aria-controls="menu-propriedades"], button').filter({hasText: 'PostGIS'}).first();
+    const farm = sidebar.getByRole('button', {name: 'Selecionar propriedade de exemplo'});
     assert.equal(await farm.getAttribute('aria-expanded'), 'false');
     await farm.click();
     assert.equal(await opened.getAttribute('aria-expanded'), 'true');

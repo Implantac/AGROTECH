@@ -17,11 +17,13 @@ Base: avaliação de navegação em desktop e celular, interface local demonstra
 
 - [x] Abrir o Crédito na simulação ilustrativa, ordenar finalidade antes de valores e apresentar os valores formatados em reais sem mudar o contrato da API. O prazo é fixado pelo modelo; seleção de prazo pelo usuário permanece pendente.
 - [x] Explicar a leitura dos indicadores de telemetria e os componentes do OEE; não apresentar horário ou conexão real inexistentes. Melhorar a leitura dos nomes dos equipamentos e os alvos de pausa.
+- [x] Substituir CPFs dos condôminos e identificadores de emitente/destinatário dos exemplos fiscais por sequências deliberadamente inválidas; rotular essa limitação nas prévias. Isso não é um inventário completo de dados fictícios em todos os módulos.
+- [x] Identificar a propriedade e o seletor de perfis como exemplos; retirar indicação de PostGIS no painel que poderia parecer confirmação de conexão.
 - [x] Testar as jornadas de Crédito, Telemetria e OEE em 320, 390 e 1440 px; o serviço de crédito foi simulado, não validado remotamente.
 - [ ] Fazer inventário de termos técnicos e avisos por tela nas três frentes; revisar nomenclatura com produtor e contador.
 - [ ] Simplificar a jornada do Crédito: finalidade, valor e prazo, resultado com premissas e próximo passo; padronizar valores em pt-BR e validar erros do serviço.
 - [ ] Reorganizar Telemetria/OEE em estados sem conexão, exemplo e conexão validada; explicar métricas e última atualização somente quando dados reais existirem.
-- [ ] Revisar o conteúdo fiscal com especialista e substituir identificadores que aparentem ser dados pessoais reais por exemplos claramente fictícios.
+- [ ] Revisar o conteúdo fiscal com especialista e ampliar o inventário de identificadores fictícios para os demais módulos e exemplos.
 - [ ] Rever navegação, perfis simulados e ações rápidas para mostrar apenas caminhos relevantes ao contexto, sem confundir simulação com permissão real.
 
 ## Etapa 3 — Mobile, acessibilidade e validação humana (pendente)

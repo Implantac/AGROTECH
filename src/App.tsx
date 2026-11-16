@@ -859,6 +859,7 @@ export const App: React.FC = () => {
             <div className="p-3 border-b border-[#40594a] relative">
               <button
                 onClick={() => setIsFarmDropdownOpen((prev) => !prev)}
+                aria-label="Selecionar propriedade de exemplo"
                 aria-expanded={isFarmDropdownOpen}
                 aria-controls={isFarmDropdownOpen ? "menu-propriedades" : undefined}
                 className="w-full p-2.5 rounded-xl bg-[#324b3d] hover:bg-[#405d4b] border border-[#4b6654] text-left transition-all cursor-pointer group shadow-2xs"
@@ -877,7 +878,7 @@ export const App: React.FC = () => {
                     {selectedFarm.includes('(') ? selectedFarm.split('(')[1].replace(')', '').trim() : 'Sorriso - MT'} • 2.450 ha
                   </span>
                   <span className="px-1.5 py-0.2 bg-[#23362d] text-[#a8cfb3] rounded text-xs font-mono border border-[#1E4D30] shrink-0 ml-1">
-                    PostGIS
+                    Exemplo
                   </span>
                 </div>
               </button>
@@ -918,14 +919,14 @@ export const App: React.FC = () => {
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between text-xs font-bold text-[#a3b9a9] uppercase tracking-wider px-1">
                     <span className="flex items-center gap-1.5 text-[#a8cfb3] font-bold">
-                      <KeyRound className="w-3.5 h-3.5" /> Governança RBAC
+                      <KeyRound className="w-3.5 h-3.5" /> Perfis de exemplo
                     </span>
                     <button
                       onClick={() => { setIsMobileNavOpen(false); setIsSuperadminModalOpen(true); }}
                       className="px-2 py-0.5 rounded text-xs font-bold bg-[#426d58] text-white hover:bg-[#165A34] transition cursor-pointer shadow-2xs"
                       title="Gerenciar Perfis de Acesso e Matriz de Recursos"
                     >
-                      Matriz
+                      Matriz demo
                     </button>
                   </div>
                   <div className="flex items-center gap-1.5 text-xs text-[#a3b9a9] px-1 font-medium">
@@ -948,6 +949,7 @@ export const App: React.FC = () => {
                     ].map((r) => (
                       <button
                         key={r.id}
+                        aria-pressed={activeUserRole === r.id}
                         onClick={() => {
                           const def = ROLE_DEFINITIONS[r.id as UserRole];
                           updateCurrentUser({
@@ -2169,7 +2171,7 @@ export const App: React.FC = () => {
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
             <span className="font-semibold text-slate-700">AGROTECH Enterprise • Sistema Operacional Rural</span>
             <span className="text-xs text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 font-mono">
-              PostGIS 3.4 Spatial • Safra 2026/27
+              Ambiente demonstrativo • Safra de exemplo
             </span>
           </div>
           <div className="flex items-center gap-3 text-xs text-slate-500">

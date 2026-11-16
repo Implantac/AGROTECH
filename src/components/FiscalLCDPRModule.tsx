@@ -196,7 +196,7 @@ SECURITY:NONE
         body: JSON.stringify({
           transacoes: resultadoOfxImportado.transacoes,
           matriculaImovel: '001',
-          cnpjCpfTitular: '18.491.029/0001-88'
+          cnpjCpfTitular: '00.000.000/0000-00'
         })
       });
       if (!res.ok) throw new Error('Falha na geração');
@@ -241,7 +241,7 @@ SECURITY:NONE
   const valorFunrural = valorBrutoNfe * taxaFunrural;
   const valorLiquidoNfe = valorBrutoNfe - valorFunrural;
 
-  const chaveAcessoSefaz = '51250918491029000188550010000041281001928410';
+  const chaveAcessoSefaz = '00000000000000000000000000000000000000000000';
 
   // Cálculo consolidado oficial: Regra Normal + Reforma Tributária IBS/CBS
   const tributacaoConsolidada = useMemo(() => {
@@ -323,8 +323,8 @@ SECURITY:NONE
     // 0000: Abertura do Arquivo Digital
     lines.push(`0000|LCDPR|0013|${cpfLimpo}|${nomeLimpo}|0|0|01012025|31122025`);
     lines.push(`0010|1`);
-    lines.push(`0030|RODOVIA MT-242 KM 38|ZONA RURAL|MT|5107909|78890000|6635449900|fiscal@fazendassantahelena.com.br`);
-    lines.push(`0040|001|2|BR|MT-5107909-E8192841029|FAZENDA SANTA HELENA GLEBA 01|5107909|MT|984128410|4210.5`);
+    lines.push(`0030|RODOVIA MT-242 KM 38|ZONA RURAL|MT|5107909|78890000|6635449900|fiscal@example.invalid`);
+    lines.push(`0040|001|2|BR|CAR-EXEMPLO-NAO-VALIDO|FAZENDA SANTA HELENA GLEBA 01|5107909|MT|984128410|4210.5`);
 
     CONDOMINOS_FAZENDA.forEach((c) => {
       const pctStr = (c.percentual * 100).toFixed(0).padStart(4, '0');
@@ -359,7 +359,7 @@ SECURITY:NONE
       const diaFmt = l.data.replace(/-/g, '').substring(6, 8) + l.data.replace(/-/g, '').substring(4, 6) + l.data.replace(/-/g, '').substring(0, 4);
 
       lines.push(
-        `Q100|${diaFmt}|001|${codConta}|001|${docNum}|${tipoDoc}|${histLimpo}|18491029000188|1|${rateado.toFixed(2).replace('.', '')}|${saldoAcc >= 0 ? '+' : '-'}|${Math.abs(saldoAcc).toFixed(2).replace('.', '')}`
+        `Q100|${diaFmt}|001|${codConta}|001|${docNum}|${tipoDoc}|${histLimpo}|00000000000000|1|${rateado.toFixed(2).replace('.', '')}|${saldoAcc >= 0 ? '+' : '-'}|${Math.abs(saldoAcc).toFixed(2).replace('.', '')}`
       );
     });
 
@@ -404,7 +404,7 @@ SECURITY:NONE
       <verProc>AgroTech_Enterprise_v3.2_NT2024.002</verProc>
     </ide>
     <emit>
-      <CNPJ>18491029000188</CNPJ>
+      <CNPJ>00000000000000</CNPJ>
       <xNome>FAZENDA SANTA HELENA AGROPECUARIA</xNome>
       <xFant>SANTA HELENA</xFant>
       <enderEmit>
@@ -422,8 +422,8 @@ SECURITY:NONE
       <CRT>3</CRT>
     </emit>
     <dest>
-      <CNPJ>02578129000174</CNPJ>
-      <xNome>CARGILL AGRICOLA S.A.</xNome>
+      <CNPJ>11111111111111</CNPJ>
+      <xNome>DESTINATÁRIO DE EXEMPLO</xNome>
       <enderDest>
         <xLgr>AV PERIMETRAL SUDOESTE</xLgr>
         <nro>1280</nro>
@@ -536,7 +536,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
   return (
     <div className="space-y-6">
       <div role="note" className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950">
-        <strong>Ambiente demonstrativo.</strong> Os dados fiscais iniciais são exemplos. Esta tela não transmite NF-e à SEFAZ nem valida arquivos LCDPR. Não use os documentos apresentados para fins fiscais.
+        <strong>Ambiente demonstrativo.</strong> Os dados fiscais iniciais são exemplos. Identificadores são fictícios e inválidos. Esta tela não transmite NF-e à SEFAZ nem valida arquivos LCDPR. Não use os documentos apresentados para fins fiscais.
       </div>
       {import.meta.env.VITE_FISCAL_PREVIEW === 'true' && (sessaoFiscalPreview ? <FiscalConsultaExperimental sessao={sessaoFiscalPreview} /> : <FiscalAcessoPreview />)}
       <div className="rounded-xl border border-emerald-200 bg-white p-4">
@@ -606,7 +606,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
             <span className="px-2 py-0.5 bg-emerald-50 text-emerald-800 border border-emerald-200 rounded text-xs font-semibold">
               Regime de Condomínio Rural Familiar
             </span>
-            <span className="text-xs text-slate-500">Fazenda Santa Helena (CAR: MT-5107909-E8192841029)</span>
+            <span className="text-xs text-slate-500">Fazenda Santa Helena (CAR: CAR-EXEMPLO-NAO-VALIDO)</span>
           </div>
           <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2">
             <Users className="w-5 h-5 text-emerald-700" /> Escrituração Fiscal LCDPR & NF-e Produtor (Mod. 55)
@@ -646,7 +646,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
             <span className="font-bold text-emerald-700">{selectedCondomino.percentual}% de Posse</span>
           </div>
           <p className="text-base font-bold text-slate-900 truncate">{selectedCondomino.nome}</p>
-          <p className="text-xs text-slate-400 font-mono mt-0.5">CPF: {selectedCondomino.cpf}</p>
+          <p className="text-xs text-slate-400 font-mono mt-0.5">CPF de exemplo, inválido: {selectedCondomino.cpf}</p>
         </div>
 
         <div className="bg-white border border-slate-200/80 p-4 rounded-xl shadow-2xs">
@@ -1766,7 +1766,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
                 <div>
                   <h4 className="font-bold text-sm text-slate-900">FAZENDA SANTA HELENA AGROPECUARIA</h4>
                   <p className="text-xs text-slate-600">Rodovia MT-242 KM 38 - Zona Rural - Sorriso / MT</p>
-                  <p className="text-xs text-slate-600">CNPJ: 18.491.029/0001-88 | IE: 134.819.201</p>
+                  <p className="text-xs text-slate-600">CNPJ: 00.000.000/0000-00 | IE de exemplo: não válida</p>
                 </div>
                 <div className="text-right border-l border-slate-300 pl-4">
                   <span className="text-xs font-bold block uppercase tracking-wider text-slate-500">DANFE NF-e</span>
@@ -1779,7 +1779,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
               {/* Destinatário */}
               <div className="border border-slate-200 p-2.5 rounded-lg bg-slate-50 text-xs">
                 <strong className="block text-slate-700 mb-0.5">DESTINATÁRIO / REMETENTE:</strong>
-                <p className="font-semibold text-slate-900">CARGILL AGRICOLA S.A. - CNPJ: 02.578.129/0001-74 - IE: 130.982.401</p>
+                <p className="font-semibold text-slate-900">DESTINATÁRIO DE EXEMPLO - CNPJ: 11.111.111/1111-11 - IE de exemplo: não válida</p>
                 <p className="text-slate-600">Av. Perimetral Sudoeste, 1280 - Distrito Industrial - Sorriso/MT - CEP: 78890-000</p>
               </div>
 

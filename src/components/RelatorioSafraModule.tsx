@@ -555,7 +555,7 @@ export const RelatorioSafraModule: React.FC<RelatorioSafraModuleProps> = ({ prof
                 {CONDOMINOS_FAZENDA.map((c) => (
                   <div key={c.id} className="p-3 bg-slate-50 border border-slate-200 rounded-lg">
                     <span className="font-bold text-slate-900 block">{c.nome}</span>
-                    <span className="text-slate-600 block">CPF: {c.cpf}</span>
+                    <span className="text-slate-600 block">CPF de exemplo, inválido: {c.cpf}</span>
                     <span className="text-emerald-700 font-black block mt-1">Quota: {c.percentual}%</span>
                   </div>
                 ))}
