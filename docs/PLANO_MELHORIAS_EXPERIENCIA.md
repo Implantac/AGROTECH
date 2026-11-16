@@ -13,8 +13,11 @@ Base: avaliação de navegação em desktop e celular, interface local demonstra
 - [x] Dar mensagens de falha de crédito e OFX que reconhecem possível indisponibilidade do serviço sem inventar a causa.
 - [x] Criar regressão das jornadas de entrada e Fiscal em 320, 390 e 1440 px.
 
-## Etapa 2 — Jornadas e linguagem (pendente)
+## Etapa 2 — Jornadas e linguagem (parcialmente executada localmente)
 
+- [x] Abrir o Crédito na simulação ilustrativa, ordenar finalidade antes de valores e apresentar os valores formatados em reais sem mudar o contrato da API. O prazo é fixado pelo modelo; seleção de prazo pelo usuário permanece pendente.
+- [x] Explicar a leitura dos indicadores de telemetria e os componentes do OEE; não apresentar horário ou conexão real inexistentes. Melhorar a leitura dos nomes dos equipamentos e os alvos de pausa.
+- [x] Testar as jornadas de Crédito, Telemetria e OEE em 320, 390 e 1440 px; o serviço de crédito foi simulado, não validado remotamente.
 - [ ] Fazer inventário de termos técnicos e avisos por tela nas três frentes; revisar nomenclatura com produtor e contador.
 - [ ] Simplificar a jornada do Crédito: finalidade, valor e prazo, resultado com premissas e próximo passo; padronizar valores em pt-BR e validar erros do serviço.
 - [ ] Reorganizar Telemetria/OEE em estados sem conexão, exemplo e conexão validada; explicar métricas e última atualização somente quando dados reais existirem.

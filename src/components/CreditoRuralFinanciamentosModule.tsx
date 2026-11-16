@@ -137,7 +137,7 @@ export const CreditoRuralFinanciamentosModule: React.FC<{ modo?: 'vazio' | 'demo
 };
 
 const CreditoDemonstracao: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<'carteira' | 'cnab240' | 'planoSafra'>('carteira');
+  const [activeTab, setActiveTab] = useState<'carteira' | 'cnab240' | 'planoSafra'>('planoSafra');
   const [contratos] = useState<ContratoCreditoRural[]>(CONTRATOS_INICIAIS);
 
   // Simulador de Nova Linha de Crédito
@@ -309,34 +309,15 @@ const CreditoDemonstracao: React.FC = () => {
         </div>
       </div>
 
+      <div className="rounded-xl border border-emerald-200 bg-white px-4 py-3">
+        <h2 className="text-base font-bold text-emerald-950">Por onde começar?</h2>
+        <p className="mt-1 text-sm text-slate-600">Comece pela simulação ilustrativa ou escolha uma carteira ou remessa de exemplo. Não informe dados reais.</p>
+      </div>
       {/* Tabs de Navegação */}
       <div className="flex flex-wrap gap-2 border-b border-slate-200 pb-2">
         <button
-          onClick={() => setActiveTab('carteira')}
-          className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
-            activeTab === 'carteira'
-              ? 'bg-[#285943] text-white shadow-md'
-              : 'bg-slate-50 text-slate-900 hover:bg-emerald-50 border border-slate-200'
-          }`}
-        >
-          <Scale className="w-4 h-4" />
-          1. Carteira de Financiamentos & Custeio
-        </button>
-
-        <button
-          onClick={() => setActiveTab('cnab240')}
-          className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
-            activeTab === 'cnab240'
-              ? 'bg-[#285943] text-white shadow-md'
-              : 'bg-slate-50 text-slate-900 hover:bg-emerald-50 border border-slate-200'
-          }`}
-        >
-          <FileSpreadsheet className="w-4 h-4" />
-          2. Remessa Bancária CNAB 240 (FEBRABAN)
-        </button>
-
-        <button
           onClick={() => setActiveTab('planoSafra')}
+          type="button" aria-pressed={activeTab === 'planoSafra'}
           className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
             activeTab === 'planoSafra'
               ? 'bg-[#285943] text-white shadow-md'
@@ -344,8 +325,36 @@ const CreditoDemonstracao: React.FC = () => {
           }`}
         >
           <Building className="w-4 h-4" />
-          3. Simulador Plano Safra (BACEN MCR) & Dossiê
+          Simular financiamento
         </button>
+
+        <button
+          onClick={() => setActiveTab('carteira')}
+          type="button" aria-pressed={activeTab === 'carteira'}
+          className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
+            activeTab === 'carteira'
+              ? 'bg-[#285943] text-white shadow-md'
+              : 'bg-slate-50 text-slate-900 hover:bg-emerald-50 border border-slate-200'
+          }`}
+        >
+          <Scale className="w-4 h-4" />
+          Carteira e custeio de exemplo
+        </button>
+
+        <button
+          onClick={() => setActiveTab('cnab240')}
+          type="button" aria-pressed={activeTab === 'cnab240'}
+          className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
+            activeTab === 'cnab240'
+              ? 'bg-[#285943] text-white shadow-md'
+              : 'bg-slate-50 text-slate-900 hover:bg-emerald-50 border border-slate-200'
+          }`}
+        >
+          <FileSpreadsheet className="w-4 h-4" />
+          Prévia de remessa CNAB 240
+        </button>
+
+
       </div>
 
       {/* Aba 1: Carteira e Métricas */}
@@ -695,7 +704,7 @@ const CreditoDemonstracao: React.FC = () => {
                   Simulação ilustrativa de financiamento
                 </h2>
                 <p className="text-xs text-slate-600 mt-0.5">
-                  Valores e regras são exemplos fixos, sem validação de condições vigentes ou elegibilidade.
+                  Escolha a finalidade e informe valores de exemplo. O prazo é definido pelo modelo, não pelo usuário. As regras não estão validadas.
                 </p>
               </div>
 
@@ -711,38 +720,6 @@ const CreditoDemonstracao: React.FC = () => {
 
             {/* Formulário de Simulação */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div>
-                <label htmlFor="credito-receita" className="text-xs font-bold text-slate-700 block mb-1">
-                  Receita Bruta Agropecuária Anual (R$)
-                </label>
-                <input id="credito-receita"
-                  type="number"
-                  value={safraReceitaBruta}
-                  disabled={simulandoSafra}
-                  onChange={(e) => { setSafraReceitaBruta(e.target.value); setResultadoSafra(null); setErroSimulacao(null); }}
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-xs font-mono font-bold text-slate-900 focus:bg-white focus:outline-none focus:ring-1 focus:ring-emerald-500"
-                />
-                <span className="text-xs text-slate-600 mt-1 block">
-                  Regra simplificada da demonstração, não confirmação de elegibilidade.
-                </span>
-              </div>
-
-              <div>
-                <label htmlFor="credito-valor" className="text-xs font-bold text-slate-700 block mb-1">
-                  Valor Solicitado de Financiamento (R$)
-                </label>
-                <input id="credito-valor"
-                  type="number"
-                  value={safraValorDesejado}
-                  disabled={simulandoSafra}
-                  onChange={(e) => { setSafraValorDesejado(e.target.value); setResultadoSafra(null); setErroSimulacao(null); }}
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-xs font-mono font-bold text-slate-900 focus:bg-white focus:outline-none focus:ring-1 focus:ring-emerald-500"
-                />
-                <span className="text-xs text-slate-600 mt-1 block">
-                  Valor usado no cálculo simplificado, sujeito ao teto do modelo.
-                </span>
-              </div>
-
               <div>
                 <label htmlFor="credito-finalidade" className="text-xs font-bold text-slate-700 block mb-1">
                   Finalidade / Destinação do Recurso
@@ -763,6 +740,38 @@ const CreditoDemonstracao: React.FC = () => {
                   As linhas e taxas apresentadas podem estar desatualizadas.
                 </span>
               </div>
+              <div>
+                <label htmlFor="credito-receita" className="text-xs font-bold text-slate-700 block mb-1">
+                  Receita Bruta Agropecuária Anual (R$)
+                </label>
+                <input id="credito-receita"
+                  type="number"
+                  value={safraReceitaBruta}
+                  disabled={simulandoSafra}
+                  onChange={(e) => { setSafraReceitaBruta(e.target.value); setResultadoSafra(null); setErroSimulacao(null); }}
+                  className="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-xs font-mono font-bold text-slate-900 focus:bg-white focus:outline-none focus:ring-1 focus:ring-emerald-500"
+                />
+                <span className="text-xs text-slate-600 mt-1 block">
+                  Regra simplificada, não confirmação de elegibilidade. Valor informado: {safraReceitaBruta.trim() && Number.isFinite(Number(safraReceitaBruta)) ? Number(safraReceitaBruta).toLocaleString('pt-BR', {style: 'currency', currency: 'BRL'}) : '—'}.
+                </span>
+              </div>
+
+              <div>
+                <label htmlFor="credito-valor" className="text-xs font-bold text-slate-700 block mb-1">
+                  Valor Solicitado de Financiamento (R$)
+                </label>
+                <input id="credito-valor"
+                  type="number"
+                  value={safraValorDesejado}
+                  disabled={simulandoSafra}
+                  onChange={(e) => { setSafraValorDesejado(e.target.value); setResultadoSafra(null); setErroSimulacao(null); }}
+                  className="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-xs font-mono font-bold text-slate-900 focus:bg-white focus:outline-none focus:ring-1 focus:ring-emerald-500"
+                />
+                <span className="text-xs text-slate-600 mt-1 block">
+                  Valor considerado: {safraValorDesejado.trim() && Number.isFinite(Number(safraValorDesejado)) ? Number(safraValorDesejado).toLocaleString('pt-BR', {style: 'currency', currency: 'BRL'}) : '—'}. Sujeito ao teto do modelo.
+                </span>
+              </div>
+
             </div>
 
             <div className="flex justify-end gap-3 pt-2 border-t border-slate-100">
@@ -785,7 +794,7 @@ const CreditoDemonstracao: React.FC = () => {
                 <p className="text-sm text-slate-700">Prazo: {resultadoSafra.enquadramento.prazoMeses} meses • Carência: {resultadoSafra.enquadramento.carenciaMeses} meses</p>
                 <p className="text-sm text-slate-700">Valor considerado no cálculo: R$ {resultadoSafra.simulacaoValores.valorAprovavelBrl.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</p>
                 <p className="text-sm text-slate-700">Juros estimados pelo modelo simplificado: R$ {resultadoSafra.simulacaoValores.custoTotalJurosBrl.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</p>
-                <p className="text-xs text-slate-600">O cálculo usa juros simples e não inclui taxas, encargos, regras completas ou aprovação da instituição.</p>
+                <p className="text-xs text-slate-600">O cálculo usa juros simples e não inclui taxas, encargos, regras completas ou aprovação da instituição. Para condições reais, consulte a instituição financeira.</p>
               </section>
             )}
             <p className="text-sm text-slate-700">Dossiê para protocolo bancário indisponível nesta demonstração; documentos e certidões não são verificados aqui.</p>

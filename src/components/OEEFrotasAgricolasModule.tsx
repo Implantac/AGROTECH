@@ -149,6 +149,9 @@ const OeeDemonstracao: React.FC = () => {
         </div>
       </div>
 
+      <div className="rounded-xl border border-sky-200 bg-white px-4 py-3 text-sm leading-relaxed text-slate-700">
+        <strong>Como entender o OEE:</strong> disponibilidade é o tempo útil em relação ao programado; desempenho compara o ritmo do exemplo com sua capacidade teórica; qualidade representa a parcela sem perdas. O OEE combina os três indicadores e, aqui, é apenas ilustrativo.
+      </div>
       {/* 4 Summary Metric Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="bg-white border border-slate-200/80 p-4 rounded-xl shadow-2xs">
@@ -228,8 +231,8 @@ const OeeDemonstracao: React.FC = () => {
                         : 'bg-slate-50/60 border-slate-200 hover:bg-slate-50'
                     }`}
                   >
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold text-slate-900 truncate">{m.nome.split(' (#')[0]}</span>
+                    <div className="flex items-start justify-between gap-2">
+                      <span className="text-xs font-bold text-slate-900 break-words">{m.nome.split(' (#')[0]}</span>
                       <span className="text-xs px-1.5 py-0.5 rounded font-bold bg-sky-100 text-sky-800">
                         {mOee === 'indisponível' ? mOee : `${mOee}%`}
                       </span>
