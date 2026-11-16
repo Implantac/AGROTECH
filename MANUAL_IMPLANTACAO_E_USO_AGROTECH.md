@@ -1,6 +1,8 @@
-# MANUAL COMPLETO E DEFINITIVO DE OPERAÇÃO, IMPLANTAÇÃO E TELEMETRIA
-## AGROTECH — O Sistema Operacional da Empresa Rural
-**Documento Técnico Oficial • Versão 3.0 Enterprise • Padrão Agro-Industrial Brasileiro**
+# DOCUMENTO LEGADO — NÃO HOMOLOGADO
+
+> **Aviso:** conteúdo histórico não revisado, com alegações e instruções possivelmente incorretas ou desatualizadas. Não utilizar para instalação elétrica, operação, decisões fiscais, bancárias ou uso com dados reais. A validação por profissionais habilitados e documentação do fabricante é obrigatória. Este arquivo não descreve necessariamente o estado atual do sistema.
+
+## AGROTECH — Referência histórica de operação e telemetria
 
 ---
 

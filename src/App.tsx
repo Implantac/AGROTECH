@@ -1206,40 +1206,14 @@ export const App: React.FC = () => {
                 <button
                   onClick={() => { setIsMobileNavOpen(false); setIsManualModalOpen(true); }}
                   className="w-full flex items-center justify-between px-2.5 py-3 min-h-[44px] rounded-xl text-xs font-semibold text-white bg-[#193625] hover:bg-[#204430] hover:text-[#c2dfc8] border border-[#2B543B] transition-all cursor-pointer group shadow-2xs"
-                  title="Abrir o Manual Completo e Ilustrado de Uso do Sistema"
+                  title="Abrir guia da demonstração"
                 >
                   <div className="flex items-center gap-2 truncate pr-1">
                     <BookOpen className="w-4 h-4 text-[#a8cfb3] shrink-0 group-hover:scale-110 transition-transform" />
-                    <span className="truncate">Manual do Usuário</span>
+                    <span className="truncate">Guia da demonstração</span>
                   </div>
                   <span className="text-xs px-1.5 py-0.2 rounded bg-[#155734] text-[#c2dfc8] font-bold border border-[#246B42]">
-                    ILUSTRADO
-                  </span>
-                </button>
-                <button
-                  onClick={() => { setIsMobileNavOpen(false); setIsManualModalOpen(true); }}
-                  className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-xl text-xs font-medium text-[#CBD8CE] hover:bg-[#354e40] hover:text-white transition-all cursor-pointer"
-                  title="Esquemático Elétrico e Pinagem do Conector Deutsch J1939"
-                >
-                  <div className="flex items-center gap-2 truncate pr-1">
-                    <Cpu className="w-3.5 h-3.5 text-[#a3b9a9] shrink-0" />
-                    <span className="truncate">Chicote CAN Bus J1939</span>
-                  </div>
-                  <span className="text-xs px-1.5 py-0.2 rounded bg-[#23362d] text-[#a3b9a9] font-mono">
-                    DEUTSCH
-                  </span>
-                </button>
-                <button
-                  onClick={() => { setIsMobileNavOpen(false); setIsManualModalOpen(true); }}
-                  className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-xl text-xs font-medium text-[#CBD8CE] hover:bg-[#354e40] hover:text-white transition-all cursor-pointer"
-                  title="Instalação Local na Fazenda e Hospedagem nas Nuvens do Brasil"
-                >
-                  <div className="flex items-center gap-2 truncate pr-1">
-                    <Server className="w-3.5 h-3.5 text-[#a3b9a9] shrink-0" />
-                    <span className="truncate">Instalação Local &amp; Nuvem</span>
-                  </div>
-                  <span className="text-xs px-1.5 py-0.2 rounded bg-[#23362d] text-[#a3b9a9] font-mono">
-                    DOCKER
+                    EXEMPLO
                   </span>
                 </button>
               </div>
@@ -1466,7 +1440,7 @@ export const App: React.FC = () => {
             <button
               onClick={() => { setIsMobileNavOpen(false); setIsManualModalOpen(true); }}
               className="p-2.5 rounded-xl text-[#a3b9a9] hover:bg-[#354e40] hover:text-[#a8cfb3] transition cursor-pointer"
-              title="Manual do Sistema & Implantação (v2.6)"
+              title="Guia da demonstração"
             >
               <BookOpen className="w-5 h-5" />
             </button>
@@ -1566,7 +1540,7 @@ export const App: React.FC = () => {
               onClick={() => setIsManualModalOpen(true)}
               aria-label="Abrir manual e guias"
               className="flex items-center justify-center gap-1.5 min-h-[44px] min-w-[44px] px-3 bg-[#EBF7EE] hover:bg-[#DCF2E2] text-[#114B2B] rounded-xl border border-[#B7E4C4] text-xs font-bold shadow-2xs transition-all cursor-pointer"
-              title="Manual Completo de Uso, Implantação e Instalação Telemática CAN Bus"
+              title="Guia da demonstração"
             >
               <BookOpen className="w-3.5 h-3.5 text-[#355c4b] shrink-0" />
               <span className="hidden min-[1450px]:inline whitespace-nowrap">Manual & Guias</span>

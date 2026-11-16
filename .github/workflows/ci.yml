@@ -175,6 +175,9 @@ jobs:
       - name: Manter aviso de dados demonstrativos
         run: node scripts/test_aviso_demonstracao_ui.mjs
 
+      - name: Testar guia e contraste pontual
+        run: node scripts/test_guia_e_contraste_ui.mjs
+
       - name: Testar jornadas demonstrativas de credito e frota
         run: node scripts/test_jornadas_credito_frota_ui.mjs
 

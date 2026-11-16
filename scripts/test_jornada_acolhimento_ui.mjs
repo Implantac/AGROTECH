@@ -22,7 +22,7 @@ try {
     await fiscal.addInitScript(()=>localStorage.setItem('agtech_logged_user',JSON.stringify({name:'Usuário teste',role:'SUPERADMIN',farm:'Exemplo'})));
     await fiscal.goto(url+'?view=platform');
     await fiscal.getByRole('button',{name:'Abrir Fiscal / LCDPR'}).click();
-    const menu=fiscal.getByRole('button',{name:/Escrituração Fiscal LCDPR \(Layout/});
+    const menu=fiscal.getByRole('button',{name:/Livro caixa LCDPR \(exemplo/});
     await menu.waitFor();
     assert.equal(await menu.getAttribute('aria-pressed'),'true');
     assert.equal(await fiscal.getByRole('heading',{name:'O que você deseja explorar?'}).isVisible(),true);
@@ -40,7 +40,7 @@ try {
       if(width===390) assert.ok(await lancamento.evaluate(el=>el.getBoundingClientRect().top+scrollY)<1500,'ação fiscal deve ficar mais próxima do início');
     }
 
-    await fiscal.getByRole('button',{name:/Auditor de Todos os Regimes/}).click();
+    await fiscal.getByRole('button',{name:/Comparar regimes/}).click();
     assert.equal(await fiscal.getByText('Cenário ilustrativo com menor carga no modelo').isVisible(),true);
     assert.equal(await fiscal.getByText('Regime Vencedor em Economia Fiscal').count(),0);
     assert.equal(await fiscal.getByText('não recomenda enquadramento tributário',{exact:false}).isVisible(),true);

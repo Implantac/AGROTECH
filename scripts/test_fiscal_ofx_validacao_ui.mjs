@@ -6,7 +6,7 @@ try {
  await server.listen();browser=await chromium.launch({headless:true,args:['--no-sandbox']});
  const page=await browser.newPage(); const errors=[]; page.on('pageerror',e=>errors.push(e.message));
  await page.goto(`http://127.0.0.1:${server.httpServer.address().port}/scripts/fixtures/fiscal-ofx-validacao.html`);
- await page.getByRole('button',{name:/Conciliação Bancária OFX/}).click();
+ await page.getByRole('button',{name:/Prévia de extrato OFX/}).click();
  const input=page.getByLabel('Conteúdo OFX de exemplo:'); let requests=0;
  await page.route('**/api/v1/financeiro/ofx/importar',async route=>{requests++;await route.fulfill({json:{sucesso:true,cabecalho:{bancoNome:{invalido:true},contaCorrente:'exemplo',totalTransacoes:1},resumoFinanceiro:{totalReceitasBrl:10,totalDespesasBrl:0,saldoLiquidoBrl:10},transacoes:[{data:'2026-01-01',fitId:'teste',historicoOriginal:'exemplo',valorBrl:10,classificacaoAutomatica:{categoria:'receita',contaLcdpr:'1'}}]}})});
  await page.getByRole('button',{name:'Processar & Classificar OFX'}).click();

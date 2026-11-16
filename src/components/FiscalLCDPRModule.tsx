@@ -556,7 +556,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
           }`}
         >
           <FileText className="w-4 h-4" />
-          <span>Escrituração Fiscal LCDPR (Layout RFB 0013)</span>
+          <span>Livro caixa LCDPR (exemplo)</span>
         </button>
         <button
           type="button"
@@ -569,7 +569,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
           }`}
         >
           <Landmark className="w-4 h-4" />
-          <span>Conciliação Bancária OFX & Automação LCDPR</span>
+          <span>Prévia de extrato OFX</span>
         </button>
         <button
           type="button"
@@ -582,7 +582,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
           }`}
         >
           <FileCheck2 className="w-4 h-4" />
-          <span>Demonstração NF-e Produtor (Mod. 55)</span>
+          <span>Modelo de NF-e (exemplo)</span>
         </button>
         <button
           type="button"
@@ -595,7 +595,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
           }`}
         >
           <Calculator className="w-4 h-4" />
-          <span>Auditor de Todos os Regimes (PF, PJ, Simples, Coop, Exportação)</span>
+          <span>Comparar regimes (exemplo)</span>
         </button>
       </div>
 
@@ -664,7 +664,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
               <div>
                 <label className="text-slate-600 block mb-1 font-semibold">Faturamento Anual Projetado:</label>
                 <div className="relative">
-                  <span className="absolute left-3 top-2.5 text-slate-400 font-mono text-xs">R$</span>
+                  <span className="absolute left-3 top-2.5 text-slate-600 font-mono text-xs">R$</span>
                   <input
                     type="number"
                     value={faturamentoAnualAudit}
@@ -673,7 +673,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
                     className="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-slate-900 font-mono font-bold focus:outline-none focus:ring-1 focus:ring-emerald-500"
                   />
                 </div>
-                <span className="text-xs text-slate-400 mt-0.5 block">Ex: R$ 5,5 Milhões / safra</span>
+                <span className="text-xs text-slate-600 mt-0.5 block">Ex: R$ 5,5 Milhões / safra</span>
               </div>
 
               <div>
@@ -690,13 +690,13 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
                   />
                   <span className="font-mono font-bold text-slate-900 text-xs w-10 text-right">{despesasPctAudit}%</span>
                 </div>
-                <span className="text-xs text-slate-400 mt-0.5 block">Fertilizantes, defensivos, diesel e sementes</span>
+                <span className="text-xs text-slate-600 mt-0.5 block">Fertilizantes, defensivos, diesel e sementes</span>
               </div>
 
               <div>
                 <label className="text-slate-600 block mb-1 font-semibold">Investimento em Máquinas/Pivô (Ano):</label>
                 <div className="relative">
-                  <span className="absolute left-3 top-2.5 text-slate-400 font-mono text-xs">R$</span>
+                  <span className="absolute left-3 top-2.5 text-slate-600 font-mono text-xs">R$</span>
                   <input
                     type="number"
                     value={investimentoMaquinasAudit}
@@ -705,7 +705,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
                     className="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-slate-900 font-mono font-bold focus:outline-none focus:ring-1 focus:ring-emerald-500"
                   />
                 </div>
-                <span className="text-xs text-slate-400 mt-0.5 block">Hipótese do modelo; dedutibilidade depende de análise profissional.</span>
+                <span className="text-xs text-slate-600 mt-0.5 block">Hipótese do modelo; dedutibilidade depende de análise profissional.</span>
               </div>
 
               <div>
@@ -718,7 +718,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
                   <option value="COMERCIALIZACAO">Comercialização (1.5% PF / 2.05% PJ)</option>
                   <option value="FOLHA">Folha de Salários (0.2% PF / 0.25% PJ na nota)</option>
                 </select>
-                <span className="text-xs text-slate-400 mt-0.5 block">Lei 13.606/2018</span>
+                <span className="text-xs text-slate-600 mt-0.5 block">Lei 13.606/2018</span>
               </div>
 
               <div>
@@ -732,7 +732,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
                   <option value={2028}>2028 - Transição Gradual</option>
                   <option value={2033}>2033 - Regime Pleno Concluído</option>
                 </select>
-                <span className="text-xs text-slate-400 mt-0.5 block">EC 132/2023 & LC 214/2025</span>
+                <span className="text-xs text-slate-600 mt-0.5 block">EC 132/2023 & LC 214/2025</span>
               </div>
             </div>
           </div>
@@ -856,7 +856,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
                           </h4>
                         </div>
                         <div className="text-right shrink-0">
-                          <span className="text-xs text-slate-400 block">Atratividade</span>
+                          <span className="text-xs text-slate-600 block">Atratividade</span>
                           <span className="text-xs font-mono font-bold text-emerald-700">
                             {reg.scoreAtratividade}/100
                           </span>
@@ -918,7 +918,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
                         <p className="text-slate-600 line-clamp-2">
                           <strong className="text-slate-800">Estratégia:</strong> {reg.observacaoEstrategica}
                         </p>
-                        <p className="text-slate-400 text-xs font-mono truncate">
+                        <p className="text-slate-600 text-xs font-mono truncate">
                           Base: {reg.fundamentoLegal}
                         </p>
                       </div>
@@ -1306,7 +1306,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
                   <tr>
                     <th className="px-4 py-3">Data</th>
                     <th className="px-4 py-3">Documento</th>
-                    <th className="px-4 py-3">Histórico Oficial</th>
+                    <th className="px-4 py-3">Descrição</th>
                     <th className="px-4 py-3">Categoria</th>
                     <th className="px-4 py-3 text-right">Valor Total Fazenda</th>
                     <th className="px-4 py-3 text-right">Valor Rateado ({selectedCondomino.percentual}%)</th>
@@ -1343,7 +1343,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
                         <td className="px-3 py-3 text-center">
                           <button
                             onClick={() => handleExcluirLancamento(lanc.id)}
-                            className="p-1 text-slate-400 hover:text-rose-600 rounded transition cursor-pointer"
+                            className="p-1 text-slate-600 hover:text-rose-600 rounded transition cursor-pointer"
                             aria-label={`Excluir lançamento ${lanc.documento}`}
                             title="Excluir Lançamento"
                           >
@@ -1379,7 +1379,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
         </>
       )}
 
-      {/* ABA 4: Conciliação Bancária OFX & Automação LCDPR */}
+      {/* ABA 4: Prévia de extrato OFX */}
       {abaFiscal === 'CONCILIACAO_OFX' && (
         <div className="space-y-6">
           <div className="bg-white border border-slate-200/80 rounded-2xl p-6 shadow-2xs space-y-5">
@@ -1560,7 +1560,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
             <span className="font-bold text-emerald-700">{selectedCondomino.percentual}% de Posse</span>
           </div>
           <p className="text-base font-bold text-slate-900 truncate">{selectedCondomino.nome}</p>
-          <p className="text-xs text-slate-400 font-mono mt-0.5">CPF de exemplo, inválido: {selectedCondomino.cpf}</p>
+          <p className="text-xs text-slate-600 font-mono mt-0.5">CPF de exemplo, inválido: {selectedCondomino.cpf}</p>
         </div>
 
         <div className="bg-white border border-slate-200/80 p-4 rounded-xl shadow-2xs">
@@ -1571,7 +1571,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
           <p className="text-lg font-bold text-rose-700 font-mono">
             R$ {despesaCotista.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
           </p>
-          <p className="text-xs text-slate-400">Total fazenda: R$ {totalDespesas.toLocaleString('pt-BR')}</p>
+          <p className="text-xs text-slate-600">Total fazenda: R$ {totalDespesas.toLocaleString('pt-BR')}</p>
         </div>
 
         <div className="bg-white border border-slate-200/80 p-4 rounded-xl shadow-2xs">
@@ -1582,7 +1582,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
           <p className="text-lg font-bold text-emerald-700 font-mono">
             R$ {receitaCotista.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
           </p>
-          <p className="text-xs text-slate-400">Total fazenda: R$ {totalReceitas.toLocaleString('pt-BR')}</p>
+          <p className="text-xs text-slate-600">Total fazenda: R$ {totalReceitas.toLocaleString('pt-BR')}</p>
         </div>
 
         <div className="bg-white border border-slate-200/80 p-4 rounded-xl shadow-2xs">
@@ -1593,7 +1593,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
           <p className="text-lg font-bold text-slate-900 font-mono">
             R$ {saldoCotista.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
           </p>
-          <p className="text-xs text-slate-400">Base para IRPF Livro Caixa</p>
+          <p className="text-xs text-slate-600">Base para IRPF Livro Caixa</p>
         </div>
       </div>
 
@@ -1616,7 +1616,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
               <button
                 type="button"
                 onClick={() => setModalCertificadoA1(false)}
-                className="text-slate-400 hover:text-slate-700 text-sm font-bold cursor-pointer"
+                className="text-slate-600 hover:text-slate-700 text-sm font-bold cursor-pointer"
               >
                 ✕
               </button>
@@ -1650,7 +1650,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
                 type="button"
                 onClick={() => setModalNovoLancamento(false)}
                 aria-label="Fechar novo lançamento"
-                className="text-slate-400 hover:text-slate-700 text-sm font-bold cursor-pointer"
+                className="text-slate-600 hover:text-slate-700 text-sm font-bold cursor-pointer"
               >
                 ✕
               </button>
@@ -1702,7 +1702,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
               </div>
 
               <div>
-                <label htmlFor="fiscal-historico" className="text-slate-600 block mb-1 font-medium">Histórico Oficial (Descrição):</label>
+                <label htmlFor="fiscal-historico" className="text-slate-600 block mb-1 font-medium">Descrição do lançamento:</label>
                 <input id="fiscal-historico"
                   type="text"
                   value={novoHistorico}
@@ -1761,7 +1761,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
               <button
                 type="button"
                 onClick={() => setMostrarModalDanfe(false)}
-                className="text-slate-400 hover:text-slate-700 text-sm font-bold cursor-pointer"
+                className="text-slate-600 hover:text-slate-700 text-sm font-bold cursor-pointer"
               >
                 ✕
               </button>
@@ -1909,7 +1909,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
               <button
                 type="button"
                 onClick={() => setMostrarModalXml(false)}
-                className="text-slate-400 hover:text-slate-700 text-sm font-bold cursor-pointer"
+                className="text-slate-600 hover:text-slate-700 text-sm font-bold cursor-pointer"
               >
                 ✕
               </button>
@@ -1950,7 +1950,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
               <button
                 type="button"
                 onClick={() => setRegimeDetalheModal(null)}
-                className="text-slate-400 hover:text-slate-700 text-sm font-bold cursor-pointer"
+                className="text-slate-600 hover:text-slate-700 text-sm font-bold cursor-pointer"
               >
                 ✕
               </button>

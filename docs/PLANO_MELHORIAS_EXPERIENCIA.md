@@ -15,6 +15,9 @@ Base: avaliação de navegação em desktop e celular, interface local demonstra
 
 ## Etapa 2 — Jornadas e linguagem (parcialmente executada localmente)
 
+- [x] Simplificar os nomes das atividades fiscais e retirar promessa de automação da conciliação.
+- [x] Substituir o manual da interface, que apresentava procedimentos e integrações não homologados, por guia curto de navegação e limitações. Identificar os documentos legados como não homologados; mantidos apenas como referência histórica.
+
 - [x] Abrir o Crédito na simulação ilustrativa, ordenar finalidade antes de valores e apresentar os valores formatados em reais sem mudar o contrato da API. O prazo é fixado pelo modelo; seleção de prazo pelo usuário permanece pendente.
 - [x] Explicar a leitura dos indicadores de telemetria e os componentes do OEE; não apresentar horário ou conexão real inexistentes. Melhorar a leitura dos nomes dos equipamentos e os alvos de pausa.
 - [x] Substituir CPFs dos condôminos e identificadores de emitente/destinatário dos exemplos fiscais por sequências deliberadamente inválidas; rotular essa limitação nas prévias. Isso não é um inventário completo de dados fictícios em todos os módulos.
@@ -27,6 +30,8 @@ Base: avaliação de navegação em desktop e celular, interface local demonstra
 - [ ] Rever navegação, perfis simulados e ações rápidas para mostrar apenas caminhos relevantes ao contexto, sem confundir simulação com permissão real.
 
 ## Etapa 3 — Mobile, acessibilidade e validação humana (parcialmente executada localmente)
+
+- [x] Melhorar contraste de textos auxiliares no módulo fiscal e testar pontualmente o texto do identificador de exemplo. Testar foco, escape e retorno de foco no guia em três larguras. Não é auditoria WCAG completa.
 
 - [x] Antecipar os lançamentos fiscais e colocar o resumo do produtor após a atividade; organizar ações em duas colunas no celular, com seleção identificada e alvos maiores.
 - [x] Indicar rolagem lateral da tabela fiscal e torná-la focalizável por teclado. Compactar o cabeçalho e orientação de crédito no celular, e ocultar dicas de teclado físico no rodapé móvel.

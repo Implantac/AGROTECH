@@ -34,7 +34,7 @@ export const PublicLandingPage: React.FC<PublicLandingPageProps> = ({ onGoToLogi
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-emerald-100">Os dados apresentados são fictícios. Integrações, permissões e operações reais ainda estão em validação; não utilize dados reais nesta demonstração.</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <button type="button" onClick={onEnterPlatformDirectly} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-white px-5 text-sm font-bold text-emerald-950 hover:bg-emerald-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">Explorar demonstração <ArrowRight className="h-4 w-4" /></button>
-            {onOpenManual && <button type="button" onClick={onOpenManual} className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-white/60 px-5 text-sm font-bold text-white hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"><BookOpen className="h-4 w-4" /> Ver manual ilustrado</button>}
+            {onOpenManual && <button type="button" onClick={onOpenManual} className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-white/60 px-5 text-sm font-bold text-white hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"><BookOpen className="h-4 w-4" /> Abrir guia da demonstração</button>}
           </div>
         </div>
       </section>
