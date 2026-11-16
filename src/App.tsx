@@ -832,7 +832,7 @@ export const App: React.FC = () => {
             <AgroTechLogo variant="full" theme="dark" size="sm" showBadge={true} />
           ) : (
             <div className="mx-auto" title="AGROTECH">
-              <AgroTechIcon size={30} />
+              <AgroTechIcon size={34} />
             </div>
           )}
 

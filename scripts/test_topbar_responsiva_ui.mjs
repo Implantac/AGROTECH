@@ -26,6 +26,19 @@ try {
   }
  }
  const page=await browser.newPage({viewport:{width:1280,height:900}});await page.goto(url);
+ // O arquivo precisa conter o símbolo completo, não apenas caber em sua caixa.
+ const emblem=await page.evaluate(async()=>{
+  const img=new Image();img.src='/logo-emblem.png';await img.decode();
+  const canvas=document.createElement('canvas');canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;
+  const ctx=canvas.getContext('2d');ctx.drawImage(img,0,0);const pixels=ctx.getImageData(0,0,canvas.width,canvas.height).data;
+  let left=canvas.width,top=canvas.height,right=-1,bottom=-1;
+  for(let y=0;y<canvas.height;y++)for(let x=0;x<canvas.width;x++)if(pixels[(y*canvas.width+x)*4+3]>32){left=Math.min(left,x);right=Math.max(right,x);top=Math.min(top,y);bottom=Math.max(bottom,y);}
+  return {left,top,right,bottom,width:canvas.width,height:canvas.height};
+ });
+ assert.ok(emblem.left>0&&emblem.top>0&&emblem.right<emblem.width-1&&emblem.bottom<emblem.height-1,'símbolo encostado na borda da imagem');
+ const ratio=(emblem.bottom-emblem.top+1)/(emblem.right-emblem.left+1);
+ assert.ok(ratio>0.65&&ratio<0.8,'proporção do símbolo incompleto');
+
  const more=page.getByLabel('Mais ações');await more.focus();await page.keyboard.press('Enter');
  assert.equal(await page.getByRole('button',{name:'Sincronização',exact:true}).isVisible(),true);
  assert.equal(await page.getByRole('button',{name:'Dossiê bancário',exact:true}).isVisible(),true);

@@ -22,7 +22,8 @@ export const AgroTechIcon: React.FC<{
     >
       <img
         src="/logo-emblem.png"
-        alt="AGROTECH Emblem"
+        alt=""
+        aria-hidden="true"
         width={size}
         height={size}
         className="w-full h-full object-contain filter drop-shadow-sm"
@@ -45,7 +46,7 @@ export const AgroTechLogo: React.FC<AgroTechLogoProps> = ({
   showBadge = true
 }) => {
   const iconSizes: Record<string, number> = {
-    sm: 30,
+    sm: 34,
     md: 40,
     lg: 48,
     xl: 60
@@ -62,7 +63,7 @@ export const AgroTechLogo: React.FC<AgroTechLogoProps> = ({
   }
 
   return (
-    <div className={`inline-flex items-center ${size === 'sm' ? 'gap-2' : 'gap-2.5 sm:gap-3'} group select-none min-w-0 ${className}`}>
+    <div className={`inline-flex items-center ${size === 'sm' ? 'gap-1.5' : 'gap-2.5 sm:gap-3'} group select-none min-w-0 ${className}`}>
       <AgroTechIcon size={iconSizes[size]} />
 
       <div className="flex flex-col leading-none">
