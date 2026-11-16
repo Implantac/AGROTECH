@@ -152,6 +152,10 @@ SECURITY:NONE
       setErroOfx('Informe um conteúdo OFX de exemplo para processar.');
       return;
     }
+    if (new TextEncoder().encode(rawOfxTexto).length > 256 * 1024) {
+      setErroOfx('O exemplo excede o limite de 256 KB. Use um conteúdo menor e sem dados reais.');
+      return;
+    }
     setProcessandoOfx(true);
     try {
       const res = await fetch('/api/v1/financeiro/ofx/importar', {
@@ -161,9 +165,11 @@ SECURITY:NONE
       });
       if (!res.ok) throw new Error('Falha no processamento');
       const data = await res.json();
-      if (!data?.sucesso || !data.cabecalho || !data.resumoFinanceiro || !Array.isArray(data.transacoes) ||
+      if (data?.sucesso !== true || !data.cabecalho || !data.resumoFinanceiro || !Array.isArray(data.transacoes) || data.transacoes.length > 1000 ||
+          typeof data.cabecalho.bancoNome !== 'string' || typeof data.cabecalho.contaCorrente !== 'string' ||
+          !Number.isSafeInteger(data.cabecalho.totalTransacoes) || data.cabecalho.totalTransacoes !== data.transacoes.length ||
           !['totalReceitasBrl', 'totalDespesasBrl', 'saldoLiquidoBrl'].every((key) => Number.isFinite(data.resumoFinanceiro[key])) ||
-          !data.transacoes.every((t: any) => typeof t.data === 'string' && typeof t.fitId === 'string' && typeof t.historicoOriginal === 'string' && Number.isFinite(t.valorBrl) && typeof t.classificacaoAutomatica?.categoria === 'string' && typeof t.classificacaoAutomatica?.contaLcdpr === 'string')) {
+          !data.transacoes.every((t: any) => t && typeof t.data === 'string' && typeof t.fitId === 'string' && typeof t.historicoOriginal === 'string' && Number.isFinite(t.valorBrl) && typeof t.classificacaoAutomatica?.categoria === 'string' && typeof t.classificacaoAutomatica?.contaLcdpr === 'string')) {
         throw new Error('Resposta inválida');
       }
       if (data.transacoes.length === 0) {
@@ -195,7 +201,7 @@ SECURITY:NONE
       });
       if (!res.ok) throw new Error('Falha na geração');
       const data = await res.json();
-      if (!data?.sucesso || !Array.isArray(data.lancamentosQ100)) throw new Error('Resposta inválida');
+      if (data?.sucesso !== true || !Array.isArray(data.lancamentosQ100) || data.lancamentosQ100.length !== resultadoOfxImportado.transacoes.length) throw new Error('Resposta inválida');
       setLancamentosOfxLcdpr(data.lancamentosQ100);
     } catch {
       setErroOfx('Não foi possível gerar sugestões Q100. Tente novamente.');
@@ -1450,7 +1456,7 @@ ${tributacaoConsolidada.regraIbsCbs.xmlSnippetTot}
 
             <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
               <span className="text-xs text-slate-600">
-                O texto é enviado ao servidor para processamento. Não informe extratos ou dados bancários reais nesta demonstração.
+                O texto é enviado ao servidor para processamento (limite: 256 KB). Não informe extratos ou dados bancários reais nesta demonstração.
               </span>
 
               <button
