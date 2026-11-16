@@ -1,5 +1,5 @@
 import React from 'react';
-import { ShieldAlert, Lock, ArrowLeft, KeyRound, Sparkles } from 'lucide-react';
+import { ShieldAlert, Lock, ArrowLeft, KeyRound } from 'lucide-react';
 
 interface AcessoRestritoViewProps {
   moduleName: string;
@@ -29,7 +29,7 @@ export const AcessoRestritoView: React.FC<AcessoRestritoViewProps> = ({
 
         <div className="space-y-2">
           <span className="px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-900 border border-amber-200">
-            CONTROLE DE ACESSO RBAC
+            PERFIL DEMONSTRATIVO
           </span>
           <h2 className="text-xl font-black text-slate-900 tracking-tight">
             Acesso Restrito ao Recurso
@@ -42,7 +42,7 @@ export const AcessoRestritoView: React.FC<AcessoRestritoViewProps> = ({
 
         <div className="p-4 bg-slate-50 border border-slate-200 rounded-2xl text-left space-y-2 text-xs">
           <div className="flex justify-between items-center">
-            <span className="text-slate-500">Usuário Autenticado:</span>
+            <span className="text-slate-500">Usuário simulado:</span>
             <span className="font-bold text-slate-900">{userName}</span>
           </div>
           <div className="flex justify-between items-center">
@@ -52,7 +52,7 @@ export const AcessoRestritoView: React.FC<AcessoRestritoViewProps> = ({
           <div className="flex justify-between items-center border-t border-slate-200 pt-2">
             <span className="text-slate-500">Status de Liberação:</span>
             <span className="text-amber-800 font-bold flex items-center gap-1">
-              <ShieldAlert className="w-3.5 h-3.5" /> Requer Liberação pelo Superadmin
+              <ShieldAlert className="w-3.5 h-3.5" /> Não disponível neste perfil demonstrativo
             </span>
           </div>
         </div>
@@ -72,7 +72,7 @@ export const AcessoRestritoView: React.FC<AcessoRestritoViewProps> = ({
               className="w-full sm:w-auto px-5 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white font-bold rounded-xl text-xs flex items-center justify-center gap-2 shadow-2xs transition cursor-pointer"
             >
               <KeyRound className="w-4 h-4" />
-              Liberar este Recurso (Superadmin)
+              Abrir matriz demonstrativa
             </button>
           )}
         </div>

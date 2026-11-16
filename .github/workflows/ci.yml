@@ -169,6 +169,9 @@ jobs:
       - name: Testar busca de modulos acessivel e demonstrativa
         run: node scripts/test_busca_modulos_acessivel.mjs
 
+      - name: Testar rotulagem demonstrativa e exportacao do mapa
+        run: node scripts/test_mapa_demo_ui.mjs
+
       - name: Testar estado vazio de OEE
         run: node scripts/test_oee_vazio_ui.mjs
 

@@ -16,7 +16,6 @@ import {
   FileText,
   Download,
   Droplets,
-  Cloud
 } from 'lucide-react';
 
 interface AgroMapProps {
@@ -115,7 +114,6 @@ export const AgroMap: React.FC<AgroMapProps> = ({ onSelectTalhao, selectedTalhao
   const machineLayerGroupRef = useRef<L.LayerGroup | null>(null);
 
   const [activeLayer, setActiveLayer] = useState<'OPERACIONAL' | 'FITOSSANIDADE' | 'NDVI' | 'NDRE' | 'NDWI' | 'FROTA'>('OPERACIONAL');
-  const [cloudCoverFilter, setCloudCoverFilter] = useState<'5' | '10' | '20'>('10');
   const [importModalOpen, setImportModalOpen] = useState(false);
   const [talhoesList, setTalhoesList] = useState<TalhaoData[]>(() => {
     return profileId === 'PECUARIA_CORTE_LEITE' ? DIVISOES_PECUARIA : TALHOES_INICIAIS;
@@ -124,46 +122,23 @@ export const AgroMap: React.FC<AgroMapProps> = ({ onSelectTalhao, selectedTalhao
   const [isDragging, setIsDragging] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  // Exportador de Prescrição VRA em GeoJSON compatível com ISO 11783 / TaskController
+  // Exporta somente geometria de demonstração, sem prescrição ou alegação de compatibilidade.
   const handleExportVRA = () => {
-    const vraFeatures = talhoesList.map((t) => {
-      // Cálculo agronômico de adubação nitrogenada em taxa variável
-      const doseUreiaPrescritaKgHa = Math.max(80, Math.min(200, Math.round(200 - (t.ndviMedio * 110))));
-      return {
-        type: 'Feature',
-        properties: {
-          id: t.id,
-          codigo: t.codigo,
-          nome: t.nome,
-          areaHa: t.areaHa,
-          cultura: t.cultura,
-          ndviSentinel2: t.ndviMedio,
-          prescricaoTaxaVRA_KgHa: doseUreiaPrescritaKgHa,
-          produto: 'Ureia Protegida 46% N (Taxa Variável)',
-          padraoEquipamento: 'ISO 11783 (ISOBUS TaskController XML/GeoJSON)',
-          dataGeracao: new Date().toISOString(),
-          constelacao: 'Sentinel-2 Copernicus (L2A BOA)',
-          filtroNuvensSCL: `< ${cloudCoverFilter}%`,
-        },
-        geometry: {
-          type: 'Polygon',
-          coordinates: [t.coordenadas.map(([lat, lng]) => [lng, lat])],
-        },
-      };
-    });
-
     const geojson = {
       type: 'FeatureCollection',
-      name: `Prescricao_VRA_AgroTech_${new Date().toISOString().slice(0, 10)}`,
-      crs: { type: 'name', properties: { name: 'urn:ogc:def:crs:OGC:1.3:CRS84' } },
-      features: vraFeatures,
+      name: 'EXEMPLO_NAO_USAR_EM_OPERACAO',
+      aviso: 'Arquivo demonstrativo; não é prescrição agronômica nem arquivo ISOBUS.',
+      features: talhoesList.map((t) => ({
+        type: 'Feature',
+        properties: { codigo: t.codigo, nome: t.nome, demonstracao: true },
+        geometry: { type: 'Polygon', coordinates: [t.coordenadas.map(([lat, lng]) => [lng, lat])] },
+      })),
     };
-
     const blob = new Blob([JSON.stringify(geojson, null, 2)], { type: 'application/geo+json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `Prescricao_VRA_Sentinel2_${new Date().toISOString().slice(0, 10)}.geojson`;
+    a.download = 'exemplo-nao-operacional.geojson';
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -323,7 +298,7 @@ export const AgroMap: React.FC<AgroMapProps> = ({ onSelectTalhao, selectedTalhao
         `<b>${talhao.codigo} - ${talhao.nome}</b><br/>
          Área: ${talhao.areaHa} ha • Cultura: ${talhao.cultura}<br/>
          NDVI: <b>${talhao.ndviMedio.toFixed(2)}</b> • NDRE: <b>${ndreVal}</b> • NDWI: <b>${ndwiVal}</b><br/>
-         Sentinel-2 L2A (Nuvens &lt;${cloudCoverFilter}%)`,
+         Indicadores ilustrativos; não são medições de satélite.`,
         { permanent: false, direction: 'center', className: 'agro-tooltip' }
       );
 
@@ -626,20 +601,7 @@ export const AgroMap: React.FC<AgroMapProps> = ({ onSelectTalhao, selectedTalhao
             <Droplets className="w-3.5 h-3.5" /> NDWI Água
           </button>
 
-          {/* Filtro de Nuvens Copernicus Sentinel-2 */}
-          <div className="flex items-center gap-1 pl-2 border-l border-slate-200">
-            <Cloud className="w-3.5 h-3.5 text-slate-400" />
-            <span className="text-xs text-slate-500 font-medium">Nuvens SCL:</span>
-            <select
-              value={cloudCoverFilter}
-              onChange={(e) => setCloudCoverFilter(e.target.value as any)}
-              className="bg-slate-100 text-xs font-bold text-slate-700 rounded-lg px-2 py-1 border border-slate-200 focus:outline-none cursor-pointer"
-            >
-              <option value="5">&lt; 5% (Ideal)</option>
-              <option value="10">&lt; 10% (Padrão)</option>
-              <option value="20">&lt; 20% (Tolerante)</option>
-            </select>
-          </div>
+
         </div>
 
         {/* Lado Direito: Ações SIG */}
@@ -647,9 +609,9 @@ export const AgroMap: React.FC<AgroMapProps> = ({ onSelectTalhao, selectedTalhao
           <button
             onClick={handleExportVRA}
             className="bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-2xs transition-all cursor-pointer"
-            title="Exportar mapa de aplicação em taxa variável para piloto ISOBUS"
+            title="Baixar geometria demonstrativa; não é prescrição nem arquivo ISOBUS"
           >
-            <Download className="w-3.5 h-3.5 text-emerald-700" /> Exportar VRA (ISOBUS)
+            <Download className="w-3.5 h-3.5 text-emerald-700" /> Baixar geometria de exemplo
           </button>
           <button
             onClick={() => setImportModalOpen(true)}

@@ -332,7 +332,7 @@ export const App: React.FC = () => {
     }
   };
 
-  // Perfil do Usuário Autenticado & Controle de Papel RBAC
+  // Perfil do Perfil nesta demonstração & Controle de Papel RBAC
   const [currentUser, setCurrentUser] = useState<{ name: string; role: string; farm: string }>(() => {
     try {
       const saved = localStorage.getItem('agtech_logged_user');
@@ -969,7 +969,7 @@ export const App: React.FC = () => {
                     {ROLE_DEFINITIONS[activeUserRole]?.label || currentUser.role}
                   </p>
                   <p className="text-xs text-[#a3b9a9] leading-tight">
-                    Recursos restritos ao perfil cadastrado. Liberação de módulos extras exclusivamente pelo Superadmin.
+                    Nesta demonstração, os módulos exibidos variam conforme o perfil simulado. Permissões reais ainda não estão validadas.
                   </p>
                 </div>
               )}
@@ -1267,7 +1267,7 @@ export const App: React.FC = () => {
                   <div className="absolute bottom-full left-0 mb-2 w-64 bg-[#2b4034] border border-[#4b6654] rounded-xl shadow-xl p-2 z-50 text-xs animate-fade-in space-y-2">
                     <div className="px-2 py-1 border-b border-[#40594a]">
                       <span className="text-xs font-bold text-[#a3b9a9] uppercase tracking-wider block">
-                        Usuário Autenticado
+                        Perfil nesta demonstração
                       </span>
                       <span className="text-xs text-[#a8cfb3] font-semibold truncate block">
                         {currentUser.farm}
@@ -1330,10 +1330,10 @@ export const App: React.FC = () => {
                           <span>Acesso Restrito ao Perfil</span>
                         </div>
                         <p className="text-xs text-[#CBD8CE]">
-                          Seu perfil cadastrado ({ROLE_DEFINITIONS[activeUserRole]?.label || currentUser.role}) possui acesso exclusivo aos módulos autorizados.
+                          A lista de módulos varia conforme o perfil simulado ({ROLE_DEFINITIONS[activeUserRole]?.label || currentUser.role}).
                         </p>
                         <p className="text-xs text-[#a3b9a9] italic">
-                          Solicitações de recursos adicionais devem ser autorizadas pelo Superadmin.
+                          A gestão real de acessos por responsáveis da fazenda e administradores está em preparação.
                         </p>
                       </div>
                     )}
@@ -1849,10 +1849,10 @@ export const App: React.FC = () => {
               <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
                 <div>
                   <h2 className="text-xl font-bold text-[#1D4B38] flex items-center gap-2">
-                    <Map className="w-5 h-5 text-emerald-700" /> Central Geográfica SIG (PostGIS + Mapbox/Leaflet)
+                    <Map className="w-5 h-5 text-emerald-700" /> Central Geográfica SIG — demonstração
                   </h2>
                   <p className="text-xs text-slate-600">
-                    Polígonos vetoriais com dados agronômicos, fitossanidade em tempo real, telemetria de frotas e índice NDVI Sentinel-2.
+                    Polígonos e indicadores ilustrativos. Dados de satélite, telemetria e integração com banco não foram verificados. Não use para decisões operacionais.
                   </p>
                 </div>
               </div>
@@ -1868,6 +1868,7 @@ export const App: React.FC = () => {
                 <div className="bg-white border border-slate-200 p-5 rounded-2xl shadow-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-4 relative animate-fade-in text-slate-900">
                   <button
                     onClick={() => setSelectedTalhao(null)}
+                    aria-label="Fechar detalhes do talhão"
                     className="absolute top-3 right-3 p-1.5 rounded-lg text-slate-600 hover:text-[#1D4B38] hover:bg-slate-50 transition cursor-pointer"
                   >
                     <X className="w-4 h-4" />
@@ -1902,9 +1903,9 @@ export const App: React.FC = () => {
                     </div>
 
                     <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
-                      <span className="text-slate-600 text-xs block uppercase font-bold">Vigor NDVI (Satélite)</span>
+                      <span className="text-slate-600 text-xs block uppercase font-bold">NDVI ilustrativo</span>
                       <span className="text-[#285943] font-mono font-bold text-sm">
-                        {selectedTalhao.ndviMedio.toFixed(2)} (Alta biomassa)
+                        {selectedTalhao.ndviMedio.toFixed(2)} (exemplo)
                       </span>
                     </div>
 
