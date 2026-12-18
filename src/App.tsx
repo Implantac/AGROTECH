@@ -1441,7 +1441,7 @@ export const App: React.FC = () => {
       {/* 2. ÁREA DE TRABALHO PRINCIPAL */}
       <div className="flex-1 flex flex-col min-w-0 min-h-screen">
         {/* Top Navbar Corporativo (56px) */}
-        <header className="h-16 agro-grad-deep-2 border-b border-emerald-900/40 px-4 sm:px-6 flex items-center gap-4 xl:gap-6 shrink-0 sticky top-0 z-20 print:bg-white print:text-slate-900">
+        <header className="h-16 agro-grad-deep-2 border-b border-emerald-900/40 px-3 sm:px-6 flex items-center gap-2 sm:gap-4 xl:gap-6 shrink-0 sticky top-0 z-20 print:bg-white print:text-slate-900">
           {/* Botão de menu mobile (drawer de módulos) */}
           <button
             type="button"
@@ -1458,11 +1458,11 @@ export const App: React.FC = () => {
 
           {/* Breadcrumb Executivo */}
           <div className="flex items-center gap-2.5 text-sm shrink-0 min-w-0">
-            <span className="font-semibold text-white whitespace-nowrap">
+            <span className="font-semibold text-white whitespace-nowrap max-w-[108px] sm:max-w-none truncate">
               {selectedFarm.split('(')[0].trim()}
             </span>
-            <ChevronRight className="w-3.5 h-3.5 text-emerald-200/70 shrink-0" />
-            <span className="hidden xl:block text-emerald-100/80 font-medium whitespace-nowrap">
+            <ChevronRight className="hidden sm:block w-3.5 h-3.5 text-emerald-200/70 shrink-0" />
+            <span className="hidden 2xl:block text-emerald-100/80 font-medium whitespace-nowrap">
               {activeTab === 'BI'
                 ? 'Painel da fazenda · Safra 2026/27'
                 : activeTab === 'SIG'
@@ -1486,7 +1486,7 @@ export const App: React.FC = () => {
           {/* Centro: Barra de Comando Ctrl+K */}
           <button
             onClick={() => setIsQuickAccessOpen(true)}
-            className="hidden md:flex items-center gap-2.5 px-4 h-11 bg-white/95 hover:bg-white text-[#415446] rounded-xl text-sm font-medium transition-all cursor-pointer flex-1 min-w-[220px] max-w-md mx-auto"
+            className="hidden min-[1280px]:flex items-center gap-2.5 px-4 h-11 bg-white/95 hover:bg-white text-[#415446] rounded-xl text-sm font-medium transition-all cursor-pointer flex-1 min-w-[240px] max-w-sm"
             title="Pressione Ctrl + K para abrir o Command Palette"
           >
             <Search className="w-3.5 h-3.5 text-[#8DA697] shrink-0" />
@@ -1496,12 +1496,21 @@ export const App: React.FC = () => {
             </kbd>
           </button>
 
+          <button
+            onClick={() => setIsQuickAccessOpen(true)}
+            className="min-[1280px]:hidden flex items-center justify-center w-11 h-11 text-emerald-50 hover:bg-white/10 rounded-xl transition-all cursor-pointer shrink-0"
+            title="Buscar módulo, talhão ou comando (Ctrl+K)"
+            aria-label="Buscar módulo, talhão ou comando"
+          >
+            <Search className="w-5 h-5" />
+          </button>
+
           {/* Ações Rápidas: Cotações, Dossiê, Alertas, Novo Lançamento */}
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0 ml-auto">
             {/* Status Sincronização PWA Offline Outbox */}
             <button
               onClick={() => setIsOfflineSyncModalOpen(true)}
-              className="hidden xl:flex items-center gap-1.5 px-2 min-h-[44px] text-emerald-100/85 hover:text-white text-[13px] font-medium transition-all cursor-pointer"
+              className="hidden 2xl:flex items-center gap-1.5 px-2 min-h-[44px] text-emerald-100/85 hover:text-white text-[13px] font-medium transition-all cursor-pointer"
               title="Sincronização ativa — abrir central offline"
               aria-label="Sincronização ativa, abrir central offline"
             >
@@ -1521,7 +1530,7 @@ export const App: React.FC = () => {
               title="Modo campo: letra maior e contraste forte para usar no sol"
             >
               <Sun className="w-4 h-4 shrink-0" />
-              <span className="hidden xl:inline">Modo campo</span>
+              <span className="hidden 2xl:inline">Modo campo</span>
             </button>
 
             {/* Central de Notificações */}
