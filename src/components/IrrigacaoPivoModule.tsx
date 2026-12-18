@@ -1,22 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import {
-  Droplet,
-  Waves,
-  RotateCw,
-  Power,
-  Compass,
-  Zap,
-  TrendingDown,
-  TrendingUp,
-  AlertTriangle,
-  CheckCircle2,
-  Clock,
-  Sparkles,
-  Sliders,
-  DollarSign,
-  Radio
-} from 'lucide-react';
-import { TALHOES_INICIAIS } from '../data/mockAgroData';
+import { Droplet, Waves, RotateCw, Power, Compass, Zap, CheckCircle2, Sparkles, Sliders, Radio } from 'lucide-react';
 
 export const IrrigacaoPivoModule: React.FC = () => {
   // Estado do Pivô Central (TAL-03 Pivô Central 01 - 510 ha)

@@ -1,28 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import {
-  Package,
-  FileCode,
-  ArrowDownCircle,
-  ArrowUpCircle,
-  AlertTriangle,
-  CheckCircle,
-  Sparkles,
-  Calculator,
-  RefreshCw,
-  Search,
-  Plus,
-  Minus,
-  X,
-  CheckCircle2,
-  QrCode,
-  Calendar,
-  Clock,
-  TrendingUp,
-  ShieldCheck,
-  Layers,
-  Truck,
-  RotateCcw
-} from 'lucide-react';
+import { Package, FileCode, AlertTriangle, CheckCircle, Calculator, Search, Plus, Minus, X, CheckCircle2, QrCode, Calendar, TrendingUp, ShieldCheck, Layers, Truck } from 'lucide-react';
 import { INSUMOS_INICIAIS, InsumoEstoqueData, TALHOES_INICIAIS } from '../data/mockAgroData';
 
 export interface InsumoLoteInfo {

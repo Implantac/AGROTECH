@@ -1,23 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import L from 'leaflet';
 import { TALHOES_INICIAIS, MAQUINAS_INICIAIS, TalhaoData } from '../data/mockAgroData';
-import {
-  Layers,
-  MapPin,
-  Eye,
-  AlertTriangle,
-  Sprout,
-  DollarSign,
-  UploadCloud,
-  Tractor,
-  FileCode,
-  CheckCircle2,
-  X,
-  FileText,
-  Download,
-  Droplets,
-  Cloud
-} from 'lucide-react';
+import { Layers, Eye, AlertTriangle, Sprout, UploadCloud, Tractor, FileCode, CheckCircle2, X, FileText, Download, Droplets, Cloud } from 'lucide-react';
 
 interface AgroMapProps {
   onSelectTalhao: (talhao: TalhaoData) => void;

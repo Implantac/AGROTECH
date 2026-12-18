@@ -1,38 +1,7 @@
 import React, { useState, useMemo, useEffect, useRef } from 'react';
-import {
-  FileText,
-  Users,
-  AlertCircle,
-  TrendingUp,
-  TrendingDown,
-  Building2,
-  FileCheck2,
-  Send,
-  Printer,
-  Eye,
-  X,
-  FileCode,
-  ShieldCheck,
-  Calculator,
-  Plus,
-  Trash2,
-  CheckCircle2,
-  KeyRound,
-  ChevronDown,
-  ChevronUp,
-  Award,
-  Landmark
-} from 'lucide-react';
+import { FileText, Users, TrendingUp, TrendingDown, FileCheck2, Send, Printer, Eye, FileCode, ShieldCheck, Calculator, Plus, Trash2, CheckCircle2, KeyRound, ChevronDown, ChevronUp, Landmark } from 'lucide-react';
 import { CONDOMINOS_FAZENDA, LANCAMENTOS_FISCAIS_SAFRA, CondominoData, LancamentoFiscalData } from '../data/mockAgroData';
-import {
-  ReformaTributariaService,
-  TABELA_CCLASSTRIB_RURAL,
-  RegimeProdutorRural,
-  ClassificacaoTributariaItem,
-  DetalheRegimeTributario,
-  AuditoriaMultiRegimesResultado,
-  RegimeTributarioAgroCodigo
-} from '../services/reformaTributariaService';
+import { ReformaTributariaService, TABELA_CCLASSTRIB_RURAL, RegimeProdutorRural, ClassificacaoTributariaItem, DetalheRegimeTributario, AuditoriaMultiRegimesResultado } from '../services/reformaTributariaService';
 
 export const FiscalLCDPRModule: React.FC = () => {
   const [selectedCondomino, setSelectedCondomino] = useState<CondominoData>(CONDOMINOS_FAZENDA[0]);

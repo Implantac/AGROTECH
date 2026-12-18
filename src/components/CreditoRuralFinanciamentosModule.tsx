@@ -1,21 +1,5 @@
 import React, { useState } from 'react';
-import {
-  Landmark,
-  Banknote,
-  Scale,
-  Calendar,
-  CheckCircle2,
-  AlertTriangle,
-  TrendingUp,
-  DollarSign,
-  FileText,
-  Plus,
-  Percent,
-  Sparkles,
-  Building,
-  FileSpreadsheet,
-  Check
-} from 'lucide-react';
+import { Landmark, Banknote, Scale, CheckCircle2, DollarSign, Percent, Sparkles, Building, FileSpreadsheet, Check } from 'lucide-react';
 
 export interface ContratoCreditoRural {
   id: string;
@@ -656,7 +640,6 @@ export const CreditoRuralFinanciamentosModule: React.FC = () => {
                       {resultadoCnab.banco} • {resultadoCnab.padrao} • {resultadoCnab.totalLinhas} Linhas de 240 caracteres
                     </span>
                   </div>
-
 
                 </div>
 

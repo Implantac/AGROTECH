@@ -1,22 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import {
-  Bell,
-  X,
-  AlertTriangle,
-  CheckCircle2,
-  Clock,
-  ExternalLink,
-  ShieldAlert,
-  Flame,
-  CloudRain,
-  Fuel,
-  TrendingUp,
-  Check,
-  Trash2,
-  Activity,
-  Sparkles,
-  Scale
-} from 'lucide-react';
+import { Bell, X, AlertTriangle, CheckCircle2, Clock, ExternalLink, ShieldAlert, TrendingUp, Check, Trash2 } from 'lucide-react';
 
 export interface OperationalAlert {
   id: string;

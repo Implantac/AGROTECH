@@ -1,21 +1,5 @@
 import React, { useState } from 'react';
-import {
-  Dna,
-  Sprout,
-  TrendingUp,
-  Download,
-  Calendar,
-  Layers,
-  Scale,
-  ShieldCheck,
-  CheckCircle2,
-  AlertCircle,
-  HelpCircle,
-  Info,
-  Activity,
-  Coins,
-  Calculator,
-} from 'lucide-react';
+import { Dna, Download, ShieldCheck, CheckCircle2, Activity, Coins, Calculator } from 'lucide-react';
 
 interface InspecaoNodulacao {
   id: string;

@@ -1,23 +1,6 @@
 import React, { useState } from 'react';
-import {
-  Bug,
-  AlertTriangle,
-  CheckCircle2,
-  AlertCircle,
-  Plus,
-  Filter,
-  Layers,
-  MapPin,
-  TrendingUp,
-  FileCheck,
-  Search,
-  Sparkles,
-  ShieldAlert,
-  Flame,
-  Calendar,
-  UserCheck
-} from 'lucide-react';
-import { TALHOES_INICIAIS, TalhaoData } from '../data/mockAgroData';
+import { Bug, AlertTriangle, CheckCircle2, Plus, Filter, Layers, MapPin, Sparkles, ShieldAlert, Flame } from 'lucide-react';
+import { TALHOES_INICIAIS } from '../data/mockAgroData';
 
 export interface AmostragemMIP {
   id: string;

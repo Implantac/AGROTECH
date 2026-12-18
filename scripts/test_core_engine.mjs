@@ -216,7 +216,6 @@ assert.strictEqual(checkInvalido.emConformidade, false);
 assert.strictEqual(checkInvalido.statusEUDR, 'BLOQUEIO_SOCIOAMBIENTAL');
 console.log('   ✓ Validador EUDR aprovou talhões conformes e bloqueou áreas com supressão pós-2020.\n');
 
-
 console.log('================================================================');
 
 // -----------------------------------------------------------------
@@ -268,7 +267,6 @@ assert.strictEqual(resultadoSecador.pesoFinalSecoKg, 57209);
 assert.strictEqual(resultadoSecador.sacasFinais, 953.5);
 console.log('   ✓ Quebra de secagem calculada: 4.65% (2.791 kg de água evaporados = 57.209 kg secos / 953.5 sacas).\n');
 
-
 console.log('================================================================');
 
 // -----------------------------------------------------------------
@@ -309,7 +307,6 @@ assert.strictEqual(resultadoCredito.jurosDevidos, 262500.0);
 assert.strictEqual(resultadoCredito.montanteTotalBalão, 2762500.0);
 console.log('   ✓ Custeio rural calculado: R$ 2.500.000,00 principal + R$ 262.500,00 juros = R$ 2.762.500,00 balão.\n');
 
-
 console.log('================================================================');
 
 // -----------------------------------------------------------------
@@ -344,7 +341,6 @@ assert.strictEqual(resultadoArrendamento.totalSacasDevidas, 5175.0);
 assert.strictEqual(resultadoArrendamento.valorTotalBruto, 680512.50);
 assert.strictEqual(resultadoArrendamento.valorPorHectare, 1512.25);
 console.log('   ✓ Arrendamento liquidado: 5.175 sacas = R$ 680.512,50 (R$ 1.512,25/ha @ R$ 131,50/sc).\n');
-
 
 console.log('================================================================');
 
@@ -386,7 +382,6 @@ assert.strictEqual(resultadoCarbono.carbonNegative, true);
 assert.strictEqual(resultadoCarbono.excedenteCprVerdeTon, 325.17);
 console.log('   ✓ Balanço de carbono validado: 609.73 t sequestradas vs 284.56 t emitidas = 325.17 t de CPR Verde líquida!\n');
 
-
 console.log('================================================================');
 
 // -----------------------------------------------------------------
@@ -427,7 +422,6 @@ console.log('   ✓ Logística reversa inpEV validada: 27 dias restantes (Alerta
 console.log('================================================================');
 console.log('21. Testando Motor de Correção de Solo (Calagem e Gessagem Agrícola)...');
 
-
 const resultadoSolo = calcularCorrecaoSolo({
   v1AtualPct: 45,
   v2DesejadoPct: 70,
@@ -449,7 +443,6 @@ console.log('   ✓ Correção de solo calculada: 2.79 t/ha calcário + 1.90 t/h
 console.log('================================================================');
 console.log('22. Testando Auditoria de Perdas de Colheita Mecanizada (Embrapa)...');
 
-
 const resultadoPerdas = auditarPerdasColheita({
   graosColetadosM2: 84,
   pmsGramas: 175,
@@ -469,7 +462,6 @@ console.log('   ✓ Perdas de colheita auditadas: 2.20 sc/ha mecânica (1.20 sc/
 
 console.log('================================================================');
 console.log('23. Testando Viabilidade Econômica e Sanitária de Biofábrica On-Farm...');
-
 
 const resultadoBio = simularLoteBiofabrica({
   volumeLoteLitros: 5000,
@@ -494,7 +486,6 @@ console.log('   ✓ Biofábrica On-Farm validada: R$ 0,534/L (Economia de 98.4% 
 console.log('================================================================');
 console.log('24. Testando Hedge Cambial NDF e Mark-to-Market de Insumos Dolarizados...');
 
-
 const resultadoHedge = calcularHedgeCambialNDF({
   passivoDolarizadoUSD: 1200000,
   volumeTravadoNdfUSD: 800000,
@@ -510,7 +501,6 @@ console.log('   ✓ Hedge Cambial NDF validado: Hedge Ratio de 66.7% gerou ganho
 
 console.log('================================================================');
 console.log('25. Testando Integração Lavoura-Pecuária (ILPF) e Ganho em @/ha na Safrinha...');
-
 
 const resultadoILPF = calcularDesempenhoILPF({
   areaPastagemHa: 800,
@@ -531,7 +521,6 @@ console.log('   ✓ ILPF Boi Safrinha validado: 6.22 @/ha (R$ 1.195.084,80 fatur
 
 console.log('================================================================');
 console.log('26. Testando Apólice de Seguro Agrícola Multirrisco e Indenização de Sinistro...');
-
 
 const resultadoSeguro = liquidarSinistroSeguroAgricola({
   produtividadeHistoricaScHa: 65,
@@ -555,7 +544,6 @@ console.log('   ✓ Seguro Agrícola validado: Indenização de R$ 1.495.000,00 
 console.log('================================================================');
 console.log('27. Testando Compostagem Termofílica e Substituição de Fertilizante Mineral...');
 
-
 const resultadoCompostagem = calcularEconomiaCompostagem({
   doseCompostoTha: 4.0,
   areaAplicacaoHa: 300,
@@ -577,7 +565,6 @@ console.log('   ✓ Compostagem validada: R$ 640/ha de custo substitui R$ 1.955/
 
 console.log('================================================================');
 console.log('28. Testando Confinamento Bovino Intensivo e Lucro Líquido por Cabeça...');
-
 
 const resultadoConfinamento = calcularViabilidadeConfinamento({
   cabecasConfinadas: 500,
@@ -606,7 +593,6 @@ console.log('   ✓ Confinamento Bovino validado: 6.71 @ ganhas no cocho geram L
 console.log('================================================================');
 console.log('29. Testando Remineralizador de Solo (Rochagem - IN 05/2016 MAPA)...');
 
-
 const resultadoRochagem = auditarRemineralizadorSolo({
   teorK2Opct: 4.2,
   teorCaOpct: 8.5,
@@ -631,7 +617,6 @@ console.log('   ✓ Remineralizador MAPA validado: 17.5% soma de bases, aporte d
 console.log('================================================================');
 console.log('30. Testando Protocolo de Descontaminação de Pulverizador contra Fitotoxicidade...');
 
-
 const resultadoLimpeza = simularDescontaminacaoPulverizador({
   volumeCaldaResidualLitros: 18.5,
   concentracaoResidualInicialPpm: 616.0,
@@ -645,7 +630,6 @@ console.log('   ✓ Descontaminação de Pulverizador validada: resíduo cai de 
 
 console.log('================================================================');
 console.log('31. Testando Usina Solar Fotovoltaica Rural e Economia em Pivô Central...');
-
 
 const resultadoSolar = calcularViabilidadeSolarRural({
   potenciaKwp: 750,
@@ -666,7 +650,6 @@ console.log('   ✓ Energia Solar Rural validada: 94.770 kWh/mês gerados geram 
 
 console.log('================================================================');
 console.log('32. Testando Mix de Plantas de Cobertura, Biomassa e Ciclagem de Nutrientes...');
-
 
 const resultadoCobertura = auditarPlantasCobertura({
   areaHa: 600,
@@ -691,7 +674,6 @@ console.log('   ✓ Plantas de Cobertura validadas: 9.5 t/ha MS ciclam R$ 2.052,
 console.log('================================================================');
 console.log('33. Testando Estimativa Preditiva de Produtividade (Monte Carlo & NDVI)...');
 
-
 const resultadoPredicao = estimarProdutividadePreditiva({
   produtividadeHistoricaScHa: 66.0,
   ndviPicoR3: 0.84,
@@ -709,7 +691,6 @@ console.log('   ✓ Produtividade Preditiva validada: P50 de 71.6 sc/ha (35.800 
 console.log('================================================================');
 console.log('34. Testando Calibração de Pontas de Pulverização e Desgaste (ISO 10625)...');
 
-
 const resultadoPontas = auditarPontasPulverizador({
   taxaAplicacaoLHa: 100,
   velocidadeKmH: 18.0,
@@ -725,7 +706,6 @@ console.log('   ✓ Calibração de Pontas ISO validada: 1.50 L/min nominal requ
 
 console.log('================================================================');
 console.log('35. Testando Compactação de Solo & Penetrômetro Digital (ASABE S313.3)...');
-
 
 const resultadoCompactacao = auditarCompactacaoSolo({
   camadasProfundidade: [
@@ -745,7 +725,6 @@ console.log('   ✓ Compactação de Solo validada: camada 10-20cm detectada com
 console.log('================================================================');
 console.log('36. Testando Bioanálise de Solo (BioAS Embrapa - Enzimas e Saúde Biológica)...');
 
-
 const resultadoBioas = calcularBioanaliseSolo({
   betaGlicosidase: 162.0, // 90% da ref
   arilsulfatase: 59.5,    // 85% da ref
@@ -761,7 +740,6 @@ console.log('   ✓ BioAS Embrapa validada: IQS de 0.87 (Classificação ALTA de
 
 console.log('================================================================');
 console.log('37. Testando Ensaio de Variedades & Lado a Lado (Strip-Trial DMS)...');
-
 
 const resultadoEnsaio = calcularEnsaioVariedades({
   cultivares: [
@@ -781,7 +759,6 @@ console.log('   ✓ Ensaio de Variedades validado: TMG 2381 IPRO atingiu 75.2 sc
 console.log('================================================================');
 console.log('38. Testando Fixação Biológica de Nitrogênio (FBN & Co-Inoculação)...');
 
-
 const resultadoFbn = auditarFixacaoBiologicaNitrogenio({
   produtividadeEsperadaScHa: 72.0,
   areaTalhaoHa: 420.0,
@@ -798,7 +775,6 @@ console.log('   ✓ FBN e Co-Inoculação validadas: 293.8 kg N/ha biológicos s
 
 console.log('================================================================');
 console.log('39. Testando Manejo de Dejetos Líquidos de Suínos (DLS & Fertirrigação)...');
-
 
 const resultadoDls = auditarDejetosLiquidosSuinos({
   volumeM3Ha: 45.0,
@@ -823,7 +799,6 @@ console.log('   ✓ Dejetos Líquidos de Suínos (DLS) validados: 126 kg P2O5/ha
 console.log('================================================================');
 console.log('40. Testando Distribuição Espacial de Plantio & CV% (Kurachi / ISO 7256-1)...');
 
-
 const resultadoPlantio = calcularUniformidadePlantio({
   espacamentosCm: [14.5, 14.2, 13.9, 14.8, 14.1, 7.0, 28.5, 14.0, 14.3, 14.6],
   espacamentoRefCm: 14.3
@@ -838,7 +813,6 @@ console.log('   ✓ Distribuição de Plantio validada: 80% normais, 10% duplas,
 
 console.log('================================================================');
 console.log('41. Testando Manejo Integrado de Nematóides (Pratylenchus / Cisto)...');
-
 
 const resultadoNematoides = auditarNematoidesManejo({
   especieNematóide: 'Pratylenchus brachyurus',
@@ -859,7 +833,6 @@ console.log('   ✓ Manejo de Nematóides validado: população de 1.850/10g rai
 
 console.log('================================================================');
 console.log('42. Testando Eficiência Operacional OEE de Frotas Agrícolas...');
-
 
 const resultadoOEE = calcularOEEAgricola({
   tempoProgramadoHoras: 12.0,
@@ -883,7 +856,6 @@ console.log('   ✓ OEE Agrícola validado: 80% Disp * 90% Desemp * 98% Qual = 7
 console.log('================================================================');
 console.log('43. Testando Manejo de Daninhas Resistentes & Pré-Emergentes (HRAC)...');
 
-
 const resultadoDaninhas = auditarManejoDaninhasResistentes({
   gruposHracUtilizados: [1, 9, 14, 15], // ACCase, EPSPs, PPO, VLCFA
   diasResidualPreEmergente: 35,
@@ -904,7 +876,6 @@ console.log('   ✓ Manejo de Daninhas Resistentes validado: 4 grupos HRAC disti
 console.log('================================================================');
 console.log('44. Testando Qualidade de Silagem, KPS e Compactação de Silo...');
 
-
 const resultadoSilagem = auditarQualidadeSilagem({
   materiaSecaColheitaPct: 34.0,
   kpsScorePct: 72.0,
@@ -923,7 +894,6 @@ console.log('   ✓ Qualidade de Silagem validada: 34% MS, 72% KPS e 235 kg MS/m
 console.log('================================================================');
 console.log('45. Testando Distribuição Transversal de Adubo a Lanço e CV%...');
 
-
 const resultadoAdubo = auditarDistribuicaoAdubo({
   doseKgHa: 250,
   larguraTrabalhoM: 36,
@@ -940,7 +910,6 @@ console.log('   ✓ Distribuição de Adubo a Lanço validada: 270 kg/min de vaz
 
 console.log('================================================================');
 console.log('46. Testando Manejo de Fungicidas, Grupos FRAC e Multissítios...');
-
 
 const resultadoFungicidas = auditarManejoFungicidas({
   gruposFrac: ['FRAC_3_DMI', 'FRAC_7_SDHI', 'FRAC_11_QOI'],
@@ -961,7 +930,6 @@ console.log('   ✓ Manejo de Fungicidas validado: Eficácia 95%, risco de resis
 console.log('================================================================');
 console.log('47. Testando RenovaBio, Emissão de CBIOs e Balanço de Etanol...');
 
-
 const resultadoRenovabio = calcularRenovabioCBIOs({
   toneladasMilhoEntregues: 15000,
   intensidadeCarbonoFazendaGCo2Mj: 32.5,
@@ -977,7 +945,6 @@ console.log('   ✓ RenovaBio & CBIOs validados: NEEA de 54.90 gCO2eq/MJ gerou 7
 
 console.log('================================================================');
 console.log('48. Testando Fertirrigação via Pivô Central & Bomba Injetora...');
-
 
 const resultadoFertirrigacao = auditarFertirrigacaoPivo({
   areaPivoHa: 120,
@@ -997,7 +964,6 @@ console.log('   ✓ Fertirrigação em Pivô validada: Bomba dosadora calibrada 
 
 console.log('================================================================');
 console.log('49. Testando Classificação HVI de Algodão & Rendimento de Pluma...');
-
 
 const resultadoAlgodao = auditarAlgodaoHVI({
   algodaoEmCarocoKg: 12000,
@@ -1020,7 +986,6 @@ console.log('   ✓ Classificação HVI de Algodão validada: 4.860 kg de pluma 
 console.log('================================================================');
 console.log('50. Testando Biodigestor Rural, Biometano e Geração de Energia GD...');
 
-
 const resultadoBiodigestor = calcularBiodigestorBiometano({
   numeroAnimais: 4000,
   producaoSvCabecaDiaKg: 0.45,
@@ -1040,7 +1005,6 @@ console.log('   ✓ Biodigestor Rural validado: 810 m³/dia de biogás geram 51.
 
 console.log('================================================================');
 console.log('51. Testando Piscicultura de Precisão, Biomassa & Qualidade da Água...');
-
 
 const resultadoPiscicultura = auditarPiscicultura({
   numeroPeixes: 25000,
@@ -1067,7 +1031,6 @@ console.log('   ✓ Piscicultura de Precisão validada: 16.250 kg de biomassa (1
 console.log('================================================================');
 console.log('52. Testando Cafeicultura de Precisão, Maturação & Qualidade SCA...');
 
-
 const resultadoCafe = auditarCafeEspecial({
   frutosCerejaPct: 78.0,
   frutosVerdesPct: 8.0,
@@ -1087,7 +1050,6 @@ console.log('   ✓ Cafeicultura Especial validada: 78% cereja, bebida 85.5 pts 
 
 console.log('================================================================');
 console.log('53. Testando Cana-de-Açúcar, ATR Consecana & Vinhaça Sustentável...');
-
 
 const resultadoCana = calcularConsecanaATR({
   areaCanavialHa: 400,
@@ -1110,7 +1072,6 @@ console.log('   ✓ Cana-de-Açúcar Consecana validada: 148.37 kg ATR/ton, R$ 1
 console.log('================================================================');
 console.log('54. Testando Silvicultura, Manejo de Eucalipto e Incremento IMA...');
 
-
 const resultadoSilvicultura = auditarSilviculturaIMA({
   dapCm: 18.0,
   alturaMetros: 26.0,
@@ -1129,7 +1090,6 @@ console.log('   ✓ Silvicultura & Eucalipto validados: IMA de 50.41 m³/ha/ano,
 console.log('================================================================');
 console.log('55. Testando Mercado de Carbono Regulado SBCE & Bonificação Verde...');
 
-
 const resultadoSBCE = calcularMercadoCarbonoSBCE({
   saldoRemocoesTonCo2Ano: 1850,
   precoCreditoSbceReais: 65.00,
@@ -1144,7 +1104,6 @@ console.log('   ✓ Mercado SBCE & Créditos Verdes validados: R$ 120.250,00 em 
 
 console.log('================================================================');
 console.log('56. Testando Apicultura de Precisão, Polinização Dirigida & Bee-Safe...');
-
 
 const resultadoPolinizacao = auditarPolinizacaoApicultura({
   produtividadeBaseScHa: 62.0,
@@ -1167,7 +1126,6 @@ console.log('   ✓ Polinização apícola validada: +8.68 sc/ha na soja (+R$ 33
 console.log('================================================================');
 console.log('57. Testando Heveicultura, Teor de Borracha Seca DRC & Sangria...');
 
-
 const resultadoHevea = calcularHeveiculturaBorrachaDRC({
   coaguloCampoKgHaAno: 2800.0,
   drcTeorBorrachaSecaPct: 53.0, // 53% Dry Rubber Content
@@ -1183,7 +1141,6 @@ console.log('   ✓ Heveicultura validada: 1.484 kg DRC/ha (R$ 17.066,00/ha) ger
 
 console.log('================================================================');
 console.log('58. Testando Vitivinicultura de Precisão, Grau °Brix & Índice Huglin...');
-
 
 const resultadoVitis = auditarVitiviniculturaBrixHuglin({
   grauBrix: 22.8,
@@ -1202,7 +1159,6 @@ console.log('   ✓ Vitivinicultura validada: 22.8 °Brix, índice de maturaçã
 
 console.log('================================================================');
 console.log('59. Testando Ovinocultura & Caprinocultura, Método FAMACHA© & GPD...');
-
 
 const resultadoOvino = auditarOvinoculturaFamachaGPD({
   totalMatrizes: 600,
@@ -1223,7 +1179,6 @@ console.log('   ✓ Ovinocultura FAMACHA validada: 85% de economia em vermífugo
 
 console.log('================================================================');
 console.log('60. Testando Citricultura de Precisão, Ratio Industrial & Greening (HLB)...');
-
 
 const resultadoCitros = auditarCitriculturaGreeningRatio({
   arvoresPorHa: 400,
@@ -1246,7 +1201,6 @@ console.log('   ✓ Citricultura validada: 880 cx/ha, ratio 13.59 (indústria FC
 console.log('================================================================');
 console.log('61. Testando Avicultura de Corte 4.0, Ambiência Climatizada & IEP...');
 
-
 const resultadoAves = calcularAviculturaCorteIEP({
   avesAlojadas: 32000,
   mortalidadePct: 2.8,
@@ -1265,7 +1219,6 @@ console.log('   ✓ Avicultura de Corte validada: IEP 421.43 (excelência zooté
 
 console.log('================================================================');
 console.log('62. Testando Orizicultura, Manejo AWD de Lâmina & Descarbonização...');
-
 
 const resultadoArroz = auditarOriziculturaAWDMetano({
   produtividadeScHa: 170.0,
@@ -1288,7 +1241,6 @@ console.log('   ✓ Orizicultura AWD validada: 170 sc/ha, R$ 19.550,00/ha, econo
 console.log('================================================================');
 console.log('63. Testando Cacau Cabruca, Curva de Fermentação & Ágio Fino de Aroma...');
 
-
 const resultadoCacau = auditarCacauCabrucaFermentacao({
   producaoAmendoaSecaKgHa: 1200,
   areaCacauHa: 40,
@@ -1306,7 +1258,6 @@ console.log('   ✓ Cacau Cabruca validado: 82% fermentação (Cacau Fino de Aro
 
 console.log('================================================================');
 console.log('64. Testando Bovinocultura Leiteira 4.0, Qualidade IN 76/77 & IOFC...');
-
 
 const resultadoLeite = auditarLeiteRobotizadoIOFC({
   vacasLactacao: 140,
@@ -1328,7 +1279,6 @@ console.log('   ✓ Leite 4.0 validado: 32.5 L/vaca/dia, IOFC de R$ 49,25/vaca/d
 console.log('================================================================');
 console.log('65. Testando Olivicultura de Precisão, Extração a Frio & Acidez Livre...');
 
-
 const resultadoOlival = auditarOliviculturaAzeiteExtravirgem({
   areaOlivalHa: 35,
   producaoAzeitonaKgHa: 7200,
@@ -1347,7 +1297,6 @@ console.log('   ✓ Olivicultura validada: 1.188 L azeite/ha, 0.14% acidez (Supe
 
 console.log('================================================================');
 console.log('66. Testando Olericultura & Hortifrúti de Precisão (Tomate, Batata & Calibre)...');
-
 
 const resultadoHF = auditarOlericulturaHF({
   areaHa: 45,
@@ -1371,7 +1320,6 @@ console.log('   ✓ Olericultura HF validada: 3.825 ton (191.250 cx 20kg), R$ 28
 console.log('================================================================');
 console.log('67. Testando Suinocultura de Precisão 4.0, DFA & Ambiência Climatizada...');
 
-
 const resultadoSuinos = auditarSuinoculturaPrecisao({
   totalMatrizes: 1200,
   dfaLeitoesAno: 32.4,
@@ -1391,7 +1339,6 @@ console.log('   ✓ Suinocultura 4.0 validada: 38.880 leitões (DFA 32.4), R$ 34
 
 console.log('================================================================');
 console.log('68. Testando Mandiocultura de Precisão, Balança Hidrostática & Amido...');
-
 
 const resultadoMandioca = auditarMandioculturaAmido({
   areaHa: 120,
@@ -1414,7 +1361,6 @@ console.log('   ✓ Mandiocultura validada: 3.900 ton raízes, 33.5% amido na ba
 console.log('================================================================');
 console.log('69. Testando Lupulicultura Tropical, Alpha-Ácidos & Pellets T-90...');
 
-
 const resultadoLupulo = auditarLupuliculturaPellets({
   areaHa: 8,
   produtividadeConesSecosKgHa: 1850,
@@ -1433,7 +1379,6 @@ console.log('   ✓ Lupulicultura validada: 14.356 kg pellets T-90 (10.8% AA), f
 
 console.log('================================================================');
 console.log('70. Testando Bananicultura de Precisão, Escala Stover Sigatoka e Climatização com Etileno...');
-
 
 const resultadoBanana = auditarBananiculturaExportacao({
   areaHa: 45,
@@ -1461,7 +1406,6 @@ console.log('   ✓ Bananicultura validada: 94.500 caixas (70% exportação), St
 console.log('================================================================');
 console.log('71. Testando Confinamento Intensivo de Cordeiros & Dieta Alto Grão (NRC Ovinos)...');
 
-
 const resultadoCordeiros = auditarConfinamentoCordeirosAltoGrao({
   totalCabecas: 1200,
   pesoEntradaKg: 19.5,
@@ -1488,7 +1432,6 @@ console.log('   ✓ Confinamento de Cordeiros validado: GMD 320 g/dia, 20.54 kg 
 console.log('================================================================');
 console.log('72. Testando Cultivo Protegido, Hidroponia NFT & Solução Nutritiva...');
 
-
 const resultadoHidroponia = auditarHidroponiaNFT({
   areaEstufaM2: 2500,
   densidadePlantasM2: 24,
@@ -1513,7 +1456,6 @@ console.log('   ✓ Hidroponia NFT validada: 662.400 maços/ano, CE 1.6 dS/m, VP
 console.log('================================================================');
 console.log('73. Testando Equinocultura de Precisão, Manejo Reprodutivo & Escore Henneke...');
 
-
 const resultadoEquinos = auditarEquinoculturaManejo({
   totalEquinos: 85,
   eguasEmReproducao: 35,
@@ -1535,7 +1477,6 @@ console.log('   ✓ Equinocultura validada: 29 potros TE nascidos (82% prenhez),
 
 console.log('================================================================');
 console.log('74. Testando Palma Forrageira, Pecuária Semiárida & Água Biológica...');
-
 
 const resultadoPalma = auditarPalmaForrageiraSemiArido({
   areaHa: 20,
@@ -1563,7 +1504,6 @@ console.log('   ✓ Palma Forrageira validada: 3.600 ton MV (378 t MS), 3,22 mil
 console.log('================================================================');
 console.log('75. Testando Bubalinocultura, Rendimento Queijeiro & Mozzarella A2A2...');
 
-
 const resultadoBufalas = auditarBubalinoculturaQueijoA2({
   totalBufalasLactacao: 60,
   producaoMediaLitrosDiaPorCabeca: 10.5,
@@ -1588,7 +1528,6 @@ console.log('   ✓ Bubalinocultura validada: 170.100 L de leite (7.8% gordura),
 
 console.log('================================================================');
 console.log('76. Testando Ranicultura Sustentável, Sistema Anfigranja & Coprodutos...');
-
 
 const resultadoRãs = auditarRaniculturaAnfigranja({
   areaGalpaoM2: 800,
@@ -1616,7 +1555,6 @@ console.log('   ✓ Ranicultura validada: 126.720 rãs/ano, 16.169 kg carne limp
 console.log('================================================================');
 console.log('77. Testando Carcinicultura de Precisão, Bioflocos (BFT) & C:N...');
 
-
 const resultadoCamarao = auditarCarciniculturaBioflocos({
   volumeTotalTanquesM3: 1200,
   densidadeCamaroesM3: 220,
@@ -1641,7 +1579,6 @@ console.log('   ✓ Carcinicultura BFT validada: 10.986,5 kg/ano, relação C:N 
 
 console.log('================================================================');
 console.log('78. Testando Cunicultura Industrial & Comercial (Matrizes, Ciclo Reprodutivo & Carcaça)...');
-
 
 const resultadoCoelho = auditarCuniculturaIndustrial({
   matrizesAtivas: 400,
@@ -1668,7 +1605,6 @@ console.log('   ✓ Cunicultura validada: 19.552 coelhos/ano, 29.484 kg carcaça
 console.log('================================================================');
 console.log('79. Testando Fungicultura & Cogumelos Nobres (Shitake, Eficiência Biológica & Substrato)...');
 
-
 const resultadoCogumelo = auditarFungiculturaCogumelos({
   substratoSecoToneladas: 24, // 24 toneladas de substrato pasteurizado de serragem/bagaço
   eficienciaBiologicaPct: 75.0, // 75% EB em Shitake/Shimeji
@@ -1686,7 +1622,6 @@ console.log('   ✓ Fungicultura validada: 18.000 kg cogumelos (75% EB), receita
 
 console.log('================================================================');
 console.log('80. Testando Sericicultura & Bicho-da-Seda (Folhagem Amoreira & Casulo Verde)...');
-
 
 const resultadoSeda = auditarSericiculturaSeda({
   areaAmoreiraHa: 8,
@@ -1709,7 +1644,6 @@ console.log('   ✓ Sericicultura validada: 11.440 kg casulos verdes, 2.116 kg s
 console.log('================================================================');
 console.log('81. Testando Algotecnologia & Microalgas (Spirulina/Chlorella, Fixação CO₂ & Bioestimulante)...');
 
-
 const resultadoAlgas = auditarAlgotecnologiaRaceway({
   areaEspelhoAguaM2: 5000, // 5.000 m² em raceway ponds
   produtividadeDiariaGramasM2Dia: 18.0,
@@ -1728,9 +1662,6 @@ console.log('   ✓ Algotecnologia validada: 29.700 kg biomassa/ano, 54.35 t CO�
 console.log('================================================================');
 console.log('82. Testando Motor de Assinatura Digital SEFAZ / Certificado A1 (SHA-256 & Digest)...');
 
-import crypto from 'crypto';
-
-
 const xmlMock = '<infNFe Id="NFe51260900012345000199550010000000011000000018"><ide><cUF>51</cUF><natOp>VENDA SOJA</natOp></ide></infNFe>';
 const digestValueCalculado = gerarDigestValueSEFAZ(xmlMock);
 assert.strictEqual(typeof digestValueCalculado, 'string');
@@ -1739,7 +1670,6 @@ console.log(`   ✓ Assinatura SEFAZ A1 validada com sucesso: DigestValue gerado
 
 console.log('================================================================');
 console.log('83. Testando Validador Geoespacial de Sobreposição CAR / SIGEF & Embargos Ambientais...');
-
 
 const resultadoGeo = calcularSobreposicaoGeoespacial({
   areaTalhaoHa: 450.0,
@@ -1754,7 +1684,6 @@ console.log('   ✓ Validador Geoespacial CAR/SIGEF/IBAMA validado: 0.0% embargo
 
 console.log('================================================================');
 console.log('84. Testando Minhocultura & Vermicompostagem Industrial (Eisenia fetida, Húmus & Biofertilizante)...');
-
 
 const resultadoMinhoca = auditarMinhoculturaIndustrial({
   canteirosAtivosM2: 1200,
@@ -1775,7 +1704,6 @@ console.log('   ✓ Minhocultura validada: 300 t húmus seco, 90.000 L biofertil
 
 console.log('================================================================');
 console.log('85. Testando Helicicultura Comercial (Caracol Escargot, Carne & Mucina Cosmética)...');
-
 
 const resultadoEscargot = auditarHeliciculturaComercial({
   areaParquesM2: 800, // 800 m² de parques helicícolas com estufa sombreada
@@ -1798,7 +1726,6 @@ console.log('   ✓ Helicicultura validada: 1.200 kg escargot, 1.760 L mucina pu
 console.log('================================================================');
 console.log('86. Testando Telemetria OEM & Gateway MQTT Edge (J1939 CAN Bus Parsing)...');
 
-
 const pacoteCAN1 = decodificarTelemetriaOEM({ pgn: 65262, dadosHex: '7E00000000000000' }); // 0x7E = 126 - 40 = 86 °C
 const pacoteCAN2 = decodificarTelemetriaOEM({ pgn: 65266, dadosHex: '0258000000000000' }); // 0x0258 = 600 * 0.05 = 30.00 L/h
 
@@ -1810,7 +1737,6 @@ console.log('   ✓ Parsing de telemetria OEM CAN Bus J1939 validado: 86°C moto
 console.log('================================================================');
 console.log('87. Testando Cálculo do Dígito Verificador Módulo 11 da Chave de Acesso NF-e / MDF-e...');
 
-
 const chaveMock43 = '5126090012345600019955001000000001100000001';
 const dvCalculado = calcularDVModulo11(chaveMock43);
 assert.strictEqual(typeof dvCalculado, 'number');
@@ -1821,7 +1747,6 @@ console.log(`   ✓ Módulo 11 SEFAZ validado: Chave de 44 dígitos gerada com s
 
 console.log('================================================================');
 console.log('88. Testando Cajucultura de Precisão (Castanha W1, Cajuína Clarificada & LCC)...');
-
 
 const resultadoCaju = auditarCajuculturaPrecisao({
   areaHa: 12,
@@ -1843,7 +1768,6 @@ console.log('   ✓ Cajucultura validada: 4.032 kg amêndoas nobres, 42.000 L ca
 console.log('================================================================');
 console.log('89. Testando Fazendas Verticais & Aeroponia Indoor 4.0 (LED PPFD & Ciclos Rápidos)...');
 
-
 const resultadoVertical = auditarVerticalFarmingAeroponia({
   areaPegadaFisicaM2: 450,
   camadasVerticais: 8, // 8 níveis verticais de calhas aeropônicas
@@ -1864,7 +1788,6 @@ console.log('   ✓ Fazenda Vertical Aeropônica validada: 120.960 kg folhosas/a
 console.log('================================================================');
 console.log('90. Testando Erva-Mate & Agrofloresta Sombreada (Sapeco, Cancheamento & Maturação)...');
 
-
 const resultadoErva = auditarErvaMateCancheada({
   areaHa: 40,
   produtividadeMassaVerdeKgHa: 12000,
@@ -1881,7 +1804,6 @@ console.log('   ✓ Erva-Mate validada: 230.400 kg erva cancheada, receita R$ 1,
 
 console.log('================================================================');
 console.log('91. Testando Dendeicultura Sustentável & Palma de Óleo RSPO (CFF & Extração OER)...');
-
 
 const resultadoDende = auditarDendeiculturaRSPO({
   areaHa: 200,
@@ -1904,7 +1826,6 @@ console.log('   ✓ Dendeicultura RSPO validada: 1.125 t óleo bruto, 125 t palm
 console.log('================================================================');
 console.log('92. Testando Maricultura & Malacocultura Oceânica (Ostras e Mexilhões em Longlines)...');
 
-
 const resultadoOstras = auditarMariculturaOstras({
   linhasLonglines: 10,
   lanternasPorLinha: 15, // 150 lanternas japonesas marinhas
@@ -1924,7 +1845,6 @@ console.log('   ✓ Maricultura validada: 12.420 dúzias de ostras depuradas, re
 console.log('================================================================');
 console.log('93. Testando Orquestrador Autônomo de Missões Agrícolas 4.0 (Swarm Drones & Frotas)...');
 
-
 const resultadoOrquestrador = calcularOrquestracaoAutonoma({
   areaTalhaoHa: 600,
   dronesNoEnxame: 4,
@@ -1942,7 +1862,6 @@ console.log('   ✓ Orquestrador Autônomo 4.0 validado: Enxame pulveriza 600 ha
 
 console.log('================================================================');
 console.log('94. Testando Bataticultura de Precisão, Gravidade Específica (GE) & Matéria Seca...');
-
 
 const resultadoBatata = auditarBataticulturaChips({
   pesoArGramas: 5000,
@@ -1962,7 +1881,6 @@ console.log('   ✓ Bataticultura validada: GE 1.0834, 21.34% Matéria Seca, apr
 console.log('================================================================');
 console.log('95. Testando Cebolicultura & Alho Nobre: Cura Térmica & Frigoconservação...');
 
-
 const resultadoCebolaAlho = auditarCuraCebolaAlho({
   massaVerdeColhidaTon: 800,
   temperaturaCuraC: 34,
@@ -1980,7 +1898,6 @@ console.log('   ✓ Cebolicultura & Cura Térmica validada: 761.6 t comercializ�
 
 console.log('================================================================');
 console.log('96. Testando Meliponicultura & Polinização Dirigida por Abelhas Nativas Sem Ferrão (ASFs)...');
-
 
 const resultadoMeliponario = auditarPolinizacaoMeliponario({
   areaEstufaMorusHa: 10,
@@ -2001,7 +1918,6 @@ console.log('   ✓ Meliponicultura ASFs validada: 80 colmeias de Mandaçaia ger
 console.log('================================================================');
 console.log('97. Testando Caprinocultura Leiteira & Rendimento de Queijos Finos (Chèvre)...');
 
-
 const resultadoCaprinos = auditarCaprinoculturaQueijos({
   matrizesLactacao: 120, // Rebanho Saanen de alta linhagem
   producaoLeiteLitrosDiaMatriz: 3.2,
@@ -2019,7 +1935,6 @@ console.log('   ✓ Caprinocultura Leiteira validada: 107.520 L de leite geram 1
 
 console.log('================================================================');
 console.log('98. Testando Carbono Azul & Biomineralização de Conchas Marinhas (CaCO3)...');
-
 
 const resultadoCarbonoAzul = auditarCarbonoAzulMarinho({
   duziasOstrasAno: 180000,
@@ -2039,7 +1954,6 @@ console.log('   ✓ Carbono Azul Marinho validado: 75.24 t CO2eq sequestradas em
 console.log('================================================================');
 console.log('99. Testando Nozes Pecan & Rendimento de Amêndoa (Carya illinoinensis)...');
 
-
 const resultadoPecan = auditarNozPecanPomares({
   areaHa: 40,
   produtividadeNisKgHa: 2200,
@@ -2056,7 +1970,6 @@ console.log('   ✓ Noz Pecan validada: 88.000 kg NIS geram 47.520 kg de amêndo
 
 console.log('================================================================');
 console.log('100. Testando Macadâmia de Precisão & Quebra Mecânica (Macadamia integrifolia)...');
-
 
 const resultadoMacadamia = auditarMacadamiaQuebra({
   areaHa: 60,
@@ -2075,7 +1988,6 @@ console.log('   ✓ Macadâmia validada: 210.000 kg NIS processados resultam em 
 console.log('================================================================');
 console.log('101. Testando Guaranicultura Sustentável da Amazônia & Cafeína (Paullinia cupana)...');
 
-
 const resultadoGuarana = auditarGuaraniculturaMaues({
   areaHa: 25,
   produtividadeGraoSecoKgHa: 800,
@@ -2092,7 +2004,6 @@ console.log('   ✓ Guaranicultura de Maués validada: 20.000 kg de grãos tosta
 
 console.log('================================================================');
 console.log('102. Testando Pimenta-do-Reino & Padrão de Exportação ASTA (Piper nigrum)...');
-
 
 const resultadoPimenta = auditarPimentaDoReinoASTA({
   areaHa: 30,
@@ -2112,7 +2023,6 @@ console.log('   ✓ Pimenta-do-Reino ASTA validada: 114.000 kg pimenta seca Grad
 console.log('================================================================');
 console.log('103. Testando Inteligência de Preços de Commodities & Arbitragem Portuária...');
 
-
 const resultadoParidade = auditarParidadeExportacaoSoja({
   cotacaoCbotCentsBushel: 1250.0,
   basisParanaguaCentsBushel: 65.0,
@@ -2128,7 +2038,6 @@ console.log('   ✓ Paridade de Exportação validada: FOB USD 483,18/t, FOB R$ 
 
 console.log('================================================================');
 console.log('104. Testando Cacau Fino de Origem, Fermentação em Cochos & Cut Test...');
-
 
 const resultadoCacauFino = auditarCacauFinoOrigem({
   areaHa: 25,
@@ -2151,7 +2060,6 @@ console.log('   ✓ Cacau Fino Tree-to-Bar validado: 30.000 kg amêndoas especia
 console.log('================================================================');
 console.log('105. Testando Tainha & Aquicultura Estuarina Sustentável (Carne + Bottarga)...');
 
-
 const resultadoTainha = auditarAquiculturaTainha({
   areaTanquesHa: 10,
   biomassaDespescaKgHa: 6000,
@@ -2171,7 +2079,6 @@ console.log('   ✓ Tainha & Bottarga validadas: 60.000 kg carne e 2.106 kg bott
 
 console.log('================================================================');
 console.log('106. Testando Castanha-do-Brasil (Castanha-do-Pará) & Rastreabilidade Amazônica...');
-
 
 const resultadoCastanha = auditarCastanhaBrasilExtrativismo({
   quantidadeLavourasOuricosKg: 100000,
@@ -2193,7 +2100,6 @@ console.log('   ✓ Castanha-do-Brasil validada: 10.000 kg amêndoas com 1.8 ppb
 console.log('================================================================');
 console.log('107. Testando Gergelim de Segunda Safra & Exportação Asiática...');
 
-
 const resultadoGergelim = auditarGergelimSegundaSafra({
   areaHa: 300,
   produtividadeKgHa: 850,
@@ -2214,7 +2120,6 @@ console.log('   ✓ Gergelim de Segunda Safra validado: 255 t Tipo 1 Exportaçã
 console.log('================================================================');
 console.log('108. Testando Central de Monitoramento de Tráfego de Grãos & Fila de Terminais...');
 
-
 const resultadoFilaTerminal = auditarFilaTerminalDescarga({
   veiculosAgendadosDia: 280,
   capacidadeTombadoresVeicHora: 20,
@@ -2232,7 +2137,6 @@ console.log('   ✓ Fila de Terminais validada: 280 carretas agendadas (87.5% de
 
 console.log('================================================================');
 console.log('109. Testando Pitaiacultura de Precisão, Suplementação Luminosa & Brix...');
-
 
 const resultadoPitaia = auditarPitaiaculturaPrecisao({
   areaHa: 10,
@@ -2253,7 +2157,6 @@ console.log('   ✓ Pitaiacultura validada: 189.000 kg Classe Extra Gourmet (16.
 console.log('================================================================');
 console.log('110. Testando Suinocultura de Precisão: Maternidade & Esmagamento de Leitões...');
 
-
 const resultadoMaternidade = auditarSuinoculturaMaternidade({
   matrizesParidasMes: 150,
   nascidosVivosPorParto: 16.0,
@@ -2272,7 +2175,6 @@ console.log('   ✓ Maternidade Suína validada: 168 leitões salvos por sensore
 
 console.log('================================================================');
 console.log('111. Testando Açaicultura Irrigada em Terra Firme & Sólidos Totais...');
-
 
 const resultadoAcai = auditarAcaiTerraFirme({
   areaHa: 20,
@@ -2293,7 +2195,6 @@ console.log('   ✓ Açaí de Terra Firme validado: 112.500 L Açaí Grosso Espe
 console.log('================================================================');
 console.log('112. Testando Reguladores de Crescimento & Indução Floral...');
 
-
 const resultadoReguladores = auditarReguladoresCrescimento({
   areaHa: 40,
   cultura: 'MANGA_TOMMY_ATKINS',
@@ -2311,7 +2212,6 @@ console.log('   ✓ Reguladores de Crescimento validados: Indução Floral com P
 
 console.log('================================================================');
 console.log('113. Testando Zoneamento Agrícola de Risco Climático (ZARC MAPA)...');
-
 
 const resultadoZarc = auditarZoneamentoRiscoZarc({
   cultura: 'SOJA',
@@ -2332,7 +2232,6 @@ console.log('   ✓ Zoneamento ZARC MAPA validado: Risco hídrico 16.5% (Solo AD
 console.log('================================================================');
 console.log('114. Testando Floricultura em Estufa Climatizada & Hastes Florais de Corte...');
 
-
 const resultadoFloricultura = auditarFloriculturaCorte({
   areaEstufasM2: 5000,
   hastesPorMetroAno: 120,
@@ -2351,7 +2250,6 @@ console.log('   ✓ Floricultura de Corte validada: 600.000 hastes (75% Classe E
 
 console.log('================================================================');
 console.log('115. Testando Avicultura de Postura Comercial & Conversão Alimentar por Dúzia...');
-
 
 const resultadoPostura = auditarAviculturaPostura({
   avesAlojadas: 100000,
@@ -2372,7 +2270,6 @@ console.log('   ✓ Avicultura de Postura validada: 2,79M dúzias/ano com conver
 console.log('================================================================');
 console.log('116. Testando Fertilizantes Organominerais & Bioeconomia Circular (IN 61/2020)...');
 
-
 const resultadoOrganomineral = auditarFertilizanteOrganomineral({
   volumeResiduoOrganicoTon: 10000,
   rendimentoCompostagemPct: 55,
@@ -2391,7 +2288,6 @@ console.log('   ✓ Fertilizante Organomineral validado: 8.000 ton certificadas 
 console.log('================================================================');
 console.log('117. Testando Azeitonas de Mesa & Cura Hidroeletrolítica (Método Sevilhano)...');
 
-
 const resultadoAzeitonas = auditarAzeitonasDeMesa({
   producaoVerdeKg: 80000,
   rendimentoMesaPct: 85,
@@ -2408,7 +2304,6 @@ console.log('   ✓ Azeitonas de Mesa validadas: 68.000 kg Extra Gordal (180 fru
 
 console.log('================================================================');
 console.log('118. Testando Centro de Operações Conectadas (COC) & Eficiência de Fita Logística...');
-
 
 const resultadoCoc = auditarTorreControleCoc({
   viagensRealizadasMes: 1200,
@@ -2428,7 +2323,6 @@ console.log('   ✓ Torre COC Logística validada: 22.200 L diesel poupados (+R$
 
 console.log('================================================================');
 console.log('119. Testando Algodão em Pluma & Classificação Instrumental HVI Plus...');
-
 
 const resultadoAlgodaoHvi = auditarClassificacaoAlgodaoHvi({
   fardosPluma: 4000,
@@ -2451,7 +2345,6 @@ console.log('   ✓ Algodão HVI Plus validado: 60.000 @ pluma HVI Premium, prê
 console.log('================================================================');
 console.log('120. Testando Vitivinicultura de Vinhos Finos & Dupla Poda de Inverno...');
 
-
 const resultadoVinhoFino = auditarVitiviniculturaDuplaPoda({
   areaHa: 15,
   produtividadeKgHa: 6500,
@@ -2473,7 +2366,6 @@ console.log('   ✓ Vitivinicultura Dupla Poda validada: 70.200 garrafas finas (
 console.log('================================================================');
 console.log('121. Testando Caprinocultura Leiteira & Queijos Artesanais Maturados...');
 
-
 const resultadoQueijoCaprinoMaturado = auditarCaprinoculturaQueijosMaturados({
   cabrasLactacao: 250,
   producaoLeiteCabraDiaLitros: 3.2,
@@ -2492,7 +2384,6 @@ console.log('   ✓ Caprinocultura Leiteira validada: 26.352 kg de queijo curado
 
 console.log('================================================================');
 console.log('122. Testando Bioinsumos & Inoculação de Micorrizas Arbusculares (FMA)...');
-
 
 const resultadoMicorrizasFma = auditarInoculacaoMicorrizas({
   areaInoculadaHa: 1200,
@@ -2513,7 +2404,6 @@ console.log('   ✓ Inoculação FMA Micorrizas validada: -75 kg/ha adubo P, eco
 console.log('================================================================');
 console.log('123. Testando Barter Multi-Commodity & Cédula de Produto Rural (CPR)...');
 
-
 const resultadoBarterMulti = auditarBarterMultiCommodity({
   volumeCreditoInsumosReais: 2400000.00,
   precoFuturoSacaSojaReais: 132.50,
@@ -2530,7 +2420,6 @@ console.log('   ✓ Barter Multi-Commodity & CPR validado: 18.113 sc necessária
 
 console.log('================================================================');
 console.log('124. Testando Fertirrigação Proporcional & Injeção Multicanal (EC & pH)...');
-
 
 const resultadoFertirrigacaoMulti = auditarFertirrigacaoMulticanal({
   vazaoSetorM3H: 45.0,
@@ -2551,7 +2440,6 @@ console.log('   ✓ Fertirrigação Multicanal validada: 202.5 m³ irrigados com
 console.log('================================================================');
 console.log('125. Testando Rastreabilidade Bovina Individual SISBOV & Cota Hilton...');
 
-
 const resultadoSisbov = auditarRastreabilidadeSisbov({
   totalAnimaisLote: 500,
   animaisComRfidAtivo: 500,
@@ -2569,7 +2457,6 @@ console.log('   ✓ Rastreabilidade SISBOV validada: 500 animais 100% RFID aptos
 
 console.log('================================================================');
 console.log('126. Testando Moenda e Difusor de Cana & Eficiência de Extração RTC...');
-
 
 const resultadoMoenda = auditarExtracaoMoendaDifusor({
   toneladasCanaMoidaDia: 12000,
@@ -2589,7 +2476,6 @@ console.log('   ✓ Extração de Cana validada: 12.000 ton moidas/dia com 97.4%
 console.log('================================================================');
 console.log('127. Testando Armazenagem de Grãos, Termometria & Ponto de Orvalho...');
 
-
 const resultadoSilo = auditarTermometriaAeracaoSilo({
   toneladasSojaArmazenada: 15000,
   temperaturaMediaGraosC: 26.5,
@@ -2606,7 +2492,6 @@ console.log('   ✓ Termometria e Aeração validada: Ponto de orvalho 10.6°C (
 console.log('================================================================');
 console.log('128. Testando Créditos de Descarbonização CBIO & RenovaBio...');
 
-
 const resultadoRenovaCalcCbio = auditarEmissaoCbioRenovabio({
   etanolProduzidoM3: 40000,
   fracaoBiomassaElegivelPct: 92.0,
@@ -2621,7 +2506,6 @@ console.log('   ✓ RenovaBio & CBIO validado: 49.371 CBIOs gerados com biomassa
 
 console.log('================================================================');
 console.log('129. Testando Gerenciador de Subscrição Modular & Ativação por Perfil e Culturas...');
-
 
 // 1. Cenário Pecuarista: deve ter módulos de gado e NÃO ter módulos agrícolas de grãos/algodão
 const catalogoMock = ['BI', 'COPILOT', 'FROTA', 'FISCAL', 'ZOOTECNIA', 'CONFINAMENTO', 'BOVINOCULTURA_SISBOV_RFID', 'ALGODAO_HVI', 'ORIZICULTURA_ARROZ', 'MARICULTURA_OSTRAS', 'CAFEICULTURA_ESPECIAL'];

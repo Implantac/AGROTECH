@@ -1,23 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import {
-  ShieldCheck,
-  AlertTriangle,
-  Layers,
-  Sparkles,
-  BarChart3,
-  Calendar,
-  CheckCircle2,
-  Box,
-  Truck,
-  Leaf,
-  Filter,
-  DollarSign,
-  Activity,
-  Award,
-  Flame,
-  Zap,
-  Coffee
-} from 'lucide-react';
+import { BarChart3, CheckCircle2, Leaf, DollarSign, Activity, Award, Flame, Zap, Coffee } from 'lucide-react';
 
 interface LoteGuarana {
   id: string;

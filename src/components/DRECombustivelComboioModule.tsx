@@ -1,24 +1,5 @@
 import React, { useState } from 'react';
-import {
-  DollarSign,
-  Fuel,
-  TrendingUp,
-  BarChart3,
-  Truck,
-  Gauge,
-  AlertTriangle,
-  CheckCircle2,
-  Calendar,
-  Filter,
-  Plus,
-  ArrowUpRight,
-  ArrowDownRight,
-  Tractor,
-  Layers,
-  Sparkles,
-  PieChart
-} from 'lucide-react';
-import { TALHOES_INICIAIS, TalhaoData } from '../data/mockAgroData';
+import { DollarSign, Fuel, TrendingUp, BarChart3, Truck, Gauge, AlertTriangle, CheckCircle2, Plus, ArrowUpRight, Layers, Sparkles, PieChart } from 'lucide-react';
 
 export interface DRETalhaoData {
   talhaoId: string;

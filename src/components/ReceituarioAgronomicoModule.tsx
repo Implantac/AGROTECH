@@ -1,24 +1,5 @@
 import React, { useState } from 'react';
-import {
-  FileCheck,
-  Award,
-  AlertCircle,
-  Clock,
-  Printer,
-  ShieldCheck,
-  Plus,
-  Search,
-  ExternalLink,
-  RotateCcw,
-  Calculator,
-  Droplets,
-  CheckCircle2,
-  FileText,
-  X,
-  RefreshCw,
-  Sparkles,
-  Sliders
-} from 'lucide-react';
+import { FileCheck, Award, Printer, Plus, RotateCcw, Calculator, Droplets, FileText, RefreshCw, Sparkles, Sliders } from 'lucide-react';
 import { RECEITUARIOS_INICIAIS, ReceituarioAgronomicoData, TALHOES_INICIAIS } from '../data/mockAgroData';
 
 export const ReceituarioAgronomicoModule: React.FC = () => {

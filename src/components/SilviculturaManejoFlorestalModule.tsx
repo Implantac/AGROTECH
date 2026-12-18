@@ -1,17 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import {
-  Trees,
-  Scale,
-  Sparkles,
-  TrendingUp,
-  Sliders,
-  CheckCircle2,
-  AlertTriangle,
-  Award,
-  Layers,
-  Leaf,
-  Info
-} from 'lucide-react';
+import { Trees, Scale, Sparkles, TrendingUp, CheckCircle2, Layers, Leaf } from 'lucide-react';
 
 interface TalhaoFlorestal {
   id: string;

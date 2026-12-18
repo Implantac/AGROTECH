@@ -1,27 +1,6 @@
 import React from 'react';
-import {
-  FileText,
-  Printer,
-  Download,
-  Building,
-  CheckCircle,
-  Sprout,
-  DollarSign,
-  Award,
-  Truck,
-  Scale,
-  ShieldCheck,
-  Activity,
-  Sparkles,
-  Layers,
-  Fuel
-} from 'lucide-react';
-import {
-  TALHOES_INICIAIS,
-  CONTRATOS_BARTER_INICIAIS,
-  RECEITUARIOS_INICIAIS,
-  CONDOMINOS_FAZENDA
-} from '../data/mockAgroData';
+import { FileText, Printer } from 'lucide-react';
+import { TALHOES_INICIAIS, RECEITUARIOS_INICIAIS, CONDOMINOS_FAZENDA } from '../data/mockAgroData';
 
 interface RelatorioSafraModuleProps {
   profileId?: string;

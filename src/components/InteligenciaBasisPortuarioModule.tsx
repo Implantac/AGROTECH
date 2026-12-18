@@ -1,24 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import {
-  ShieldCheck,
-  AlertTriangle,
-  Layers,
-  Sparkles,
-  BarChart3,
-  Calendar,
-  CheckCircle2,
-  Box,
-  Truck,
-  Leaf,
-  Filter,
-  DollarSign,
-  Activity,
-  Award,
-  Globe,
-  TrendingUp,
-  Anchor,
-  Compass
-} from 'lucide-react';
+import { AlertTriangle, BarChart3, CheckCircle2, Truck, DollarSign, Globe, TrendingUp, Anchor } from 'lucide-react';
 
 interface PracaPortuaria {
   porto: string;

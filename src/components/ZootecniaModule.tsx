@@ -1,16 +1,5 @@
 import React, { useState } from 'react';
-import {
-  ShieldAlert,
-  ShieldCheck,
-  Activity,
-  Calendar,
-  Lock,
-  Unlock,
-  Plus,
-  Scale,
-  CheckCircle2,
-  AlertTriangle
-} from 'lucide-react';
+import { ShieldAlert, ShieldCheck, Activity, Lock, Unlock, Plus } from 'lucide-react';
 import { ANIMAIS_PECUARIA, AnimalPecuariaData } from '../data/mockAgroData';
 
 export const ZootecniaModule: React.FC = () => {

@@ -1,23 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import {
-  ShieldCheck,
-  AlertTriangle,
-  Layers,
-  Sparkles,
-  BarChart3,
-  Calendar,
-  CheckCircle2,
-  Box,
-  Truck,
-  Leaf,
-  Filter,
-  DollarSign,
-  Activity,
-  Award,
-  Zap,
-  Droplets,
-  ThermometerSnowflake
-} from 'lucide-react';
+import { AlertTriangle, Sparkles, BarChart3, CheckCircle2, Leaf, DollarSign, Activity, Award } from 'lucide-react';
 
 interface LoteBatata {
   id: string;

@@ -1,26 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import {
-  CloudRain,
-  Sun,
-  Wind,
-  Thermometer,
-  Droplets,
-  Compass,
-  AlertTriangle,
-  CheckCircle2,
-  Calendar,
-  Layers,
-  Sparkles,
-  Gauge,
-  Activity,
-  BarChart3,
-  Download,
-  Sprout,
-  ShieldAlert,
-  ArrowUpRight,
-  TrendingDown,
-  Info
-} from 'lucide-react';
+import { CloudRain, Sun, Wind, Thermometer, Droplets, CheckCircle2, Gauge, Sprout } from 'lucide-react';
 
 interface PrevisaoDia {
   dia: string;

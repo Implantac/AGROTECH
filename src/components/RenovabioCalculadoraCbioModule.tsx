@@ -1,16 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import {
-  Recycle,
-  DollarSign,
-  TrendingUp,
-  Layers,
-  Award,
-  CheckCircle2,
-  Sliders,
-  Scale,
-  ShieldCheck,
-  Landmark,
-} from 'lucide-react';
+import { Recycle, DollarSign, TrendingUp, Layers, Award, CheckCircle2, Sliders, ShieldCheck, Landmark } from 'lucide-react';
 
 interface CertificadoRenovabio {
   id: string;

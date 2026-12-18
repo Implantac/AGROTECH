@@ -1,14 +1,5 @@
 import React, { useState } from 'react';
-import {
-  Skull,
-  ShieldCheck,
-  CheckCircle2,
-  AlertTriangle,
-  Download,
-  Calculator,
-  Layers,
-  Coins
-} from 'lucide-react';
+import { Skull, ShieldCheck, Download, Calculator, Layers, Coins } from 'lucide-react';
 
 interface EstrategiaManejoHRAC {
   id: string;

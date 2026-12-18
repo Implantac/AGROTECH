@@ -1,17 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import {
-  Flame,
-  Zap,
-  TrendingUp,
-  Leaf,
-  CheckCircle2,
-  Sparkles,
-  Layers,
-  Activity,
-  Droplets,
-  Coins,
-  Info
-} from 'lucide-react';
+import { Flame, Zap, TrendingUp, Leaf, CheckCircle2, Sparkles, Layers, Activity } from 'lucide-react';
 
 interface BiodigestorUnidade {
   id: string;

@@ -1,17 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import {
-  Sparkles,
-  ShieldCheck,
-  ShieldAlert,
-  TrendingUp,
-  AlertTriangle,
-  Clock,
-  Coins,
-  Layers,
-  MapPin,
-  CheckCircle2,
-  Flower2
-} from 'lucide-react';
+import { Sparkles, ShieldCheck, ShieldAlert, TrendingUp, AlertTriangle, Clock, Coins, MapPin, CheckCircle2, Flower2 } from 'lucide-react';
 
 interface Apiario {
   id: string;

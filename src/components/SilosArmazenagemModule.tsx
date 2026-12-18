@@ -1,21 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import {
-  Warehouse,
-  Flame,
-  Thermometer,
-  Fan,
-  CheckCircle2,
-  AlertTriangle,
-  RotateCw,
-  Boxes,
-  Zap,
-  DollarSign,
-  TrendingUp,
-  Percent,
-  Sliders,
-  Sparkles,
-  Radio
-} from 'lucide-react';
+import { Warehouse, Flame, Thermometer, Fan, DollarSign, TrendingUp, Radio } from 'lucide-react';
 
 export interface SiloData {
   id: string;

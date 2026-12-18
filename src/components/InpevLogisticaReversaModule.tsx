@@ -1,19 +1,5 @@
 import React, { useState } from 'react';
-import {
-  Trash2,
-  PackageCheck,
-  Recycle,
-  CheckCircle2,
-  AlertTriangle,
-  Clock,
-  Calendar,
-  FileText,
-  Download,
-  Plus,
-  ShieldCheck,
-  Sparkles,
-  Printer
-} from 'lucide-react';
+import { Trash2, PackageCheck, Recycle, CheckCircle2, AlertTriangle, Clock, FileText, ShieldCheck, Printer } from 'lucide-react';
 
 export interface LoteEmbalagemVazia {
   id: string;

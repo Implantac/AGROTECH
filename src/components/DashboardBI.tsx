@@ -1,35 +1,5 @@
 import React, { useState } from 'react';
-import {
-  TrendingUp,
-  DollarSign,
-  PieChart,
-  BarChart3,
-  Calendar,
-  AlertCircle,
-  Sprout,
-  ArrowUpRight,
-  ShieldCheck,
-  Fuel,
-  Users,
-  Tractor,
-  Sliders,
-  ChevronRight,
-  Sparkles,
-  Droplet,
-  Flame,
-  Radio,
-  Milk,
-  Heart,
-  Scale,
-  Factory,
-  BookOpen,
-  Plus,
-  HelpCircle,
-  CheckCircle2,
-  Compass,
-  ChevronDown,
-  ChevronUp
-} from 'lucide-react';
+import { TrendingUp, DollarSign, PieChart, BarChart3, Sprout, ArrowUpRight, ShieldCheck, Fuel, Tractor, ChevronRight, Sparkles, Droplet, Scale, Factory, BookOpen, Compass, ChevronDown, ChevronUp } from 'lucide-react';
 import { TALHOES_INICIAIS, TalhaoData } from '../data/mockAgroData';
 import bannerWebp1600 from '../assets/hero/hero-3-1600.webp';
 import bannerWebp824 from '../assets/hero/hero-3-824.webp';

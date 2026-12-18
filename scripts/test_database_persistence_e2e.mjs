@@ -1,6 +1,4 @@
 import http from 'http';
-import fs from 'fs';
-import path from 'path';
 
 console.log('================================================================');
 console.log('🐘 TESTE E2E: PERSISTÊNCIA RELACIONAL, POSTGIS & MIGRATIONS');

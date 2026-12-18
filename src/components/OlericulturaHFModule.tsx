@@ -1,19 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import {
-  Apple,
-  Sparkles,
-  ShieldCheck,
-  TrendingUp,
-  Coins,
-  Layers,
-  Award,
-  Droplet,
-  CloudRain,
-  AlertTriangle,
-  CheckCircle2,
-  PackageCheck,
-  Boxes
-} from 'lucide-react';
+import { Apple, Sparkles, TrendingUp, Coins, Layers, Award, PackageCheck, Boxes } from 'lucide-react';
 
 interface LoteHF {
   id: string;

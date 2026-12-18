@@ -1,15 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import {
-  Sparkles,
-  Award,
-  Layers,
-  Scale,
-  TrendingUp,
-  FileCheck2,
-  CheckCircle2,
-  AlertTriangle,
-  Info
-} from 'lucide-react';
+import { Sparkles, Award, Layers, Scale, TrendingUp, FileCheck2, CheckCircle2 } from 'lucide-react';
 
 interface FardoAlgodao {
   id: string;

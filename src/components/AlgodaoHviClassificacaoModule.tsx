@@ -1,16 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import {
-  Sparkles,
-  Scale,
-  Award,
-  DollarSign,
-  TrendingUp,
-  Layers,
-  CheckCircle2,
-  Sliders,
-  ShieldCheck,
-  FileCheck,
-} from 'lucide-react';
+import { Sparkles, Scale, Award, DollarSign, TrendingUp, Layers, Sliders, ShieldCheck, FileCheck } from 'lucide-react';
 
 interface FardoAlgodaoHvi {
   id: string;

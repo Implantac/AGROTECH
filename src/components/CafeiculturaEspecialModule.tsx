@@ -1,17 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import {
-  Coffee,
-  Award,
-  Sparkles,
-  TrendingUp,
-  Sliders,
-  CheckCircle2,
-  AlertTriangle,
-  Scale,
-  Sun,
-  Layers,
-  Info
-} from 'lucide-react';
+import { Coffee, Award, Sparkles, TrendingUp, Sliders, CheckCircle2, Scale } from 'lucide-react';
 
 interface LoteCafeEspecial {
   id: string;

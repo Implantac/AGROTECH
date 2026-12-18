@@ -1,16 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import {
-  Droplets,
-  RotateCw,
-  Gauge,
-  Sliders,
-  CheckCircle2,
-  AlertTriangle,
-  Zap,
-  TrendingUp,
-  Sparkles,
-  Info
-} from 'lucide-react';
+import { Droplets, RotateCw, Gauge, Sliders, Zap, TrendingUp, Sparkles } from 'lucide-react';
 
 interface PivoCentralInfo {
   id: string;

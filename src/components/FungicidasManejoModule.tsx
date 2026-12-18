@@ -1,17 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import {
-  ShieldAlert,
-  ShieldCheck,
-  RotateCw,
-  Bug,
-  Sparkles,
-  Layers,
-  TrendingUp,
-  AlertTriangle,
-  Calendar,
-  CheckCircle2,
-  Info
-} from 'lucide-react';
+import { ShieldAlert, ShieldCheck, Bug, Sparkles, Layers, TrendingUp, Calendar } from 'lucide-react';
 
 interface AplicacaoFungicida {
   id: string;

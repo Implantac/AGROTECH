@@ -1,20 +1,5 @@
 import React, { useState } from 'react';
-import {
-  Trees,
-  Sprout,
-  TrendingUp,
-  Download,
-  Calendar,
-  Layers,
-  Scale,
-  ShieldCheck,
-  CheckCircle2,
-  Sliders,
-  DollarSign,
-  ChevronRight,
-  Info,
-  Calculator,
-} from 'lucide-react';
+import { Trees, Sprout, Download, ShieldCheck, CheckCircle2, Calculator } from 'lucide-react';
 
 interface PiqueteILPF {
   id: string;

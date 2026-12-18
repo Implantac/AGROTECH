@@ -1,22 +1,5 @@
 import React, { useState } from 'react';
-import {
-  ShieldCheck,
-  AlertTriangle,
-  Globe,
-  Trees,
-  CheckCircle2,
-  FileCheck,
-  QrCode,
-  Download,
-  Share2,
-  ExternalLink,
-  Award,
-  Layers,
-  Leaf,
-  FileText,
-  Printer
-} from 'lucide-react';
-import { TALHOES_INICIAIS, TalhaoData } from '../data/mockAgroData';
+import { ShieldCheck, Globe, Trees, CheckCircle2, FileCheck, QrCode, Download, Leaf, Printer } from 'lucide-react';
 
 export interface TalhaoESGStatus {
   talhaoId: string;

@@ -1,17 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import {
-  Warehouse,
-  Thermometer,
-  Wind,
-  DollarSign,
-  TrendingUp,
-  Layers,
-  Award,
-  CheckCircle2,
-  AlertTriangle,
-  Sliders,
-  Scale,
-} from 'lucide-react';
+import { Warehouse, Thermometer, Wind, DollarSign, Layers, Award, CheckCircle2, AlertTriangle } from 'lucide-react';
 
 interface SiloArmazenagemStatus {
   id: string;

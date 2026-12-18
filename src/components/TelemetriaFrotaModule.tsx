@@ -1,21 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import {
-  Tractor,
-  Activity,
-  Gauge,
-  Fuel,
-  Thermometer,
-  Zap,
-  Clock,
-  AlertTriangle,
-  CheckCircle2,
-  MapPin,
-  Play,
-  RotateCw,
-  TrendingDown,
-  BarChart3,
-  Wrench,
-} from 'lucide-react';
+import { Tractor, Gauge, Fuel, AlertTriangle, RotateCw } from 'lucide-react';
 import { MAQUINAS_INICIAIS, MaquinaData } from '../data/mockAgroData';
 
 export const TelemetriaFrotaModule: React.FC = () => {

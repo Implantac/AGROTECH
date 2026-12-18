@@ -1,5 +1,5 @@
 import React from 'react';
-import { Droplets, Thermometer, Wind, X, ShieldCheck } from 'lucide-react';
+import { Droplets, X } from 'lucide-react';
 
 interface DeltaTModalProps {
   isOpen: boolean;

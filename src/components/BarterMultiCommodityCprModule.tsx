@@ -1,16 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import {
-  Handshake,
-  DollarSign,
-  TrendingUp,
-  Layers,
-  Award,
-  CheckCircle2,
-  FileText,
-  ShieldCheck,
-  Scale,
-  Landmark,
-} from 'lucide-react';
+import { Handshake, DollarSign, TrendingUp, Layers, FileText, ShieldCheck, Scale, Landmark } from 'lucide-react';
 
 interface ContratoBarterCpr {
   id: string;

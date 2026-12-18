@@ -1,17 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import {
-  Sparkles,
-  ShieldCheck,
-  ShieldAlert,
-  TrendingUp,
-  Coins,
-  Layers,
-  Bug,
-  Award,
-  Factory,
-  CheckCircle2,
-  AlertTriangle
-} from 'lucide-react';
+import { Sparkles, ShieldCheck, TrendingUp, Coins, Layers, Bug, Award, Factory } from 'lucide-react';
 
 interface PomarCitros {
   id: string;

@@ -1,25 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import {
-  ShieldCheck,
-  Key,
-  FileCheck2,
-  Landmark,
-  MessageSquare,
-  Satellite,
-  Upload,
-  CheckCircle2,
-  AlertTriangle,
-  X,
-  RefreshCw,
-  Eye,
-  EyeOff,
-  Send,
-  Building2,
-  Lock,
-  ExternalLink,
-  ChevronRight,
-  BadgeAlert
-} from 'lucide-react';
+import { ShieldCheck, Key, FileCheck2, Landmark, MessageSquare, Satellite, Upload, CheckCircle2, X, RefreshCw, Eye, EyeOff, Send, Lock, BadgeAlert } from 'lucide-react';
 import { agroApi } from '../services/agroApiService';
 
 interface ConfiguracaoCredenciaisTenantModalProps {

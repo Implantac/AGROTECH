@@ -1,22 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import {
-  ShieldCheck,
-  AlertTriangle,
-  Layers,
-  Sparkles,
-  BarChart3,
-  Calendar,
-  CheckCircle2,
-  Box,
-  Truck,
-  Leaf,
-  Filter,
-  DollarSign,
-  Activity,
-  Award,
-  Droplets,
-  Scale
-} from 'lucide-react';
+import { Layers, BarChart3, Calendar, CheckCircle2, DollarSign, Activity, Award, Droplets, Scale } from 'lucide-react';
 
 interface BaiaRanario {
   id: string;

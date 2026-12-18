@@ -1,19 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import {
-  Sparkles,
-  ShieldCheck,
-  ShieldAlert,
-  TrendingUp,
-  Thermometer,
-  Wind,
-  Gauge,
-  Activity,
-  Layers,
-  Coins,
-  Award,
-  CheckCircle2,
-  AlertTriangle
-} from 'lucide-react';
+import { Sparkles, TrendingUp, Wind, Activity, Layers, Coins, Award } from 'lucide-react';
 
 interface GalpaoAviario {
   id: string;

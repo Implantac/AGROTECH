@@ -1,19 +1,5 @@
 import React, { useState } from 'react';
-import {
-  FlaskConical,
-  Sparkles,
-  Calculator,
-  CheckCircle2,
-  AlertTriangle,
-  ArrowRight,
-  TrendingUp,
-  FileSpreadsheet,
-  Download,
-  Filter,
-  SlidersHorizontal,
-  ChevronRight
-} from 'lucide-react';
-import { TALHOES_INICIAIS } from '../data/mockAgroData';
+import { FlaskConical, Sparkles, Calculator, CheckCircle2, Download } from 'lucide-react';
 
 interface AnaliseSolo {
   id: string;

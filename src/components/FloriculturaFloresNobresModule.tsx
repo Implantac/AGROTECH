@@ -1,17 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import {
-  Flower2,
-  Sun,
-  Droplets,
-  Award,
-  DollarSign,
-  TrendingUp,
-  CheckCircle2,
-  AlertTriangle,
-  Calendar,
-  Layers,
-  Sparkles,
-} from 'lucide-react';
+import { Flower2, Droplets, Award, DollarSign, TrendingUp, CheckCircle2, Calendar, Layers, Sparkles } from 'lucide-react';
 
 interface LoteFloricultura {
   id: string;

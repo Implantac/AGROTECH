@@ -1,20 +1,5 @@
 import React, { useState } from 'react';
-import {
-  FileSignature,
-  ScrollText,
-  BadgeCheck,
-  MapPin,
-  Calendar,
-  CheckCircle2,
-  AlertTriangle,
-  DollarSign,
-  TrendingUp,
-  Plus,
-  Scale,
-  Sparkles,
-  Layers
-} from 'lucide-react';
-import { TALHOES_INICIAIS } from '../data/mockAgroData';
+import { FileSignature, ScrollText, BadgeCheck, CheckCircle2, DollarSign, Plus, Sparkles, Layers } from 'lucide-react';
 
 export interface ContratoArrendamento {
   id: string;

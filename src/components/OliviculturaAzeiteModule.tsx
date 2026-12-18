@@ -1,17 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import {
-  Sparkles,
-  ShieldCheck,
-  TrendingUp,
-  Coins,
-  Layers,
-  Award,
-  Droplet,
-  FlaskConical,
-  Sun,
-  CheckCircle2,
-  AlertTriangle
-} from 'lucide-react';
+import { Sparkles, ShieldCheck, TrendingUp, Coins, Layers, Award, Droplet } from 'lucide-react';
 
 interface ParcelaOlival {
   id: string;

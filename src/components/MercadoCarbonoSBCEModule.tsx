@@ -1,18 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import {
-  Globe,
-  Coins,
-  TrendingDown,
-  TrendingUp,
-  Landmark,
-  ShieldCheck,
-  CheckCircle2,
-  Sparkles,
-  Layers,
-  Leaf,
-  FileCheck2,
-  Info
-} from 'lucide-react';
+import { Globe, Coins, TrendingUp, Landmark, ShieldCheck, Sparkles, Layers, Leaf } from 'lucide-react';
 
 interface ProjetoRemocao {
   id: string;

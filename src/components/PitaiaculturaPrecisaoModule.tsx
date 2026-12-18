@@ -1,16 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import {
-  Sparkles,
-  Sun,
-  Moon,
-  Zap,
-  DollarSign,
-  TrendingUp,
-  Award,
-  Layers,
-  CheckCircle2,
-  AlertTriangle,
-} from 'lucide-react';
+import { Sparkles, Moon, Zap, DollarSign, TrendingUp, Award, Layers, CheckCircle2 } from 'lucide-react';
 
 interface PomarPitaia {
   id: string;

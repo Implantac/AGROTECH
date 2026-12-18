@@ -1,18 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import {
-  Waves,
-  Fish,
-  Activity,
-  Zap,
-  CheckCircle2,
-  AlertTriangle,
-  TrendingUp,
-  Sparkles,
-  Layers,
-  Thermometer,
-  Gauge,
-  Info
-} from 'lucide-react';
+import { Waves, Fish, Activity, TrendingUp, Sparkles, Layers, Gauge } from 'lucide-react';
 
 interface TanqueRedeInfo {
   id: string;

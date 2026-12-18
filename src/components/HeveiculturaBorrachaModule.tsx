@@ -1,17 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import {
-  Trees,
-  TrendingUp,
-  Droplets,
-  Coins,
-  ShieldCheck,
-  Sparkles,
-  Layers,
-  FlaskConical,
-  Award,
-  Calendar,
-  CheckCircle2
-} from 'lucide-react';
+import { Trees, TrendingUp, Droplets, Coins, ShieldCheck, Sparkles, Layers, Award } from 'lucide-react';
 
 interface SeringalLote {
   id: string;

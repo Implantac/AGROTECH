@@ -1,38 +1,7 @@
 import React, { useState, useMemo, useEffect } from 'react';
-import {
-  ShieldAlert,
-  ShieldCheck,
-  KeyRound,
-  Users,
-  CheckCircle2,
-  XCircle,
-  Plus,
-  Trash2,
-  Lock,
-  Unlock,
-  AlertTriangle,
-  Sparkles,
-  Save,
-  RotateCcw,
-  Eye,
-  X,
-  Search,
-  Filter,
-  Layers,
-  ArrowRight,
-  UserCheck,
-  Sliders,
-  History
-} from 'lucide-react';
-import {
-  UserRole,
-  ROLE_DEFINITIONS,
-  RoleGrantsMap,
-  loadSavedRoleGrants,
-  updateRoleGrantsBySuperadmin,
-  syncGrantsWithBackend
-} from '../services/rbacService';
-import { ALL_MODULES, ModuleItem } from './QuickAccessModal';
+import { KeyRound, Users, CheckCircle2, Lock, Unlock, Save, Eye, X, Search, UserCheck, Sliders, History } from 'lucide-react';
+import { UserRole, ROLE_DEFINITIONS, RoleGrantsMap, loadSavedRoleGrants, updateRoleGrantsBySuperadmin, syncGrantsWithBackend } from '../services/rbacService';
+import { ALL_MODULES } from './QuickAccessModal';
 
 interface PerfilAcessoSuperadminModalProps {
   isOpen: boolean;

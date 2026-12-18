@@ -1,16 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import {
-  Egg,
-  Heart,
-  Scale,
-  Award,
-  DollarSign,
-  TrendingUp,
-  CheckCircle2,
-  AlertTriangle,
-  Layers,
-  Sparkles,
-} from 'lucide-react';
+import { Egg, Scale, Award, DollarSign, TrendingUp, CheckCircle2, Layers, Sparkles } from 'lucide-react';
 
 interface GalpaoPostura {
   id: string;

@@ -1,21 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import {
-  Thermometer,
-  Wind,
-  ShieldCheck,
-  AlertTriangle,
-  Layers,
-  Sparkles,
-  BarChart3,
-  Calendar,
-  CheckCircle2,
-  Box,
-  Truck,
-  Leaf,
-  Filter,
-  DollarSign,
-  ChevronRight
-} from 'lucide-react';
+import { Thermometer, ShieldCheck, Layers, Sparkles, BarChart3, CheckCircle2, Box, Leaf, DollarSign } from 'lucide-react';
 
 interface ParcelaBanana {
   id: string;

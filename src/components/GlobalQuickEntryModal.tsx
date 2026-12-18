@@ -1,27 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import {
-  X,
-  Fuel,
-  Droplets,
-  Bug,
-  Scale,
-  Wrench,
-  DollarSign,
-  Plus,
-  CheckCircle2,
-  AlertTriangle,
-  History,
-  Copy,
-  Trash2,
-  Clock,
-  Sparkles,
-  Thermometer,
-  Wind,
-  ShieldCheck,
-  Send,
-  Save,
-  RotateCcw
-} from 'lucide-react';
+import { X, Fuel, Droplets, Bug, Scale, Wrench, DollarSign, Plus, CheckCircle2, History, Trash2, Clock, Sparkles, RotateCcw } from 'lucide-react';
 import { TALHOES_INICIAIS, MAQUINAS_INICIAIS, INSUMOS_INICIAIS, CONDOMINOS_FAZENDA } from '../data/mockAgroData';
 
 export type LaunchType =

@@ -1,20 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import {
-  Activity,
-  Sparkles,
-  ShieldCheck,
-  TrendingUp,
-  Coins,
-  Layers,
-  Award,
-  Thermometer,
-  Wind,
-  CheckCircle2,
-  AlertTriangle,
-  HeartPulse,
-  Scale,
-  Gauge
-} from 'lucide-react';
+import { Activity, Sparkles, ShieldCheck, TrendingUp, Coins, Layers, Award, HeartPulse, Scale } from 'lucide-react';
 
 interface LoteSuinos {
   id: string;

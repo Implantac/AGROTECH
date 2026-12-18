@@ -1,5 +1,4 @@
 import React from 'react';
-import ReactDOMServer from 'react-dom/server';
 
 // Mock Leaflet and browser globals in case of SSR
 globalThis.window = {

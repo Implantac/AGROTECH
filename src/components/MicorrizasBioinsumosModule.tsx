@@ -1,16 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import {
-  Sprout,
-  ShieldCheck,
-  DollarSign,
-  TrendingUp,
-  Layers,
-  Award,
-  CheckCircle2,
-  Sliders,
-  Scale,
-  Microscope,
-} from 'lucide-react';
+import { Sprout, ShieldCheck, DollarSign, TrendingUp, Layers, Award, Scale, Microscope } from 'lucide-react';
 
 interface LoteInoculanteFma {
   id: string;

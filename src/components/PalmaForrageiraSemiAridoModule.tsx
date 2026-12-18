@@ -1,23 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import {
-  Droplets,
-  ShieldCheck,
-  AlertTriangle,
-  Layers,
-  Sparkles,
-  BarChart3,
-  Calendar,
-  CheckCircle2,
-  Box,
-  Truck,
-  Leaf,
-  Filter,
-  DollarSign,
-  Activity,
-  Sun,
-  Flame,
-  Scale
-} from 'lucide-react';
+import { Droplets, ShieldCheck, BarChart3, Calendar, CheckCircle2, Leaf, DollarSign, Scale } from 'lucide-react';
 
 interface TalhaoPalma {
   id: string;

@@ -1,23 +1,5 @@
 import React, { useState } from 'react';
-import {
-  Landmark,
-  Printer,
-  ShieldCheck,
-  FileCheck2,
-  Scale,
-  Award,
-  CheckCircle2,
-  X,
-  QrCode,
-  DollarSign,
-  TrendingUp,
-  Sprout,
-  Building2,
-  Layers,
-  MapPin,
-  Download
-} from 'lucide-react';
-import { TALHOES_INICIAIS } from '../data/mockAgroData';
+import { Printer, ShieldCheck, CheckCircle2, QrCode, Download } from 'lucide-react';
 
 interface DossieBancarioCreditoModalProps {
   isOpen: boolean;

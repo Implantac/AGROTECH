@@ -1,32 +1,7 @@
 import React, { useState } from 'react';
-import {
-  Wifi,
-  WifiOff,
-  Battery,
-  Signal,
-  MapPin,
-  CheckCircle2,
-  AlertTriangle,
-  RotateCw,
-  Plus,
-  Compass,
-  Wind,
-  Thermometer,
-  Droplets,
-  Camera,
-  Fuel,
-  Activity,
-  UserCheck,
-  ShieldAlert,
-  ChevronRight,
-  Database,
-  Layers,
-  ArrowLeft,
-  Scale,
-  Sparkles
-} from 'lucide-react';
+import { Wifi, WifiOff, Battery, Signal, CheckCircle2, AlertTriangle, RotateCw, Compass, Wind, Fuel, Activity, Database, ArrowLeft, Scale, Sparkles } from 'lucide-react';
 import { v4 as uuidv4 } from 'uuid';
-import { TALHOES_INICIAIS, INSUMOS_INICIAIS, MAQUINAS_INICIAIS } from '../data/mockAgroData';
+import { TALHOES_INICIAIS, MAQUINAS_INICIAIS } from '../data/mockAgroData';
 
 interface SyncQueueItem {
   id: string; // UUIDv7 simulado

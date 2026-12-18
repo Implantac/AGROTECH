@@ -1,16 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import {
-  Sparkles,
-  Droplets,
-  DollarSign,
-  TrendingUp,
-  Layers,
-  Award,
-  CheckCircle2,
-  Sliders,
-  Scale,
-  FlaskConical,
-} from 'lucide-react';
+import { Sparkles, Droplets, DollarSign, TrendingUp, Layers, Award, Sliders, Scale, FlaskConical } from 'lucide-react';
 
 interface TanqueFermentacao {
   id: string;

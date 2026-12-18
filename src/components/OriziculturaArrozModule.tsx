@@ -1,17 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import {
-  Sparkles,
-  Waves,
-  ShieldCheck,
-  TrendingUp,
-  Coins,
-  Layers,
-  Award,
-  Droplets,
-  Leaf,
-  CheckCircle2,
-  AlertTriangle
-} from 'lucide-react';
+import { Sparkles, Waves, ShieldCheck, TrendingUp, Coins, Layers, Award, Droplets } from 'lucide-react';
 
 interface QuadroArroz {
   id: string;

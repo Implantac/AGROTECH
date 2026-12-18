@@ -1,27 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import {
-  ShieldCheck,
-  Award,
-  DollarSign,
-  TrendingUp,
-  Layers,
-  CheckCircle2,
-  Sliders,
-  Scale,
-  QrCode,
-  Radio,
-  Truck,
-  Printer,
-  FileCheck2,
-  Plus,
-  Play,
-  Volume2,
-  ExternalLink,
-  AlertTriangle,
-  RefreshCw,
-  Search,
-  Check
-} from 'lucide-react';
+import { ShieldCheck, Award, DollarSign, TrendingUp, Layers, CheckCircle2, Scale, QrCode, Radio, Truck, Printer, FileCheck2, Plus, Play, RefreshCw, Check } from 'lucide-react';
 
 interface AnimalRfidSisbov {
   id: string;

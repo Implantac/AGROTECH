@@ -1,16 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import {
-  Factory,
-  Droplets,
-  TrendingUp,
-  Sparkles,
-  CheckCircle2,
-  AlertTriangle,
-  Scale,
-  Leaf,
-  Layers,
-  Info
-} from 'lucide-react';
+import { Factory, TrendingUp, Sparkles, CheckCircle2, Scale, Leaf, Layers } from 'lucide-react';
 
 interface TalhaoCanavial {
   id: string;

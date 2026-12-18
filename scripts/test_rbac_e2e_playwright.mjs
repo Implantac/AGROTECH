@@ -1,6 +1,4 @@
 import { chromium } from 'playwright';
-import fs from 'fs';
-import path from 'path';
 
 console.log('================================================================');
 console.log('🌐 INICIANDO TESTE E2E PLAYWRIGHT: RBAC & CONTROLE DE ACESSO');

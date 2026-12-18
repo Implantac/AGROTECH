@@ -1,29 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import {
-  Handshake,
-  DollarSign,
-  TrendingUp,
-  FileText,
-  Truck,
-  CheckCircle2,
-  Clock,
-  Plus,
-  Building,
-  Scale,
-  PieChart,
-  ShieldCheck,
-  Printer,
-  Download,
-  Eye,
-  X,
-  AlertTriangle,
-  QrCode,
-  Sparkles,
-  Layers,
-  ArrowRight,
-  Landmark,
-  FileCheck
-} from 'lucide-react';
+import { Handshake, TrendingUp, FileText, Truck, Plus, Scale, ShieldCheck, Printer, X, QrCode, Sparkles, Landmark, FileCheck } from 'lucide-react';
 import { CONTRATOS_BARTER_INICIAIS, ContratoGraosBarterData, TALHOES_INICIAIS } from '../data/mockAgroData';
 
 export const ComercializacaoBarterModule: React.FC = () => {

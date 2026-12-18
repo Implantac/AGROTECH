@@ -1,16 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import {
-  FlaskConical,
-  Sprout,
-  Activity,
-  Award,
-  DollarSign,
-  TrendingUp,
-  CheckCircle2,
-  AlertTriangle,
-  Leaf,
-  Layers,
-} from 'lucide-react';
+import { FlaskConical, Sprout, Award, DollarSign, TrendingUp, Leaf, Layers } from 'lucide-react';
 
 interface TratamentoRegulador {
   id: string;

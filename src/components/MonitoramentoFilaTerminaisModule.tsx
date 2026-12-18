@@ -1,17 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import {
-  Truck,
-  Clock,
-  AlertTriangle,
-  CheckCircle2,
-  BarChart3,
-  DollarSign,
-  TrendingUp,
-  MapPin,
-  ShieldAlert,
-  ArrowRightLeft,
-  Building2,
-} from 'lucide-react';
+import { Truck, Clock, AlertTriangle, CheckCircle2, BarChart3, ShieldAlert, ArrowRightLeft, Building2 } from 'lucide-react';
 
 interface TerminalGraneleiro {
   id: string;

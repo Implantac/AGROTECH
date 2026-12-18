@@ -1,19 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import {
-  TrendingUp,
-  TrendingDown,
-  CloudSun,
-  Wind,
-  Droplets,
-  Thermometer,
-  ShieldCheck,
-  AlertTriangle,
-  FileCheck,
-  RefreshCw,
-  Sparkles,
-  Info,
-  X
-} from 'lucide-react';
+import { Wind, Droplets, Thermometer, FileCheck, X } from 'lucide-react';
 
 interface TickerItem {
   id: string;

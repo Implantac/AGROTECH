@@ -1,22 +1,5 @@
 import React, { useState } from 'react';
-import {
-  Tractor,
-  Lock,
-  Mail,
-  ShieldCheck,
-  ArrowRight,
-  Sparkles,
-  ChevronLeft,
-  Eye,
-  EyeOff,
-  ScanFace,
-  Building,
-  AlertCircle,
-  Cpu,
-  Layers,
-  Database,
-  BookOpen
-} from 'lucide-react';
+import { Lock, Mail, ShieldCheck, ArrowRight, Sparkles, ChevronLeft, Eye, EyeOff, ScanFace, AlertCircle, Database, BookOpen } from 'lucide-react';
 import { AgroTechLogo } from './AgroTechLogo';
 import loginWebp1600 from '../assets/hero/hero-2-1600.webp';
 import loginWebp824 from '../assets/hero/hero-2-824.webp';

@@ -1,16 +1,5 @@
 import React, { useState } from 'react';
-import {
-  TrendingUp,
-  DollarSign,
-  Sliders,
-  AlertTriangle,
-  ArrowUpRight,
-  ArrowDownRight,
-  ShieldCheck,
-  Percent,
-  Calculator,
-  RotateCcw
-} from 'lucide-react';
+import { TrendingUp, Sliders, Calculator, RotateCcw } from 'lucide-react';
 import { TALHOES_INICIAIS } from '../data/mockAgroData';
 
 export const SensibilidadeSafraModule: React.FC = () => {

@@ -1,16 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import {
-  Fish,
-  Waves,
-  Droplets,
-  Award,
-  DollarSign,
-  TrendingUp,
-  Scale,
-  Sparkles,
-  ShieldCheck,
-  CheckCircle2,
-} from 'lucide-react';
+import { Fish, Waves, Droplets, Award, DollarSign, TrendingUp, Scale, Sparkles, CheckCircle2 } from 'lucide-react';
 
 interface TanqueTainha {
   id: string;

@@ -1,22 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import {
-  X,
-  Check,
-  ShieldCheck,
-  CreditCard,
-  QrCode,
-  FileText,
-  Copy,
-  CheckCircle2,
-  Sparkles,
-  Zap,
-  Building2,
-  Tractor,
-  Download,
-  AlertCircle,
-  Clock,
-  ArrowRight
-} from 'lucide-react';
+import { X, Check, ShieldCheck, CreditCard, QrCode, FileText, Copy, CheckCircle2, Zap, Download, Clock, ArrowRight } from 'lucide-react';
 
 export interface BillingPlan {
   id: 'STARTER' | 'PRO' | 'ENTERPRISE' | 'COOPERATIVA';

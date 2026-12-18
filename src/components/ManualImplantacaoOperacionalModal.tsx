@@ -1,28 +1,5 @@
 import React, { useState } from 'react';
-import {
-  BookOpen,
-  Wrench,
-  Cpu,
-  CheckCircle2,
-  X,
-  Search,
-  Download,
-  AlertTriangle,
-  Zap,
-  Radio,
-  FileText,
-  ShieldCheck,
-  Droplet,
-  WifiOff,
-  Flame,
-  Gauge,
-  Navigation,
-  ChevronRight,
-  Printer,
-  Server,
-  Globe,
-  Image as ImageIcon
-} from 'lucide-react';
+import { BookOpen, Wrench, Cpu, CheckCircle2, X, AlertTriangle, Zap, FileText, ShieldCheck, Droplet, Flame, Gauge, Navigation, Printer, Server, Globe, Image as ImageIcon } from 'lucide-react';
 
 interface ManualImplantacaoOperacionalModalProps {
   isOpen: boolean;

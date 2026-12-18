@@ -1,18 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import {
-  Sparkles,
-  Thermometer,
-  Layers,
-  Award,
-  DollarSign,
-  TrendingUp,
-  Clock,
-  CheckCircle2,
-  AlertTriangle,
-  FileSpreadsheet,
-  Sun,
-  Flame,
-} from 'lucide-react';
+import { Sparkles, Thermometer, Layers, Award, DollarSign, TrendingUp, CheckCircle2, AlertTriangle, Sun, Flame } from 'lucide-react';
 
 interface LoteFermentacaoCacau {
   id: string;

@@ -1,17 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import {
-  Sparkles,
-  TreeDeciduous,
-  ShieldCheck,
-  TrendingUp,
-  Coins,
-  Layers,
-  Award,
-  Thermometer,
-  Sun,
-  CheckCircle2,
-  AlertTriangle
-} from 'lucide-react';
+import { Sparkles, TreeDeciduous, TrendingUp, Coins, Layers, Award } from 'lucide-react';
 
 interface ParcelaCacau {
   id: string;

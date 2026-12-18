@@ -1,16 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import {
-  Factory,
-  Zap,
-  DollarSign,
-  TrendingUp,
-  Layers,
-  Award,
-  CheckCircle2,
-  Sliders,
-  Scale,
-  Flame,
-} from 'lucide-react';
+import { Factory, Zap, DollarSign, Layers, Award, Sliders, Scale, Flame } from 'lucide-react';
 
 interface LinhaExtracaoCana {
   id: string;

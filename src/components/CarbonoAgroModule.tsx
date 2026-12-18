@@ -1,21 +1,5 @@
 import React, { useState } from 'react';
-import {
-  Leaf,
-  Trees,
-  Recycle,
-  Globe2,
-  CheckCircle2,
-  AlertTriangle,
-  DollarSign,
-  TrendingDown,
-  TrendingUp,
-  Plus,
-  Scale,
-  Sparkles,
-  FileBadge,
-  ShieldCheck
-} from 'lucide-react';
-import { TALHOES_INICIAIS } from '../data/mockAgroData';
+import { Leaf, Trees, Recycle, CheckCircle2, DollarSign, TrendingDown, ShieldCheck } from 'lucide-react';
 
 export interface InventarioCarbonoTalhao {
   talhaoId: string;

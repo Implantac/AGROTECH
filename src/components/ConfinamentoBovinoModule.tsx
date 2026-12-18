@@ -1,19 +1,5 @@
 import React, { useState } from 'react';
-import {
-  Activity,
-  DollarSign,
-  TrendingUp,
-  Download,
-  Calendar,
-  Layers,
-  Scale,
-  Flame,
-  CheckCircle2,
-  AlertCircle,
-  HelpCircle,
-  Info,
-  Calculator,
-} from 'lucide-react';
+import { Activity, Download, Layers, Flame, Calculator } from 'lucide-react';
 
 interface LoteConfinamento {
   id: string;

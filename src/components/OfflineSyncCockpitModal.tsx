@@ -1,24 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import {
-  Wifi,
-  WifiOff,
-  Database,
-  CheckCircle2,
-  Clock,
-  RefreshCw,
-  AlertTriangle,
-  X,
-  ArrowRight,
-  AlertCircle,
-  Plus,
-  Fuel,
-  Bug,
-  Scale,
-  Droplets,
-  Layers,
-  ChevronDown,
-  Info
-} from 'lucide-react';
+import { Wifi, WifiOff, Database, CheckCircle2, Clock, RefreshCw, AlertTriangle, X, ArrowRight, AlertCircle, Plus } from 'lucide-react';
 
 export type OfflineSyncStatus = 'PENDING' | 'SYNCING' | 'SYNCED' | 'FAILED' | 'CONFLICT';
 

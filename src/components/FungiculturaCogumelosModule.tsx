@@ -1,23 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import {
-  ShieldCheck,
-  AlertTriangle,
-  Layers,
-  Sparkles,
-  BarChart3,
-  Calendar,
-  CheckCircle2,
-  Box,
-  Truck,
-  Leaf,
-  Filter,
-  DollarSign,
-  Activity,
-  Award,
-  Droplets,
-  Thermometer,
-  Wind
-} from 'lucide-react';
+import { Layers, Sparkles, BarChart3, CheckCircle2, DollarSign, Activity, Award, Droplets, Thermometer, Wind } from 'lucide-react';
 
 interface CamaraFrutificacao {
   id: string;

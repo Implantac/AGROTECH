@@ -1,69 +1,17 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
-import {
-  LayoutDashboard,
-  Map,
-  Smartphone,
-  FileSpreadsheet,
-  Package,
-  Activity,
-  Sprout,
-  X,
-  Tractor,
-  FileCheck,
-  TrendingUp,
-  Sliders,
-  Handshake,
-  Truck,
-  CloudRain,
-  FileText,
-  Layers,
-  Wrench,
-  Search,
-  Star,
-  Grid,
-  ShieldCheck,
-  CheckCircle2,
-  ChevronRight,
-  Sparkles,
-  Droplet,
-  Sun,
-  Coins,
-  DollarSign,
-  AlertCircle,
-  Plus,
-  Bell,
-  MapPin,
-  ChevronDown,
-  Wifi,
-  Globe,
-  LogOut,
-  ExternalLink,
-  Crown,
-  Menu,
-  PanelLeftClose,
-  PanelLeft,
-  Filter,
-  CreditCard,
-  KeyRound,
-  Key,
-  BookOpen,
-  Cpu,
-  Server,
-  ShieldAlert,
-  Lock,
-} from 'lucide-react';
-import { agroApi } from './services/agroApiService';
+import { LayoutDashboard, Map, Smartphone, FileSpreadsheet, Sprout, X, Tractor, FileCheck, TrendingUp, Sliders, Search, Star, ShieldCheck, ChevronRight, Sparkles, Droplet, AlertCircle, Plus, Bell, MapPin, ChevronDown, Globe, LogOut, Crown, Menu, PanelLeftClose, PanelLeft, CreditCard, KeyRound, Key, BookOpen, Cpu, Server, ShieldAlert } from 'lucide-react';
+
 import { PublicLandingPage } from './components/PublicLandingPage';
 import { LoginScreen } from './components/LoginScreen';
 import { RegisterOnboardingScreen } from './components/RegisterOnboardingScreen';
-import { TALHOES_INICIAIS, TalhaoData } from './data/mockAgroData';
+import { TalhaoData } from './data/mockAgroData';
 import { QuickAccessModal, ALL_MODULES, ModuleItem } from './components/QuickAccessModal';
 import { GlobalQuickEntryModal } from './components/GlobalQuickEntryModal';
 import { NotificationCenterModal } from './components/NotificationCenterModal';
 import { ToastNotification, ToastItem } from './components/ToastNotification';
 import { ModuleConfigModal } from './components/ModuleConfigModal';
 import { BillingSubscriptionModal } from './components/BillingSubscriptionModal';
-import { HeaderFintechBar } from './components/HeaderFintechBar';
+
 import { CommoditiesTickerTape } from './components/CommoditiesTickerTape';
 import { DossieBancarioCreditoModal } from './components/DossieBancarioCreditoModal';
 import { AgroTechLogo, AgroTechIcon } from './components/AgroTechLogo';
@@ -73,23 +21,8 @@ import { PerfilAcessoSuperadminModal } from './components/PerfilAcessoSuperadmin
 import { ConfiguracaoCredenciaisTenantModal } from './components/ConfiguracaoCredenciaisTenantModal';
 import { ManualImplantacaoOperacionalModal } from './components/ManualImplantacaoOperacionalModal';
 import { AcessoRestritoView } from './components/AcessoRestritoView';
-import {
-  UserRole,
-  RoleGrantsMap,
-  ROLE_DEFINITIONS,
-  normalizeUserRole,
-  isSuperAdmin,
-  loadSavedRoleGrants,
-  syncGrantsWithBackend,
-  resolveEffectiveModulesForUser,
-} from './services/rbacService';
-import {
-  getSavedSubscriptionConfig,
-  saveSubscriptionConfig,
-  resolveActiveModuleIds,
-  OPERATIONAL_PROFILES,
-  SubscriptionConfig,
-} from './services/subscriptionService';
+import { UserRole, RoleGrantsMap, ROLE_DEFINITIONS, normalizeUserRole, isSuperAdmin, loadSavedRoleGrants, syncGrantsWithBackend, resolveEffectiveModulesForUser } from './services/rbacService';
+import { getSavedSubscriptionConfig, saveSubscriptionConfig, resolveActiveModuleIds, OPERATIONAL_PROFILES, SubscriptionConfig } from './services/subscriptionService';
 
 // Code-Splitting & Lazy Loading dos 45 Módulos Especializados
 const DashboardBI = React.lazy(() => import('./components/DashboardBI').then(m => ({ default: m.DashboardBI })));

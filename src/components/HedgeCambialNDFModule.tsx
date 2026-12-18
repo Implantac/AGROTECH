@@ -1,19 +1,5 @@
 import React, { useState } from 'react';
-import {
-  Coins,
-  TrendingUp,
-  TrendingDown,
-  ShieldAlert,
-  ShieldCheck,
-  Scale,
-  DollarSign,
-  Lock,
-  ArrowRight,
-  Download,
-  AlertCircle,
-  HelpCircle,
-  Info,
-} from 'lucide-react';
+import { Coins, TrendingUp, Scale, Lock, Download } from 'lucide-react';
 
 interface ContratoNDF {
   id: string;

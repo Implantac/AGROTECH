@@ -1,23 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import {
-  ShieldCheck,
-  AlertTriangle,
-  Layers,
-  Sparkles,
-  BarChart3,
-  Calendar,
-  CheckCircle2,
-  Box,
-  Truck,
-  Leaf,
-  Filter,
-  DollarSign,
-  Activity,
-  Award,
-  Flower2,
-  Droplets,
-  Heart
-} from 'lucide-react';
+import { ShieldCheck, BarChart3, CheckCircle2, DollarSign, Activity, Award, Flower2, Droplets } from 'lucide-react';
 
 interface ColmeiaAsf {
   id: string;

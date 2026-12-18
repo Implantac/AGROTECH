@@ -1,23 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import {
-  ShieldCheck,
-  AlertTriangle,
-  Layers,
-  Sparkles,
-  BarChart3,
-  Calendar,
-  CheckCircle2,
-  Box,
-  Truck,
-  Leaf,
-  Filter,
-  DollarSign,
-  Activity,
-  Award,
-  Waves,
-  Anchor,
-  Droplets
-} from 'lucide-react';
+import { Layers, BarChart3, CheckCircle2, Filter, DollarSign, Award, Waves } from 'lucide-react';
 
 interface ConcessaoMarinhaCarbono {
   id: string;

@@ -1,16 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import {
-  Tractor,
-  Sliders,
-  CheckCircle2,
-  AlertTriangle,
-  Layers,
-  Sparkles,
-  TrendingDown,
-  Info,
-  RotateCcw,
-  Zap
-} from 'lucide-react';
+import { Tractor, Sliders, CheckCircle2, AlertTriangle, Layers, Sparkles, TrendingDown, Zap } from 'lucide-react';
 
 interface BandejaAmostra {
   id: number;

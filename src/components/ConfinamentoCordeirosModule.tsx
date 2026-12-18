@@ -1,21 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import {
-  Layers,
-  Sparkles,
-  BarChart3,
-  Calendar,
-  CheckCircle2,
-  Box,
-  Truck,
-  Leaf,
-  Filter,
-  DollarSign,
-  Scale,
-  ShieldAlert,
-  Flame,
-  Activity,
-  Award
-} from 'lucide-react';
+import { BarChart3, Calendar, CheckCircle2, DollarSign, Scale, ShieldAlert, Flame, Activity, Award } from 'lucide-react';
 
 interface LoteCordeiros {
   id: string;

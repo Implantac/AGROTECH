@@ -1,17 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import {
-  Grape,
-  Sparkles,
-  TrendingUp,
-  Thermometer,
-  Award,
-  CheckCircle2,
-  Clock,
-  Layers,
-  Wine,
-  ShieldCheck,
-  Coins
-} from 'lucide-react';
+import { Grape, Sparkles, Thermometer, Award, Layers, Wine, Coins } from 'lucide-react';
 
 interface ParcelaVinhedo {
   id: string;

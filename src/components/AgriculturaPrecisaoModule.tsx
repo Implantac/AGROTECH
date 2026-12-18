@@ -1,23 +1,5 @@
 import React, { useState } from 'react';
-import {
-  Layers,
-  Sparkles,
-  Download,
-  Share2,
-  TrendingDown,
-  Cpu,
-  Target,
-  FileCode,
-  CheckCircle2,
-  Sliders,
-  DollarSign,
-  Satellite,
-  Sun,
-  Droplets,
-  CloudSun,
-  Activity,
-  AlertTriangle
-} from 'lucide-react';
+import { Layers, Download, Share2, Cpu, Target, FileCode, CheckCircle2, Sliders, Satellite, Sun } from 'lucide-react';
 import { PRESCRICOES_TAXA_VARIAVEL, TALHOES_INICIAIS, PrescricaoTaxaVariavelData } from '../data/mockAgroData';
 
 interface SentinelResult {

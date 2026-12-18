@@ -1,25 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import {
-  Route,
-  Truck,
-  Navigation,
-  FileCheck2,
-  MapPin,
-  CheckCircle2,
-  AlertTriangle,
-  Clock,
-  Send,
-  DollarSign,
-  Plus,
-  Scale,
-  Sparkles,
-  Printer,
-  ShieldCheck,
-  X,
-  QrCode,
-  FileText,
-  Landmark
-} from 'lucide-react';
+import { Route, Truck, FileCheck2, DollarSign, Plus, Scale, Sparkles, Printer, ShieldCheck, QrCode, Landmark } from 'lucide-react';
 
 export interface ViagemFrete {
   id: string;

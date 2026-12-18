@@ -1,22 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import {
-  ShieldCheck,
-  AlertTriangle,
-  Layers,
-  Sparkles,
-  BarChart3,
-  Calendar,
-  CheckCircle2,
-  Box,
-  Truck,
-  Leaf,
-  Filter,
-  DollarSign,
-  Activity,
-  Award,
-  Droplets,
-  Thermometer
-} from 'lucide-react';
+import { Layers, BarChart3, CheckCircle2, Leaf, Filter, DollarSign, Activity, Award } from 'lucide-react';
 
 interface CanteiroMinhocultura {
   id: string;

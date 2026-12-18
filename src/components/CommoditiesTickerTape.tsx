@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { TrendingUp, TrendingDown, RefreshCw, DollarSign, ChevronRight, BarChart3 } from 'lucide-react';
+import { TrendingUp, TrendingDown, RefreshCw, ChevronRight, BarChart3 } from 'lucide-react';
 
 export interface CommodityItem {
   id: string;

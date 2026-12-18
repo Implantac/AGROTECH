@@ -1,22 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import {
-  ShieldCheck,
-  AlertTriangle,
-  Layers,
-  Sparkles,
-  BarChart3,
-  Calendar,
-  CheckCircle2,
-  Box,
-  Truck,
-  Leaf,
-  Filter,
-  DollarSign,
-  Activity,
-  Award,
-  Scale,
-  Heart
-} from 'lucide-react';
+import { BarChart3, Calendar, CheckCircle2, Box, DollarSign, Activity, Scale, Heart } from 'lucide-react';
 
 interface LoteCunicultura {
   id: string;

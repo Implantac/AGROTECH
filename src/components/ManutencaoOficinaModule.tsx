@@ -1,33 +1,6 @@
 import React, { useState, useMemo } from 'react';
-import {
-  Wrench,
-  Clock,
-  AlertTriangle,
-  CheckCircle2,
-  Calendar,
-  Plus,
-  Tractor,
-  DollarSign,
-  Package,
-  Layers,
-  FileText,
-  Printer,
-  TrendingUp,
-  Activity,
-  ShieldCheck,
-  Search,
-  Filter,
-  CheckCircle,
-  X,
-  Droplet,
-  Gauge
-} from 'lucide-react';
-import {
-  ORDENS_SERVICO_OFICINA,
-  MAQUINAS_INICIAIS,
-  OrdemServicoOficinaData,
-  MaquinaData
-} from '../data/mockAgroData';
+import { Wrench, Clock, CheckCircle2, Calendar, Plus, Tractor, DollarSign, Printer, TrendingUp, Activity, Search, CheckCircle, X, Droplet, Gauge } from 'lucide-react';
+import { ORDENS_SERVICO_OFICINA, MAQUINAS_INICIAIS, OrdemServicoOficinaData } from '../data/mockAgroData';
 
 export interface AnaliseOleoTribologia {
   id: string;

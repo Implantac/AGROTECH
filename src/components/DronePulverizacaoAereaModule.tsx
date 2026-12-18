@@ -1,21 +1,5 @@
 import React, { useState } from 'react';
-import {
-  Plane,
-  Radio,
-  BatteryCharging,
-  Wind,
-  CheckCircle2,
-  AlertTriangle,
-  Play,
-  Pause,
-  Compass,
-  Sliders,
-  Sparkles,
-  MapPin,
-  Clock,
-  Layers,
-  ShieldCheck
-} from 'lucide-react';
+import { Plane, Radio, BatteryCharging, CheckCircle2, Sparkles, Clock } from 'lucide-react';
 import { TALHOES_INICIAIS } from '../data/mockAgroData';
 
 export interface DroneOperacao {

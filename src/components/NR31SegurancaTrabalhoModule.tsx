@@ -1,21 +1,5 @@
 import React, { useState } from 'react';
-import {
-  HardHat,
-  HeartPulse,
-  FileBadge,
-  ShieldAlert,
-  CheckCircle2,
-  AlertTriangle,
-  Users,
-  Calendar,
-  FileText,
-  Plus,
-  Send,
-  Eye,
-  Search,
-  Lock,
-  Unlock
-} from 'lucide-react';
+import { HardHat, FileBadge, ShieldAlert, CheckCircle2, AlertTriangle, Users, FileText, Plus, Send, Search, Lock, Unlock } from 'lucide-react';
 
 export interface ColaboradorRural {
   id: string;

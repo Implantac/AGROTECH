@@ -1,30 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react';
-import {
-  Sparkles,
-  Brain,
-  AlertTriangle,
-  TrendingUp,
-  CheckCircle2,
-  Clock,
-  ArrowRight,
-  Send,
-  Bot,
-  User,
-  Zap,
-  Filter,
-  Layers,
-  CloudRain,
-  Fuel,
-  Bug,
-  Tractor,
-  DollarSign,
-  Activity,
-  ShieldCheck,
-  Wheat,
-  Scale,
-  Droplets
-} from 'lucide-react';
-import { TALHOES_INICIAIS } from '../data/mockAgroData';
+import { Sparkles, Brain, TrendingUp, Clock, ArrowRight, Send, Bot, User, Zap, Filter, Layers, CloudRain, Fuel, Bug, Tractor, DollarSign, Activity, ShieldCheck, Wheat, Scale, Droplets } from 'lucide-react';
 
 export interface InsightAgronomico {
   id: string;

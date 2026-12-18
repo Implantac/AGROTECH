@@ -1,24 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import {
-  Thermometer,
-  Droplets,
-  Wind,
-  ShieldCheck,
-  AlertTriangle,
-  Layers,
-  Sparkles,
-  BarChart3,
-  Calendar,
-  CheckCircle2,
-  Box,
-  Truck,
-  Leaf,
-  Filter,
-  DollarSign,
-  Activity,
-  Sun,
-  Flame
-} from 'lucide-react';
+import { Droplets, Wind, Layers, Sparkles, BarChart3, CheckCircle2, DollarSign, Activity, Sun } from 'lucide-react';
 
 interface BancadaHidroponica {
   id: string;

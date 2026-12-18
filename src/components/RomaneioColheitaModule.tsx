@@ -1,25 +1,5 @@
 import React, { useState } from 'react';
-import {
-  Truck,
-  Scale,
-  Droplets,
-  Filter,
-  CheckCircle2,
-  Clock,
-  Printer,
-  Plus,
-  ArrowRight,
-  TrendingUp,
-  MapPin,
-  Play,
-  RotateCcw,
-  Sparkles,
-  FileCheck2,
-  AlertTriangle,
-  RefreshCw,
-  Search,
-  Check
-} from 'lucide-react';
+import { Truck, Scale, Droplets, CheckCircle2, Printer, Plus, RotateCcw, FileCheck2, RefreshCw } from 'lucide-react';
 import { ROMANEIOS_COLHEITA_INICIAIS, RomaneioColheitaData, TALHOES_INICIAIS } from '../data/mockAgroData';
 
 export const RomaneioColheitaModule: React.FC = () => {

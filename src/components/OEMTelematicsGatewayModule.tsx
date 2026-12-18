@@ -1,29 +1,5 @@
 import React, { useState } from 'react';
-import {
-  ShieldCheck,
-  AlertTriangle,
-  Layers,
-  Sparkles,
-  BarChart3,
-  Calendar,
-  CheckCircle2,
-  Box,
-  Truck,
-  Leaf,
-  Filter,
-  DollarSign,
-  Activity,
-  Award,
-  Radio,
-  Cpu,
-  Wifi,
-  Scale,
-  CloudRain,
-  Play,
-  RotateCcw,
-  Zap,
-  Gauge
-} from 'lucide-react';
+import { BarChart3, CheckCircle2, Radio, Cpu, Wifi, Scale, CloudRain, Play, Zap } from 'lucide-react';
 
 interface ConexaoOEM {
   id: string;

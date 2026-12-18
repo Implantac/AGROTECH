@@ -1,17 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import {
-  Wheat,
-  Globe2,
-  Filter,
-  Award,
-  DollarSign,
-  TrendingUp,
-  Droplets,
-  CheckCircle2,
-  AlertTriangle,
-  Layers,
-  Sparkles,
-} from 'lucide-react';
+import { Wheat, Globe2, Filter, Award, DollarSign, TrendingUp, Droplets, CheckCircle2 } from 'lucide-react';
 
 interface TalhaoGergelim {
   id: string;

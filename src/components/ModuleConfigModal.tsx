@@ -1,30 +1,7 @@
 import React, { useState, useMemo } from 'react';
-import {
-  X,
-  Check,
-  CheckCircle2,
-  Sliders,
-  Sparkles,
-  Layers,
-  Search,
-  Filter,
-  ShieldCheck,
-  Wheat,
-  Activity,
-  ChevronRight,
-  Info,
-  RefreshCw,
-} from 'lucide-react';
-import {
-  OPERATIONAL_PROFILES,
-  AVAILABLE_CULTURES,
-  CORE_FOUNDATION_MODULES,
-  SubscriptionConfig,
-  saveSubscriptionConfig,
-  getSavedSubscriptionConfig,
-  resolveActiveModuleIds,
-} from '../services/subscriptionService';
-import { ALL_MODULES, ModuleItem } from './QuickAccessModal';
+import { X, Check, CheckCircle2, Sliders, Sparkles, Search, ShieldCheck, Wheat, ChevronRight, Info } from 'lucide-react';
+import { OPERATIONAL_PROFILES, AVAILABLE_CULTURES, CORE_FOUNDATION_MODULES, SubscriptionConfig, saveSubscriptionConfig, getSavedSubscriptionConfig, resolveActiveModuleIds } from '../services/subscriptionService';
+import { ALL_MODULES } from './QuickAccessModal';
 
 interface ModuleConfigModalProps {
   isOpen?: boolean;

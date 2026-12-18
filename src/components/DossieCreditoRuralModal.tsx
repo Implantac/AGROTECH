@@ -1,19 +1,5 @@
 import React, { useState } from 'react';
-import {
-  FileText,
-  Printer,
-  CheckCircle2,
-  X,
-  ShieldCheck,
-  Building,
-  TrendingUp,
-  MapPin,
-  Calendar,
-  DollarSign,
-  AlertCircle,
-  Download,
-  Share2
-} from 'lucide-react';
+import { FileText, Printer, X, ShieldCheck, Building, TrendingUp, DollarSign, Share2 } from 'lucide-react';
 
 interface DossieCreditoRuralModalProps {
   isOpen: boolean;

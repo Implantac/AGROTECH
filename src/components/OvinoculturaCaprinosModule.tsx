@@ -1,17 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import {
-  Sparkles,
-  HeartPulse,
-  ShieldCheck,
-  TrendingUp,
-  Coins,
-  Layers,
-  Award,
-  AlertTriangle,
-  Scale,
-  Milk,
-  CheckCircle2
-} from 'lucide-react';
+import { Sparkles, HeartPulse, ShieldCheck, Coins, Layers, Scale, Milk } from 'lucide-react';
 
 interface LoteRebanho {
   id: string;

@@ -1,17 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import {
-  Radio,
-  Truck,
-  TrendingUp,
-  DollarSign,
-  Layers,
-  Award,
-  CheckCircle2,
-  Clock,
-  Navigation,
-  Fuel,
-  Cpu,
-} from 'lucide-react';
+import { Radio, Truck, DollarSign, Award, Clock, Navigation, Fuel, Cpu } from 'lucide-react';
 
 interface VeiculoFitaLogistica {
   id: string;

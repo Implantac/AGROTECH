@@ -1,17 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import {
-  Droplets,
-  Activity,
-  Sliders,
-  DollarSign,
-  TrendingUp,
-  Layers,
-  Award,
-  CheckCircle2,
-  AlertTriangle,
-  FlaskConical,
-  Gauge,
-} from 'lucide-react';
+import { Droplets, Activity, DollarSign, Layers, Award, AlertTriangle, FlaskConical, Gauge } from 'lucide-react';
 
 interface InjetorCanalFertirrigacao {
   id: string;

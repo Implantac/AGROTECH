@@ -1,23 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import {
-  ShieldCheck,
-  AlertTriangle,
-  Layers,
-  Sparkles,
-  BarChart3,
-  Calendar,
-  CheckCircle2,
-  Box,
-  Truck,
-  Leaf,
-  Filter,
-  DollarSign,
-  Activity,
-  Award,
-  Flame,
-  ThermometerSnowflake,
-  Wind
-} from 'lucide-react';
+import { ShieldCheck, BarChart3, CheckCircle2, Leaf, DollarSign, Flame, ThermometerSnowflake } from 'lucide-react';
 
 interface LoteAllium {
   id: string;

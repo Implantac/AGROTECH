@@ -1,16 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import {
-  Heart,
-  Thermometer,
-  ShieldCheck,
-  Award,
-  DollarSign,
-  TrendingUp,
-  AlertTriangle,
-  CheckCircle2,
-  Cpu,
-  Layers,
-} from 'lucide-react';
+import { Heart, Thermometer, ShieldCheck, Award, DollarSign, TrendingUp, CheckCircle2, Cpu, Layers } from 'lucide-react';
 
 interface LoteMaternidade {
   id: string;

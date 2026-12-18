@@ -1,16 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import {
-  Trees,
-  Droplets,
-  Layers,
-  Award,
-  DollarSign,
-  TrendingUp,
-  CheckCircle2,
-  AlertTriangle,
-  Sparkles,
-  Zap,
-} from 'lucide-react';
+import { Trees, Droplets, Award, DollarSign, TrendingUp, CheckCircle2 } from 'lucide-react';
 
 interface PomarAcai {
   id: string;

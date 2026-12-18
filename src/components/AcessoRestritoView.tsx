@@ -1,5 +1,5 @@
 import React from 'react';
-import { ShieldAlert, Lock, ArrowLeft, KeyRound, Sparkles } from 'lucide-react';
+import { ShieldAlert, Lock, ArrowLeft, KeyRound } from 'lucide-react';
 
 interface AcessoRestritoViewProps {
   moduleName: string;

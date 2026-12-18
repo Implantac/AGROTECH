@@ -1,18 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import {
-  Compass,
-  CloudRain,
-  ShieldAlert,
-  ShieldCheck,
-  Award,
-  DollarSign,
-  TrendingUp,
-  MapPin,
-  Calendar,
-  AlertTriangle,
-  CheckCircle2,
-  Layers,
-} from 'lucide-react';
+import { Compass, CloudRain, ShieldAlert, ShieldCheck, Award, DollarSign, Calendar, Layers } from 'lucide-react';
 
 interface RecomendacaoZarc {
   id: string;

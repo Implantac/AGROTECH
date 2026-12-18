@@ -1,18 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import {
-  Sparkles,
-  ShieldCheck,
-  TrendingUp,
-  Coins,
-  Layers,
-  Award,
-  Scale,
-  FlaskConical,
-  Sprout,
-  CheckCircle2,
-  AlertTriangle,
-  Factory
-} from 'lucide-react';
+import { Sparkles, ShieldCheck, TrendingUp, Coins, Layers, Award, Scale, Sprout, Factory } from 'lucide-react';
 
 interface LoteMandioca {
   id: string;

@@ -1,17 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import {
-  Coins,
-  Leaf,
-  Factory,
-  TrendingUp,
-  Sparkles,
-  FileCheck2,
-  CheckCircle2,
-  ShieldCheck,
-  Building2,
-  Fuel,
-  Info
-} from 'lucide-react';
+import { Coins, Leaf, Factory, TrendingUp, Sparkles, ShieldCheck, Building2, Fuel } from 'lucide-react';
 
 interface ContratoUsinas {
   id: string;

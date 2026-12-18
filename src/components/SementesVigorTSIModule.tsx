@@ -1,20 +1,5 @@
 import React, { useState } from 'react';
-import {
-  Microscope,
-  Sprout,
-  CheckCircle2,
-  AlertTriangle,
-  FlaskConical,
-  Sliders,
-  DollarSign,
-  Plus,
-  Scale,
-  Sparkles,
-  Layers,
-  TestTubes,
-  ShieldCheck
-} from 'lucide-react';
-import { TALHOES_INICIAIS } from '../data/mockAgroData';
+import { Microscope, Sprout, CheckCircle2, FlaskConical, Sparkles, TestTubes, ShieldCheck } from 'lucide-react';
 
 export interface LoteSemente {
   id: string;
