@@ -729,7 +729,7 @@ export const App: React.FC = () => {
     <div className="min-h-screen bg-[#F8FAF6] text-[#122117] font-sans antialiased selection:bg-[#1D6F42] selection:text-white">
       {semSessaoAutenticada && (
         <div
-          className="sticky top-0 z-[60] flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2 bg-[#FEF3C7] border-b-2 border-[#F59E0B] text-[#78350F] text-xs font-bold shadow-sm"
+          className="sticky top-0 z-[60] flex flex-wrap items-center gap-x-2.5 gap-y-0.5 px-4 py-1.5 bg-[#FFFBEB] border-b border-[#FDE68A] text-[#92400E] text-[13px] font-medium"
           data-testid="banner-sessao-local"
         >
           <span aria-hidden="true">⚠️</span>
@@ -739,7 +739,7 @@ export const App: React.FC = () => {
           <button
             type="button"
             onClick={() => handleNavigateView('LOGIN')}
-            className="ml-auto px-3 py-1 rounded-lg bg-[#78350F] hover:bg-[#451A03] text-[#FEF3C7] text-xs font-black uppercase tracking-wide transition-colors cursor-pointer"
+            className="ml-auto px-2.5 py-0.5 min-h-[32px] rounded-md bg-transparent hover:bg-[#FEF3C7] text-[#92400E] text-[13px] font-bold underline underline-offset-2 transition-colors cursor-pointer"
           >
             Entrar
           </button>
@@ -1130,6 +1130,16 @@ export const App: React.FC = () => {
                 </button>
               </div>
 
+              {/* Dossiê de crédito: saiu da topbar, mora no menu */}
+              <button
+                onClick={() => { setIsMobileNavOpen(false); setIsDossieBancarioOpen(true); }}
+                className="w-full flex items-center gap-2 px-2.5 py-3 min-h-[44px] rounded-xl text-xs font-medium text-[#8DA697] hover:bg-[#183324] hover:text-white transition-all cursor-pointer"
+                title="Dossiê Executivo de Crédito Rural (Plano Safra / Bancos)"
+              >
+                <FileCheck className="w-4 h-4 text-[#8DA697]" />
+                <span>Dossiê Bancário</span>
+              </button>
+
               {/* Seção Própria da Sidebar: Manual & Implantação */}
               <div className="space-y-1 pt-2 border-t border-[#1C3626]">
                 <div className="flex items-center justify-between px-2 pb-1">
@@ -1431,7 +1441,7 @@ export const App: React.FC = () => {
       {/* 2. ÁREA DE TRABALHO PRINCIPAL */}
       <div className="flex-1 flex flex-col min-w-0 min-h-screen">
         {/* Top Navbar Corporativo (56px) */}
-        <header className="h-14 agro-grad-deep-2 border-b border-emerald-900/40 px-3 sm:px-6 flex items-center justify-between shrink-0 shadow-md shadow-emerald-950/20 sticky top-0 z-20 print:bg-white print:shadow-none print:text-slate-900">
+        <header className="h-16 agro-grad-deep-2 border-b border-emerald-900/40 px-4 sm:px-6 flex items-center gap-4 xl:gap-6 shrink-0 sticky top-0 z-20 print:bg-white print:text-slate-900">
           {/* Botão de menu mobile (drawer de módulos) */}
           <button
             type="button"
@@ -1447,12 +1457,12 @@ export const App: React.FC = () => {
           </button>
 
           {/* Breadcrumb Executivo */}
-          <div className="flex items-center gap-2 text-xs shrink min-w-0">
-            <span className="font-bold text-white truncate max-w-[100px] sm:max-w-[180px] shrink">
+          <div className="flex items-center gap-2.5 text-sm shrink-0 min-w-0">
+            <span className="font-semibold text-white whitespace-nowrap">
               {selectedFarm.split('(')[0].trim()}
             </span>
             <ChevronRight className="w-3.5 h-3.5 text-emerald-200/70 shrink-0" />
-            <span className="text-emerald-100/85 font-medium shrink min-w-0 truncate">
+            <span className="hidden xl:block text-emerald-100/80 font-medium whitespace-nowrap">
               {activeTab === 'BI'
                 ? 'Painel da fazenda · Safra 2026/27'
                 : activeTab === 'SIG'
@@ -1476,60 +1486,30 @@ export const App: React.FC = () => {
           {/* Centro: Barra de Comando Ctrl+K */}
           <button
             onClick={() => setIsQuickAccessOpen(true)}
-            className="hidden md:flex items-center gap-2.5 px-3 py-1.5 bg-[#F8FAF6] hover:bg-[#EFF3EB] text-[#415446] rounded-xl border border-[#E2E8DF] text-xs font-medium shadow-2xs transition-all cursor-pointer flex-1 basis-44 min-w-[140px] max-w-80"
+            className="hidden md:flex items-center gap-2.5 px-4 h-11 bg-white/95 hover:bg-white text-[#415446] rounded-xl text-sm font-medium transition-all cursor-pointer flex-1 min-w-[220px] max-w-md mx-auto"
             title="Pressione Ctrl + K para abrir o Command Palette"
           >
             <Search className="w-3.5 h-3.5 text-[#8DA697] shrink-0" />
-            <span className="truncate">Buscar módulo, talhão ou comando...</span>
+            <span className="whitespace-nowrap">Buscar módulo, talhão ou comando</span>
             <kbd className="ml-auto px-1.5 py-0.5 text-xs font-mono bg-white text-[#415446] rounded border border-[#E2E8DF] shrink-0">
               Ctrl K
             </kbd>
           </button>
 
           {/* Ações Rápidas: Cotações, Dossiê, Alertas, Novo Lançamento */}
-          <div className="flex items-center gap-2 sm:gap-3 shrink min-w-0 overflow-x-auto no-scrollbar">
-            {/* Cotação B3/CBOT (também ao vivo na barra de ticker; só em telas largas) */}
-            <div className="hidden min-[1850px]:flex items-center gap-2 text-xs font-mono bg-[#F8FAF6] px-2.5 py-1 rounded-xl border border-[#E2E8DF] text-[#122117]">
-              <span className="text-xs font-sans font-medium text-[#415446]">Soja B3:</span>
-              <span className="font-bold text-[#122117]">R$ 130,00</span>
-              <span className="text-[#15803D] font-bold text-xs">▲ +1.2%</span>
-              <span className="text-[#CBD5C5]">|</span>
-              <span className="text-xs font-sans font-medium text-[#415446]">Dólar:</span>
-              <span className="font-bold text-[#122117]">R$ 5,42</span>
-            </div>
-
-            {/* Monitor Psicrométrico Delta T ASABE S572 (também na barra de ticker) */}
-            <button
-              onClick={() => setIsDeltaTModalOpen(true)}
-              className="hidden min-[1850px]:flex items-center gap-1.5 px-2.5 py-1.5 bg-[#EBF7EE] hover:bg-[#DCF2E2] text-[#114B2B] rounded-xl border border-[#B7E4C4] text-xs font-mono font-bold shadow-2xs transition-all cursor-pointer"
-              title="Monitor Psicrométrico de Delta T ASABE S572: 5.2°C (Janela Ideal para Pulverização)"
-            >
-              <Droplet className="w-3.5 h-3.5 text-[#15803D]" />
-              <span>ΔT 5.2°C</span>
-              <span className="text-xs px-1.5 py-0.2 rounded bg-[#C3E8CC] text-[#114B2B] font-sans font-extrabold uppercase">
-                Janela Ideal
-              </span>
-            </button>
-
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0 ml-auto">
             {/* Status Sincronização PWA Offline Outbox */}
             <button
               onClick={() => setIsOfflineSyncModalOpen(true)}
-              className="hidden 2xl:flex items-center gap-1.5 px-2.5 py-1.5 bg-[#F8FAF6] hover:bg-[#EFF3EB] text-[#415446] rounded-xl border border-[#E2E8DF] text-xs font-medium shadow-2xs transition-all cursor-pointer"
-              title="Central de Sincronização Offline-First PWA (Outbox & Fila)"
+              className="hidden xl:flex items-center gap-1.5 px-2 min-h-[44px] text-emerald-100/85 hover:text-white text-[13px] font-medium transition-all cursor-pointer"
+              title="Sincronização ativa — abrir central offline"
+              aria-label="Sincronização ativa, abrir central offline"
             >
-              <span className="w-2 h-2 rounded-full bg-[#15803D] animate-pulse"></span>
-              <span className="font-mono text-xs">Sync Ativo</span>
+              <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
+              <span>Sincronizado</span>
             </button>
 
-            {/* Dossiê Bancário Executivo (também na barra de ticker) */}
-            <button
-              onClick={() => setIsDossieBancarioOpen(true)}
-              className="hidden 2xl:flex items-center gap-1.5 px-3 py-1.5 bg-[#F8FAF6] hover:bg-[#EFF3EB] text-[#415446] rounded-xl border border-[#E2E8DF] text-xs font-semibold shadow-2xs transition-all cursor-pointer"
-              title="Dossiê Executivo de Crédito Rural (Plano Safra / Bancos)"
-            >
-              <FileCheck className="w-3.5 h-3.5 text-[#15803D]" />
-              <span className="hidden lg:inline">Dossiê Bancário</span>
-            </button>
+
 
 
             {/* Modo campo: alto contraste e fonte grande para sol e luva */}
@@ -1537,17 +1517,17 @@ export const App: React.FC = () => {
               type="button"
               onClick={() => { setModoCampo((v) => !v); addToast(modoCampo ? 'Modo campo desligado. Voltamos ao visual padrão.' : 'Modo campo ligado: letra maior, contraste forte e botões grandes para usar no sol.', 'info'); }}
               aria-pressed={modoCampo}
-              className={`flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] rounded-xl border text-xs font-semibold shadow-2xs transition-all cursor-pointer ${modoCampo ? 'bg-[#F59E0B] text-[#451A03] border-[#D97706]' : 'bg-[#F8FAF6] hover:bg-[#EFF3EB] text-[#415446] border-[#E2E8DF]'}`}
+              className={`flex items-center gap-1.5 px-3 min-h-[44px] rounded-xl text-sm font-semibold transition-all cursor-pointer ${modoCampo ? 'bg-[#F59E0B] text-[#451A03]' : 'text-emerald-50 hover:bg-white/10'}`}
               title="Modo campo: letra maior e contraste forte para usar no sol"
             >
               <Sun className="w-4 h-4 shrink-0" />
-              <span className="hidden lg:inline">Modo campo</span>
+              <span className="hidden xl:inline">Modo campo</span>
             </button>
 
             {/* Central de Notificações */}
             <button
               onClick={() => setIsNotificationOpen(true)}
-              className="relative p-2 bg-[#F8FAF6] hover:bg-[#EFF3EB] text-[#415446] hover:text-[#122117] rounded-xl border border-[#E2E8DF] text-xs transition-all cursor-pointer shadow-2xs"
+              className="relative flex items-center justify-center w-11 h-11 text-emerald-50 hover:bg-white/10 rounded-xl transition-all cursor-pointer"
               title="Central de Alertas e Notificações"
             >
               <Bell className="w-4 h-4" />
@@ -1556,22 +1536,10 @@ export const App: React.FC = () => {
               </span>
             </button>
 
-            {/* Painel de Quem pode acessar o quê Exclusivo Superadmin */}
-            {isSuperAdminUser && (
-              <button
-                onClick={() => setIsSuperadminModalOpen(true)}
-                className="flex items-center gap-1.5 px-3 py-1.5 bg-[#15803D] hover:bg-[#165A34] text-white font-bold rounded-xl text-xs shadow-2xs transition-all cursor-pointer border border-[#15803D]"
-                title="Quem pode acessar o quê: Gestão de Perfis & Liberação de Recursos"
-              >
-                <KeyRound className="w-3.5 h-3.5 text-[#A7F3D0]" />
-                <span className="hidden xl:inline">Quem pode acessar o quê</span>
-              </button>
-            )}
-
             {/* Botão Novo Lançamento */}
             <button
               onClick={() => setIsQuickEntryOpen(true)}
-              className="flex items-center gap-1.5 px-3.5 py-1.5 bg-[#15803D] hover:bg-[#165A34] text-white font-bold rounded-xl text-xs shadow-xs transition-all cursor-pointer"
+              className="flex items-center gap-1.5 px-4 min-h-[44px] bg-[#15803D] hover:bg-[#165A34] text-white font-bold rounded-xl text-sm transition-all cursor-pointer whitespace-nowrap"
               title="Novo Lançamento Operacional (Tecla N)"
             >
               <Plus className="w-4 h-4 stroke-[3]" />
@@ -1582,13 +1550,7 @@ export const App: React.FC = () => {
 
         {/* Ticker Tape de Cotações de Commodities em Tempo Real no Topbar */}
         <div className="hidden md:block">
-        <CommoditiesTickerTape
-          onOpenBarter={() => {
-            setActiveTab('BARTER');
-            setSelectedDomain('MERCADO');
-          }}
-          onOpenDossie={() => setIsDossieBancarioOpen(true)}
-        />
+        <CommoditiesTickerTape onOpenDeltaT={() => setIsDeltaTModalOpen(true)} />
         </div>
 
         {/* Faixa Contextual de Submódulos (Aparece se o usuário estiver explorando um domínio específico) */}

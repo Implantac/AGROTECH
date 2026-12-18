@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { TrendingUp, TrendingDown, RefreshCw, ChevronRight, BarChart3 } from 'lucide-react';
+import { TrendingUp, TrendingDown, RefreshCw, Droplet } from 'lucide-react';
 
 export interface CommodityItem {
   id: string;
@@ -11,13 +11,11 @@ export interface CommodityItem {
 }
 
 interface CommoditiesTickerTapeProps {
-  onOpenBarter?: () => void;
-  onOpenDossie?: () => void;
+  onOpenDeltaT?: () => void;
 }
 
 export const CommoditiesTickerTape: React.FC<CommoditiesTickerTapeProps> = ({
-  onOpenBarter,
-  onOpenDossie
+  onOpenDeltaT
 }) => {
   const [cotacoes, setCotacoes] = useState<CommodityItem[]>([
     { id: 'SOJA_MT', nome: 'Soja Sorriso/Sinop', preco: 136.50, unidade: 'R$/sc', variacao: +0.82, tendencia: 'ALTA' },
@@ -57,26 +55,23 @@ export const CommoditiesTickerTape: React.FC<CommoditiesTickerTapeProps> = ({
   }, []);
 
   return (
-    <div className="bg-[#0B2B22] text-white border-b border-[#1D3E2B] px-4 py-1.5 flex items-center justify-between text-xs overflow-hidden select-none print:hidden z-10">
+    <div className="bg-[#0E3327] text-white/90 border-b border-[#1D3E2B] px-4 sm:px-6 h-9 flex items-center justify-between text-[13px] overflow-hidden select-none print:hidden z-10">
       {/* Label de Abertura de Mercado */}
       <div className="flex items-center gap-2 shrink-0 pr-3 border-r border-emerald-900/60">
-        <span className="flex h-2 w-2 relative">
-          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-          <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-        </span>
-        <span className="font-mono font-bold text-xs tracking-wider text-emerald-300 uppercase">
-          MERCADO AGRO
+        <span className="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+        <span className="font-semibold text-[13px] text-emerald-100/90">
+          Mercado
         </span>
       </div>
 
       {/* Ticker Horizontal com Scroll Suave */}
-      <div className="flex items-center gap-6 overflow-x-auto no-scrollbar py-0.5 px-3 flex-1">
+      <div className="flex items-center gap-7 overflow-x-auto no-scrollbar px-4 flex-1">
         {cotacoes.map((item) => {
           const isPositive = item.variacao >= 0;
           return (
             <div
               key={item.id}
-              className="flex items-center gap-2 whitespace-nowrap text-xs font-mono hover:bg-emerald-900/30 px-2 py-0.5 rounded cursor-default transition-colors shrink-0"
+              className="flex items-center gap-2 whitespace-nowrap text-[13px] cursor-default shrink-0"
             >
               <span className="text-slate-300 font-sans font-medium">{item.nome}:</span>
               <span className="font-bold text-white">
@@ -119,27 +114,15 @@ export const CommoditiesTickerTape: React.FC<CommoditiesTickerTapeProps> = ({
           <RefreshCw className={`w-3 h-3 ${isRefreshing ? 'animate-spin' : ''}`} />
         </button>
 
-        {onOpenBarter && (
+        {onOpenDeltaT && (
           <button
             type="button"
-            onClick={onOpenBarter}
-            className="hidden md:flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-900/60 hover:bg-emerald-800 text-emerald-200 border border-emerald-700/50 transition cursor-pointer font-sans font-semibold"
-            title="Abrir Simulador de Relação de Troca Barter & Cotações"
+            onClick={onOpenDeltaT}
+            className="hidden lg:flex items-center gap-1.5 px-2.5 min-h-[28px] rounded-full bg-emerald-400/10 hover:bg-emerald-400/20 text-emerald-100 transition cursor-pointer font-medium whitespace-nowrap"
+            title="Janela de pulverização: Delta T 5,2°C, condições ideais"
           >
-            <BarChart3 className="w-3 h-3 text-emerald-400" />
-            <span>Simular Barter</span>
-          </button>
-        )}
-
-        {onOpenDossie && (
-          <button
-            type="button"
-            onClick={onOpenDossie}
-            className="flex items-center gap-1 px-2.5 py-0.5 rounded bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-bold transition cursor-pointer font-sans shadow-xs"
-            title="Gerar Dossiê da Fazenda para Crédito Rural (BACEN MCR)"
-          >
-            <span>Dossiê Crédito</span>
-            <ChevronRight className="w-3 h-3" />
+            <Droplet className="w-3.5 h-3.5 text-emerald-300" />
+            <span>ΔT 5,2°C · janela ideal</span>
           </button>
         )}
       </div>
