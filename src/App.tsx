@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
-import { LayoutDashboard, Map, Smartphone, FileSpreadsheet, Sprout, X, Tractor, FileCheck, TrendingUp, Sliders, Search, Star, ShieldCheck, ChevronRight, Sparkles, Droplet, AlertCircle, Plus, Bell, MapPin, ChevronDown, Globe, LogOut, Crown, Menu, PanelLeftClose, PanelLeft, CreditCard, KeyRound, Key, BookOpen, Cpu, Server, ShieldAlert } from 'lucide-react';
+import { LayoutDashboard, Map, Smartphone, FileSpreadsheet, Sprout, X, Tractor, FileCheck, TrendingUp, Sliders, Search, Star, ShieldCheck, ChevronRight, Sparkles, Droplet, AlertCircle, Plus, Bell, MapPin, ChevronDown, Globe, LogOut, Crown, Menu, PanelLeftClose, PanelLeft, CreditCard, KeyRound, Key, BookOpen, Cpu, Server, ShieldAlert, Sun } from 'lucide-react';
 
 import { PublicLandingPage } from './components/PublicLandingPage';
 import { LoginScreen } from './components/LoginScreen';
@@ -419,6 +419,13 @@ export const App: React.FC = () => {
   });
 
   // Modal Central de Lançamentos Rápidos & Sistema de Toast
+  const [modoCampo, setModoCampo] = useState<boolean>(() => {
+    try { return localStorage.getItem('agtech_modo_campo') === '1'; } catch { return false; }
+  });
+  useEffect(() => {
+    document.documentElement.dataset.campo = modoCampo ? '1' : '';
+    try { localStorage.setItem('agtech_modo_campo', modoCampo ? '1' : '0'); } catch { /* ignore */ }
+  }, [modoCampo]);
   const [isQuickEntryOpen, setIsQuickEntryOpen] = useState(false);
   const [isDossieBancarioOpen, setIsDossieBancarioOpen] = useState(false);
   const [isOfflineSyncModalOpen, setIsOfflineSyncModalOpen] = useState(false);
@@ -1524,6 +1531,18 @@ export const App: React.FC = () => {
               <span className="hidden lg:inline">Dossiê Bancário</span>
             </button>
 
+
+            {/* Modo campo: alto contraste e fonte grande para sol e luva */}
+            <button
+              type="button"
+              onClick={() => { setModoCampo((v) => !v); addToast(modoCampo ? 'Modo campo desligado. Voltamos ao visual padrão.' : 'Modo campo ligado: letra maior, contraste forte e botões grandes para usar no sol.', 'info'); }}
+              aria-pressed={modoCampo}
+              className={`flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] rounded-xl border text-xs font-semibold shadow-2xs transition-all cursor-pointer ${modoCampo ? 'bg-[#F59E0B] text-[#451A03] border-[#D97706]' : 'bg-[#F8FAF6] hover:bg-[#EFF3EB] text-[#415446] border-[#E2E8DF]'}`}
+              title="Modo campo: letra maior e contraste forte para usar no sol"
+            >
+              <Sun className="w-4 h-4 shrink-0" />
+              <span className="hidden lg:inline">Modo campo</span>
+            </button>
 
             {/* Central de Notificações */}
             <button

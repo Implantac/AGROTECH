@@ -609,3 +609,88 @@ h1, h2, h3, .font-display {
     box-shadow: none;
   }
 }
+
+/* =========================================================================
+   EXPERIÊNCIA PREMIUM (18/12/2026) — camada global de conforto
+   Objetivo: o usuário se sentir bem. Texto legível no sol, um destaque
+   por bloco, cor oficial nas superfícies e toque confortável.
+   Estas regras são propositalmente globais (sem camada) para valerem
+   nos 132 módulos sem reescrever cada tela.
+   ========================================================================= */
+:root {
+  --agro-primary: #15803d;        /* branco sobre ele: 5,02:1 (WCAG AA) */
+  --agro-primary-hover: #166534;
+  --agro-ink: #122117;
+  --agro-muted-ink: #415446;      /* 7,75:1 sobre o fundo */
+  --agro-border: #e2e8df;
+  --agro-surface: #ffffff;
+  --agro-canvas: #f8faf6;
+  --agro-radius: 1rem;
+}
+
+/* Tipografia: corpo mínimo legível. text-xs era 12px e dominava o sistema;
+   agora é 14px. text-sm sobe para 15px nos fluxos de leitura. */
+.text-xs { font-size: 0.875rem; line-height: 1.4; }
+.text-sm { font-size: 0.9375rem; line-height: 1.5; }
+body { font-size: 1rem; line-height: 1.55; }
+
+/* Hierarquia: menos grito. Negrito vira semibold forte; caixa alta respira. */
+.font-black { font-weight: 800; }
+.font-extrabold { font-weight: 750; }
+.font-bold { font-weight: 650; }
+.uppercase { letter-spacing: 0.04em; }
+
+/* Disciplina de cor: cinza de template cede para a paleta oficial
+   nas superfícies e textos secundários mais comuns. */
+.text-slate-400, .text-slate-500 { color: #52665a; }
+.text-slate-600 { color: var(--agro-muted-ink); }
+.border-slate-200, .border-slate-300 { border-color: var(--agro-border); }
+.bg-slate-50 { background-color: var(--agro-canvas); }
+.bg-slate-100 { background-color: #eff3eb; }
+.bg-emerald-600 { background-color: var(--agro-primary); }
+.hover\:bg-emerald-600:hover, .hover\:bg-emerald-700:hover { background-color: var(--agro-primary-hover); }
+
+/* Cartões com respiro e sombra suave, sensação premium sem exagero */
+.card-agro-enterprise, .card-agro-elevated { border-radius: 1.25rem; }
+
+/* Toque confortável: dedo grosso, luva e trator vibrando */
+@media (pointer: coarse) {
+  button, [role="button"], a[href] { min-height: 44px; }
+  input, select, textarea { min-height: 48px; font-size: 1rem; }
+}
+button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+
+/* Transição de tela: a troca de módulo ganha orientação visual */
+main { animation: agroPageIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes agroPageIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Estado vazio acolhedor e skeleton perceptível (padrão reutilizável) */
+.agro-empty {
+  border: 1.5px dashed #cbd5c5; border-radius: 1.25rem; background: #fbfdf9;
+  padding: 2rem 1.5rem; text-align: center; color: var(--agro-muted-ink);
+}
+.agro-skeleton {
+  background: linear-gradient(90deg, #e8efe4 25%, #f4f8f1 50%, #e8efe4 75%);
+  background-size: 200% 100%; animation: agroSkeleton 1.4s ease infinite;
+}
+@keyframes agroSkeleton { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+
+/* =========================================================================
+   MODO CAMPO — alto contraste, fonte grande e alvos grandes para sol e luva.
+   Ativado pelo botão "Modo campo" na topbar (html[data-campo="1"]).
+   ========================================================================= */
+html[data-campo="1"] { font-size: 112.5%; }
+html[data-campo="1"] body { background: #ffffff; color: #07130c; }
+html[data-campo="1"] .text-xs { font-size: 1rem; line-height: 1.45; }
+html[data-campo="1"] .text-sm { font-size: 1.0625rem; }
+html[data-campo="1"] .text-slate-400,
+html[data-campo="1"] .text-slate-500,
+html[data-campo="1"] .text-slate-600 { color: #24382b; }
+html[data-campo="1"] button, html[data-campo="1"] [role="button"] { min-height: 52px; }
+html[data-campo="1"] input, html[data-campo="1"] select, html[data-campo="1"] textarea {
+  min-height: 56px; font-size: 1.0625rem; border-width: 2px;
+}
+html[data-campo="1"] .border-slate-200, html[data-campo="1"] .border-slate-300 { border-color: #9db0a1; }

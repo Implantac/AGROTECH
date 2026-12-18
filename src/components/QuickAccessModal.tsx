@@ -101,8 +101,8 @@ export const ALL_MODULES: ModuleItem[] = [
   // Categoria: Agronomia & Campo
   {
     id: 'SIG',
-    name: 'SIG & Mapas',
-    fullName: 'Central Geográfica SIG & Satélite',
+    name: 'Mapa da fazenda',
+    fullName: 'Mapa da fazenda e satélite',
     description: 'Polígonos vetoriais, NDVI Sentinel-2 e Heatmap de pragas georreferenciado.',
     category: 'CAMPO',
     icon: Map,
@@ -111,7 +111,7 @@ export const ALL_MODULES: ModuleItem[] = [
   },
   {
     id: 'PRECISAO',
-    name: 'Taxa Variável VRA',
+    name: 'Adubo na medida certa',
     fullName: 'Agricultura de Precisão & Prescrições VRA',
     description: 'Mapas de adubação e calagem em taxa variável exportáveis em ISO-XML.',
     category: 'CAMPO',
@@ -121,7 +121,7 @@ export const ALL_MODULES: ModuleItem[] = [
   },
   {
     id: 'CLIMA',
-    name: 'Clima & Delta T',
+    name: 'Clima para pulverizar',
     fullName: 'Agrometeorologia IoT & Janela Delta T',
     description: 'Sensores de temperatura, umidade, vento e cálculo de janela segura de pulverização.',
     category: 'CAMPO',
@@ -131,7 +131,7 @@ export const ALL_MODULES: ModuleItem[] = [
   },
   {
     id: 'DRONE',
-    name: 'Drones & UBV',
+    name: 'Drones de pulverização',
     fullName: 'Pulverização Aérea com Drones & Telemetria',
     description: 'Operações DJI Agras T50/XAG P100 Pro, telemetria DECEA/ANAC, UBV (10-15 L/ha) e análise hidrossensível.',
     category: 'CAMPO',
@@ -161,7 +161,7 @@ export const ALL_MODULES: ModuleItem[] = [
   },
   {
     id: 'MOBILE',
-    name: 'Cockpit Campo',
+    name: 'App do tratorista',
     fullName: 'App Mobile do Tratorista (Offline)',
     description: 'Apontamento de caldas, clima, fotos de pragas e horímetro sem sinal de internet.',
     category: 'CAMPO',
@@ -171,7 +171,7 @@ export const ALL_MODULES: ModuleItem[] = [
   },
   {
     id: 'RECEITUARIO',
-    name: 'Receituário CREA',
+    name: 'Receituário agronômico',
     fullName: 'Receituário Agronômico & ART Oficial',
     description: 'Emissão de receitas com ART do CREA-MT, intervalo de carência e logística inpEV.',
     category: 'CAMPO',
@@ -181,7 +181,7 @@ export const ALL_MODULES: ModuleItem[] = [
   },
   {
     id: 'INPEV',
-    name: 'inpEV & Logística Reversa',
+    name: 'Devolver embalagens vazias',
     fullName: 'inpEV Logística Reversa de Embalagens Vazias',
     description: 'Conformidade Lei 7.802/89 e 14.785/23, tríplice lavagem, prazo legal de 365 dias e agendamento Sorriso.',
     category: 'CAMPO',
@@ -191,7 +191,7 @@ export const ALL_MODULES: ModuleItem[] = [
   },
   {
     id: 'MIP',
-    name: 'MIP & Pragas',
+    name: 'Pragas sob controle',
     fullName: 'MIP & Proteção de Culturas (NDE Embrapa)',
     description: 'Amostragens georreferenciadas, cálculo de Nível de Dano Econômico e gatilho de pulverização.',
     category: 'CAMPO',
@@ -201,7 +201,7 @@ export const ALL_MODULES: ModuleItem[] = [
   },
   {
     id: 'ESG',
-    name: 'ESG & EUDR',
+    name: 'Produção rastreada e limpa',
     fullName: 'ESG, Rastreabilidade & Validador EUDR',
     description: 'Conformidade com o Marco 2020 PRODES/INPE, Due Diligence Statement (DDS) e Passaporte Verde.',
     category: 'CAMPO',
@@ -211,7 +211,7 @@ export const ALL_MODULES: ModuleItem[] = [
   },
   {
     id: 'SEMENTES',
-    name: 'Sementes & TSI',
+    name: 'Sementes fortes',
     fullName: 'Sementes, Vigor Tetrazólio & Tratamento Industrial (TSI)',
     description: 'Laudos de germinação, tetrazólio, inoculação biológica (FBN) e calibração de semeadora.',
     category: 'CAMPO',
@@ -221,7 +221,7 @@ export const ALL_MODULES: ModuleItem[] = [
   },
   {
     id: 'CARBONO',
-    name: 'Carbono & CPR Verde',
+    name: 'Carbono e crédito verde',
     fullName: 'Balanço de Carbono GHG Protocol & CPR Verde',
     description: 'Inventário de emissões Escopo 1 vs sequestro no solo por Plantio Direto e créditos verdes.',
     category: 'CAMPO',
@@ -231,7 +231,7 @@ export const ALL_MODULES: ModuleItem[] = [
   },
   {
     id: 'NUTRICAO',
-    name: 'Nutrição & DRIS',
+    name: 'Nutrição do solo e da planta',
     fullName: 'Nutrição de Solo, Calagem & Diagnose Foliar DRIS',
     description: 'Laudos de fertilidade química, simulador de calagem (V%), gessagem Dematê e balanço DRIS.',
     category: 'CAMPO',
@@ -291,7 +291,7 @@ export const ALL_MODULES: ModuleItem[] = [
   },
   {
     id: 'PRODUTIVIDADE_PREDITIVA',
-    name: 'Produtividade IA',
+    name: 'Quanto vou colher?',
     fullName: 'Previsão de Produtividade & Modelagem Monte Carlo (NDVI/GDD)',
     description: 'Estimativa de safra por satélite Sentinel-2, graus-dia e cálculo de teto seguro de Barter contra wash-out.',
     category: 'CAMPO',
@@ -311,7 +311,7 @@ export const ALL_MODULES: ModuleItem[] = [
   },
   {
     id: 'BIOANALISE_SOLO',
-    name: 'BioAS & Saúde Solo',
+    name: 'Saúde do solo',
     fullName: 'Bioanálise de Solo (BioAS Embrapa & Saúde Biológica)',
     description: 'Enzimas Beta-Glicosidase, Arilsulfatase, Fosfatase Ácida e valoração da fertilidade biológica.',
     category: 'CAMPO',
@@ -331,7 +331,7 @@ export const ALL_MODULES: ModuleItem[] = [
   },
   {
     id: 'FBN_NITROGENIO',
-    name: 'FBN & Inoculação',
+    name: 'Nitrogênio natural',
     fullName: 'Fixação Biológica de Nitrogênio (FBN & Co-Inoculação)',
     description: 'Auditoria de nodulação radicular, leg-hemoglobina e substituição de adubação nitrogenada.',
     category: 'CAMPO',
@@ -341,7 +341,7 @@ export const ALL_MODULES: ModuleItem[] = [
   },
   {
     id: 'DEJETOS_SUINOS',
-    name: 'Dejetos Suínos DLS',
+    name: 'Dejetos suínos virando adubo',
     fullName: 'Dejetos Líquidos de Suínos (DLS & Fertirrigação Orgânica)',
     description: 'Aporte de NPK orgânico, conformidade com a cota ambiental SEMA de fósforo e economia.',
     category: 'CAMPO',
@@ -361,7 +361,7 @@ export const ALL_MODULES: ModuleItem[] = [
   },
   {
     id: 'DANINHAS_RESISTENTES',
-    name: 'Daninhas & HRAC',
+    name: 'Mato resistente',
     fullName: 'Manejo de Daninhas Resistentes & Pré-Emergentes (HRAC)',
     description: 'Dessecação sequencial, residual de pré-emergentes contra Capim-Amargoso e Buva.',
     category: 'CAMPO',
@@ -371,7 +371,7 @@ export const ALL_MODULES: ModuleItem[] = [
   },
   {
     id: 'FUNGICIDAS_MANEJO',
-    name: 'Fungicidas FRAC',
+    name: 'Fungicidas sem resistência',
     fullName: 'Manejo Antirresistência de Fungicidas & Multissítios Protetores',
     description: 'Diretrizes FRAC Brasil, proteção contra Ferrugem Asiática e blindagem foliar com Mancozeb.',
     category: 'CAMPO',
