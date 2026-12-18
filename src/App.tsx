@@ -859,7 +859,7 @@ export const App: React.FC = () => {
                     <button
                       onClick={() => { setIsMobileNavOpen(false); setIsSuperadminModalOpen(true); }}
                       className="px-2 py-0.5 rounded text-xs font-bold bg-[#15803D] text-white hover:bg-[#165A34] transition cursor-pointer shadow-2xs"
-                      title="Gerenciar Perfis de Acesso e Matriz de Recursos"
+                      title="Governança RBAC — quem pode acessar o quê"
                     >
                       Matriz
                     </button>
@@ -1514,7 +1514,7 @@ export const App: React.FC = () => {
             {/* Status Sincronização PWA Offline Outbox */}
             <button
               onClick={() => setIsOfflineSyncModalOpen(true)}
-              className="hidden xl:flex items-center gap-1.5 px-2.5 py-1.5 bg-[#F8FAF6] hover:bg-[#EFF3EB] text-[#415446] rounded-xl border border-[#E2E8DF] text-xs font-medium shadow-2xs transition-all cursor-pointer"
+              className="hidden 2xl:flex items-center gap-1.5 px-2.5 py-1.5 bg-[#F8FAF6] hover:bg-[#EFF3EB] text-[#415446] rounded-xl border border-[#E2E8DF] text-xs font-medium shadow-2xs transition-all cursor-pointer"
               title="Central de Sincronização Offline-First PWA (Outbox & Fila)"
             >
               <span className="w-2 h-2 rounded-full bg-[#15803D] animate-pulse"></span>
@@ -1524,7 +1524,7 @@ export const App: React.FC = () => {
             {/* Dossiê Bancário Executivo (também na barra de ticker) */}
             <button
               onClick={() => setIsDossieBancarioOpen(true)}
-              className="hidden xl:flex items-center gap-1.5 px-3 py-1.5 bg-[#F8FAF6] hover:bg-[#EFF3EB] text-[#415446] rounded-xl border border-[#E2E8DF] text-xs font-semibold shadow-2xs transition-all cursor-pointer"
+              className="hidden 2xl:flex items-center gap-1.5 px-3 py-1.5 bg-[#F8FAF6] hover:bg-[#EFF3EB] text-[#415446] rounded-xl border border-[#E2E8DF] text-xs font-semibold shadow-2xs transition-all cursor-pointer"
               title="Dossiê Executivo de Crédito Rural (Plano Safra / Bancos)"
             >
               <FileCheck className="w-3.5 h-3.5 text-[#15803D]" />

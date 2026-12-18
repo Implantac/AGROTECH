@@ -165,7 +165,7 @@ export const DashboardBI: React.FC<DashboardBIProps> = ({
             <h2 id="prioridades-piloto" className="text-base font-bold text-emerald-950">Atalhos da sua fazenda</h2>
             <p className="mt-1 text-sm text-slate-600">Os caminhos que você mais usa, a um toque de distância.</p>
           </div>
-          <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-[repeat(auto-fit,minmax(240px,1fr))]">
             {prioridades.map((item) => (
               <div key={item.title} className="rounded-xl border border-slate-200 p-4 flex flex-col gap-2">
                 <h3 className="text-sm font-bold text-emerald-950">{item.title}</h3>
