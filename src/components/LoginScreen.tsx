@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Lock, Mail, ShieldCheck, ArrowRight, Sparkles, ChevronLeft, Eye, EyeOff, ScanFace, AlertCircle, Database, BookOpen } from 'lucide-react';
+import { Lock, Mail, ShieldCheck, ArrowRight, Sparkles, ChevronLeft, Eye, EyeOff, AlertCircle, Database, BookOpen } from 'lucide-react';
 import { AgroTechLogo } from './AgroTechLogo';
 import loginWebp1600 from '../assets/hero/hero-2-1600.webp';
 import loginWebp824 from '../assets/hero/hero-2-824.webp';
@@ -26,7 +26,6 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
   const [showPassword, setShowPassword] = useState(false);
   const [lembrarDispositivo, setLembrarDispositivo] = useState(true);
   const [loading, setLoading] = useState(false);
-  const [autenticandoBiometria, setAutenticandoBiometria] = useState(false);
   const [erroLogin, setErroLogin] = useState<string | null>(null);
   const [tokenTroca, setTokenTroca] = useState<string | null>(null);
   const [novaSenha, setNovaSenha] = useState('');
@@ -184,23 +183,6 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
     }, 350);
   };
 
-  const handleSimularFaceId = () => {
-    // Biometria facial e apenas simulacao visual. Sem o modo demo habilitado
-    // ela nao pode conceder sessao.
-    if (!DEMO_MODE) {
-      setErroLogin('A autenticação biométrica não está habilitada nesta instalação. Use e-mail e senha.');
-      return;
-    }
-    setAutenticandoBiometria(true);
-    setTimeout(() => {
-      setAutenticandoBiometria(false);
-      onLoginSuccess({
-        name: 'Carlos Eduardo Silva',
-        role: 'Autenticação Facial Biométrica ICP',
-        farm: 'Fazenda Santa Maria (Sorriso/MT)'
-      });
-    }, 600);
-  };
 
   return (
     <div className="min-h-screen bg-slate-100 text-slate-900 flex flex-col justify-between selection:bg-emerald-600 selection:text-white font-sans">
@@ -246,11 +228,11 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
       </header>
 
       {/* Conteúdo Central Split Screen de Alto Contraste */}
-      <main className="flex-1 max-w-5xl w-full mx-auto p-4 sm:p-6 lg:p-8 flex items-center justify-center">
+      <main className="flex-1 max-w-5xl w-full mx-auto p-3 sm:p-6 lg:p-8 flex items-start sm:items-center justify-center">
         <div className="w-full grid grid-cols-1 lg:grid-cols-12 rounded-3xl border border-slate-300 bg-white shadow-xl overflow-hidden">
           
           {/* Lado Esquerdo: Banner Institucional — Foto real da colheita com overlay */}
-          <div className="agro-photo-panel lg:col-span-5 text-white p-7 sm:p-9 flex flex-col justify-between space-y-8">
+          <div className="agro-photo-panel hidden lg:flex lg:col-span-5 text-white p-7 sm:p-9 flex-col justify-between space-y-8">
             <picture className="agro-photo-img">
               <source
                 type="image/webp"
@@ -311,10 +293,10 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
           </div>
 
           {/* Lado Direito: Formulário de Autenticação com Alto Contraste */}
-          <div className="lg:col-span-7 p-7 sm:p-9 space-y-6 flex flex-col justify-between bg-white">
+          <div className="lg:col-span-7 p-5 sm:p-9 space-y-5 flex flex-col justify-between bg-white">
             <div className="space-y-6">
               <div>
-                <h3 className="text-2xl font-black text-slate-900 tracking-tight">Acessar Cockpit da Fazenda</h3>
+                <h3 className="text-2xl sm:text-3xl font-extrabold text-[#122117] tracking-tight">Bem-vindo de volta</h3>
                 <p className="text-xs text-slate-600 mt-1.5 font-medium">
                   Digite seu e-mail e senha para acessar.
                 </p>
@@ -389,7 +371,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                       value={emailOrCpf}
                       onChange={(e) => setEmailOrCpf(e.target.value)}
                       placeholder="produtor@superagtech.com.br"
-                      className="w-full bg-white border border-slate-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 rounded-xl pl-9 pr-3 py-2.5 text-xs text-slate-900 font-medium placeholder-slate-400 outline-none shadow-2xs transition"
+                      className="w-full bg-white border border-slate-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 rounded-xl pl-10 pr-3 py-3.5 text-base min-h-[52px] text-slate-900 font-medium placeholder-slate-400 outline-none shadow-2xs transition"
                     />
                   </div>
                 </div>
@@ -411,7 +393,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder="Sua senha segura"
-                      className="w-full bg-white border border-slate-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 rounded-xl pl-9 pr-10 py-2.5 text-xs text-slate-900 font-medium placeholder-slate-400 outline-none shadow-2xs transition"
+                      className="w-full bg-white border border-slate-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 rounded-xl pl-10 pr-12 py-3.5 text-base min-h-[52px] text-slate-900 font-medium placeholder-slate-400 outline-none shadow-2xs transition"
                     />
                     <button
                       type="button"
@@ -434,27 +416,18 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                     <span>Lembrar este dispositivo</span>
                   </label>
 
-                  <button
-                    type="button"
-                    onClick={handleSimularFaceId}
-                    disabled={autenticandoBiometria}
-                    className="flex items-center gap-1.5 text-xs font-bold text-emerald-800 hover:text-emerald-950 transition cursor-pointer"
-                  >
-                    <ScanFace className="w-4 h-4 text-emerald-700" />
-                    <span>{autenticandoBiometria ? 'Escaneando...' : 'Entrar com Face ID'}</span>
-                  </button>
                 </div>
 
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full py-3.5 bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold rounded-xl text-xs shadow-md transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+                  className="w-full py-4 min-h-[56px] bg-[#15803D] hover:bg-[#166534] text-white font-bold rounded-2xl text-base shadow-md transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
                 >
                   {loading ? (
                     <span>Autenticando...</span>
                   ) : (
                     <>
-                      <span>Entrar no Cockpit da Fazenda</span>
+                      <span>Entrar na minha fazenda</span>
                       <ArrowRight className="w-4 h-4" />
                     </>
                   )}

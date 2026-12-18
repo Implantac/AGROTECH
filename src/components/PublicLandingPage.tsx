@@ -317,7 +317,7 @@ export const PublicLandingPage: React.FC<PublicLandingPageProps> = ({
           <div className="flex items-center gap-2">
             <span className="px-2 py-0.5 rounded bg-emerald-700 text-white text-xs font-black tracking-wider uppercase">v2.6</span>
             <span className="text-slate-200">
-              Manual Técnico Ilustrado, Diagrama CAN Bus Deutsch HD10 e Guias de Implantação Disponíveis.
+              Conheça a plataforma feita para a rotina da sua fazenda, sem complexidade.
             </span>
           </div>
           <div className="flex items-center gap-3">
@@ -428,7 +428,7 @@ export const PublicLandingPage: React.FC<PublicLandingPageProps> = ({
             <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
               <button
                 onClick={handleStartRegister}
-                className="w-full sm:w-auto px-8 py-4 bg-white hover:bg-emerald-50 text-emerald-800 font-black rounded-xl text-sm shadow-xl shadow-emerald-950/30 transition flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full sm:w-auto px-9 py-4 bg-[#15803D] hover:bg-[#166534] text-white font-bold rounded-2xl text-base shadow-xl shadow-emerald-950/40 transition flex items-center justify-center gap-2 cursor-pointer min-h-[56px]"
               >
                 <span>Começar agora</span>
                 <ArrowRight className="w-4 h-4" />
@@ -436,7 +436,7 @@ export const PublicLandingPage: React.FC<PublicLandingPageProps> = ({
 
               <button
                 onClick={onEnterPlatformDirectly}
-                className="w-full sm:w-auto px-8 py-4 bg-white/12 hover:bg-white/22 text-white font-bold rounded-xl text-sm border border-white/30 shadow-sm backdrop-blur-sm transition flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full sm:w-auto px-6 py-3.5 bg-transparent hover:bg-white/10 text-white font-semibold rounded-xl text-sm border border-white/40 transition flex items-center justify-center gap-2 cursor-pointer min-h-[52px]"
               >
                 <span>Conhecer a plataforma</span>
               </button>
@@ -444,20 +444,20 @@ export const PublicLandingPage: React.FC<PublicLandingPageProps> = ({
               <button
                 type="button"
                 onClick={() => { setTourActiveStep(0); setIsTourModalOpen(true); }}
-                className="w-full sm:w-auto px-6 py-4 bg-black/25 hover:bg-black/40 text-white font-bold rounded-xl text-sm shadow-md transition flex items-center justify-center gap-2 cursor-pointer border border-white/20 backdrop-blur-sm"
+                className="px-3 py-2 text-white/85 hover:text-white font-medium rounded-lg text-sm underline underline-offset-4 decoration-white/40 hover:decoration-white transition flex items-center justify-center gap-1.5 cursor-pointer min-h-[44px]"
               >
                 <Play className="w-4 h-4 fill-emerald-300 text-emerald-300" />
-                <span>Tour Executivo (90s)</span>
+                <span>Ver tour de 90 segundos</span>
               </button>
 
               {onOpenManual && (
                 <button
                   type="button"
                   onClick={onOpenManual}
-                  className="w-full sm:w-auto px-6 py-4 bg-white/10 hover:bg-white/20 text-white font-bold rounded-xl text-sm border border-white/25 shadow-2xs backdrop-blur-sm transition flex items-center justify-center gap-2 cursor-pointer"
+                  className="px-3 py-2 text-white/85 hover:text-white font-medium rounded-lg text-sm underline underline-offset-4 decoration-white/40 hover:decoration-white transition flex items-center justify-center gap-1.5 cursor-pointer min-h-[44px]"
                 >
                   <BookOpen className="w-4 h-4 text-emerald-200" />
-                  <span>Manual do Usuário (v2.6)</span>
+                  <span>Ler o manual</span>
                 </button>
               )}
             </div>
@@ -1529,7 +1529,7 @@ export const PublicLandingPage: React.FC<PublicLandingPageProps> = ({
                       className="text-emerald-700 font-bold hover:text-emerald-800 flex items-center gap-1.5 cursor-pointer text-left"
                     >
                       <BookOpen className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
-                      <span>Manual do Usuário (v2.6)</span>
+                      <span>Ler o manual</span>
                     </button>
                   </li>
                 )}

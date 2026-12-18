@@ -20,7 +20,7 @@ export const ToastNotification: React.FC<ToastNotificationProps> = ({
     if (toasts.length > 0) {
       const timer = setTimeout(() => {
         onDismiss(toasts[0].id);
-      }, 3500);
+      }, toasts[0].type === 'warning' ? 12000 : 8000);
       return () => clearTimeout(timer);
     }
   }, [toasts, onDismiss]);
@@ -28,11 +28,11 @@ export const ToastNotification: React.FC<ToastNotificationProps> = ({
   if (toasts.length === 0) return null;
 
   return (
-    <div className="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none">
+    <div className="fixed bottom-5 inset-x-4 sm:inset-x-auto sm:right-5 z-50 flex flex-col gap-2 sm:max-w-md w-auto sm:w-full pointer-events-none" aria-live="polite" aria-atomic="false">
       {toasts.map((toast) => (
         <div
           key={toast.id}
-          className={`pointer-events-auto flex items-start justify-between gap-3 p-3.5 rounded-2xl shadow-xl border backdrop-blur-md animate-slide-up transition-all ${
+          className={`pointer-events-auto flex items-start justify-between gap-3 p-4 sm:p-5 rounded-2xl min-h-[72px] shadow-xl border backdrop-blur-md animate-slide-up transition-all ${
             toast.type === 'success'
               ? 'bg-white border-emerald-200 text-slate-800'
               : toast.type === 'warning'
@@ -41,21 +41,21 @@ export const ToastNotification: React.FC<ToastNotificationProps> = ({
           }`}
         >
           <div className="flex items-start gap-2.5">
-            {toast.type === 'success' && <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />}
-            {toast.type === 'warning' && <AlertCircle className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />}
-            {toast.type === 'info' && <Info className="w-4 h-4 text-sky-600 shrink-0 mt-0.5" />}
-            <div className="text-xs">
+            {toast.type === 'success' && <CheckCircle2 className="w-6 h-6 text-[#15803D] shrink-0 mt-0.5" />}
+            {toast.type === 'warning' && <AlertCircle className="w-6 h-6 text-amber-700 shrink-0 mt-0.5" />}
+            {toast.type === 'info' && <Info className="w-6 h-6 text-sky-700 shrink-0 mt-0.5" />}
+            <div className="text-sm">
               <strong className="block font-bold text-slate-900 mb-0.5">
-                {toast.type === 'success' ? 'Sucesso' : toast.type === 'warning' ? 'Atenção' : 'Notificação'}
+                {toast.type === 'success' ? 'Pronto, registrado ✓' : toast.type === 'warning' ? 'Atenção' : 'Para você saber'}
               </strong>
-              <p className="text-slate-600 leading-snug text-xs font-medium">{toast.message}</p>
+              <p className="text-[#415446] leading-relaxed text-sm font-medium">{toast.message}</p>
             </div>
           </div>
           <button
             onClick={() => onDismiss(toast.id)}
-            className="p-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition shrink-0 cursor-pointer"
+            className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg text-[#415446] hover:text-[#122117] hover:bg-[#EFF3EB] transition shrink-0 cursor-pointer" aria-label="Fechar aviso"
           >
-            <X className="w-3.5 h-3.5" />
+            <X className="w-5 h-5" />
           </button>
         </div>
       ))}

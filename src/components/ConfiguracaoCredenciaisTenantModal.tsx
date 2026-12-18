@@ -213,7 +213,7 @@ export const ConfiguracaoCredenciaisTenantModal: React.FC<ConfiguracaoCredenciai
         {/* Header Modal - Padrão 60-30-10 Enterprise Agro Moderno */}
         <div className="px-6 py-4 bg-[#0B2B22] text-white flex items-center justify-between border-b border-[#1C3626]">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-[#16A34A] flex items-center justify-center text-[#6EE7B7] border border-[#2D7A4F] shadow-inner">
+            <div className="w-9 h-9 rounded-xl bg-[#15803D] flex items-center justify-center text-[#6EE7B7] border border-[#2D7A4F] shadow-inner">
               <Key className="w-5 h-5" />
             </div>
             <div>

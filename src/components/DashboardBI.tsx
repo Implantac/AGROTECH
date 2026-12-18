@@ -25,7 +25,7 @@ export const DashboardBI: React.FC<DashboardBIProps> = ({
   onOpenModuleConfig: _onOpenModuleConfig,
   onOpenQuickEntry,
   onOpenDeltaTModal,
-  onOpenManualModal,
+  onOpenManualModal: _onOpenManualModal,
 }) => {
   const [mostrarGuiaRapido, setMostrarGuiaRapido] = useState<boolean>(true);
   const totalAreaHa = TALHOES_INICIAIS.reduce((acc, curr) => acc + curr.areaHa, 0);
@@ -48,29 +48,6 @@ export const DashboardBI: React.FC<DashboardBIProps> = ({
 
   return (
     <div className="space-y-6">
-      {onNavigate && prioridades.length > 0 && (
-        <section aria-labelledby="prioridades-piloto" className="rounded-2xl border border-emerald-200 bg-white p-4 sm:p-5 shadow-xs">
-          <div className="mb-4">
-            <h2 id="prioridades-piloto" className="text-base font-bold text-emerald-950">Módulos prioritários</h2>
-            <p className="mt-1 text-sm text-slate-600">Acesso rápido às frentes de validação disponíveis para seu perfil.</p>
-          </div>
-          <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
-            {prioridades.map((item) => (
-              <div key={item.title} className="rounded-xl border border-slate-200 p-4 flex flex-col gap-2">
-                <h3 className="text-sm font-bold text-emerald-950">{item.title}</h3>
-                <p className="text-sm text-slate-600 flex-1">{item.descricao}</p>
-                <div className="flex flex-wrap gap-2 mt-1">
-                  {item.options.map((option) => (
-                    <button key={option.id} type="button" onClick={() => onNavigate(option.id)} className="min-h-[44px] rounded-lg bg-emerald-800 px-3 py-2 text-xs font-bold text-white hover:bg-emerald-900 transition-colors">
-                      {option.label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
       {/* PAINEL DE ACOLHIMENTO AO PRODUTOR & AÇÕES RÁPIDAS DO DIA A DIA */}
       <div className="bg-emerald-950 text-white rounded-2xl p-5 shadow-xs border border-emerald-700/60 relative overflow-hidden">
         {/* Fundo fotográfico (fileiras verdes) com overlay de degradê para legibilidade */}
@@ -100,25 +77,15 @@ export const DashboardBI: React.FC<DashboardBIProps> = ({
               <Sparkles className="w-3.5 h-3.5" />
               <span>Painel Descomplicado da Fazenda</span>
             </div>
-            <h2 className="text-xl font-black text-white tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
               Olá, Produtor! O que você deseja fazer hoje?
             </h2>
-            <p className="text-xs text-slate-200 mt-1 max-w-xl">
-              Acesse as principais rotinas do campo em 1 clique ou consulte o passo a passo ilustrado com esquemas elétricos e tutoriais.
+            <p className="text-sm sm:text-base text-emerald-50/90 mt-2 max-w-xl leading-relaxed">
+              Escolha uma tarefa abaixo. O resto a gente organiza para você.
             </p>
           </div>
 
           <div className="flex items-center gap-2">
-            {onOpenManualModal && (
-              <button
-                type="button"
-                onClick={onOpenManualModal}
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold border border-white/20 transition cursor-pointer"
-              >
-                <BookOpen className="w-4 h-4 text-emerald-300" />
-                <span>Ver Manual Ilustrado</span>
-              </button>
-            )}
             <button
               type="button"
               onClick={() => setMostrarGuiaRapido((prev) => !prev)}
@@ -142,8 +109,8 @@ export const DashboardBI: React.FC<DashboardBIProps> = ({
                 <Tractor className="w-5 h-5" />
               </div>
               <div className="min-w-0">
-                <span className="text-xs font-bold block truncate text-slate-900">Registrar Operação</span>
-                <span className="text-xs text-slate-500 truncate block">Plantio, colheita ou calda</span>
+                <span className="text-sm font-semibold block text-slate-900">Registrar Operação</span>
+                <span className="text-sm text-[#415446] block">Plantio, colheita ou calda</span>
               </div>
             </button>
 
@@ -156,8 +123,8 @@ export const DashboardBI: React.FC<DashboardBIProps> = ({
                 <Fuel className="w-5 h-5" />
               </div>
               <div className="min-w-0">
-                <span className="text-xs font-bold block truncate text-slate-900">Anotar Abastecimento</span>
-                <span className="text-xs text-slate-500 truncate block">Diesel S10 no comboio</span>
+                <span className="text-sm font-semibold block text-slate-900">Anotar Abastecimento</span>
+                <span className="text-sm text-[#415446] block">Diesel S10 no comboio</span>
               </div>
             </button>
 
@@ -170,8 +137,8 @@ export const DashboardBI: React.FC<DashboardBIProps> = ({
                 <Droplet className="w-5 h-5" />
               </div>
               <div className="min-w-0">
-                <span className="text-xs font-bold block truncate text-slate-900">Clima & Pulverização</span>
-                <span className="text-xs text-emerald-700 font-semibold truncate block">ΔT 5.2°C • Janela Ideal</span>
+                <span className="text-sm font-semibold block text-slate-900">Clima & Pulverização</span>
+                <span className="text-sm text-[#15803D] font-semibold block">ΔT 5.2°C • Janela Ideal</span>
               </div>
             </button>
 
@@ -184,13 +151,37 @@ export const DashboardBI: React.FC<DashboardBIProps> = ({
                 <Compass className="w-5 h-5" />
               </div>
               <div className="min-w-0">
-                <span className="text-xs font-bold block truncate text-slate-900">Mapa & Talhões</span>
-                <span className="text-xs text-slate-500 truncate block">Ver limites por satélite</span>
+                <span className="text-sm font-semibold block text-slate-900">Mapa & Talhões</span>
+                <span className="text-sm text-[#415446] block">Ver limites por satélite</span>
               </div>
             </button>
           </div>
         )}
       </div>
+
+      {onNavigate && prioridades.length > 0 && (
+        <section aria-labelledby="prioridades-piloto" className="rounded-2xl border border-emerald-200 bg-white p-4 sm:p-5 shadow-xs">
+          <div className="mb-4">
+            <h2 id="prioridades-piloto" className="text-base font-bold text-emerald-950">Atalhos da sua fazenda</h2>
+            <p className="mt-1 text-sm text-slate-600">Os caminhos que você mais usa, a um toque de distância.</p>
+          </div>
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
+            {prioridades.map((item) => (
+              <div key={item.title} className="rounded-xl border border-slate-200 p-4 flex flex-col gap-2">
+                <h3 className="text-sm font-bold text-emerald-950">{item.title}</h3>
+                <p className="text-sm text-slate-600 flex-1">{item.descricao}</p>
+                <div className="flex flex-wrap gap-2 mt-1">
+                  {item.options.map((option) => (
+                    <button key={option.id} type="button" onClick={() => onNavigate(option.id)} className="min-h-[44px] rounded-lg bg-emerald-800 px-3 py-2 text-sm font-semibold text-white hover:bg-emerald-900 transition-colors">
+                      {option.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* 4 Cards de KPIs Principais Dinâmicos de Acordo com a Atividade */}
       {isPecuaria ? (

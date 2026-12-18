@@ -163,13 +163,13 @@ const RenovabioCalculadoraCbioModule = React.lazy(() => import('./components/Ren
 
 // Componente Skeleton/Loading para Suspense
 const ModuleFallback: React.FC = () => (
-  <div className="flex flex-col items-center justify-center min-h-[350px] bg-slate-900/60 border border-slate-800 rounded-2xl p-8 space-y-4 animate-pulse">
+  <div className="flex flex-col items-center justify-center min-h-[350px] bg-white border border-[#E2E8DF] rounded-2xl p-8 space-y-4 animate-pulse">
     <div className="w-12 h-12 rounded-xl bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center">
       <Sprout className="w-6 h-6 text-emerald-400 animate-spin" />
     </div>
     <div className="text-center">
-      <h3 className="text-sm font-semibold text-white">Carregando Módulo Especializado...</h3>
-      <p className="text-xs text-slate-400 mt-1">Code-splitting sob demanda ativo</p>
+      <h3 className="text-base font-semibold text-[#122117]">Abrindo esta parte da fazenda…</h3>
+      <p className="text-sm text-[#415446] mt-1">Um instante — estamos trazendo suas informações.</p><div className="agro-skeleton mt-4 h-3 w-56 rounded-full" aria-hidden="true" />
     </div>
   </div>
 );
@@ -255,6 +255,7 @@ export const App: React.FC = () => {
 
   const handleNavigateView = (view: 'LANDING' | 'LOGIN' | 'REGISTER' | 'PLATFORM') => {
     setCurrentAppView(view);
+    requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: 'auto' }));
     try {
       if (typeof window !== 'undefined') {
         sessionStorage.setItem('agtech_current_app_view', view);
@@ -429,7 +430,7 @@ export const App: React.FC = () => {
     setToasts((prev) => [...prev, { id, type, message }]);
     setTimeout(() => {
       setToasts((prev) => prev.filter((t) => t.id !== id));
-    }, 4500);
+    }, type === 'warning' ? 12000 : 8000);
   };
 
   const removeToast = (id: string) => {
@@ -588,6 +589,8 @@ export const App: React.FC = () => {
   const handleSelectModule = (id: string) => {
     setIsMobileNavOpen(false);
     setActiveTab(id);
+    // Premium UX: toda tela nova começa do topo, com o título visível.
+    requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: 'auto' }));
     const mod = ALL_MODULES.find((m: ModuleItem) => m.id === id);
     if (mod && selectedDomain !== 'TODOS' && selectedDomain !== 'FAVORITOS') {
       setSelectedDomain(mod.category);
@@ -844,11 +847,11 @@ export const App: React.FC = () => {
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between text-xs font-bold text-[#8DA697] uppercase tracking-wider px-1">
                     <span className="flex items-center gap-1.5 text-[#34D399] font-bold">
-                      <KeyRound className="w-3.5 h-3.5" /> Governança RBAC
+                      <KeyRound className="w-3.5 h-3.5" /> Quem pode acessar o quê
                     </span>
                     <button
                       onClick={() => { setIsMobileNavOpen(false); setIsSuperadminModalOpen(true); }}
-                      className="px-2 py-0.5 rounded text-xs font-bold bg-[#16A34A] text-white hover:bg-[#165A34] transition cursor-pointer shadow-2xs"
+                      className="px-2 py-0.5 rounded text-xs font-bold bg-[#15803D] text-white hover:bg-[#165A34] transition cursor-pointer shadow-2xs"
                       title="Gerenciar Perfis de Acesso e Matriz de Recursos"
                     >
                       Matriz
@@ -885,7 +888,7 @@ export const App: React.FC = () => {
                         }}
                         className={`flex items-center gap-1.5 px-2 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                           activeUserRole === r.id
-                            ? 'bg-[#16A34A] text-white font-bold shadow-2xs'
+                            ? 'bg-[#15803D] text-white font-bold shadow-2xs'
                             : 'text-[#8DA697] hover:text-white hover:bg-[#183123]'
                         }`}
                       >
@@ -930,13 +933,13 @@ export const App: React.FC = () => {
                     }}
                     className={`w-full flex items-center justify-between px-2.5 py-3 min-h-[44px] rounded-xl text-xs font-semibold transition-all cursor-pointer ${
                       activeTab === 'BI'
-                        ? 'bg-[#16A34A] text-white font-bold shadow-xs'
+                        ? 'bg-[#15803D] text-white font-bold shadow-xs'
                         : 'text-[#CBD8CE] hover:bg-[#183324] hover:text-white'
                     }`}
                   >
                     <div className="flex items-center gap-2.5">
                       <LayoutDashboard className="w-4 h-4 text-[#34D399]" />
-                      <span>Painel Executivo (BI)</span>
+                      <span>Painel da fazenda</span>
                     </div>
                   </button>
                 )}
@@ -948,13 +951,13 @@ export const App: React.FC = () => {
                     }}
                     className={`w-full flex items-center justify-between px-2.5 py-3 min-h-[44px] rounded-xl text-xs font-semibold transition-all cursor-pointer ${
                       activeTab === 'SIG'
-                        ? 'bg-[#16A34A] text-white font-bold shadow-xs'
+                        ? 'bg-[#15803D] text-white font-bold shadow-xs'
                         : 'text-[#CBD8CE] hover:bg-[#183324] hover:text-white'
                     }`}
                   >
                     <div className="flex items-center gap-2.5">
                       <Map className="w-4 h-4 text-[#38BDF8]" />
-                      <span>Mapas SIG & Satélite</span>
+                      <span>Mapa da fazenda</span>
                     </div>
                   </button>
                 )}
@@ -966,13 +969,13 @@ export const App: React.FC = () => {
                     }}
                     className={`w-full flex items-center justify-between px-2.5 py-3 min-h-[44px] rounded-xl text-xs font-semibold transition-all cursor-pointer ${
                       activeTab === 'COPILOT'
-                        ? 'bg-[#16A34A] text-white font-bold shadow-xs'
+                        ? 'bg-[#15803D] text-white font-bold shadow-xs'
                         : 'text-[#CBD8CE] hover:bg-[#183324] hover:text-white'
                     }`}
                   >
                     <div className="flex items-center gap-2.5">
                       <Sparkles className="w-4 h-4 text-[#FBBF24]" />
-                      <span>Copilot IA Safra</span>
+                      <span>Assistente da safra</span>
                     </div>
                     <span className="px-1.5 py-0.2 rounded text-xs bg-[#D97706]/20 text-[#FCD34D] border border-[#D97706]/30 font-bold">
                       IA
@@ -987,13 +990,13 @@ export const App: React.FC = () => {
                     }}
                     className={`w-full flex items-center justify-between px-2.5 py-3 min-h-[44px] rounded-xl text-xs font-semibold transition-all cursor-pointer ${
                       activeTab === 'MOBILE'
-                        ? 'bg-[#16A34A] text-white font-bold shadow-xs'
+                        ? 'bg-[#15803D] text-white font-bold shadow-xs'
                         : 'text-[#CBD8CE] hover:bg-[#183324] hover:text-white'
                     }`}
                   >
                     <div className="flex items-center gap-2.5">
                       <Smartphone className="w-4 h-4 text-[#34D399]" />
-                      <span>PWA Mobile Offline</span>
+                      <span>App no celular (offline)</span>
                     </div>
                     <span className="w-2 h-2 rounded-full bg-[#34D399] animate-pulse"></span>
                   </button>
@@ -1066,9 +1069,9 @@ export const App: React.FC = () => {
                   >
                     <div className="flex items-center gap-2 truncate pr-1">
                       <KeyRound className="w-4 h-4 text-[#34D399] shrink-0" />
-                      <span className="truncate">Perfis &amp; Matriz RBAC</span>
+                      <span className="truncate">Quem pode acessar o quê</span>
                     </div>
-                    <span className="text-xs px-1.5 py-0.2 rounded bg-[#16A34A] text-white font-mono shrink-0 font-bold">
+                    <span className="text-xs px-1.5 py-0.2 rounded bg-[#15803D] text-white font-mono shrink-0 font-bold">
                       ADMIN
                     </span>
                   </button>
@@ -1205,7 +1208,7 @@ export const App: React.FC = () => {
                 <span>DB 18ms</span>
               </button>
 
-              {/* Perfil do Usuário & Governança RBAC */}
+              {/* Perfil do Usuário & Quem pode acessar o quê */}
               <div className="relative pt-1 border-t border-[#1C3626]">
                 {isUserMenuOpen && (
                   <div className="absolute bottom-full left-0 mb-2 w-64 bg-[#13281C] border border-[#264C37] rounded-xl shadow-xl p-2 z-50 text-xs animate-fade-in space-y-2">
@@ -1253,7 +1256,7 @@ export const App: React.FC = () => {
                             }}
                             className={`w-full flex items-center gap-2 px-2 py-1.5 rounded-lg text-left transition cursor-pointer ${
                               activeUserRole === perfil.role
-                                ? 'bg-[#16A34A] text-white font-bold border border-[#2D7A4F]'
+                                ? 'bg-[#15803D] text-white font-bold border border-[#2D7A4F]'
                                 : 'text-[#CBD8CE] hover:bg-[#183324] hover:text-white'
                             }`}
                           >
@@ -1303,7 +1306,7 @@ export const App: React.FC = () => {
                     className="flex items-center gap-2 min-w-0 flex-1 text-left p-1 rounded-lg hover:bg-[#183324] transition cursor-pointer"
                     title={isSuperAdminUser ? 'Menu Superadmin Master' : 'Ver detalhes do perfil cadastrado'}
                   >
-                    <div className="w-7 h-7 rounded-full bg-[#16A34A] text-white font-bold flex items-center justify-center text-xs shrink-0">
+                    <div className="w-7 h-7 rounded-full bg-[#15803D] text-white font-bold flex items-center justify-center text-xs shrink-0">
                       {userInitials}
                     </div>
                     <div className="truncate min-w-0 flex-1">
@@ -1334,10 +1337,10 @@ export const App: React.FC = () => {
               }}
               className={`p-2.5 rounded-xl transition cursor-pointer ${
                 activeTab === 'BI'
-                  ? 'bg-[#16A34A] text-white'
+                  ? 'bg-[#15803D] text-white'
                   : 'text-[#8DA697] hover:bg-[#183324] hover:text-white'
               }`}
-              title="Painel Executivo BI"
+              title="Painel da fazenda"
             >
               <LayoutDashboard className="w-5 h-5" />
             </button>
@@ -1348,7 +1351,7 @@ export const App: React.FC = () => {
               }}
               className={`p-2.5 rounded-xl transition cursor-pointer ${
                 activeTab === 'SIG'
-                  ? 'bg-[#16A34A] text-white'
+                  ? 'bg-[#15803D] text-white'
                   : 'text-[#8DA697] hover:bg-[#183324] hover:text-white'
               }`}
               title="Mapas SIG & Satélite"
@@ -1362,10 +1365,10 @@ export const App: React.FC = () => {
               }}
               className={`p-2.5 rounded-xl transition cursor-pointer ${
                 activeTab === 'COPILOT'
-                  ? 'bg-[#16A34A] text-white'
+                  ? 'bg-[#15803D] text-white'
                   : 'text-[#8DA697] hover:bg-[#183324] hover:text-white'
               }`}
-              title="Copilot IA Safra"
+              title="Assistente Safra"
             >
               <Sparkles className="w-5 h-5" />
             </button>
@@ -1376,7 +1379,7 @@ export const App: React.FC = () => {
               }}
               className={`p-2.5 rounded-xl transition cursor-pointer ${
                 activeTab === 'MOBILE'
-                  ? 'bg-[#16A34A] text-white'
+                  ? 'bg-[#15803D] text-white'
                   : 'text-[#8DA697] hover:bg-[#183324] hover:text-white'
               }`}
               title="PWA Mobile Offline"
@@ -1444,7 +1447,7 @@ export const App: React.FC = () => {
             <ChevronRight className="w-3.5 h-3.5 text-emerald-200/70 shrink-0" />
             <span className="text-emerald-100/85 font-medium shrink min-w-0 truncate">
               {activeTab === 'BI'
-                ? 'Painel Executivo Safra 2026/27'
+                ? 'Painel da fazenda · Safra 2026/27'
                 : activeTab === 'SIG'
                 ? 'Geointeligência'
                 : activeTab === 'COPILOT'
@@ -1507,7 +1510,7 @@ export const App: React.FC = () => {
               className="hidden xl:flex items-center gap-1.5 px-2.5 py-1.5 bg-[#F8FAF6] hover:bg-[#EFF3EB] text-[#415446] rounded-xl border border-[#E2E8DF] text-xs font-medium shadow-2xs transition-all cursor-pointer"
               title="Central de Sincronização Offline-First PWA (Outbox & Fila)"
             >
-              <span className="w-2 h-2 rounded-full bg-[#16A34A] animate-pulse"></span>
+              <span className="w-2 h-2 rounded-full bg-[#15803D] animate-pulse"></span>
               <span className="font-mono text-xs">Sync Ativo</span>
             </button>
 
@@ -1521,16 +1524,6 @@ export const App: React.FC = () => {
               <span className="hidden lg:inline">Dossiê Bancário</span>
             </button>
 
-            {/* Manual de Uso e Implantação Telemática CAN Bus */}
-            <button
-              onClick={() => setIsManualModalOpen(true)}
-              className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 bg-[#EBF7EE] hover:bg-[#DCF2E2] text-[#114B2B] rounded-xl border border-[#B7E4C4] text-xs font-bold shadow-2xs transition-all cursor-pointer"
-              title="Manual Completo de Uso, Implantação e Instalação Telemática CAN Bus"
-            >
-              <BookOpen className="w-3.5 h-3.5 text-[#15803D] shrink-0" />
-              <span className="inline">Manual & Guias</span>
-              <span className="text-xs px-1.5 py-0.2 rounded bg-[#16A34A] text-white font-mono hidden md:inline">v2.6</span>
-            </button>
 
             {/* Central de Notificações */}
             <button
@@ -1544,22 +1537,22 @@ export const App: React.FC = () => {
               </span>
             </button>
 
-            {/* Painel de Governança RBAC Exclusivo Superadmin */}
+            {/* Painel de Quem pode acessar o quê Exclusivo Superadmin */}
             {isSuperAdminUser && (
               <button
                 onClick={() => setIsSuperadminModalOpen(true)}
-                className="flex items-center gap-1.5 px-3 py-1.5 bg-[#16A34A] hover:bg-[#165A34] text-white font-bold rounded-xl text-xs shadow-2xs transition-all cursor-pointer border border-[#15803D]"
-                title="Governança RBAC: Gestão de Perfis & Liberação de Recursos"
+                className="flex items-center gap-1.5 px-3 py-1.5 bg-[#15803D] hover:bg-[#165A34] text-white font-bold rounded-xl text-xs shadow-2xs transition-all cursor-pointer border border-[#15803D]"
+                title="Quem pode acessar o quê: Gestão de Perfis & Liberação de Recursos"
               >
                 <KeyRound className="w-3.5 h-3.5 text-[#A7F3D0]" />
-                <span className="hidden xl:inline">Perfis &amp; Matriz RBAC</span>
+                <span className="hidden xl:inline">Quem pode acessar o quê</span>
               </button>
             )}
 
             {/* Botão Novo Lançamento */}
             <button
               onClick={() => setIsQuickEntryOpen(true)}
-              className="flex items-center gap-1.5 px-3.5 py-1.5 bg-[#16A34A] hover:bg-[#165A34] text-white font-bold rounded-xl text-xs shadow-xs transition-all cursor-pointer"
+              className="flex items-center gap-1.5 px-3.5 py-1.5 bg-[#15803D] hover:bg-[#165A34] text-white font-bold rounded-xl text-xs shadow-xs transition-all cursor-pointer"
               title="Novo Lançamento Operacional (Tecla N)"
             >
               <Plus className="w-4 h-4 stroke-[3]" />
@@ -1569,6 +1562,7 @@ export const App: React.FC = () => {
         </header>
 
         {/* Ticker Tape de Cotações de Commodities em Tempo Real no Topbar */}
+        <div className="hidden md:block">
         <CommoditiesTickerTape
           onOpenBarter={() => {
             setActiveTab('BARTER');
@@ -1576,6 +1570,7 @@ export const App: React.FC = () => {
           }}
           onOpenDossie={() => setIsDossieBancarioOpen(true)}
         />
+        </div>
 
         {/* Faixa Contextual de Submódulos (Aparece se o usuário estiver explorando um domínio específico) */}
         {selectedDomain !== 'TODOS' &&
@@ -1596,7 +1591,7 @@ export const App: React.FC = () => {
                       onClick={() => handleSelectModule(m.id)}
                       className={`px-3 py-1 min-h-[44px] rounded-lg flex items-center gap-1.5 text-xs font-medium transition-all whitespace-nowrap cursor-pointer border ${
                         isActive
-                          ? 'bg-[#16A34A] text-white font-bold border-[#1D6F42] shadow-2xs'
+                          ? 'bg-[#15803D] text-white font-bold border-[#1D6F42] shadow-2xs'
                           : 'bg-[#F8FAF6] text-[#415446] border-[#E2E8DF] hover:bg-[#EFF3EB]'
                       }`}
                     >
@@ -1611,7 +1606,7 @@ export const App: React.FC = () => {
                   onClick={() => handleSelectModule('BI')}
                   className="text-xs text-[#15803D] hover:underline font-bold"
                 >
-                  ← Voltar ao BI
+                  ← Voltar ao painel
                 </button>
               </div>
             </div>
@@ -1658,27 +1653,27 @@ export const App: React.FC = () => {
                 <button
                   onClick={() => handleSelectModule('BI')}
                   className="px-2.5 py-1 text-xs font-semibold text-[#415446] hover:text-[#122117] hover:bg-white rounded-lg transition-all cursor-pointer"
-                  title="Painel Executivo BI"
+                  title="Painel da fazenda"
                 >
-                  Cockpit BI
+                  Painel
                 </button>
               )}
               {activeTab !== 'SIG' && (
                 <button
                   onClick={() => handleSelectModule('SIG')}
                   className="px-2.5 py-1 text-xs font-semibold text-[#415446] hover:text-[#122117] hover:bg-white rounded-lg transition-all cursor-pointer"
-                  title="Central SIG de Mapas"
+                  title="Mapa da fazenda"
                 >
-                  Mapa SIG
+                  Mapa
                 </button>
               )}
               {activeTab !== 'COPILOT' && (
                 <button
                   onClick={() => handleSelectModule('COPILOT')}
                   className="px-2.5 py-1 text-xs font-semibold text-[#15803D] hover:text-[#165A34] hover:bg-white rounded-lg transition-all flex items-center gap-1 cursor-pointer"
-                  title="Copilot IA Safra"
+                  title="Assistente Safra"
                 >
-                  <Sparkles className="w-3 h-3 text-[#15803D]" /> Copilot IA
+                  <Sparkles className="w-3 h-3 text-[#15803D]" /> Assistente
                 </button>
               )}
               {activeTab !== 'MOBILE' && (
@@ -2233,7 +2228,7 @@ export const App: React.FC = () => {
         isSuperAdmin={isSuperAdminUser}
       />
 
-      {/* Modal de Governança RBAC e Matriz de Permissões (Exclusivo Superadmin) */}
+      {/* Modal de Quem pode acessar o quê e Matriz de Permissões (Exclusivo Superadmin) */}
       <PerfilAcessoSuperadminModal
         isOpen={isSuperadminModalOpen}
         onClose={() => setIsSuperadminModalOpen(false)}
