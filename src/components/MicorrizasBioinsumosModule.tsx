@@ -20,10 +20,10 @@ export const MicorrizasBioinsumosModule: React.FC = () => {
   const [areaInoculadaHa, setAreaInoculadaHa] = useState<number>(1200);
   const [custoInoculanteHaReais, setCustoInoculanteHaReais] = useState<number>(68.0);
   const [reducaoAduboFosfatadoPct, setReducaoAduboFosfatadoPct] = useState<number>(30.0);
-  const [aduboFosfatadoPadraoKgHa, setAduboFosfatadoPadraoKgHa] = useState<number>(250.0);
+  const [aduboFosfatadoPadraoKgHa, _setAduboFosfatadoPadraoKgHa] = useState<number>(250.0);
   const [precoKgAduboFosfatadoReais, setPrecoKgAduboFosfatadoReais] = useState<number>(4.2);
 
-  const [lotes, setLotes] = useState<LoteInoculanteFma[]>([
+  const [lotes, _setLotes] = useState<LoteInoculanteFma[]>([
     {
       id: 'FMA-LOT-01',
       lote: 'Inoculante BioMicorriza Soja Turbo',

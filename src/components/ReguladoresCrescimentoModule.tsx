@@ -18,12 +18,12 @@ export const ReguladoresCrescimentoModule: React.FC = () => {
 
   // Parâmetros do Simulador
   const [areaTratadaHa, setAreaTratadaHa] = useState<number>(40);
-  const [culturaSelecionada, setCulturaSelecionada] = useState<string>('Manga Tommy Atkins (Semiárido)');
+  const [_culturaSelecionada, _setCulturaSelecionada] = useState<string>('Manga Tommy Atkins (Semiárido)');
   const [incrementoProdutividadePct, setIncrementoProdutividadePct] = useState<number>(28.0);
   const [custoAplicacaoHaReais, setCustoAplicacaoHaReais] = useState<number>(2400.0);
   const [receitaBaseHaReais, setReceitaBaseHaReais] = useState<number>(32000.0);
 
-  const [tratamentos, setTratamentos] = useState<TratamentoRegulador[]>([
+  const [tratamentos, _setTratamentos] = useState<TratamentoRegulador[]>([
     {
       id: 'REG-01',
       cultura: 'Manga Tommy Atkins / Palmer (Vale do São Francisco)',

@@ -22,10 +22,10 @@ export const FloriculturaFloresNobresModule: React.FC = () => {
   const [hastesPorMetroAno, setHastesPorMetroAno] = useState<number>(120);
   const [proporcaoClasseA1Pct, setProporcaoClasseA1Pct] = useState<number>(75);
   const [precoHasteA1Reais, setPrecoHasteA1Reais] = useState<number>(3.8);
-  const [precoHastePadraoReais, setPrecoHastePadraoReais] = useState<number>(2.2);
-  const [custoTotalM2AnoReais, setCustoTotalM2AnoReais] = useState<number>(190.0);
+  const [precoHastePadraoReais, _setPrecoHastePadraoReais] = useState<number>(2.2);
+  const [custoTotalM2AnoReais, _setCustoTotalM2AnoReais] = useState<number>(190.0);
 
-  const [estufas, setEstufas] = useState<LoteFloricultura[]>([
+  const [estufas, _setEstufas] = useState<LoteFloricultura[]>([
     {
       id: 'EST-FLOR-01',
       estufa: 'Estufa Climatizada 01 (Holambra - SP)',

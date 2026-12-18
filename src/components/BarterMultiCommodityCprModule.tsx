@@ -24,9 +24,9 @@ export const BarterMultiCommodityCprModule: React.FC = () => {
   const [precoFuturoSacaReais, setPrecoFuturoSacaReais] = useState<number>(132.5);
   const [sacasGarantidasCpr, setSacasGarantidasCpr] = useState<number>(20000);
   const [taxaRegistroB3Reais, setTaxaRegistroB3Reais] = useState<number>(1850);
-  const [premioHedgeB3PorSaca, setPremioHedgeB3PorSaca] = useState<number>(1.2);
+  const [premioHedgeB3PorSaca, _setPremioHedgeB3PorSaca] = useState<number>(1.2);
 
-  const [contratos, setContratos] = useState<ContratoBarterCpr[]>([
+  const [contratos, _setContratos] = useState<ContratoBarterCpr[]>([
     {
       id: 'CPR-B3-2026-0041',
       numeroCprB3: 'CPR-F-B3-MT-2026-90412',

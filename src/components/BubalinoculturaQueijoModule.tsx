@@ -48,11 +48,11 @@ export const BubalinoculturaQueijoModule: React.FC = () => {
   // Simulador Agroindustrial
   const [totalBufalas, setTotalBufalas] = useState<number>(60);
   const [producaoMediaLitros, setProducaoMediaLitros] = useState<number>(10.5);
-  const [diasLactacao, setDiasLactacao] = useState<number>(270);
+  const [diasLactacao, _setDiasLactacao] = useState<number>(270);
   const [litrosPorKgQueijo, setLitrosPorKgQueijo] = useState<number>(5.2);
   const [precoKgQueijoReais, setPrecoKgQueijoReais] = useState<number>(68.0);
   const [custoManejoDiaPorCabeca, setCustoManejoDiaPorCabeca] = useState<number>(16.5);
-  const [custoProcessamentoKgQueijo, setCustoProcessamentoKgQueijo] = useState<number>(12.0);
+  const [custoProcessamentoKgQueijo, _setCustoProcessamentoKgQueijo] = useState<number>(12.0);
 
   // Cálculos do Módulo
   const metricasBubalinas = useMemo(() => {

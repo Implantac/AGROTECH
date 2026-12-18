@@ -60,13 +60,13 @@ export const CuniculturaIndustrialModule: React.FC = () => {
   // Simulador Econômico Cunícola
   const [matrizesAtivas, setMatrizesAtivas] = useState<number>(400);
   const [partosPorMatrizAno, setPartosPorMatrizAno] = useState<number>(6.5);
-  const [laparosDesmamadosPorParto, setLaparosDesmamadosPorParto] = useState<number>(8.0);
-  const [taxaSobrevivenciaEngordaPct, setTaxaSobrevivenciaEngordaPct] = useState<number>(94.0);
-  const [pesoVivoAbateKg, setPesoVivoAbateKg] = useState<number>(2.6);
-  const [rendimentoCarcacaPct, setRendimentoCarcacaPct] = useState<number>(58.0);
+  const [laparosDesmamadosPorParto, _setLaparosDesmamadosPorParto] = useState<number>(8.0);
+  const [taxaSobrevivenciaEngordaPct, _setTaxaSobrevivenciaEngordaPct] = useState<number>(94.0);
+  const [pesoVivoAbateKg, _setPesoVivoAbateKg] = useState<number>(2.6);
+  const [rendimentoCarcacaPct, _setRendimentoCarcacaPct] = useState<number>(58.0);
   const [precoKgCarcacaReais, setPrecoKgCarcacaReais] = useState<number>(38.0);
   const [precoPeleCurtidaReais, setPrecoPeleCurtidaReais] = useState<number>(14.0);
-  const [custoTotalPorCoelhoAbatidoReais, setCustoTotalPorCoelhoAbatidoReais] = useState<number>(29.50);
+  const [custoTotalPorCoelhoAbatidoReais, _setCustoTotalPorCoelhoAbatidoReais] = useState<number>(29.50);
 
   // Métricas do Simulador
   const metricas = useMemo(() => {

@@ -21,7 +21,7 @@ async function verifyAllModules() {
   const { ALL_MODULES } = await server.ssrLoadModule('/src/components/QuickAccessModal.tsx');
   console.log(`Carregados ${ALL_MODULES.length} módulos da definição ALL_MODULES.`);
 
-  const appModule = await server.ssrLoadModule('/src/App.tsx');
+  const _appModule = await server.ssrLoadModule('/src/App.tsx');
   console.log('App.tsx carregado no SSR.');
 
   let successCount = 0;
@@ -29,7 +29,7 @@ async function verifyAllModules() {
 
   // Lista de arquivos de componentes para testar
   const fs = await import('fs');
-  const path = await import('path');
+  const _path = await import('path');
   const files = fs.readdirSync(BASE_DIR + '/src/components')
     .filter(f => f.endsWith('.tsx') && !f.includes('QuickAccessModal') && !f.includes('AgroMap'));
 

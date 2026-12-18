@@ -19,7 +19,7 @@ export const RomaneioColheitaModule: React.FC = () => {
   const [loadingEmissao, setLoadingEmissao] = useState(false);
 
   // Estados do Simulador de Balança Rodoviária
-  const [caminhaoNaPlataforma, setCaminhaoNaPlataforma] = useState(true);
+  const [_caminhaoNaPlataforma, _setCaminhaoNaPlataforma] = useState(true);
   const [pesoDigitalAoVivo, setPesoDigitalAoVivo] = useState<number>(56820);
   const [balancaEstabilizada, setBalancaEstabilizada] = useState<boolean>(true);
   const [leitorUmidadeMotomco, setLeitorUmidadeMotomco] = useState<number>(14.2);

@@ -62,7 +62,7 @@ export const FungiculturaCogumelosModule: React.FC = () => {
   const [eficienciaBiologicaPct, setEficienciaBiologicaPct] = useState<number>(75.0);
   const [precoMedioKgFrescoReais, setPrecoMedioKgFrescoReais] = useState<number>(42.0);
   const [custoToneladaSubstratoInoculadoReais, setCustoToneladaSubstratoInoculadoReais] = useState<number>(2800.0);
-  const [custoEnergiaClimatizacaoMaoObraReais, setCustoEnergiaClimatizacaoMaoObraReais] = useState<number>(145000.0);
+  const [custoEnergiaClimatizacaoMaoObraReais, _setCustoEnergiaClimatizacaoMaoObraReais] = useState<number>(145000.0);
 
   // Cálculos do Módulo
   const metricas = useMemo(() => {

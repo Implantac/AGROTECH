@@ -19,12 +19,12 @@ export const FertirrigacaoInjecaoMulticanalModule: React.FC = () => {
   // Parâmetros do Simulador
   const [vazaoSetorM3H, setVazaoSetorM3H] = useState<number>(45.0);
   const [horasIrrigacaoDia, setHorasIrrigacaoDia] = useState<number>(4.5);
-  const [ceAlvoMsCm, setCeAlvoMsCm] = useState<number>(2.15);
-  const [phAlvo, setPhAlvo] = useState<number>(6.05);
+  const [ceAlvoMsCm, _setCeAlvoMsCm] = useState<number>(2.15);
+  const [_phAlvo, _setPhAlvo] = useState<number>(6.05);
   const [custoAdubosDiaReais, setCustoAdubosDiaReais] = useState<number>(320.0);
   const [diasIrrigacaoSafra, setDiasIrrigacaoSafra] = useState<number>(180);
 
-  const [canais, setCanais] = useState<InjetorCanalFertirrigacao[]>([
+  const [canais, _setCanais] = useState<InjetorCanalFertirrigacao[]>([
     {
       id: 'CANAL-A',
       canal: 'Canal A (Cálcio & Ferro)',

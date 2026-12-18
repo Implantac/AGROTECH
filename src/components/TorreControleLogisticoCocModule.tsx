@@ -18,13 +18,13 @@ export const TorreControleLogisticoCocModule: React.FC = () => {
 
   // Parâmetros do Simulador
   const [viagensSafra, setViagensSafra] = useState<number>(36000);
-  const [tempoCicloMinutos, setTempoCicloMinutos] = useState<number>(145);
+  const [_tempoCicloMinutos, _setTempoCicloMinutos] = useState<number>(145);
   const [reducaoCicloAlvoMinutos, setReducaoCicloAlvoMinutos] = useState<number>(18);
   const [custoHoraCaminhaoReais, setCustoHoraCaminhaoReais] = useState<number>(240);
-  const [consumoDieselLitroPreco, setConsumoDieselLitroPreco] = useState<number>(6.2);
+  const [consumoDieselLitroPreco, _setConsumoDieselLitroPreco] = useState<number>(6.2);
   const [dieselEconomizadoPorViagemLitros, setDieselEconomizadoPorViagemLitros] = useState<number>(4.5);
 
-  const [frota, setFrota] = useState<VeiculoFitaLogistica[]>([
+  const [frota, _setFrota] = useState<VeiculoFitaLogistica[]>([
     {
       id: 'COC-ROD-101',
       prefixo: 'Rodotrem 101 (Canavieiro)',

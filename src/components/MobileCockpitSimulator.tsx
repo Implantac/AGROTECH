@@ -45,13 +45,13 @@ export const MobileCockpitSimulator: React.FC<MobileCockpitSimulatorProps> = ({ 
   const [temperatura, setTemperatura] = useState<number>(27);
   const [ventoKmh, setVentoKmh] = useState<number>(8);
   const [umidadePct, setUmidadePct] = useState<number>(68);
-  const [horimetroInicial, setHorimetroInicial] = useState<number>(1845.2);
-  const [horimetroFinal, setHorimetroFinal] = useState<number>(1851.6);
+  const [horimetroInicial, _setHorimetroInicial] = useState<number>(1845.2);
+  const [horimetroFinal, _setHorimetroFinal] = useState<number>(1851.6);
   const [alertaVentoDeriva, setAlertaVentoDeriva] = useState<boolean>(false);
 
   // Monitoramento de Pragas Form
   const [alvoBiologico, setAlvoBiologico] = useState<string>('Percevejo Marrom (Euschistus heros)');
-  const [intensidadeDano, setIntensidadeDano] = useState<'BAIXO' | 'MEDIO' | 'CRITICO'>('CRITICO');
+  const [intensidadeDano, _setIntensidadeDano] = useState<'BAIXO' | 'MEDIO' | 'CRITICO'>('CRITICO');
   const [amostragemCount, setAmostragemCount] = useState<number>(4.2);
 
   // Abastecimento Form

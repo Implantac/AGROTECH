@@ -22,13 +22,13 @@ export const CacauFinoFermentacaoModule: React.FC = () => {
   const [areaCultivoHa, setAreaCultivoHa] = useState<number>(25);
   const [produtividadeKgHa, setProdutividadeKgHa] = useState<number>(1200);
   const [amendoasFermentadasInputPct, setAmendoasFermentadasInputPct] = useState<number>(82);
-  const [amendoasVioletasInputPct, setAmendoasVioletasInputPct] = useState<number>(6);
-  const [amendoasMohosasInputPct, setAmendoasMohosasInputPct] = useState<number>(0.5);
-  const [precoBaseCommodityKg, setPrecoBaseCommodityKg] = useState<number>(35.0);
+  const [amendoasVioletasInputPct, _setAmendoasVioletasInputPct] = useState<number>(6);
+  const [amendoasMohosasInputPct, _setAmendoasMohosasInputPct] = useState<number>(0.5);
+  const [precoBaseCommodityKg, _setPrecoBaseCommodityKg] = useState<number>(35.0);
   const [premioFinoOrigemPct, setPremioFinoOrigemPct] = useState<number>(40);
-  const [custoManejoHaReais, setCustoManejoHaReais] = useState<number>(18000);
+  const [custoManejoHaReais, _setCustoManejoHaReais] = useState<number>(18000);
 
-  const [lotes, setLotes] = useState<LoteFermentacaoCacau[]>([
+  const [lotes, _setLotes] = useState<LoteFermentacaoCacau[]>([
     {
       id: 'LOTE-CC-01',
       lote: 'L-2026-F01',

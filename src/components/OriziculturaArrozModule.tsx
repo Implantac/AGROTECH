@@ -14,7 +14,7 @@ interface QuadroArroz {
 }
 
 export const OriziculturaArrozModule: React.FC = () => {
-  const [quadros, setQuadros] = useState<QuadroArroz[]>([
+  const [quadros, _setQuadros] = useState<QuadroArroz[]>([
     {
       id: 'QDR-01',
       nome: 'Quadro 1 - Várzea Sul (Nivelado a Laser)',

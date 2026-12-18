@@ -15,7 +15,7 @@ interface ParcelaVinhedo {
 }
 
 export const VitiviniculturaPrecisaoModule: React.FC = () => {
-  const [parcelas, setParcelas] = useState<ParcelaVinhedo[]>([
+  const [parcelas, _setParcelas] = useState<ParcelaVinhedo[]>([
     {
       id: 'VIN-01',
       cultivar: 'Cabernet Sauvignon (Clone 169 / Paulsen 1103)',

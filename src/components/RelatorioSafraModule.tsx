@@ -9,7 +9,7 @@ interface RelatorioSafraModuleProps {
 export const RelatorioSafraModule: React.FC<RelatorioSafraModuleProps> = ({ profileId = 'AGRICULTURA_GRAOS' }) => {
   const totalAreaHa = TALHOES_INICIAIS.reduce((acc, curr) => acc + curr.areaHa, 0);
   const totalCustoABC = TALHOES_INICIAIS.reduce((acc, curr) => acc + curr.custoTotalABC, 0);
-  const custoMedioHa = totalCustoABC / totalAreaHa;
+  const _custoMedioHa = totalCustoABC / totalAreaHa;
 
   const handleImprimirRelatorio = () => {
     window.print();

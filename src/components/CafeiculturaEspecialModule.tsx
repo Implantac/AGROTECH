@@ -22,10 +22,10 @@ export const CafeiculturaEspecialModule: React.FC = () => {
   // Amostragem de Maturação Pré-Colheita (%)
   const [frutosCerejaPct, setFrutosCerejaPct] = useState<number>(76.0); // Frutos maduros ideais
   const [frutosVerdesPct, setFrutosVerdesPct] = useState<number>(9.0);  // Frutos verdes (devem ser < 12%)
-  const [frutosPassaBoyaPct, setFrutosPassaBoyaPct] = useState<number>(15.0); // Frutos secos na planta
+  const [_frutosPassaBoyaPct, _setFrutosPassaBoyaPct] = useState<number>(15.0); // Frutos secos na planta
 
   // Lotes Especiais Homologados
-  const [lotes, setLotes] = useState<LoteCafeEspecial[]>([
+  const [lotes, _setLotes] = useState<LoteCafeEspecial[]>([
     {
       id: 'LOT-CAF-01',
       glebaNome: 'Gleba do Mirante (Pico 1.250m)',

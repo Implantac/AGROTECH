@@ -60,10 +60,10 @@ export const PalmaForrageiraSemiAridoModule: React.FC = () => {
   // Simulador de Segurança Forrageira & DRE
   const [areaCultivadaHa, setAreaCultivadaHa] = useState<number>(20);
   const [produtividadeTonHa, setProdutividadeTonHa] = useState<number>(180);
-  const [teorMateriaSecaPct, setTeorMateriaSecaPct] = useState<number>(10.5);
+  const [teorMateriaSecaPct, _setTeorMateriaSecaPct] = useState<number>(10.5);
   const [rebanhoBovino, setRebanhoBovino] = useState<number>(120);
   const [consumoDiarioKg, setConsumoDiarioKg] = useState<number>(35);
-  const [custoImplantacaoHaReais, setCustoImplantacaoHaReais] = useState<number>(8500.0);
+  const [custoImplantacaoHaReais, _setCustoImplantacaoHaReais] = useState<number>(8500.0);
   const [precoEquivalenteKgForragemReais, setPrecoEquivalenteKgForragemReais] = useState<number>(0.22);
 
   // Cálculos do Módulo

@@ -42,9 +42,9 @@ export const MeliponiculturaAsfModule: React.FC = () => {
   // Simulador Econômico da Meliponicultura
   const [totalColmeias, setTotalColmeias] = useState<number>(100);
   const [areaPolinizadaHa, setAreaPolinizadaHa] = useState<number>(12);
-  const [producaoMelLitrosColmeia, setProducaoMelLitrosColmeia] = useState<number>(2.5);
+  const [producaoMelLitrosColmeia, _setProducaoMelLitrosColmeia] = useState<number>(2.5);
   const [precoLitroMelAsfReais, setPrecoLitroMelAsfReais] = useState<number>(180.0);
-  const [aluguelPolinizacaoHaReais, setAluguelPolinizacaoHaReais] = useState<number>(2500.0);
+  const [aluguelPolinizacaoHaReais, _setAluguelPolinizacaoHaReais] = useState<number>(2500.0);
   const [custoManejoAnualReais, setCustoManejoAnualReais] = useState<number>(28000.0);
 
   // Cálculos do Módulo

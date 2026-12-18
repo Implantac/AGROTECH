@@ -18,12 +18,12 @@ export const SuinoculturaMaternidadeModule: React.FC = () => {
   // Parâmetros do Simulador
   const [matrizesParidasMes, setMatrizesParidasMes] = useState<number>(150);
   const [nascidosVivosPorParto, setNascidosVivosPorParto] = useState<number>(16.0);
-  const [taxaEsmagamentoConvencionalPct, setTaxaEsmagamentoConvencionalPct] = useState<number>(10.5);
+  const [taxaEsmagamentoConvencionalPct, _setTaxaEsmagamentoConvencionalPct] = useState<number>(10.5);
   const [taxaEsmagamentoSensorizadaPct, setTaxaEsmagamentoSensorizadaPct] = useState<number>(3.5);
-  const [pesoDesmameKg, setPesoDesmameKg] = useState<number>(6.8);
+  const [pesoDesmameKg, _setPesoDesmameKg] = useState<number>(6.8);
   const [precoKgLeitaoDesmamadoReais, setPrecoKgLeitaoDesmamadoReais] = useState<number>(14.5);
 
-  const [salas, setSalas] = useState<LoteMaternidade[]>([
+  const [salas, _setSalas] = useState<LoteMaternidade[]>([
     {
       id: 'MAT-01',
       sala: 'Maternidade A (Topigs Norsvin TN70)',

@@ -11,7 +11,7 @@ interface ProjetoRemocao {
 }
 
 export const MercadoCarbonoSBCEModule: React.FC = () => {
-  const [projetos, setProjetos] = useState<ProjetoRemocao[]>([
+  const [projetos, _setProjetos] = useState<ProjetoRemocao[]>([
     {
       id: 'SBCE-01',
       nome: 'Manejo Plantio Direto Permanente (Palhada & Biologia)',

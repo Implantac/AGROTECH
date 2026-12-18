@@ -29,13 +29,13 @@ export const FertilizantesOrganomineraisModule: React.FC = () => {
 
   // Parâmetros do Simulador
   const [toneladasProduzidasAno, setToneladasProduzidasAno] = useState<number>(25000);
-  const [custoMateriaOrganicaPorTon, setCustoMateriaOrganicaPorTon] = useState<number>(120);
-  const [custoFontesMineraisPorTon, setCustoFontesMineraisPorTon] = useState<number>(950);
-  const [custoProcessamentoGranulacaoPorTon, setCustoProcessamentoGranulacaoPorTon] = useState<number>(180);
+  const [custoMateriaOrganicaPorTon, _setCustoMateriaOrganicaPorTon] = useState<number>(120);
+  const [custoFontesMineraisPorTon, _setCustoFontesMineraisPorTon] = useState<number>(950);
+  const [custoProcessamentoGranulacaoPorTon, _setCustoProcessamentoGranulacaoPorTon] = useState<number>(180);
   const [precoVendaOrganomineralPorTon, setPrecoVendaOrganomineralPorTon] = useState<number>(1850);
   const [precoMineralEquivalentePorTon, setPrecoMineralEquivalentePorTon] = useState<number>(2400);
 
-  const [lotes, setLotes] = useState<LoteOrganomineral[]>([
+  const [lotes, _setLotes] = useState<LoteOrganomineral[]>([
     {
       id: 'LOT-ORG-01',
       lote: 'Granulado Organomineral NPK 04-14-08 + 1% B',

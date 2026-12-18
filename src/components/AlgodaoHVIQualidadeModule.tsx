@@ -22,7 +22,7 @@ export const AlgodaoHVIQualidadeModule: React.FC = () => {
   const [cotacaoCarocoTonReais, setCotacaoCarocoTonReais] = useState<number>(1150.00); // R$/ton caroço de algodão para nutrição animal
 
   // Amostras de Fardos com Laudo HVI (High Volume Instrument)
-  const [lotesFardos, setLotesFardos] = useState<FardoAlgodao[]>([
+  const [lotesFardos, _setLotesFardos] = useState<FardoAlgodao[]>([
     {
       id: 'FDO-801',
       romaneioId: 'ROM-9821',
@@ -69,7 +69,7 @@ export const AlgodaoHVIQualidadeModule: React.FC = () => {
     const plumaTotalArrobas = plumaTotalKg / 15.0;
     const carocoTotalKg = producaoTotalCarocoKg * 0.545; // ~54.5% de caroço
     const carocoTotalTon = carocoTotalKg / 1000.0;
-    const fibrilhaResiduoKg = producaoTotalCarocoKg * 0.05; // 5% resíduos
+    const _fibrilhaResiduoKg = producaoTotalCarocoKg * 0.05; // 5% resíduos
 
     // 3. Fardos Padrão Internacional (228 kg)
     const totalFardos228Kg = Math.floor(plumaTotalKg / 228.0);

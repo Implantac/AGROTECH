@@ -45,7 +45,7 @@ export const NozPecanPomaresModule: React.FC = () => {
   // Simulador Econômico
   const [areaPomarHa, setAreaPomarHa] = useState<number>(40);
   const [produtividadeNisKgHa, setProdutividadeNisKgHa] = useState<number>(2200);
-  const [rendimentoAmendoaPct, setRendimentoAmendoaPct] = useState<number>(54.0);
+  const [rendimentoAmendoaPct, _setRendimentoAmendoaPct] = useState<number>(54.0);
   const [precoKgAmendoaReais, setPrecoKgAmendoaReais] = useState<number>(58.0);
   const [custoManejoHaReais, setCustoManejoHaReais] = useState<number>(24000.0);
 

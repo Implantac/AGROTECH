@@ -21,12 +21,12 @@ export const VinhosFinosDuplaPodaModule: React.FC = () => {
   // Parâmetros do Simulador
   const [areaTotalHa, setAreaTotalHa] = useState<number>(18);
   const [produtividadeUvaKgHa, setProdutividadeUvaKgHa] = useState<number>(6500);
-  const [brixColheita, setBrixColheita] = useState<number>(23.5);
-  const [rendimentoGarrafasPorKg, setRendimentoGarrafasPorKg] = useState<number>(0.72);
+  const [_brixColheita, _setBrixColheita] = useState<number>(23.5);
+  const [rendimentoGarrafasPorKg, _setRendimentoGarrafasPorKg] = useState<number>(0.72);
   const [precoMedioGarrafaReais, setPrecoMedioGarrafaReais] = useState<number>(95.0);
   const [custoProducaoHaReais, setCustoProducaoHaReais] = useState<number>(65000);
 
-  const [parcelas, setParcelas] = useState<ParcelaVinhoFino[]>([
+  const [parcelas, _setParcelas] = useState<ParcelaVinhoFino[]>([
     {
       id: 'PARC-01',
       parcela: 'Parcela Altos da Mantiqueira 01 (Andradas - MG)',

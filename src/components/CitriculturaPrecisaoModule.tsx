@@ -16,7 +16,7 @@ interface PomarCitros {
 }
 
 export const CitriculturaPrecisaoModule: React.FC = () => {
-  const [pomares, setPomares] = useState<PomarCitros[]>([
+  const [pomares, _setPomares] = useState<PomarCitros[]>([
     {
       id: 'POM-01',
       variedade: 'Laranja Pera Rio (Safra Principal)',

@@ -119,7 +119,7 @@ export const NutricaoFoliarSoloModule: React.FC = () => {
   const [prntCalcario, setPrntCalcario] = useState<number>(85);
   const [precoCalcario, setPrecoCalcario] = useState<number>(145); // R$/t posto fazenda
   const [precoGesso, setPrecoGesso] = useState<number>(195); // R$/t posto fazenda
-  const [areaCalibradaHa, setAreaCalibradaHa] = useState<number>(420);
+  const [areaCalibradaHa, _setAreaCalibradaHa] = useState<number>(420);
 
   // Cálculos Agronômicos Oficiais
   // NC (t/ha) = ((V2 - V1) * CTC) / (10 * PRNT)

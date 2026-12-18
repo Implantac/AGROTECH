@@ -14,7 +14,7 @@ interface TalhaoFlorestal {
 }
 
 export const SilviculturaManejoFlorestalModule: React.FC = () => {
-  const [talhoes, setTalhoes] = useState<TalhaoFlorestal[]>([
+  const [talhoes, _setTalhoes] = useState<TalhaoFlorestal[]>([
     {
       id: 'TAL-FLOR-01',
       nome: 'Horto Florestal Três Lagoas • Talhão A',

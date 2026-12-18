@@ -21,12 +21,12 @@ export const AlgodaoHviClassificacaoModule: React.FC = () => {
 
   // Parâmetros do Simulador
   const [totalFardosSafra, setTotalFardosSafra] = useState<number>(4500);
-  const [pesoMedioFardoKg, setPesoMedioFardoKg] = useState<number>(225.0);
+  const [pesoMedioFardoKg, _setPesoMedioFardoKg] = useState<number>(225.0);
   const [precoBaseArrobaReais, setPrecoBaseArrobaReais] = useState<number>(148.0);
   const [premioHviQualidadePct, setPremioHviQualidadePct] = useState<number>(5.5);
   const [custoDescarocamentoPorKg, setCustoDescarocamentoPorKg] = useState<number>(0.35);
 
-  const [fardos, setFardos] = useState<FardoAlgodaoHvi[]>([
+  const [fardos, _setFardos] = useState<FardoAlgodaoHvi[]>([
     {
       id: 'FRD-10291',
       codigoFardo: 'FARDO-BR-MT-2026-10291',

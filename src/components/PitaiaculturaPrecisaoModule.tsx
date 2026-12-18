@@ -20,11 +20,11 @@ export const PitaiaculturaPrecisaoModule: React.FC = () => {
   const [areaCultivoHa, setAreaCultivoHa] = useState<number>(10);
   const [produtividadeBaseKgHa, setProdutividadeBaseKgHa] = useState<number>(14000);
   const [incrementoLedPct, setIncrementoLedPct] = useState<number>(35);
-  const [grauBrixInput, setGrauBrixInput] = useState<number>(16.5);
+  const [grauBrixInput, _setGrauBrixInput] = useState<number>(16.5);
   const [precoKgFrutaReais, setPrecoKgFrutaReais] = useState<number>(16.0);
-  const [custoTotalHaReais, setCustoTotalHaReais] = useState<number>(42000.0);
+  const [custoTotalHaReais, _setCustoTotalHaReais] = useState<number>(42000.0);
 
-  const [pomares, setPomares] = useState<PomarPitaia[]>([
+  const [pomares, _setPomares] = useState<PomarPitaia[]>([
     {
       id: 'PIT-01',
       quadra: 'Quadra Norte (Ceará - Chapada do Apodi)',

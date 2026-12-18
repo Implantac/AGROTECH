@@ -45,7 +45,7 @@ export const PimentaDoReinoQualidadeModule: React.FC = () => {
   // Simulador Econômico da Pimenta-do-Reino
   const [areaHa, setAreaHa] = useState<number>(30);
   const [produtividadeKgHa, setProdutividadeKgHa] = useState<number>(3800);
-  const [teorPiperinaPct, setTeorPiperinaPct] = useState<number>(4.6);
+  const [teorPiperinaPct, _setTeorPiperinaPct] = useState<number>(4.6);
   const [precoKgPimentaReais, setPrecoKgPimentaReais] = useState<number>(32.0);
   const [custoTotalHaReais, setCustoTotalHaReais] = useState<number>(36000.0);
 

@@ -196,7 +196,7 @@ function calcularQuebraSecagem({ pesoInicialKg, umidadeEntradaPct, umidadeFinalP
   };
 }
 
-function verificarAptidaoOperador({ dataVencimentoASO, dataVencimentoNR31, operacaoAlvo }) {
+function verificarAptidaoOperador({ dataVencimentoASO, dataVencimentoNR31, operacaoAlvo: _operacaoAlvo }) {
   const hoje = new Date('2026-09-28');
   const asoValido = new Date(dataVencimentoASO) >= hoje;
   const nr31Valida = new Date(dataVencimentoNR31) >= hoje;
@@ -646,7 +646,7 @@ function auditarRemineralizadorSolo({
 function simularDescontaminacaoPulverizador({
   volumeCaldaResidualLitros,
   concentracaoResidualInicialPpm,
-  ciclosExecutados, // 3 ciclos: enxágue 1, desincrustante, enxágue 2
+  ciclosExecutados: _ciclosExecutados, // 3 ciclos: enxágue 1, desincrustante, enxágue 2
   limiarSeguroFitotoxicidadePpm = 0.05
 }) {
   // A diluição exponencial por ciclo de lavagem de 500L/1000L com desincrustante alcalino
@@ -698,7 +698,7 @@ function calcularViabilidadeSolarRural({
 
 function auditarPlantasCobertura({
   areaHa,
-  fitomassaSecaTha, // ex: 9.5 t/ha
+  fitomassaSecaTha: _fitomassaSecaTha, // ex: 9.5 t/ha
   nFixadoBiologicoKgHa, // ex: 140 kg N
   kCicladoProfundoKgHa, // ex: 185 kg K2O
   pMobilizadoRizosferaKgHa, // ex: 28 kg P2O5
@@ -1041,7 +1041,7 @@ function calcularOEEAgricola({
 
 function auditarManejoDaninhasResistentes({
   gruposHracUtilizados, // array de números dos grupos químicos HRAC
-  diasResidualPreEmergente, // ex: 35 dias
+  diasResidualPreEmergente: _diasResidualPreEmergente, // ex: 35 dias
   produtividadeSojaScHa, // ex: 70.0 sc/ha
   perdaPotencialMatocompeticaoPct, // ex: 22%
   custoEstrategiaHa, // ex: R$ 195.00/ha
@@ -1326,7 +1326,7 @@ function auditarPiscicultura({
 function auditarCafeEspecial({
   frutosCerejaPct,
   frutosVerdesPct,
-  frutosPassaPct,
+  frutosPassaPct: _frutosPassaPct,
   pontuacaoSca,
   sacasBeneficiadas,
   precoCommoditySacaReais
@@ -1728,8 +1728,8 @@ function auditarSuinoculturaPrecisao({
   totalMatrizes,
   dfaLeitoesAno,
   pesoAbateKg,
-  gpdTerminacaoGdia,
-  conversaoAlimentar,
+  gpdTerminacaoGdia: _gpdTerminacaoGdia,
+  conversaoAlimentar: _conversaoAlimentar,
   precoKgVivoReais,
   custoNutricaoKgVivoReais
 }) {
@@ -1787,7 +1787,7 @@ function auditarLupuliculturaPellets({
   areaHa,
   produtividadeConesSecosKgHa,
   perdaPeletizacaoPct,
-  teorAlphaAcidosPct,
+  teorAlphaAcidosPct: _teorAlphaAcidosPct,
   precoKgPelletReais,
   custoManejoPorHaReais
 }) {
@@ -1952,12 +1952,12 @@ function auditarEquinoculturaManejo({
 
 function auditarPalmaForrageiraSemiArido({
   areaHa,
-  densidadeCladodiosHa,
+  densidadeCladodiosHa: _densidadeCladodiosHa,
   produtividadeMassaVerdeTonHa,
   teorMateriaSecaPct,
   rebanhoBovinoCabecas,
   consumoDiarioPalmaPorCabecaKg,
-  teorProteinaPalmaPct,
+  teorProteinaPalmaPct: _teorProteinaPalmaPct,
   suplementacaoProteicaUreiaPct,
   custoImplantacaoManutencaoPorHaReais,
   valorEquivalenteForragemSubstituidaReais
@@ -1989,8 +1989,8 @@ function auditarBubalinoculturaQueijoA2({
   totalBufalasLactacao,
   producaoMediaLitrosDiaPorCabeca,
   diasLactacao,
-  teorGorduraPct,
-  teorProteinaPct,
+  teorGorduraPct: _teorGorduraPct,
+  teorProteinaPct: _teorProteinaPct,
   litrosLeitePorKgMozzarella,
   precoKgMozzarellaGourmetReais,
   custoAlimentacaoManutencaoDiaPorCabecaReais,
@@ -2027,7 +2027,7 @@ function auditarRaniculturaAnfigranja({
   ciclosPorAno,
   pesoMedioAbateGramas,
   taxaSobrevivenciaPct,
-  conversaoAlimentar,
+  conversaoAlimentar: _conversaoAlimentar,
   rendimentoCarcacaPct,
   precoKgCarneLimpaReais,
   precoUnitarioPeleCurtidaReais,
@@ -2067,7 +2067,7 @@ function auditarCarciniculturaBioflocos({
   taxaSobrevivenciaPct,
   pesoDespescaGramas,
   relacaoCN,
-  conversaoAlimentar,
+  conversaoAlimentar: _conversaoAlimentar,
   precoKgCamaraoDespescadoReais,
   custoTotalKgDespescadoReais
 }) {
@@ -2102,7 +2102,7 @@ function auditarCuniculturaIndustrial({
   taxaSobrevivenciaEngordaPct,
   pesoVivoAbateKg,
   rendimentoCarcacaPct,
-  conversaoAlimentar,
+  conversaoAlimentar: _conversaoAlimentar,
   precoKgCarcacaReais,
   precoPeleCurtidaReais,
   custoTotalPorCoelhoAbatidoReais
@@ -2157,8 +2157,8 @@ function auditarFungiculturaCogumelos({
 function auditarSericiculturaSeda({
   areaAmoreiraHa,
   produtividadeFolhaKgHa,
-  consumoLavourasLagartaKgFolhaPorGramatura,
-  pesoCasuloVerdeGramas,
+  consumoLavourasLagartaKgFolhaPorGramatura: _consumoLavourasLagartaKgFolhaPorGramatura,
+  pesoCasuloVerdeGramas: _pesoCasuloVerdeGramas,
   teorSedaBrutaFiavelPct,
   precoKgCasuloVerdeReais,
   custoMaoObraInsumosPorHaReais
@@ -2225,7 +2225,7 @@ function calcularSobreposicaoGeoespacial({ areaTalhaoHa, areaSobreposicaoAppHa, 
 }
 
 function auditarMinhoculturaIndustrial({
-  canteirosAtivosM2,
+  canteirosAtivosM2: _canteirosAtivosM2,
   estercoProcessadoTonAno,
   taxaConversaoHumusSolidoPct,
   litrosBiofertilizantePorTonEsterco,
@@ -2470,7 +2470,7 @@ function calcularOrquestracaoAutonoma({
   tratoresAutonomos,
   rendimentoPorDroneHaHora,
   rendimentoTratorHaHora,
-  consumoDieselLitroHora
+  consumoDieselLitroHora: _consumoDieselLitroHora
 }) {
   const capacidadeTotalDroneHaHora = dronesNoEnxame * rendimentoPorDroneHaHora;
   const capacidadeTotalTratorHaHora = tratoresAutonomos * rendimentoTratorHaHora;
@@ -2754,7 +2754,7 @@ function auditarCacauFinoOrigem({
 function auditarAquiculturaTainha({
   areaTanquesHa,
   biomassaDespescaKgHa,
-  fcrAlimentar,
+  fcrAlimentar: _fcrAlimentar,
   proporcaoFemeasComOvaPct,
   rendimentoOvaPct,
   precoKgCarneReais,
@@ -2956,8 +2956,8 @@ function auditarAcaiTerraFirme({
 
 function auditarReguladoresCrescimento({
   areaHa,
-  cultura,
-  reguladorUtilizado,
+  cultura: _cultura,
+  reguladorUtilizado: _reguladorUtilizado,
   incrementoProdutividadePct,
   custoAplicacaoHaReais,
   receitaBaseHaReais
@@ -2977,10 +2977,10 @@ function auditarReguladoresCrescimento({
 
 function auditarZoneamentoRiscoZarc({
   cultura,
-  municipioIbge,
+  municipioIbge: _municipioIbge,
   tipoSoloAD,
-  decendioPlantio,
-  faseCriticaFlorescimento,
+  decendioPlantio: _decendioPlantio,
+  faseCriticaFlorescimento: _faseCriticaFlorescimento,
   probabilidadeDeficitHidricoPct
 }) {
   let enquadramentoSeguro = '';
@@ -3040,7 +3040,7 @@ function auditarFloriculturaCorte({
 function auditarAviculturaPostura({
   avesAlojadas,
   taxaPosturaDiariaPct,
-  pesoMedioOvoGramas,
+  pesoMedioOvoGramas: _pesoMedioOvoGramas,
   consumoRacaoAveDiaGramas,
   precoDuziaOvosReais,
   custoKgRacaoReais,
@@ -3228,7 +3228,7 @@ function auditarCaprinoculturaQueijosMaturados({
 function auditarInoculacaoMicorrizas({
   areaInoculadaHa,
   custoInoculanteHaReais,
-  taxaColonizacaoRadicularPct,
+  taxaColonizacaoRadicularPct: _taxaColonizacaoRadicularPct,
   reducaoAduboFosfatadoPct,
   aduboFosfatadoPadraoKgHa,
   precoKgAduboFosfatadoReais
@@ -3274,7 +3274,7 @@ function auditarFertirrigacaoMulticanal({
   horasIrrigacaoDia,
   ceAlvoMsCm,
   phAlvo,
-  proporcaoInjecaoTanques,
+  proporcaoInjecaoTanques: _proporcaoInjecaoTanques,
   custoAdubosHidrossoluveisDiaReais
 }) {
   const volumeAguaTotalM3 = Number((vazaoSetorM3H * horasIrrigacaoDia).toFixed(1));
@@ -3341,11 +3341,11 @@ function auditarExtracaoMoendaDifusor({
 }
 
 function auditarTermometriaAeracaoSilo({
-  toneladasSojaArmazenada,
+  toneladasSojaArmazenada: _toneladasSojaArmazenada,
   temperaturaMediaGraosC,
   temperaturaAmbienteC,
   umidadeRelativaAmbientePct,
-  metaTemperaturaGraosC
+  metaTemperaturaGraosC: _metaTemperaturaGraosC
 }) {
   // Cálculo simplificado do Ponto de Orvalho (Fórmula de Magnus-Tetens)
   const a = 17.27;

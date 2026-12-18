@@ -17,7 +17,7 @@ interface GalpaoAviario {
 }
 
 export const AviculturaClimatizadaModule: React.FC = () => {
-  const [galpoes, setGalpoes] = useState<GalpaoAviario[]>([
+  const [galpoes, _setGalpoes] = useState<GalpaoAviario[]>([
     {
       id: 'GLP-01',
       nome: 'Aviário Núcleo 1 - Dark House',

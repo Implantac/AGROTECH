@@ -78,7 +78,7 @@ export const CultivoProtegidoHidroponiaModule: React.FC = () => {
   const [areaEstufaM2, setAreaEstufaM2] = useState<number>(2500);
   const [densidadeM2, setDensidadeM2] = useState<number>(24);
   const [ciclosAno, setCiclosAno] = useState<number>(11.5);
-  const [descartePct, setDescartePct] = useState<number>(4.0);
+  const [descartePct, _setDescartePct] = useState<number>(4.0);
   const [precoMacoReais, setPrecoMacoReais] = useState<number>(2.80);
   const [custoProducaoMacoReais, setCustoProducaoMacoReais] = useState<number>(1.15);
 

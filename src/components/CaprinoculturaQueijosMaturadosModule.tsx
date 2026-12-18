@@ -30,12 +30,12 @@ export const CaprinoculturaQueijosMaturadosModule: React.FC = () => {
   // Parâmetros do Simulador
   const [cabrasLactacao, setCabrasLactacao] = useState<number>(250);
   const [producaoLeiteCabraDiaLitros, setProducaoLeiteCabraDiaLitros] = useState<number>(3.2);
-  const [diasLactacaoAno, setDiasLactacaoAno] = useState<number>(280);
-  const [litrosLeitePorKgQueijo, setLitrosLeitePorKgQueijo] = useState<number>(8.5);
+  const [diasLactacaoAno, _setDiasLactacaoAno] = useState<number>(280);
+  const [litrosLeitePorKgQueijo, _setLitrosLeitePorKgQueijo] = useState<number>(8.5);
   const [precoKgQueijoMaturadoReais, setPrecoKgQueijoMaturadoReais] = useState<number>(145.0);
   const [custoAlimentarAnoReais, setCustoAlimentarAnoReais] = useState<number>(1150000);
 
-  const [lotes, setLotes] = useState<LoteQueijoCaprino[]>([
+  const [lotes, _setLotes] = useState<LoteQueijoCaprino[]>([
     {
       id: 'LOT-CAP-01',
       lote: 'Lote 01 - Crottin com Casca Florida (Penicillium candidum)',

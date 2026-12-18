@@ -133,7 +133,7 @@ export const GlobalQuickEntryModal: React.FC<GlobalQuickEntryModalProps> = ({
   const [caldaTaxaLha, setCaldaTaxaLha] = useState<number>(100);
   const [caldaTemp, setCaldaTemp] = useState<number>(27);
   const [caldaUR, setCaldaUR] = useState<number>(65);
-  const [caldaVento, setCaldaVento] = useState<number>(7);
+  const [caldaVento, _setCaldaVento] = useState<number>(7);
 
   const selectedCaldaTalhao = useMemo(() => {
     return TALHOES_INICIAIS.find((t) => t.id === caldaTalhaoId) || TALHOES_INICIAIS[0];

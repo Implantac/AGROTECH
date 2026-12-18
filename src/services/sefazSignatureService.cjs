@@ -284,7 +284,7 @@ function gerarEventoEpecNfe({
   chaveAcesso,
   cnpjEmitente = '00123456000199',
   ieEmitente = '134567890',
-  ufEmitente = 'MT',
+  ufEmitente: _ufEmitente = 'MT',
   cnpjDestinatario = '12345678000100',
   ufDestinatario = 'SP',
   valorTotal = 185400.0,

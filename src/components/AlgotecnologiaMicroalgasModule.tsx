@@ -48,7 +48,7 @@ export const AlgotecnologiaMicroalgasModule: React.FC = () => {
   // Simulador Econômico de Algotecnologia
   const [areaEspelhoAguaM2, setAreaEspelhoAguaM2] = useState<number>(5000);
   const [produtividadeDiariaGramasM2Dia, setProdutividadeDiariaGramasM2Dia] = useState<number>(18.0);
-  const [diasOperacaoAno, setDiasOperacaoAno] = useState<number>(330);
+  const [diasOperacaoAno, _setDiasOperacaoAno] = useState<number>(330);
   const [fatorFixacaoCO2PorKgBiomassa] = useState<number>(1.83);
   const [precoKgBiomassaSecaReais, setPrecoKgBiomassaSecaReais] = useState<number>(65.0);
   const [custoOperacionalAnualReais, setCustoOperacionalAnualReais] = useState<number>(720000.0);

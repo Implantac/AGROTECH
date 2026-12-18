@@ -3,7 +3,7 @@ import { ShieldAlert, ShieldCheck, Activity, Lock, Unlock, Plus } from 'lucide-r
 import { ANIMAIS_PECUARIA, AnimalPecuariaData } from '../data/mockAgroData';
 
 export const ZootecniaModule: React.FC = () => {
-  const [animais, setAnimais] = useState<AnimalPecuariaData[]>(ANIMAIS_PECUARIA);
+  const [animais, _setAnimais] = useState<AnimalPecuariaData[]>(ANIMAIS_PECUARIA);
   const [selectedAnimal, setSelectedAnimal] = useState<AnimalPecuariaData | null>(null);
 
   const totalAnimais = animais.length;

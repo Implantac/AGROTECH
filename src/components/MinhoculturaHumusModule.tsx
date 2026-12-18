@@ -58,10 +58,10 @@ export const MinhoculturaHumusModule: React.FC = () => {
   ]);
 
   // Simulador Econômico da Minhocultura
-  const [canteirosAtivosM2, setCanteirosAtivosM2] = useState<number>(1200);
+  const [_canteirosAtivosM2, _setCanteirosAtivosM2] = useState<number>(1200);
   const [estercoProcessadoTonAno, setEstercoProcessadoTonAno] = useState<number>(600);
-  const [taxaConversaoHumusSolidoPct, setTaxaConversaoHumusSolidoPct] = useState<number>(50.0);
-  const [litrosBiofertilizantePorTonEsterco, setLitrosBiofertilizantePorTonEsterco] = useState<number>(150);
+  const [taxaConversaoHumusSolidoPct, _setTaxaConversaoHumusSolidoPct] = useState<number>(50.0);
+  const [litrosBiofertilizantePorTonEsterco, _setLitrosBiofertilizantePorTonEsterco] = useState<number>(150);
   const [precoKgHumusSolidoReais, setPrecoKgHumusSolidoReais] = useState<number>(1.80);
   const [precoLitroBiofertilizanteReais, setPrecoLitroBiofertilizanteReais] = useState<number>(8.50);
   const [custoTotalOperacaoAnoReais, setCustoTotalOperacaoAnoReais] = useState<number>(380000.0);

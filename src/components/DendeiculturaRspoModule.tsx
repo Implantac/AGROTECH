@@ -41,11 +41,11 @@ export const DendeiculturaRspoModule: React.FC = () => {
 
   // Simulador Econômico da Dendeicultura
   const [areaHa, setAreaHa] = useState<number>(200);
-  const [produtividadeCffTonHa, setProdutividadeCffTonHa] = useState<number>(25.0);
-  const [taxaExtracaoOerPct, setTaxaExtracaoOerPct] = useState<number>(22.5);
-  const [taxaExtracaoPalmistePct, setTaxaExtracaoPalmistePct] = useState<number>(2.5);
+  const [produtividadeCffTonHa, _setProdutividadeCffTonHa] = useState<number>(25.0);
+  const [taxaExtracaoOerPct, _setTaxaExtracaoOerPct] = useState<number>(22.5);
+  const [taxaExtracaoPalmistePct, _setTaxaExtracaoPalmistePct] = useState<number>(2.5);
   const [precoTonOleoPalmaReais, setPrecoTonOleoPalmaReais] = useState<number>(4800.0);
-  const [precoTonOleoPalmisteReais, setPrecoTonOleoPalmisteReais] = useState<number>(5600.0);
+  const [precoTonOleoPalmisteReais, _setPrecoTonOleoPalmisteReais] = useState<number>(5600.0);
   const [premioCertificacaoRspoReaisTon, setPremioCertificacaoRspoReaisTon] = useState<number>(220.0);
   const [custoPorHaReais, setCustoPorHaReais] = useState<number>(14800.0);
 

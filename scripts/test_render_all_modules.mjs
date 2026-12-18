@@ -21,8 +21,8 @@ globalThis.navigator = {
   serviceWorker: { register: async () => {} },
 };
 
-async function testAllModules() {
-  const { ALL_MODULES } = await import('../src/components/QuickAccessModal.js').catch(async () => {
+async function _testAllModules() {
+  const { ALL_MODULES: _ALL_MODULES } = await import('../src/components/QuickAccessModal.js').catch(async () => {
     // If not compiled to js, we can test via Vite SSR
     return null;
   }) || {};

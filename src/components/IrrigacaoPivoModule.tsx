@@ -5,8 +5,8 @@ export const IrrigacaoPivoModule: React.FC = () => {
   // Estado do Pivô Central (TAL-03 Pivô Central 01 - 510 ha)
   const [pivoLigado, setPivoLigado] = useState<boolean>(true);
   const [velocidadeRelogioPct, setVelocidadeRelogioPct] = useState<number>(65);
-  const [sentidoRotacao, setSentidoRotacao] = useState<'HORARIO' | 'ANTI_HORARIO'>('HORARIO');
-  const [modoTarifaNoturna, setModoTarifaNoturna] = useState<boolean>(true);
+  const [sentidoRotacao, _setSentidoRotacao] = useState<'HORARIO' | 'ANTI_HORARIO'>('HORARIO');
+  const [_modoTarifaNoturna, _setModoTarifaNoturna] = useState<boolean>(true);
 
   // Telemetria IoT em Tempo Real
   const [anguloAtual, setAnguloAtual] = useState<number>(142);
@@ -15,9 +15,9 @@ export const IrrigacaoPivoModule: React.FC = () => {
   const [iotOnline, setIotOnline] = useState<boolean>(true);
 
   // Parâmetros do Balanço Hídrico
-  const [et0MmDia, setEt0MmDia] = useState<number>(5.4);
-  const [kcCultura, setKcCultura] = useState<number>(1.15); // Soja R3/R5
-  const [umidadeSoloAtual, setUmidadeSoloAtual] = useState<number>(22.0); // % volumétrica
+  const [et0MmDia, _setEt0MmDia] = useState<number>(5.4);
+  const [kcCultura, _setKcCultura] = useState<number>(1.15); // Soja R3/R5
+  const [umidadeSoloAtual, _setUmidadeSoloAtual] = useState<number>(22.0); // % volumétrica
   const capacidadeCampo = 35.0; // %
   const pontoMurcha = 16.0; // %
 
@@ -52,7 +52,7 @@ export const IrrigacaoPivoModule: React.FC = () => {
   // Cálculos do Motor de Irrigação
   const etcMmDia = et0MmDia * kcCultura; // ETc = ET0 * Kc
   const aguaDisponivelSoloPct = ((umidadeSoloAtual - pontoMurcha) / (capacidadeCampo - pontoMurcha)) * 100;
-  const requerIrrigacao = aguaDisponivelSoloPct < 50.0 || (umidadeSoloAtual / capacidadeCampo) * 100 < 70.0;
+  const _requerIrrigacao = aguaDisponivelSoloPct < 50.0 || (umidadeSoloAtual / capacidadeCampo) * 100 < 70.0;
 
   // Lâmina aplicada pelo pivô em função da velocidade (a 100% aplica 4.0mm, a 50% aplica 8.0mm)
   const laminaAplicadaMm = Number(((4.0 * 100) / velocidadeRelogioPct).toFixed(1));

@@ -14,7 +14,7 @@ interface ParcelaLupulo {
 }
 
 export const LupuliculturaCervejeiraModule: React.FC = () => {
-  const [parcelas, setParcelas] = useState<ParcelaLupulo[]>([
+  const [parcelas, _setParcelas] = useState<ParcelaLupulo[]>([
     {
       id: 'LUP-01',
       cultivar: 'Cascade Tropical (Aroma Floral/Cítrico)',

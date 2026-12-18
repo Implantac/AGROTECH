@@ -15,7 +15,7 @@ interface TanqueRedeInfo {
 }
 
 export const PisciculturaAquiculturaModule: React.FC = () => {
-  const [tanques, setTanques] = useState<TanqueRedeInfo[]>([
+  const [tanques, _setTanques] = useState<TanqueRedeInfo[]>([
     {
       id: 'TR-01',
       nome: 'Bateria 01 • Tilápia GIFT (Fase Final)',

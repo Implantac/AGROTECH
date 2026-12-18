@@ -66,10 +66,10 @@ const CONTRATOS_ARRENDAMENTO_INICIAIS: ContratoArrendamento[] = [
 ];
 
 export const ArrendamentosContratosModule: React.FC = () => {
-  const [contratos, setContratos] = useState<ContratoArrendamento[]>(CONTRATOS_ARRENDAMENTO_INICIAIS);
+  const [contratos, _setContratos] = useState<ContratoArrendamento[]>(CONTRATOS_ARRENDAMENTO_INICIAIS);
   const [cotacaoDiaSoja, setCotacaoDiaSoja] = useState<number>(131.50);
-  const [cotacaoDiaMilho, setCotacaoDiaMilho] = useState<number>(56.00);
-  const [mostrarModalNovo, setMostrarModalNovo] = useState<boolean>(false);
+  const [cotacaoDiaMilho, _setCotacaoDiaMilho] = useState<number>(56.00);
+  const [_mostrarModalNovo, setMostrarModalNovo] = useState<boolean>(false);
   const [sucessoMsg, setSucessoMsg] = useState<string | null>(null);
 
   // Simulador de Nova Área de Arrendamento

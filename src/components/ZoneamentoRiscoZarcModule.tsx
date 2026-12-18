@@ -17,14 +17,14 @@ export const ZoneamentoRiscoZarcModule: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'janelas' | 'solos' | 'seguro' | 'simulador'>('janelas');
 
   // Parâmetros do Simulador ZARC
-  const [cultura, setCultura] = useState<string>('Soja Grão');
-  const [municipio, setMunicipio] = useState<string>('Sorriso (MT) - IBGE 5107909');
+  const [_cultura, _setCultura] = useState<string>('Soja Grão');
+  const [_municipio, _setMunicipio] = useState<string>('Sorriso (MT) - IBGE 5107909');
   const [tipoSoloAD, setTipoSoloAD] = useState<'AD1' | 'AD2' | 'AD3'>('AD3');
   const [probabilidadeDeficitInputPct, setProbabilidadeDeficitInputPct] = useState<number>(16.5);
   const [areaFinanciadaHa, setAreaFinanciadaHa] = useState<number>(600);
   const [custoImplantacaoHaReais, setCustoImplantacaoHaReais] = useState<number>(5500.0);
 
-  const [recomendacoes, setRecomendacoes] = useState<RecomendacaoZarc[]>([
+  const [recomendacoes, _setRecomendacoes] = useState<RecomendacaoZarc[]>([
     {
       id: 'ZARC-01',
       municipio: 'Sorriso',

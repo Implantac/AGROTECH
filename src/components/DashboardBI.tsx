@@ -22,7 +22,7 @@ export const DashboardBI: React.FC<DashboardBIProps> = ({
   profileId = 'AGRICULTURA_GRAOS',
   onNavigate,
   availableModuleIds,
-  onOpenModuleConfig,
+  onOpenModuleConfig: _onOpenModuleConfig,
   onOpenQuickEntry,
   onOpenDeltaTModal,
   onOpenManualModal,
@@ -37,7 +37,7 @@ export const DashboardBI: React.FC<DashboardBIProps> = ({
   const isPecuaria = profileId === 'PECUARIA_CORTE_LEITE';
   const isHF = profileId === 'HORTIFRUTI_FLORICULTURA';
   const isBioenergia = profileId === 'BIOENERGIA_SUCROALCOOLEIRO';
-  const isMisto = profileId === 'AGROPECUARIA_MISTA';
+  const _isMisto = profileId === 'AGROPECUARIA_MISTA';
 
   const prioridades = [
     { title: 'Fiscal / LCDPR', descricao: 'Consulte o módulo fiscal e o livro caixa.', options: [{ id: 'FISCAL', label: 'Abrir Fiscal / LCDPR' }] },

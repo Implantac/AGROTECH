@@ -47,10 +47,10 @@ export const HeliciculturaEscargotModule: React.FC = () => {
 
   // Simulador Econômico da Helicicultura
   const [areaParquesM2, setAreaParquesM2] = useState<number>(800);
-  const [densidadeCaracoisM2, setDensidadeCaracoisM2] = useState<number>(150);
-  const [pesoMedioCaracolVivoGramas, setPesoMedioCaracolVivoGramas] = useState<number>(25.0);
-  const [rendimentoCarneEscargotPct, setRendimentoCarneEscargotPct] = useState<number>(40.0);
-  const [litrosMucinaExtraidaPorM2Ano, setLitrosMucinaExtraidaPorM2Ano] = useState<number>(2.2);
+  const [densidadeCaracoisM2, _setDensidadeCaracoisM2] = useState<number>(150);
+  const [pesoMedioCaracolVivoGramas, _setPesoMedioCaracolVivoGramas] = useState<number>(25.0);
+  const [rendimentoCarneEscargotPct, _setRendimentoCarneEscargotPct] = useState<number>(40.0);
+  const [litrosMucinaExtraidaPorM2Ano, _setLitrosMucinaExtraidaPorM2Ano] = useState<number>(2.2);
   const [precoKgCarneEscargotReais, setPrecoKgCarneEscargotReais] = useState<number>(110.0);
   const [precoLitroMucinaPurificadaReais, setPrecoLitroMucinaPurificadaReais] = useState<number>(320.0);
   const [custoOperacionalPorM2AnoReais, setCustoOperacionalPorM2AnoReais] = useState<number>(280.0);

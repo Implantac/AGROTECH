@@ -76,7 +76,7 @@ const LOTES_INICIAIS: LoteSemente[] = [
 ];
 
 export const SementesVigorTSIModule: React.FC = () => {
-  const [lotes, setLotes] = useState<LoteSemente[]>(LOTES_INICIAIS);
+  const [lotes, _setLotes] = useState<LoteSemente[]>(LOTES_INICIAIS);
 
   // Parâmetros da Calculadora de Plantadeira / Semeadura
   const [populacaoAlvoPlantas, setPopulacaoAlvoPlantas] = useState<number>(280000);

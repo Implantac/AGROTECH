@@ -48,8 +48,8 @@ export const CaprinoculturaQueijosModule: React.FC = () => {
   // Simulador Econômico da Caprinocultura
   const [matrizesTotais, setMatrizesTotais] = useState<number>(120);
   const [producaoLeiteDiaMatriz, setProducaoLeiteDiaMatriz] = useState<number>(3.2);
-  const [diasLactacaoAno, setDiasLactacaoAno] = useState<number>(280);
-  const [rendimentoQueijoLitrosPorKg, setRendimentoQueijoLitrosPorKg] = useState<number>(7.5);
+  const [diasLactacaoAno, _setDiasLactacaoAno] = useState<number>(280);
+  const [rendimentoQueijoLitrosPorKg, _setRendimentoQueijoLitrosPorKg] = useState<number>(7.5);
   const [precoKgQueijoChevreReais, setPrecoKgQueijoChevreReais] = useState<number>(95.0);
   const [custoOperacionalAnoReais, setCustoOperacionalAnoReais] = useState<number>(580000.0);
 

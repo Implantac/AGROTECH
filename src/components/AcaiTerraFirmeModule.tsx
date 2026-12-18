@@ -19,12 +19,12 @@ export const AcaiTerraFirmeModule: React.FC = () => {
   // Parâmetros do Simulador
   const [areaCultivoHa, setAreaCultivoHa] = useState<number>(20);
   const [produtividadeFrutosKgHa, setProdutividadeFrutosKgHa] = useState<number>(12500);
-  const [rendimentoPolpaPct, setRendimentoPolpaPct] = useState<number>(45);
+  const [rendimentoPolpaPct, _setRendimentoPolpaPct] = useState<number>(45);
   const [teorSolidosTotaisInputPct, setTeorSolidosTotaisInputPct] = useState<number>(14.8);
   const [precoLitroPolpaReais, setPrecoLitroPolpaReais] = useState<number>(24.0);
-  const [custoManejoHaReais, setCustoManejoHaReais] = useState<number>(28000.0);
+  const [custoManejoHaReais, _setCustoManejoHaReais] = useState<number>(28000.0);
 
-  const [talhoes, setTalhoes] = useState<PomarAcai[]>([
+  const [talhoes, _setTalhoes] = useState<PomarAcai[]>([
     {
       id: 'ACAI-01',
       talhao: 'Gleba Terra Firme 01 (Tomé-Açu - PA)',

@@ -13,7 +13,7 @@ interface PivoCentralInfo {
 
 export const FertirrigacaoPivoModule: React.FC = () => {
   // Parâmetros do Pivô Selecionado
-  const [pivos, setPivos] = useState<PivoCentralInfo[]>([
+  const [pivos, _setPivos] = useState<PivoCentralInfo[]>([
     {
       id: 'PIVO-01',
       nome: 'Pivô 01 • Sede Central',

@@ -30,14 +30,14 @@ export const CastanhaBrasilExtrativismoModule: React.FC = () => {
 
   // Parâmetros do Simulador Extrativista
   const [ouricosTotalKg, setOuricosTotalKg] = useState<number>(100000);
-  const [rendimentoCascaPct, setRendimentoCascaPct] = useState<number>(25);
+  const [rendimentoCascaPct, _setRendimentoCascaPct] = useState<number>(25);
   const [rendimentoInteiraPct, setRendimentoInteiraPct] = useState<number>(75);
   const [teorAflatoxinaInputPpb, setTeorAflatoxinaInputPpb] = useState<number>(1.8);
   const [precoKgAmendoaInteiraReais, setPrecoKgAmendoaInteiraReais] = useState<number>(65.0);
-  const [precoKgPedacosReais, setPrecoKgPedacosReais] = useState<number>(35.0);
-  const [custoOperacionalTotalReais, setCustoOperacionalTotalReais] = useState<number>(240000);
+  const [precoKgPedacosReais, _setPrecoKgPedacosReais] = useState<number>(35.0);
+  const [custoOperacionalTotalReais, _setCustoOperacionalTotalReais] = useState<number>(240000);
 
-  const [lotes, setLotes] = useState<LoteCastanha[]>([
+  const [lotes, _setLotes] = useState<LoteCastanha[]>([
     {
       id: 'LT-CAST-01',
       codigoLote: 'LT-2026-RESEX-CM01',

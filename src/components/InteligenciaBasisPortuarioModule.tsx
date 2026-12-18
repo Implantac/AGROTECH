@@ -54,8 +54,8 @@ export const InteligenciaBasisPortuarioModule: React.FC = () => {
   const [basisCentsBushel, setBasisCentsBushel] = useState<number>(65.0);
   const [cambioUsdBrl, setCambioUsdBrl] = useState<number>(5.40);
   const [freteFazendaPortoSacaReais, setFreteFazendaPortoSacaReais] = useState<number>(18.50);
-  const [elevacaoPortuariaSacaReais, setElevacaoPortuariaSacaReais] = useState<number>(4.20);
-  const [volumeVendaSacas, setVolumeVendaSacas] = useState<number>(50000);
+  const [elevacaoPortuariaSacaReais, _setElevacaoPortuariaSacaReais] = useState<number>(4.20);
+  const [volumeVendaSacas, _setVolumeVendaSacas] = useState<number>(50000);
 
   // Cálculos do Módulo
   const metricas = useMemo(() => {

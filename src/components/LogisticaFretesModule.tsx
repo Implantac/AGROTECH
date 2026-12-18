@@ -203,7 +203,7 @@ export const LogisticaFretesModule: React.FC = () => {
         }
       } else {
         // Fallback local
-        const ano = new Date().getFullYear();
+        const _ano = new Date().getFullYear();
         const nova: ViagemFrete = {
           id: `frete-${Date.now()}`,
           numeroMdfe: `MDFE-${new Date().getMonth() + 1}26-0${Math.floor(1000 + Math.random() * 9000)}`,

@@ -20,12 +20,12 @@ export const AviculturaPosturaOvosModule: React.FC = () => {
   // Parâmetros do Simulador
   const [avesAlojadas, setAvesAlojadas] = useState<number>(100000);
   const [taxaPosturaDiariaPct, setTaxaPosturaDiariaPct] = useState<number>(92.0);
-  const [consumoRacaoAveDiaG, setConsumoRacaoAveDiaG] = useState<number>(110.0);
+  const [consumoRacaoAveDiaG, _setConsumoRacaoAveDiaG] = useState<number>(110.0);
   const [precoDuziaOvosReais, setPrecoDuziaOvosReais] = useState<number>(5.2);
   const [custoKgRacaoReais, setCustoKgRacaoReais] = useState<number>(1.85);
-  const [custoOperacionalAveAnoReais, setCustoOperacionalAveAnoReais] = useState<number>(22.0);
+  const [custoOperacionalAveAnoReais, _setCustoOperacionalAveAnoReais] = useState<number>(22.0);
 
-  const [galpoes, setGalpoes] = useState<GalpaoPostura[]>([
+  const [galpoes, _setGalpoes] = useState<GalpaoPostura[]>([
     {
       id: 'GLP-01',
       galpao: 'Galpão Climatizado 01 (Bastos - SP)',

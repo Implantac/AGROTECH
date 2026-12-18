@@ -19,13 +19,13 @@ export const GergelimSegundaSafraModule: React.FC = () => {
   // Parâmetros do Simulador Safrinha
   const [areaHa, setAreaHa] = useState<number>(300);
   const [produtividadeKgHa, setProdutividadeKgHa] = useState<number>(850);
-  const [teorOleoInputPct, setTeorOleoInputPct] = useState<number>(52.5);
-  const [impurezasInputPct, setImpurezasInputPct] = useState<number>(0.8);
+  const [teorOleoInputPct, _setTeorOleoInputPct] = useState<number>(52.5);
+  const [impurezasInputPct, _setImpurezasInputPct] = useState<number>(0.8);
   const [precoExportacaoUsdTon, setPrecoExportacaoUsdTon] = useState<number>(1450.0);
   const [taxaCambioUsdBrl, setTaxaCambioUsdBrl] = useState<number>(5.4);
-  const [custoTotalHaReais, setCustoTotalHaReais] = useState<number>(3200.0);
+  const [custoTotalHaReais, _setCustoTotalHaReais] = useState<number>(3200.0);
 
-  const [talhoes, setTalhoes] = useState<TalhaoGergelim[]>([
+  const [talhoes, _setTalhoes] = useState<TalhaoGergelim[]>([
     {
       id: 'TL-GERG-01',
       talhao: 'Talhão Safrinha 01 (Canarana - MT)',

@@ -81,11 +81,11 @@ export const InpevLogisticaReversaModule: React.FC = () => {
   const totalAgendadas = embalagens
     .filter((e) => e.statusDevolucao === 'AGENDADO')
     .reduce((acc, curr) => acc + curr.quantidadeTotal, 0);
-  const totalEstoqueFazenda = embalagens
+  const _totalEstoqueFazenda = embalagens
     .filter((e) => e.statusDevolucao === 'ESTOQUE_FAZENDA')
     .reduce((acc, curr) => acc + curr.quantidadeTotal, 0);
 
-  const percentualDevolvido = (totalDevolvidas / totalEmbalagens) * 100;
+  const _percentualDevolvido = (totalDevolvidas / totalEmbalagens) * 100;
 
   return (
     <div className="space-y-6">

@@ -45,7 +45,7 @@ export const ErvaMateSapecoModule: React.FC = () => {
   // Simulador Econômico da Erva-Mate
   const [areaHa, setAreaHa] = useState<number>(40);
   const [produtividadeMassaVerdeKgHa, setProdutividadeMassaVerdeKgHa] = useState<number>(12000);
-  const [quebraSecagemSapecoPct, setQuebraSecagemSapecoPct] = useState<number>(52.0);
+  const [quebraSecagemSapecoPct, _setQuebraSecagemSapecoPct] = useState<number>(52.0);
   const [precoKgErvaCancheadaReais, setPrecoKgErvaCancheadaReais] = useState<number>(6.80);
   const [custoManejoColheitaHaReais, setCustoManejoColheitaHaReais] = useState<number>(14200.0);
 

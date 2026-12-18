@@ -11,7 +11,7 @@ interface BiodigestorUnidade {
 }
 
 export const BiodigestorBiometanoModule: React.FC = () => {
-  const [unidades, setUnidades] = useState<BiodigestorUnidade[]>([
+  const [unidades, _setUnidades] = useState<BiodigestorUnidade[]>([
     {
       id: 'BIO-01',
       nome: 'Biodigestor Central • Granja Suína',

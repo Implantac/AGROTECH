@@ -44,10 +44,10 @@ export const CajuculturaBeneficiamentoModule: React.FC = () => {
 
   // Simulador Econômico da Cajucultura
   const [areaHa, setAreaHa] = useState<number>(12);
-  const [produtividadeCastanhaKgHa, setProdutividadeCastanhaKgHa] = useState<number>(1400);
-  const [produtividadePedunculoTonHa, setProdutividadePedunculoTonHa] = useState<number>(10.0);
-  const [rendimentoAmendoaPct, setRendimentoAmendoaPct] = useState<number>(24.0);
-  const [litrosCajuinaPorTonPedunculo, setLitrosCajuinaPorTonPedunculo] = useState<number>(350);
+  const [produtividadeCastanhaKgHa, _setProdutividadeCastanhaKgHa] = useState<number>(1400);
+  const [produtividadePedunculoTonHa, _setProdutividadePedunculoTonHa] = useState<number>(10.0);
+  const [rendimentoAmendoaPct, _setRendimentoAmendoaPct] = useState<number>(24.0);
+  const [litrosCajuinaPorTonPedunculo, _setLitrosCajuinaPorTonPedunculo] = useState<number>(350);
   const [precoKgAmendoaW1Reais, setPrecoKgAmendoaW1Reais] = useState<number>(68.0);
   const [precoLitroCajuinaReais, setPrecoLitroCajuinaReais] = useState<number>(14.0);
   const [custoPorHaReais, setCustoPorHaReais] = useState<number>(18500.0);

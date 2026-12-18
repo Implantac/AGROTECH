@@ -126,7 +126,7 @@ function generatePixPayload(key: string, name: string, city: string, amount: num
 }
 
 // Algoritmo de Validação Luhn para Cartão de Crédito
-function validateLuhn(numStr: string): boolean {
+function _validateLuhn(numStr: string): boolean {
   const digits = numStr.replace(/\D/g, '');
   if (digits.length < 13 || digits.length > 19) return false;
   let sum = 0;

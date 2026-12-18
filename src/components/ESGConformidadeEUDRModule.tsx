@@ -113,7 +113,7 @@ export const ESGConformidadeEUDRModule: React.FC = () => {
   const [mostrarModalDDS, setMostrarModalDDS] = useState<boolean>(false);
 
   const totalAreaAuditada = talhoesESG.reduce((acc, curr) => acc + curr.areaHa, 0);
-  const aptosUE = talhoesESG.filter((t) => t.statusEUDR === 'APTO_EXPORTACAO_UE').length;
+  const _aptosUE = talhoesESG.filter((t) => t.statusEUDR === 'APTO_EXPORTACAO_UE').length;
   const pegadaMedia =
     talhoesESG.reduce((acc, curr) => acc + curr.pegadaCarbonoKgCO2eSc, 0) / talhoesESG.length;
 

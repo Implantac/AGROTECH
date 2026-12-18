@@ -13,7 +13,7 @@ interface SeringalLote {
 }
 
 export const HeveiculturaBorrachaModule: React.FC = () => {
-  const [lotes, setLotes] = useState<SeringalLote[]>([
+  const [lotes, _setLotes] = useState<SeringalLote[]>([
     {
       id: 'LOTE-HEVEA-01',
       clone: 'RRIM 600 (Alta Produtividade)',

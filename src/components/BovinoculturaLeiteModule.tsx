@@ -17,7 +17,7 @@ interface LoteLeiteiro {
 }
 
 export const BovinoculturaLeiteModule: React.FC = () => {
-  const [lotes, setLotes] = useState<LoteLeiteiro[]>([
+  const [lotes, _setLotes] = useState<LoteLeiteiro[]>([
     {
       id: 'LEI-01',
       nome: 'Lote Alta Produção (Ordenha Robotizada)',

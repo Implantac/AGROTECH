@@ -45,7 +45,7 @@ export const CebolaAlhoCuraModule: React.FC = () => {
   // Simulador Econômico
   const [areaCebolaHa, setAreaCebolaHa] = useState<number>(30);
   const [produtividadeTonHa, setProdutividadeTonHa] = useState<number>(35.0);
-  const [quebraCuraPct, setQuebraCuraPct] = useState<number>(4.8);
+  const [quebraCuraPct, _setQuebraCuraPct] = useState<number>(4.8);
   const [precoTonComercialReais, setPrecoTonComercialReais] = useState<number>(2400.0);
   const [custoTotalHaReais, setCustoTotalHaReais] = useState<number>(38000.0);
 

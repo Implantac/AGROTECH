@@ -16,7 +16,7 @@ interface LoteHF {
 }
 
 export const OlericulturaHFModule: React.FC = () => {
-  const [lotes, setLotes] = useState<LoteHF[]>([
+  const [lotes, _setLotes] = useState<LoteHF[]>([
     {
       id: 'HF-01',
       cultura: 'Tomate de Mesa Indeterminado',

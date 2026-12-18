@@ -22,7 +22,7 @@ export const SuinoculturaPrecisaoModule: React.FC = () => {
   const [precoKgVivoReais, setPrecoKgVivoReais] = useState<number>(7.40);
   const [custoNutricaoKgVivoReais, setCustoNutricaoKgVivoReais] = useState<number>(4.65);
 
-  const [lotes, setLotes] = useState<LoteSuinos[]>([
+  const [lotes, _setLotes] = useState<LoteSuinos[]>([
     {
       id: 'LOTE-MAT-01',
       fase: 'MATERNIDADE',

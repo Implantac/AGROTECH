@@ -185,14 +185,14 @@ export const DRECombustivelComboioModule: React.FC = () => {
   const [subAba, setSubAba] = useState<'DRE' | 'COMBUSTIVEL' | 'OEE'>('DRE');
   const [dreLista] = useState<DRETalhaoData[]>(DRE_TALHOES_INICIAIS);
   const [abastecimentos, setAbastecimentos] = useState<RegistroAbastecimentoComboio[]>(ABASTECIMENTOS_INICIAIS);
-  const [talhaoSelecionado, setTalhaoSelecionado] = useState<string>('TODOS');
+  const [_talhaoSelecionado, _setTalhaoSelecionado] = useState<string>('TODOS');
 
   // Estados dos Tanques de Combustível
-  const [tanqueSedeLitros, setTanqueSedeLitros] = useState<number>(42800);
+  const [tanqueSedeLitros, _setTanqueSedeLitros] = useState<number>(42800);
   const tanqueSedeCapacidade = 60000;
   const [comboio01Litros, setComboio01Litros] = useState<number>(4850);
   const comboio01Capacidade = 6000;
-  const [comboio02Litros, setComboio02Litros] = useState<number>(1200);
+  const [comboio02Litros, _setComboio02Litros] = useState<number>(1200);
   const comboio02Capacidade = 4000;
 
   // Modal Novo Abastecimento

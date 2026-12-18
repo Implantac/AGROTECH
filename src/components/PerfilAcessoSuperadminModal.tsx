@@ -32,7 +32,7 @@ export const PerfilAcessoSuperadminModal: React.FC<PerfilAcessoSuperadminModalPr
   const [isSaving, setIsSaving] = useState<boolean>(false);
 
   // Lista de usuários simulados do sistema
-  const [usuariosSistema, setUsuariosSistema] = useState([
+  const [usuariosSistema, _setUsuariosSistema] = useState([
     {
       id: 'usr-superadmin',
       nome: 'Superadministrador Mestre',

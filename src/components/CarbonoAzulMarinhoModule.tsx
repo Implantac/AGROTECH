@@ -41,8 +41,8 @@ export const CarbonoAzulMarinhoModule: React.FC = () => {
 
   // Simulador Econômico de Carbono Azul
   const [duziasOstrasAno, setDuziasOstrasAno] = useState<number>(180000);
-  const [pesoMedioConchaSecaKgPorDuzia, setPesoMedioConchaSecaKgPorDuzia] = useState<number>(0.95);
-  const [teorCarbonoNaConchaPct, setTeorCarbonoNaConchaPct] = useState<number>(12.0);
+  const [pesoMedioConchaSecaKgPorDuzia, _setPesoMedioConchaSecaKgPorDuzia] = useState<number>(0.95);
+  const [teorCarbonoNaConchaPct, _setTeorCarbonoNaConchaPct] = useState<number>(12.0);
   const [precoCreditoCarbonoAzulTon, setPrecoCreditoCarbonoAzulTon] = useState<number>(185.0);
   const [premioServicoEcossistemicoReais, setPremioServicoEcossistemicoReais] = useState<number>(65000.0);
 

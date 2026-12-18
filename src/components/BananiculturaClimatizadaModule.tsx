@@ -30,7 +30,7 @@ export const BananiculturaClimatizadaModule: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'fitossanitario' | 'cacho_calibre' | 'climatizacao' | 'simulador'>('fitossanitario');
 
   // Dados de Parcelas
-  const [parcelas, setParcelas] = useState<ParcelaBanana[]>([
+  const [parcelas, _setParcelas] = useState<ParcelaBanana[]>([
     {
       id: 'PARC-01',
       talhao: 'Talhão Ribeira 01-A',
@@ -101,7 +101,7 @@ export const BananiculturaClimatizadaModule: React.FC = () => {
   const [percentualExportacao, setPercentualExportacao] = useState<number>(70);
   const [precoExportacaoReais, setPrecoExportacaoReais] = useState<number>(68.0);
   const [precoNacionalReais, setPrecoNacionalReais] = useState<number>(38.0);
-  const [custoProducaoHa, setCustoProducaoHa] = useState<number>(48000.0);
+  const [custoProducaoHa, _setCustoProducaoHa] = useState<number>(48000.0);
 
   // Cálculos do Simulador
   const metricasSimuladas = useMemo(() => {

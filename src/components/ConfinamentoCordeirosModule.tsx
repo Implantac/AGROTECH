@@ -19,7 +19,7 @@ export const ConfinamentoCordeirosModule: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'lotes' | 'nutricao_dieta' | 'carcaca_cortes' | 'simulador'>('lotes');
 
   // Lotes em terminação intensiva
-  const [lotes, setLotes] = useState<LoteCordeiros[]>([
+  const [lotes, _setLotes] = useState<LoteCordeiros[]>([
     {
       id: 'LOTE-CD-01',
       identificacao: 'Baia 01 • Lote Especial Gourmet',
@@ -68,8 +68,8 @@ export const ConfinamentoCordeirosModule: React.FC = () => {
   const [gmdGramas, setGmdGramas] = useState<number>(320);
   const [conversaoAlimentar, setConversaoAlimentar] = useState<number>(3.85);
   const [custoKgMsDieta, setCustoKgMsDieta] = useState<number>(1.65);
-  const [precoAquisicaoKgVivo, setPrecoAquisicaoKgVivo] = useState<number>(14.50);
-  const [rendimentoCarcacaPct, setRendimentoCarcacaPct] = useState<number>(49.5);
+  const [precoAquisicaoKgVivo, _setPrecoAquisicaoKgVivo] = useState<number>(14.50);
+  const [rendimentoCarcacaPct, _setRendimentoCarcacaPct] = useState<number>(49.5);
   const [precoKgCarcacaGourmet, setPrecoKgCarcacaGourmet] = useState<number>(38.00);
 
   // Cálculos do Confinamento

@@ -15,13 +15,13 @@ export const RenovabioCBIOModule: React.FC = () => {
   const [toneladasMilhoEntregues, setToneladasMilhoEntregues] = useState<number>(18000); // 18.000 t milho
   const [intensidadeCarbonoFazenda, setIntensidadeCarbonoFazenda] = useState<number>(31.8); // gCO2eq/MJ (RenovaCalc)
   const [precoCbioB3, setPrecoCbioB3] = useState<number>(88.50); // R$ por CBIO na B3
-  const [emissaoReferenciaFossil, setEmissaoReferenciaFossil] = useState<number>(87.4); // Padrão ANP (gCO2eq/MJ gasolina/diesel)
-  const [litrosEtanolPorTonMilho, setLitrosEtanolPorTonMilho] = useState<number>(415); // 415 L de etanol anidro/t
-  const [densidadeEnergeticaMjL, setDensidadeEnergeticaMjL] = useState<number>(21.34); // MJ/L
+  const [emissaoReferenciaFossil, _setEmissaoReferenciaFossil] = useState<number>(87.4); // Padrão ANP (gCO2eq/MJ gasolina/diesel)
+  const [litrosEtanolPorTonMilho, _setLitrosEtanolPorTonMilho] = useState<number>(415); // 415 L de etanol anidro/t
+  const [densidadeEnergeticaMjL, _setDensidadeEnergeticaMjL] = useState<number>(21.34); // MJ/L
   const [percentualPartilhaProdutor, setPercentualPartilhaProdutor] = useState<number>(70); // % de repasse dos CBIOs da Usina para o Produtor (Lei 14.592)
 
   // Contratos com Usinas de Biocombustíveis
-  const [contratos, setContratos] = useState<ContratoUsinas[]>([
+  const [contratos, _setContratos] = useState<ContratoUsinas[]>([
     {
       id: 'USN-01',
       usinaNome: 'FS Bioenergia • Lucas do Rio Verde',

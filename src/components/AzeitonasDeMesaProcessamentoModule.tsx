@@ -20,11 +20,11 @@ export const AzeitonasDeMesaProcessamentoModule: React.FC = () => {
   // Parâmetros do Simulador
   const [kgProcessadosAno, setKgProcessadosAno] = useState<number>(180000);
   const [custoKgAzeitonaInNatura, setCustoKgAzeitonaInNatura] = useState<number>(7.5);
-  const [custoInsumosProcessoKg, setCustoInsumosProcessoKg] = useState<number>(2.4);
+  const [custoInsumosProcessoKg, _setCustoInsumosProcessoKg] = useState<number>(2.4);
   const [rendimentoFinalDrenadoPct, setRendimentoFinalDrenadoPct] = useState<number>(88.0);
   const [precoKgAzeitonaEnvasada, setPrecoKgAzeitonaEnvasada] = useState<number>(24.0);
 
-  const [tanques, setTanques] = useState<TanqueFermentacao[]>([
+  const [tanques, _setTanques] = useState<TanqueFermentacao[]>([
     {
       id: 'TNK-01',
       tanque: 'Tanque Inox Fermentador 01 (Mantiqueira - MG)',

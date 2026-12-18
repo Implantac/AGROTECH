@@ -9,7 +9,7 @@ const path = require('path');
 let pg = null;
 try {
   pg = require('pg');
-} catch (e) {
+} catch (_e) {
   // pg module loaded dynamically if present
 }
 
@@ -35,7 +35,7 @@ class AgroDatabaseAdapter {
         });
 
         const client = await this.pgPool.connect();
-        const testRes = await client.query('SELECT 1 as alive, NOW() as current_time');
+        const _testRes = await client.query('SELECT 1 as alive, NOW() as current_time');
         
         let hasPostgis = false;
         try {

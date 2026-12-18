@@ -16,7 +16,7 @@ interface ParcelaOlival {
 }
 
 export const OliviculturaAzeiteModule: React.FC = () => {
-  const [parcelas, setParcelas] = useState<ParcelaOlival[]>([
+  const [parcelas, _setParcelas] = useState<ParcelaOlival[]>([
     {
       id: 'OLV-01',
       nome: 'Olival Mantiqueira Alta (Colheita Precoce)',

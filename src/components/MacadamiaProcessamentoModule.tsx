@@ -45,7 +45,7 @@ export const MacadamiaProcessamentoModule: React.FC = () => {
   // Simulador Econômico da Macadâmia
   const [areaCultivoHa, setAreaCultivoHa] = useState<number>(60);
   const [produtividadeNisKgHa, setProdutividadeNisKgHa] = useState<number>(3500);
-  const [recuperacaoAmendoaPct, setRecuperacaoAmendoaPct] = useState<number>(32.5);
+  const [recuperacaoAmendoaPct, _setRecuperacaoAmendoaPct] = useState<number>(32.5);
   const [precoKgAmendoaReais, setPrecoKgAmendoaReais] = useState<number>(72.0);
   const [custoTotalHaReais, setCustoTotalHaReais] = useState<number>(28000.0);
 

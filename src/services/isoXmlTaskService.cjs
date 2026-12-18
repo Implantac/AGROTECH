@@ -9,8 +9,8 @@
  * - Jacto Omni 700 / Stara Topper 5500
  */
 
-const fs = require('fs');
-const path = require('path');
+const _fs = require('fs');
+const _path = require('path');
 
 /**
  * Constrói o documento TASKDATA.XML segundo o padrão ISO 11783-10
@@ -23,7 +23,7 @@ function gerarIsoXmlTaskData({
   fieldId = 'TAL-01',
   fieldName = 'Talhão 01 - Pivô Norte',
   areaHa = 420.5,
-  tipoOperacao = 'FERTILIZACAO_TAXA_VARIAVEL',
+  tipoOperacao: _tipoOperacao = 'FERTILIZACAO_TAXA_VARIAVEL',
   produto = {
     codigo: 'ADU-MAP-01',
     nome: 'FOSFATO MONOAMONICO (MAP 11-52-00)',

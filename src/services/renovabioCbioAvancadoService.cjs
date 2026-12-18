@@ -4,7 +4,7 @@
  * Cálculo da Nota de Eficiência Energético-Ambiental (NEEA) e Emissão de CBIOs na B3.
  */
 
-const crypto = require('crypto');
+const _crypto = require('crypto');
 
 // Fator fóssil de referência ANP (intensidade de carbono do combustível fóssil substituído em g CO2eq/MJ)
 const FOSSIL_REFERENCIA = {

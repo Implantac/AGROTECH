@@ -48,8 +48,8 @@ export const FazendasVerticaisAeroponiaModule: React.FC = () => {
   // Simulador Econômico da Fazenda Vertical
   const [areaPegadaFisicaM2, setAreaPegadaFisicaM2] = useState<number>(450);
   const [camadasVerticais, setCamadasVerticais] = useState<number>(8);
-  const [ciclosPorAno, setCiclosPorAno] = useState<number>(28);
-  const [produtividadeGramasM2Ciclo, setProdutividadeGramasM2Ciclo] = useState<number>(1200);
+  const [ciclosPorAno, _setCiclosPorAno] = useState<number>(28);
+  const [produtividadeGramasM2Ciclo, _setProdutividadeGramasM2Ciclo] = useState<number>(1200);
   const [precoKgBabyLeafReais, setPrecoKgBabyLeafReais] = useState<number>(32.0);
   const [custoKwhEnergiaMaoObraAnoReais, setCustoKwhEnergiaMaoObraAnoReais] = useState<number>(1450000.0);
 

@@ -56,10 +56,10 @@ export const RaniculturaSustentavelModule: React.FC = () => {
   // Simulador Ranícola
   const [areaGalpaoM2, setAreaGalpaoM2] = useState<number>(800);
   const [densidadeM2, setDensidadeM2] = useState<number>(60);
-  const [ciclosAno, setCiclosAno] = useState<number>(3.0);
-  const [pesoAbateGramas, setPesoAbateGramas] = useState<number>(220);
-  const [taxaSobrevivenciaPct, setTaxaSobrevivenciaPct] = useState<number>(88.0);
-  const [rendimentoCarcacaPct, setRendimentoCarcacaPct] = useState<number>(58.0);
+  const [ciclosAno, _setCiclosAno] = useState<number>(3.0);
+  const [pesoAbateGramas, _setPesoAbateGramas] = useState<number>(220);
+  const [taxaSobrevivenciaPct, _setTaxaSobrevivenciaPct] = useState<number>(88.0);
+  const [rendimentoCarcacaPct, _setRendimentoCarcacaPct] = useState<number>(58.0);
   const [precoKgCarneLimpaReais, setPrecoKgCarneLimpaReais] = useState<number>(75.0);
   const [precoPeleCurtidaReais, setPrecoPeleCurtidaReais] = useState<number>(8.50);
   const [custoTotalKgVivoReais, setCustoTotalKgVivoReais] = useState<number>(14.20);

@@ -28,7 +28,7 @@ function makeRequest(method, path, body = null) {
         try {
           const json = JSON.parse(resData);
           resolve({ status: res.statusCode, body: json });
-        } catch (e) {
+        } catch (_e) {
           resolve({ status: res.statusCode, body: resData });
         }
       });

@@ -21,7 +21,7 @@ export const RenovabioCalculadoraCbioModule: React.FC = () => {
   const [fracaoBiomassaElegivelPct, setFracaoBiomassaElegivelPct] = useState<number>(93.5);
   const [notaEficienciaEnergeticaGCo2Mj, setNotaEficienciaEnergeticaGCo2Mj] = useState<number>(62.8);
   const [precoMedioCbioB3Reais, setPrecoMedioCbioB3Reais] = useState<number>(95.0);
-  const [custoAuditoriaRenovabioReais, setCustoAuditoriaRenovabioReais] = useState<number>(140000);
+  const [custoAuditoriaRenovabioReais, _setCustoAuditoriaRenovabioReais] = useState<number>(140000);
 
   // Estado Auditoria Marco 2018 & Emissão CBIOs
   const [carAuditoria, setCarAuditoria] = useState<string>('MT-5107909-E8192841029');
@@ -66,7 +66,7 @@ export const RenovabioCalculadoraCbioModule: React.FC = () => {
     }
   };
 
-  const [certificados, setCertificados] = useState<CertificadoRenovabio[]>([
+  const [certificados, _setCertificados] = useState<CertificadoRenovabio[]>([
     {
       id: 'CBIO-2026-081',
       usinaEmissora: 'Bioenergia Centro-Oeste S/A',

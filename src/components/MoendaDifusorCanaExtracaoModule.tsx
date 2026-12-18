@@ -20,11 +20,11 @@ export const MoendaDifusorCanaExtracaoModule: React.FC = () => {
   const [toneladasCanaMoidaDia, setToneladasCanaMoidaDia] = useState<number>(14000);
   const [polCanaPct, setPolCanaPct] = useState<number>(14.2);
   const [eficienciaExtracaoPct, setEficienciaExtracaoPct] = useState<number>(97.5);
-  const [polBagacoPct, setPolBagacoPct] = useState<number>(1.35);
+  const [polBagacoPct, _setPolBagacoPct] = useState<number>(1.35);
   const [precoKgAtrReais, setPrecoKgAtrReais] = useState<number>(1.18);
-  const [diasSafra, setDiasSafra] = useState<number>(210);
+  const [diasSafra, _setDiasSafra] = useState<number>(210);
 
-  const [linhas, setLinhas] = useState<LinhaExtracaoCana[]>([
+  const [linhas, _setLinhas] = useState<LinhaExtracaoCana[]>([
     {
       id: 'LINHA-01',
       linha: 'Difusor Contínuo de Cana Desfibrada 01',

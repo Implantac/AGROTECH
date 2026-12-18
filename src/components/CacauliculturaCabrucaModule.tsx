@@ -15,7 +15,7 @@ interface ParcelaCacau {
 }
 
 export const CacauliculturaCabrucaModule: React.FC = () => {
-  const [parcelas, setParcelas] = useState<ParcelaCacau[]>([
+  const [parcelas, _setParcelas] = useState<ParcelaCacau[]>([
     {
       id: 'CAC-01',
       nome: 'Gleba Rio de Contas (Cabruca Centenária)',

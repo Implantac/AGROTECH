@@ -74,7 +74,7 @@ function simularCreditoRural({
   receitaBrutaAnualBrl = 2400000.00,
   valorDesejadoBrl = 800000.00,
   finalidadeSolicitada = 'CUSTEIO_LAVOURA', // ou MAQUINARIO, IRRIGACAO, ARMAZENAGEM, TECNOLOGIA
-  prazoDesejadoAnos = 1
+  prazoDesejadoAnos: _prazoDesejadoAnos = 1
 }) {
   let linhaRecomendada = null;
 
@@ -154,7 +154,7 @@ function gerarDossieBancario({
   areaCultivadaHa = 420.5,
   cultura = 'Soja em Grãos',
   safra = '2025/2026',
-  linhaCredito = 'PRONAMP_CUSTEIO',
+  linhaCredito: _linhaCredito = 'PRONAMP_CUSTEIO',
   valorSolicitadoBrl = 1200000.00
 }) {
   const protocoloDossie = `DOSSIE-MCR-${new Date().getFullYear()}-${Math.floor(100000 + Math.random() * 900000)}`;

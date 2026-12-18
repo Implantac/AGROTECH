@@ -52,9 +52,9 @@ export const OrquestradorAutonomo40Module: React.FC = () => {
   // Simulador Econômico da Autonomia Agrícola
   const [areaTotalHa, setAreaTotalHa] = useState<number>(2450);
   const [reducaoDieselLitrosAno, setReducaoDieselLitrosAno] = useState<number>(145000);
-  const [precoLitroDieselReais, setPrecoLitroDieselReais] = useState<number>(6.20);
+  const [precoLitroDieselReais, _setPrecoLitroDieselReais] = useState<number>(6.20);
   const [economiaQuimicosPct, setEconomiaQuimicosPct] = useState<number>(34.0);
-  const [gastoAnualQuimicosOriginalReais, setGastoAnualQuimicosOriginalReais] = useState<number>(2800000.0);
+  const [gastoAnualQuimicosOriginalReais, _setGastoAnualQuimicosOriginalReais] = useState<number>(2800000.0);
   const [custoManutencaoEnxameAnoReais, setCustoManutencaoEnxameAnoReais] = useState<number>(420000.0);
 
   // Cálculos do Módulo

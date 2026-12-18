@@ -66,7 +66,7 @@ function waitForHealth(timeoutMs = 30000) {
   const started = Date.now();
   return new Promise((resolve, reject) => {
     const attempt = () => {
-      const req = httpGet(`http://127.0.0.1:${PORT}/api/v1/health`, (err, res) => {
+      const _req = httpGet(`http://127.0.0.1:${PORT}/api/v1/health`, (err, res) => {
         if (!err && res.statusCode === 200) return resolve(true);
         if (Date.now() - started > timeoutMs) return reject(new Error('Timeout aguardando o health do servidor.'));
         setTimeout(attempt, 500);
@@ -163,7 +163,7 @@ function runSuite(file) {
   try {
     await waitForHealth();
     console.log('✓ Servidor no ar.\n');
-  } catch (e) {
+  } catch (_e) {
     console.error('✗ Falha ao subir o servidor:\n' + serverLog);
     cleanup();
     process.exit(1);

@@ -214,7 +214,7 @@ export const OfflineSyncCockpitModal: React.FC<OfflineSyncCockpitModalProps> = (
       });
 
       if (resp.ok) {
-        const data = await resp.json();
+        const _data = await resp.json();
         setItensFila((prev) =>
           prev.map((i) => {
             if (i.status === 'SYNCING') {

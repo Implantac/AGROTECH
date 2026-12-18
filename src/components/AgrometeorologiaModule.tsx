@@ -29,13 +29,13 @@ export const AgrometeorologiaModule: React.FC = () => {
   const [temperatura, setTemperatura] = useState<number>(27.5);
   const [umidadeRelativa, setUmidadeRelativa] = useState<number>(64);
   const [velocidadeVento, setVelocidadeVento] = useState<number>(7.2);
-  const [direcaoVento, setDirecaoVento] = useState<string>('Sudeste (SE - 135°)');
-  const [pluviometriaHojeMm, setPluviometriaHojeMm] = useState<number>(14.5);
-  const [pluviometriaSafraMm, setPluviometriaSafraMm] = useState<number>(1285.0);
+  const [direcaoVento, _setDirecaoVento] = useState<string>('Sudeste (SE - 135°)');
+  const [pluviometriaHojeMm, _setPluviometriaHojeMm] = useState<number>(14.5);
+  const [_pluviometriaSafraMm, _setPluviometriaSafraMm] = useState<number>(1285.0);
   const [radiacaoSolarWm2, setRadiacaoSolarWm2] = useState<number>(840);
-  const [cadSoloMm, setCadSoloMm] = useState<number>(100); // Capacidade de Água Disponível (solo argiloso Latossolo Vermelho = 100-120mm)
-  const [culturaSelecionada, setCulturaSelecionada] = useState<'SOJA' | 'MILHO_SAFRINHA' | 'ALGODAO' | 'CAFE'>('SOJA');
-  const [estadioFenologico, setEstadioFenologico] = useState<string>('R1_FLORESCIMENTO');
+  const [cadSoloMm, _setCadSoloMm] = useState<number>(100); // Capacidade de Água Disponível (solo argiloso Latossolo Vermelho = 100-120mm)
+  const [culturaSelecionada, _setCulturaSelecionada] = useState<'SOJA' | 'MILHO_SAFRINHA' | 'ALGODAO' | 'CAFE'>('SOJA');
+  const [estadioFenologico, _setEstadioFenologico] = useState<string>('R1_FLORESCIMENTO');
   const [viewTab, setViewTab] = useState<'ESTACAO' | 'BALANCO_HIDRICO' | 'PREVISAO_7DIAS' | 'GDD_FENOLOGIA'>('ESTACAO');
 
   // Coeficiente de Cultura (Kc) por fase fenológica segundo FAO-56

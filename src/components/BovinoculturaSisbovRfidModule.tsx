@@ -44,9 +44,9 @@ export const BovinoculturaSisbovRfidModule: React.FC = () => {
   const [pesoMedioArrobas, setPesoMedioArrobas] = useState<number>(21.8);
   const [precoBaseArrobaReais, setPrecoBaseArrobaReais] = useState<number>(245.0);
   const [premioHiltonPorBoiReais, setPremioHiltonPorBoiReais] = useState<number>(220.0);
-  const [custoIdentificacaoRfidPorCabeca, setCustoIdentificacaoRfidPorCabeca] = useState<number>(18.5);
+  const [custoIdentificacaoRfidPorCabeca, _setCustoIdentificacaoRfidPorCabeca] = useState<number>(18.5);
 
-  const [animais, setAnimais] = useState<AnimalRfidSisbov[]>([
+  const [animais, _setAnimais] = useState<AnimalRfidSisbov[]>([
     {
       id: 'SIS-BR-01',
       brincoVisual: 'BR-MT-09412',

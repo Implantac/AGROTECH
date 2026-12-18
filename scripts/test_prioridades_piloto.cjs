@@ -24,7 +24,7 @@ async function login(page, email) {
       ['Abrir Telemetria', /Cockpit de Telemetria de Frota/],
       ['Abrir OEE', /Eficiência Operacional OEE de Frotas Agrícolas/],
     ];
-    for (const [label, title] of routes) {
+    for (const [label, _title] of routes) {
       assert.equal(await section.getByRole('button', {name: label}).count(), 1);
       assert.ok(await section.getByRole('button', {name: label}).evaluate(el => el.getBoundingClientRect().height) >= 44);
     }

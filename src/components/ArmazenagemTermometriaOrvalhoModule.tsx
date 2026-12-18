@@ -21,10 +21,10 @@ export const ArmazenagemTermometriaOrvalhoModule: React.FC = () => {
   const [temperaturaMediaGraosC, setTemperaturaMediaGraosC] = useState<number>(26.5);
   const [temperaturaAmbienteC, setTemperaturaAmbienteC] = useState<number>(18.0);
   const [umidadeRelativaAmbientePct, setUmidadeRelativaAmbientePct] = useState<number>(62.0);
-  const [precoSacaSojaReais, setPrecoSacaSojaReais] = useState<number>(132.5);
-  const [perdaEvitadaDeterioracaoPct, setPerdaEvitadaDeterioracaoPct] = useState<number>(1.2);
+  const [precoSacaSojaReais, _setPrecoSacaSojaReais] = useState<number>(132.5);
+  const [perdaEvitadaDeterioracaoPct, _setPerdaEvitadaDeterioracaoPct] = useState<number>(1.2);
 
-  const [silos, setSilos] = useState<SiloArmazenagemStatus[]>([
+  const [silos, _setSilos] = useState<SiloArmazenagemStatus[]>([
     {
       id: 'SILO-01',
       silo: 'Silo Vertical 01 (Base Oeste)',

@@ -14,7 +14,7 @@ interface LoteMandioca {
 }
 
 export const MandioculturaAmidoModule: React.FC = () => {
-  const [lotes, setLotes] = useState<LoteMandioca[]>([
+  const [lotes, _setLotes] = useState<LoteMandioca[]>([
     {
       id: 'MAN-01',
       talhao: 'Talhão Raízes Sul (Fecularia Especial)',

@@ -68,9 +68,9 @@ export const CarciniculturaBioflocosModule: React.FC = () => {
   // Simulador de Carcinicultura
   const [volumeTotalM3, setVolumeTotalM3] = useState<number>(1200);
   const [densidadeM3, setDensidadeM3] = useState<number>(220);
-  const [ciclosAno, setCiclosAno] = useState<number>(3.5);
-  const [taxaSobrevivenciaPct, setTaxaSobrevivenciaPct] = useState<number>(82.0);
-  const [pesoDespescaGramas, setPesoDespescaGramas] = useState<number>(14.5);
+  const [ciclosAno, _setCiclosAno] = useState<number>(3.5);
+  const [taxaSobrevivenciaPct, _setTaxaSobrevivenciaPct] = useState<number>(82.0);
+  const [pesoDespescaGramas, _setPesoDespescaGramas] = useState<number>(14.5);
   const [precoKgCamaraoReais, setPrecoKgCamaraoReais] = useState<number>(34.0);
   const [custoTotalKgReais, setCustoTotalKgReais] = useState<number>(18.50);
 

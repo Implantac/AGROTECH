@@ -31,7 +31,7 @@ export class CanBusJ1939DecoderService {
   public static extrairPgn(canId: number): number {
     const dpAndPfAndPs = (canId >> 8) & 0x3ffff;
     const pf = (dpAndPfAndPs >> 8) & 0xff;
-    const ps = dpAndPfAndPs & 0xff;
+    const _ps = dpAndPfAndPs & 0xff;
 
     // Se PF < 240, PS é endereço de destino (PDU1) e PGN = PF << 8
     // Se PF >= 240, PS é extensão do grupo (PDU2) e PGN = (PF << 8) | PS

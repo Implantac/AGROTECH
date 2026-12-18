@@ -147,7 +147,7 @@ export const PublicLandingPage: React.FC<PublicLandingPageProps> = ({
   const [perguntaIaAtiva, setPerguntaIaAtiva] = useState<number>(0);
 
   // FAQ Accordion
-  const [faqAberta, setFaqAberta] = useState<number | null>(0);
+  const [_faqAberta, _setFaqAberta] = useState<number | null>(0);
 
   // Calculadora Interativa de ROI da Fazenda
   const [areaHaCalculadora, setAreaHaCalculadora] = useState<number>(2400);
@@ -231,7 +231,7 @@ export const PublicLandingPage: React.FC<PublicLandingPageProps> = ({
   ];
 
   // Benchmark Comparativo Objetivo
-  const criteriosComparativo = [
+  const _criteriosComparativo = [
     {
       criterio: 'Operação 100% Offline no Meio do Talhão',
       superAgtech: 'Nativa (IndexedDB + PWA Outbox Pattern)',
@@ -282,7 +282,7 @@ export const PublicLandingPage: React.FC<PublicLandingPageProps> = ({
     },
   ];
 
-  const faqs = [
+  const _faqs = [
     {
       pergunta: 'O AGROTECH funciona mesmo sem sinal de internet no meio do talhão?',
       resposta: 'Sim. A plataforma utiliza a arquitetura Outbox Pattern com banco de dados local no dispositivo móvel. Seus operadores podem registrar abastecimentos no comboio, pesagens na balança, aplicações de calda e monitoramento de pragas MIP com o aparelho 100% offline. Assim que o equipamento retorna à sede ou capta sinal 4G/Wi-Fi, a sincronização é realizada sem perda de dados.'

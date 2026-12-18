@@ -70,7 +70,7 @@ export const HeaderFintechBar: React.FC<HeaderFintechBarProps> = ({ onOpenDossie
           const dataC = await respClima.json();
           if (dataC.deltaTC) setDeltaT(dataC);
         }
-      } catch (err) {
+      } catch (_err) {
         // Fallback silencioso mantendo estado prévio
       }
     };

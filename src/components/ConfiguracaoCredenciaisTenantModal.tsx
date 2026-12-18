@@ -116,7 +116,7 @@ export const ConfiguracaoCredenciaisTenantModal: React.FC<ConfiguracaoCredenciai
       } else {
         if (onNotify) onNotify(res.erro || 'Falha na validação do certificado', 'warning');
       }
-    } catch (e: any) {
+    } catch (_e: any) {
       if (onNotify) onNotify('Erro de conexão ao processar certificado', 'warning');
     } finally {
       setLoading(false);

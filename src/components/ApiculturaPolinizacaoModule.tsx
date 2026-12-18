@@ -14,7 +14,7 @@ interface Apiario {
 }
 
 export const ApiculturaPolinizacaoModule: React.FC = () => {
-  const [apiarios, setApiarios] = useState<Apiario[]>([
+  const [apiarios, _setApiarios] = useState<Apiario[]>([
     {
       id: 'API-01',
       nome: 'Apiário Colina Leste',

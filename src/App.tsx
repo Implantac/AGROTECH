@@ -314,7 +314,7 @@ export const App: React.FC = () => {
   });
   const [isFarmDropdownOpen, setIsFarmDropdownOpen] = useState<boolean>(false);
   const [selectedDomain, setSelectedDomain] = useState<string>('TODOS');
-  const [ribbonFilter, setRibbonFilter] = useState<string>('');
+  const [ribbonFilter, _setRibbonFilter] = useState<string>('');
 
   const farmsList = [
     {
@@ -451,7 +451,7 @@ export const App: React.FC = () => {
   };
 
   // Perfil RBAC ativo & Controle do Menu Lateral Enterprise
-  const [selectedRole, setSelectedRole] = useState<UserRole>('PRODUTOR');
+  const [_selectedRole, _setSelectedRole] = useState<UserRole>('PRODUTOR');
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState<boolean>(false);
   // Drawer de navegação mobile (< lg): a sidebar fixa era impossível de usar
   // em390px (invadia a tela); agora ela vira gaveta sobreposta com backdrop.
@@ -626,7 +626,7 @@ export const App: React.FC = () => {
   });
 
   // Lista dos módulos favoritos da barra superior (apenas ativos)
-  const modulosBarraSuperior = availableModules.filter(
+  const _modulosBarraSuperior = availableModules.filter(
     (m: ModuleItem) => favoritos.includes(m.id) || m.id === activeTab
   );
 

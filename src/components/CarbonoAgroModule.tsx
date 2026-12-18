@@ -100,7 +100,7 @@ export const CarbonoAgroModule: React.FC = () => {
     };
   });
 
-  const totalAreaAuditada = dadosCalculados.reduce((acc, curr) => acc + curr.areaHa, 0);
+  const _totalAreaAuditada = dadosCalculados.reduce((acc, curr) => acc + curr.areaHa, 0);
   const totalEmissoes = dadosCalculados.reduce((acc, curr) => acc + curr.totalEmissoesTon, 0);
   const totalSequestro = dadosCalculados.reduce((acc, curr) => acc + curr.totalSequestroTon, 0);
   const balancoGeral = totalEmissoes - totalSequestro;

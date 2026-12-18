@@ -48,8 +48,8 @@ export const SericiculturaSedaModule: React.FC = () => {
   // Simulador Econômico da Sericicultura
   const [areaAmoreiraHa, setAreaAmoreiraHa] = useState<number>(8);
   const [produtividadeFolhaKgHa, setProdutividadeFolhaKgHa] = useState<number>(22000);
-  const [pesoCasuloVerdeGramas, setPesoCasuloVerdeGramas] = useState<number>(2.1);
-  const [teorSedaBrutaFiavelPct, setTeorSedaBrutaFiavelPct] = useState<number>(18.5);
+  const [pesoCasuloVerdeGramas, _setPesoCasuloVerdeGramas] = useState<number>(2.1);
+  const [teorSedaBrutaFiavelPct, _setTeorSedaBrutaFiavelPct] = useState<number>(18.5);
   const [precoKgCasuloVerdeReais, setPrecoKgCasuloVerdeReais] = useState<number>(28.50);
   const [custoMaoObraInsumosPorHaReais, setCustoMaoObraInsumosPorHaReais] = useState<number>(16500.0);
 

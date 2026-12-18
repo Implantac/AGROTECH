@@ -19,11 +19,11 @@ export const MonitoramentoFilaTerminaisModule: React.FC = () => {
   // Parâmetros do Simulador da Lei da Estadia (Lei 13.103/2015)
   const [veiculosDia, setVeiculosDia] = useState<number>(280);
   const [capacidadeHora, setCapacidadeHora] = useState<number>(20);
-  const [horasOperacaoDia, setHorasOperacaoDia] = useState<number>(16);
+  const [horasOperacaoDia, _setHorasOperacaoDia] = useState<number>(16);
   const [tempoPermanenciaHoras, setTempoPermanenciaHoras] = useState<number>(4.2);
   const [custoHoraEstadiaReais, setCustoHoraEstadiaReais] = useState<number>(85.0);
 
-  const [terminais, setTerminais] = useState<TerminalGraneleiro[]>([
+  const [terminais, _setTerminais] = useState<TerminalGraneleiro[]>([
     {
       id: 'TRM-SNT-01',
       nome: 'Terminal Integrado Exportação (Santos - SP)',

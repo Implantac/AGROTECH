@@ -20,12 +20,12 @@ export const TainhaAquiculturaEstuarinaModule: React.FC = () => {
   const [areaTanquesHa, setAreaTanquesHa] = useState<number>(10);
   const [biomassaDespescaKgHa, setBiomassaDespescaKgHa] = useState<number>(6000);
   const [proporcaoFemeasPct, setProporcaoFemeasPct] = useState<number>(45);
-  const [rendimentoOvaPct, setRendimentoOvaPct] = useState<number>(12);
-  const [precoKgCarneReais, setPrecoKgCarneReais] = useState<number>(22.0);
+  const [rendimentoOvaPct, _setRendimentoOvaPct] = useState<number>(12);
+  const [precoKgCarneReais, _setPrecoKgCarneReais] = useState<number>(22.0);
   const [precoKgBottargaCuradaReais, setPrecoKgBottargaCuradaReais] = useState<number>(420.0);
-  const [custoTotalKgPeixeReais, setCustoTotalKgPeixeReais] = useState<number>(14.5);
+  const [custoTotalKgPeixeReais, _setCustoTotalKgPeixeReais] = useState<number>(14.5);
 
-  const [tanques, setTanques] = useState<TanqueTainha[]>([
+  const [tanques, _setTanques] = useState<TanqueTainha[]>([
     {
       id: 'TQ-EST-01',
       nome: 'Tanque Estuário Norte (Cananéia - SP)',

@@ -14,7 +14,7 @@ export const ManualImplantacaoOperacionalModal: React.FC<ManualImplantacaoOperac
 }) => {
   const [activeTab, setActiveTab] = useState<'implantacao' | 'canbus' | 'comissionamento' | 'modulos' | 'telas' | 'servidor'>('canbus');
   const [selectedScreenshot, setSelectedScreenshot] = useState<string | null>(null);
-  const [searchTerm, setSearchTerm] = useState('');
+  const [_searchTerm, _setSearchTerm] = useState('');
   const [checkedItems, setCheckedItems] = useState<Record<string, boolean>>({
     'c1': true,
     'c2': true,

@@ -13,7 +13,7 @@ interface LoteRebanho {
 }
 
 export const OvinoculturaCaprinosModule: React.FC = () => {
-  const [lotes, setLotes] = useState<LoteRebanho[]>([
+  const [lotes, _setLotes] = useState<LoteRebanho[]>([
     {
       id: 'LOTE-OV-01',
       categoria: 'CORTE_CORDEIROS',
@@ -49,7 +49,7 @@ export const OvinoculturaCaprinosModule: React.FC = () => {
   const [custoDoseVermifugoReais, setCustoDoseVermifugoReais] = useState<number>(4.80);
   const [precoKgVivoCordeiroReais, setPrecoKgVivoCordeiroReais] = useState<number>(16.50);
   const [precoLitroLeiteCaprinoReais, setPrecoLitroLeiteCaprinoReais] = useState<number>(4.20);
-  const [producaoMediaLeiteCaprinoLitroDia, setProducaoMediaLeiteCaprinoLitroDia] = useState<number>(2.4);
+  const [producaoMediaLeiteCaprinoLitroDia, _setProducaoMediaLeiteCaprinoLitroDia] = useState<number>(2.4);
 
   // Cálculos Consolidados
   const ovinoMetrics = useMemo(() => {

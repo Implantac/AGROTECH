@@ -14,7 +14,7 @@ interface TalhaoCanavial {
 }
 
 export const CanadeAcucarATRModule: React.FC = () => {
-  const [talhoes, setTalhoes] = useState<TalhaoCanavial[]>([
+  const [talhoes, _setTalhoes] = useState<TalhaoCanavial[]>([
     {
       id: 'TAL-CANA-01',
       nome: 'Gleba Usina Norte • Talhão 12',

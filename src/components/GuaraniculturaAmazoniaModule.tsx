@@ -42,7 +42,7 @@ export const GuaraniculturaAmazoniaModule: React.FC = () => {
   // Simulador Econômico do Guaraná
   const [areaHa, setAreaHa] = useState<number>(25);
   const [produtividadeGraoSecoKgHa, setProdutividadeGraoSecoKgHa] = useState<number>(800);
-  const [teorCafeinaPct, setTeorCafeinaPct] = useState<number>(4.8);
+  const [teorCafeinaPct, _setTeorCafeinaPct] = useState<number>(4.8);
   const [precoKgGuaranaReais, setPrecoKgGuaranaReais] = useState<number>(45.0);
   const [custoManejoHaReais, setCustoManejoHaReais] = useState<number>(14500.0);
 
