@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=2" />
+    <link rel="icon" type="image/png" sizes="512x512" href="./favicon.png?v=2" />
+    <link rel="apple-touch-icon" sizes="192x192" href="./apple-touch-icon.png?v=2" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#112319" />
+    <meta name="description" content="AGROTECH - O sistema operacional da empresa rural: Gestão de Fazendas, Telemetria CAN Bus, MIP, DRE, Reforma Tributária e LCDPR Oficial" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="AgroTech" />
+    <link rel="manifest" href="./manifest.json" />
+
+    <!-- Tipografia Moderna, Humanizada & Orgânica para o Agro (Plus Jakarta Sans + Outfit) -->
+
+    <title>AGROTECH • O Sistema Operacional da Empresa Rural</title>
+    <script type="module" crossorigin src="./assets/index-FRC2Rg0j.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Ql82kLaa.css">
+  </head>
+  <body class="bg-[#F8FAF6] text-[#122117] font-sans antialiased selection:bg-[#1D6F42] selection:text-white">
+    <div id="root"></div>
+    <script>
+      // Registro do Service Worker para Operação 100% Offline no Campo (Apenas fora de iframes)
+      if ('serviceWorker' in navigator && window.location.protocol.startsWith('http') && window.self === window.top) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js')
+            .then((reg) => {
+              console.log('[PWA] Service Worker registrado com sucesso no escopo:', reg.scope);
+            })
+            .catch((err) => {
+              console.log('[PWA] Falha ao registrar Service Worker:', err);
+            });
+        });
+      }
+    </script>
+  </body>
+</html>
